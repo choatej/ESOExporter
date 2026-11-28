@@ -11,7 +11,8 @@ git clone https://github.com/choatej/ESOExporter.git ~/src/ESOExporter
 cd ~/src/ESOExporter
 tools/dev-setup.sh                 # check only; lists what is missing
 sudo apt-get install -y luajit lua5.1 lua-check   # Debian, Ubuntu, WSL (see below for macOS)
-tools/dev-setup.sh --install       # StyLua, Task and uv into ~/.local/bin; uv sync; commit email
+tools/dev-setup.sh --install       # StyLua, Task and uv into ~/.local/bin; uv sync; commit email;
+                                   # asks before installing the deploy-eso-addon Claude Code skill
 task check                         # everything CI runs
 lua5.1 tests/lua/run.lua           # the specs under stock Lua 5.1 too
 ```
@@ -89,6 +90,7 @@ recreate them on a new machine:
 | Item | Where | Notes |
 |---|---|---|
 | Tools above | `PATH` | A session runs `tools/dev-setup.sh` and reports gaps; it should not install tools unasked. |
+| `deploy-eso-addon` skill | `~/.claude/skills/deploy-eso-addon/` | Personal, global skill (used in other add-on repositories too) that deploys any add-on after backing up what it replaces to `~/eso-addon-backups/`. Its source is tracked in `tools/claude-skills/deploy-eso-addon/`; `tools/dev-setup.sh --install` asks whether to install it, or to update a copy that differs (the old copy goes to `~/.claude/skill-backups/`). Saying no is fine: in this repository `task deploy` does the job without it. Edit the tracked copy, then rerun `--install` on each machine. |
 | `gh` login and credential helper | `~/.config/gh`, git config | See "Git and GitHub". |
 | Claude Code memory for this project | `~/.claude/projects/<path-of-checkout>/memory/` | Keyed by the checkout's path, so keep the same path (`~/src/ESOExporter`) or copy it. |
 | Private notes | `~/src/ESOExporter/.local/` | Git-ignored, primary checkout only. |

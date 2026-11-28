@@ -164,7 +164,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#14](https://github.com/choatej/ESOExporter/pull/14) | Topic tree v1 and gate resolution | M1 | merged |
 | [#15](https://github.com/choatej/ESOExporter/pull/15) | Add-on skeleton, data add-on, topic registry and runner | M2 | merged |
 | [#18](https://github.com/choatej/ESOExporter/pull/18) | Character identity extractor, the first real output | M2 | merged |
-| [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | open |
+| [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
 | planned | Stats extractor (`feat/topic-stats`) | M3 | planned |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
 | planned | Skills and skill bars extractor (`feat/topic-skills`) | M3 | planned |
@@ -230,9 +230,10 @@ groups are a starting catalog: an extractor PR may split, merge or rename nodes,
 `tree.json`, the schema and the fixture together.
 
 **Tooling gap.** Neither ESO API documentation file named in `CLAUDE.md` is on disk in the
-background environment. The maintainer will copy them (and the personal deploy skill, if still
-wanted) from the other machine into `docs/ESOUIDocumentation.txt`; check that it is there before
-relying on any game function, and say if it is not.
+background environment. The maintainer will copy them from the other machine into
+`docs/ESOUIDocumentation.txt`; check that it is there before relying on any game function, and say
+if it is not. (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
+`tools/dev-setup.sh --install`.)
 
 **Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,
 `ci/release-please` and `ci/release-artifacts` do not depend on the product work

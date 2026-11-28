@@ -7,6 +7,12 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- The personal `deploy-eso-addon` Claude Code skill is tracked in `tools/claude-skills/` so it
+  moves between machines. It stays a global skill (`~/.claude/skills`), since it is used in other
+  repositories too: `tools/dev-setup.sh` reports whether it is installed and current, and
+  `--install` asks before installing or updating it; declining, or running without a terminal,
+  is noted and never fails the script. The tracked copy finds the game folder itself instead of
+  naming a personal path.
 - Async saves: `Runner.RunAsync(job, scheduler, onDone)` runs the same job as `Runner.Run` one
   topic per scheduled step, so a long save does not stall the game. With LibAsync installed
   (now an optional dependency, `## OptionalDependsOn: LibAsync`), `/eox save` schedules the

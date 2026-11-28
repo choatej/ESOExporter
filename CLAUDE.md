@@ -32,6 +32,8 @@ then do the next step."* This file is the single entry point; do this:
 On a machine you have not checked yet, run `tools/dev-setup.sh` (check only) and tell the
 maintainer what is missing. Do not install anything unasked; `--install` (user-local, no sudo)
 and the system packages it prints are the maintainer's call. Setup is in `docs/DEVELOPMENT.md`.
+The maintainer's global `deploy-eso-addon` skill is tracked in `tools/claude-skills/` (edit it
+there); `--install` asks before copying it to `~/.claude/skills`, and a missing copy is only a note.
 
 ## Where we are
 

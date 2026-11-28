@@ -10,6 +10,10 @@
 # their SHA-256 checksums, sets this checkout's commit email to the GitHub noreply address, and
 # runs `uv sync` in tools/python. It never uses sudo: system packages (LuaJIT, Lua 5.1, Luacheck)
 # are printed as a command for you to run. Linux (including WSL) and macOS are supported.
+#
+# --install also asks (y/N) whether to install or update the personal Claude Code skill
+# deploy-eso-addon in ~/.claude/skills from tools/claude-skills/. Answering no, or running without
+# a terminal, skips it with a note; it never makes the script fail.
 
 set -euo pipefail
 
@@ -54,6 +58,11 @@ done
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export PATH="${BIN_DIR}:${PATH}"
+
+# Personal Claude Code skills kept in this repository so they move between machines. They are
+# installed globally (not as project skills) because they are used in other repositories too.
+CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+SKILLS=(deploy-eso-addon)
 
 # ---------------------------------------------------------------- platform
 
@@ -104,6 +113,71 @@ sha256_of() {
 }
 
 # ---------------------------------------------------------------- installers
+
+skill_state() { # name -> installed | differs | absent
+    local dest="$CLAUDE_DIR/skills/$1"
+    if [ ! -d "$dest" ]; then
+        echo absent
+    elif diff -rq "$ROOT/tools/claude-skills/$1" "$dest" >/dev/null 2>&1; then
+        echo installed
+    else
+        echo differs
+    fi
+}
+
+ask() { # question -> 0 for yes; no terminal counts as no
+    local reply
+    [ -t 0 ] || return 1
+    printf '  %s [y/N] ' "$1"
+    read -r reply || return 1
+    case "$reply" in
+        y | Y | yes | Yes | YES) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# What --install did with each skill, for the report: lines of "name<TAB>outcome". A string, not an
+# associative array, because macOS ships bash 3.2.
+SKILL_OUTCOMES=""
+set_outcome() { SKILL_OUTCOMES="${SKILL_OUTCOMES}$1	$2
+"; }
+get_outcome() { printf '%s' "$SKILL_OUTCOMES" | awk -F '\t' -v n="$1" '$1 == n { print $2 }'; }
+
+install_skill() { # name; an existing copy is moved aside first, never deleted
+    local name="$1" dest="$CLAUDE_DIR/skills/$1" backup
+    if [ -d "$dest" ]; then
+        backup="$CLAUDE_DIR/skill-backups/$name-$(date +%Y%m%d-%H%M%S)"
+        mkdir -p "$CLAUDE_DIR/skill-backups" || return 1
+        mv "$dest" "$backup" || return 1
+        echo "  moved the previous $name skill to $backup"
+    fi
+    mkdir -p "$CLAUDE_DIR/skills" || return 1
+    cp -R "$ROOT/tools/claude-skills/$name" "$dest" || return 1
+}
+
+offer_skills() {
+    local name state question
+    for name in "${SKILLS[@]}"; do
+        state="$(skill_state "$name")"
+        case "$state" in
+            installed) continue ;;
+            absent) question="Install the Claude Code skill $name into $CLAUDE_DIR/skills (all projects)?" ;;
+            differs) question="Your $name skill in $CLAUDE_DIR/skills differs from this repository's copy. Replace it (the old one is kept in skill-backups)?" ;;
+        esac
+        if [ ! -t 0 ]; then
+            set_outcome "$name" "skipped: no terminal to ask (rerun --install in a terminal)"
+        elif ask "$question"; then
+            if install_skill "$name"; then
+                echo "  installed the $name skill"
+                set_outcome "$name" "installed by this run"
+            else
+                set_outcome "$name" "install failed; copy tools/claude-skills/$name to $CLAUDE_DIR/skills by hand"
+            fi
+        else
+            set_outcome "$name" "declined; left as it was"
+        fi
+    done
+}
 
 WORK=""
 # An if, not `[ ] && rm`: the trap's last status becomes the exit status, so a false test
@@ -183,6 +257,7 @@ if [ "$INSTALL" = 1 ]; then
     if have uv; then
         (cd "$ROOT/tools/python" && uv sync --locked --quiet) && echo "  synced the Python project (tools/python)"
     fi
+    offer_skills
 fi
 
 # ---------------------------------------------------------------- checks
@@ -250,6 +325,15 @@ if have claude; then
 else
     note "claude (Claude Code) not on PATH; only needed for agent sessions"
 fi
+for name in "${SKILLS[@]}"; do
+    state="$(skill_state "$name")"
+    outcome="$(get_outcome "$name")"
+    case "$state" in
+        installed) ok "skill $name in $CLAUDE_DIR/skills${outcome:+ ($outcome)}" ;;
+        absent) note "skill $name not installed (optional; ${outcome:-tools/dev-setup.sh --install offers it})" ;;
+        differs) note "skill $name differs from tools/claude-skills/$name (${outcome:-tools/dev-setup.sh --install offers to update it})" ;;
+    esac
+done
 
 section "Game and reference material (optional; see docs/DEVELOPMENT.md)"
 live=""
