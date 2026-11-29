@@ -2,11 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.stats.resources.schema.json",
   "title": "character.stats.resources",
-  "description": "The data of a character.stats.resources entry: health, magicka and stamina, each with its spent attribute points and its stats. Ids are the game's enum values (Attributes, DerivedStats); names are resolved in post-processing. Fields may be added without a schema bump, so extra keys are allowed. $defs holds the stat record shared with character.stats.offense and character.stats.defense.",
+  "description": "The data of a character.stats.resources entry: health, magicka and stamina, each with its spent attribute points and its stats, and the resource stats that belong to no attribute. Ids are the game's enum values (Attributes, DerivedStats); names are resolved in post-processing. Fields may be added without a schema bump, so extra keys are allowed. $defs holds the stat record shared with character.stats.offense and character.stats.defense.",
   "type": "object",
   "required": [
     "unspentPoints",
-    "resources"
+    "resources",
+    "otherStats"
   ],
   "properties": {
     "unspentPoints": {
@@ -28,6 +29,10 @@
           "maxProperties": 0
         }
       ]
+    },
+    "otherStats": {
+      "$ref": "#/$defs/statList",
+      "description": "Resource stats that belong to no attribute: the mount's stamina (max, combat regen, regen while moving)."
     }
   },
   "$defs": {

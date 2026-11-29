@@ -9,16 +9,15 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ### Added
 - Stats extractors (`src/ESOExporter/Extractors/Stats.lua`): `character.stats.resources` holds
   health, magicka and stamina, each with its spent attribute points and its max and regen stats,
-  plus the unspent points; `character.stats.offense` (damage, critical, penetration, healing done)
-  and `character.stats.defense` (resistances, mitigation, block, dodge, healing taken, damage
-  resistance by type) are lists of stats. Every stat is a raw record `{ stat, value, base }`: the
-  game's DerivedStats id, `GetPlayerStat` with bonuses and without. Schemas in
+  plus the unspent points and the mount's stamina stats; `character.stats.offense` (damage,
+  critical, penetration, healing done, attack power) and `character.stats.defense` (resistances,
+  mitigation, block, dodge, miss, healing taken, damage resistance by type) are lists of stats.
+  Together they export every DerivedStats constant the game defines, not only what the character
+  sheet shows, and a test checks that none is left out. Every stat is a raw record
+  `{ stat, value, base }`: the game's DerivedStats id, `GetPlayerStat` with bonuses and without. Schemas in
   `schema/v1/topics/`, synthetic entries in the hand-built fixture, and a scrubbed real fixture
   (`schema/fixtures/real/stats.lua`). Checked in game on API 101051.
 
-### Changed
-- The topic tree drops `character.stats.attributes`: attribute points are part of
-  `character.stats.resources`, grouped with the stats of their resource.
 - `tools/dev-setup.sh` colors its output on a terminal (ok green, MISSING red, notes yellow;
   plain when piped or with `NO_COLOR` set) and ends with a summary that repeats every missing item
   and note, so they are not lost among the `ok` lines. When a check-only run finds something
@@ -100,6 +99,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   and `tools/dev-setup.sh` (`task setup`): checks every tool, login and per-machine item a
   session needs, and with `--install` puts pinned, checksum-verified StyLua, Task and uv in
   `~/.local/bin` without sudo. The ESO API documentation file is now git-ignored.
+
+### Changed
+- The topic tree drops `character.stats.attributes`: attribute points are part of
+  `character.stats.resources`, grouped with the stats of their resource.
 
 ### Fixed
 - A LibAsync save whose step raised outside an extractor's `pcall` (in the store or the summary)

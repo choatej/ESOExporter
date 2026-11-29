@@ -75,6 +75,7 @@ REJECTIONS: dict[str, Change] = {
         {"$parts": ["a"], "other": 1}
     ),
     "resources without unspent points": lambda d: _stats(d, "resources").pop("unspentPoints"),
+    "resources without other stats": lambda d: _stats(d, "resources").pop("otherStats"),
     "resource without points": lambda d: _stats(d, "resources")["resources"][0].pop("points"),
     "resource with a name for the attribute": lambda d: _stats(d, "resources")["resources"][
         0

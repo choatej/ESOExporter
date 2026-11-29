@@ -145,15 +145,32 @@ ESOExporterData =
 								},
 							},
 						},
+						["otherStats"] = {
+							{
+								["stat"] = 48,
+								["value"] = 120,
+								["base"] = 120,
+							},
+							{
+								["stat"] = 49,
+								["value"] = 9,
+								["base"] = 9,
+							},
+							{
+								["stat"] = 50,
+								["value"] = 7,
+								["base"] = 7,
+							},
+						},
 					},
 					["report"] = {
-						["tables"] = 17,
+						["tables"] = 21,
 						["strings"] = 0,
 						["longStrings"] = 0,
-						["numbers"] = 34,
+						["numbers"] = 43,
 						["booleans"] = 0,
-						["nodes"] = 51,
-						["stringBytes"] = 199,
+						["nodes"] = 64,
+						["stringBytes"] = 248,
 						["dropped"] = 0,
 						["droppedList"] = {
 						},

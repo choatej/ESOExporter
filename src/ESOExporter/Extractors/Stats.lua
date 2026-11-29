@@ -5,14 +5,15 @@
 -- attribute ids are the game's enum values; names are resolved in post-processing. Records are in
 -- a list, not a map keyed by id: a Lua table whose keys happen to be 1..n reads back as a list.
 --
--- The stat lists below come from the API 101050 documentation (the 101051 file was not at hand).
+-- The lists below hold every DerivedStats constant in the API 101050 documentation (the 101051
+-- file was not at hand), whether or not the character sheet shows it: add-ons read the same API
+-- and may show any of them. Only STAT_NONE, STAT_DEPRECATED_0 to _3 and STAT_DAMAGE_RESIST_START
+-- (a range marker) are left out. A stat that reads 0 is kept, because gear and buffs change it.
 -- Constants are looked up by name when a save runs, so one the game no longer defines is skipped
--- instead of failing the topic.
+-- instead of failing the topic. A test checks that every known constant lands in one list.
 --
--- Checked in game on API 101051 (12.1.7): every constant below exists. Some read 0 on a level 50
--- character (mitigation, block, dodge, healing done and taken) and are kept, because gear and
--- buffs change them; STAT_DAMAGE_RESIST_DROWN read 0 and is left out. For the resources, the
--- value with and without bonuses came out the same; for offense and defense `base` is mostly 0.
+-- Checked in game on API 101051 (12.1.7): every constant exists. For the resources, the value with
+-- and without bonuses came out the same; for offense and defense `base` is mostly 0.
 --
 -- Spot-checked against the character sheet: max resources, combat recovery, weapon and spell
 -- damage, penetration and the resistances match. The critical stats are ratings: the sheet shows
@@ -43,6 +44,13 @@ local RESOURCES = {
     },
 }
 
+-- Resource stats that belong to no attribute.
+local OTHER_RESOURCES = {
+    "STAT_MOUNT_STAMINA_MAX",
+    "STAT_MOUNT_STAMINA_REGEN_COMBAT",
+    "STAT_MOUNT_STAMINA_REGEN_MOVING",
+}
+
 local OFFENSE = {
     "STAT_POWER",
     "STAT_SPELL_POWER",
@@ -54,6 +62,7 @@ local OFFENSE = {
     "STAT_SPELL_PENETRATION",
     "STAT_OFFENSIVE_PENETRATION",
     "STAT_HEALING_DONE",
+    "STAT_ATTACK_POWER",
 }
 
 local DEFENSE = {
@@ -65,10 +74,12 @@ local DEFENSE = {
     "STAT_SPELL_MITIGATION",
     "STAT_BLOCK",
     "STAT_DODGE",
+    "STAT_MISS",
     "STAT_HEALING_TAKEN",
     "STAT_DAMAGE_RESIST_BLEED",
     "STAT_DAMAGE_RESIST_COLD",
     "STAT_DAMAGE_RESIST_DISEASE",
+    "STAT_DAMAGE_RESIST_DROWN",
     "STAT_DAMAGE_RESIST_EARTH",
     "STAT_DAMAGE_RESIST_FIRE",
     "STAT_DAMAGE_RESIST_GENERIC",
@@ -108,7 +119,11 @@ ESOExporter.Register("character.stats.resources", function()
             }
         end
     end
-    return { unspentPoints = GetAttributeUnspentPoints(), resources = resources }
+    return {
+        unspentPoints = GetAttributeUnspentPoints(),
+        resources = resources,
+        otherStats = statRecords(OTHER_RESOURCES),
+    }
 end)
 
 ESOExporter.Register("character.stats.offense", function()

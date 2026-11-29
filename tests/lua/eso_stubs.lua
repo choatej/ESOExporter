@@ -34,10 +34,8 @@ function Stubs.LoadAddOn(folder)
     return text
 end
 
--- Install the game globals ESOExporter.lua uses. Returns a handle: `fire(event, ...)` calls the
--- handlers registered for an event, and `printed` collects chat lines. `values` overrides the
--- answers the game functions give.
--- The DerivedStats constants the stats extractor reads, as named in the API 101050 documentation.
+-- Every DerivedStats constant in the API 101050 documentation except STAT_NONE, STAT_DEPRECATED_*
+-- and STAT_DAMAGE_RESIST_START; the stats spec checks that the extractor exports each exactly once.
 Stubs.STAT_NAMES = {
     "STAT_HEALTH_MAX",
     "STAT_HEALTH_REGEN_COMBAT",
@@ -78,8 +76,17 @@ Stubs.STAT_NAMES = {
     "STAT_DAMAGE_RESIST_PHYSICAL",
     "STAT_DAMAGE_RESIST_POISON",
     "STAT_DAMAGE_RESIST_SHOCK",
+    "STAT_DAMAGE_RESIST_DROWN",
+    "STAT_MISS",
+    "STAT_ATTACK_POWER",
+    "STAT_MOUNT_STAMINA_MAX",
+    "STAT_MOUNT_STAMINA_REGEN_COMBAT",
+    "STAT_MOUNT_STAMINA_REGEN_MOVING",
 }
 
+-- Install the game globals ESOExporter.lua uses. Returns a handle: `fire(event, ...)` calls the
+-- handlers registered for an event, and `printed` collects chat lines. `values` overrides the
+-- answers the game functions give.
 function Stubs.Game(values)
     values = values or {}
     local game = { handlers = {}, printed = {} }

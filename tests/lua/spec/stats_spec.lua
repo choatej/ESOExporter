@@ -79,14 +79,15 @@ describe("stats extractors", function()
         loadGame({ stats = { [idOf("STAT_POWER")] = { value = 5000, base = 3000 } } })
         SLASH_COMMANDS["/eox"]("save character.stats.offense character.stats.defense")
         local offense = data("character.stats.offense").stats
-        eq(#offense, 10)
+        eq(#offense, 11)
         eq(offense[1], { stat = G.STAT_POWER, value = 5000, base = 3000 })
         eq(offense[2], record("STAT_SPELL_POWER"))
         eq(offense[10].stat, G.STAT_HEALING_DONE)
+        eq(offense[11].stat, G.STAT_ATTACK_POWER)
         local defense = data("character.stats.defense").stats
-        eq(#defense, 20)
+        eq(#defense, 22)
         eq(defense[1], record("STAT_PHYSICAL_RESIST"))
-        eq(defense[20].stat, G.STAT_DAMAGE_RESIST_SHOCK)
+        eq(defense[22].stat, G.STAT_DAMAGE_RESIST_SHOCK)
     end)
 
     it("skip a constant the game does not define, and keep the rest", function()
@@ -95,10 +96,41 @@ describe("stats extractors", function()
         G.ATTRIBUTE_STAMINA = nil
         SLASH_COMMANDS["/eox"]("save character.stats")
         local offense = data("character.stats.offense").stats
-        eq(#offense, 9)
+        eq(#offense, 10)
         falsy(statIds(offense)[6] == idOf("STAT_CRITICAL_CHANCE"))
         eq(#data("character.stats.resources").resources, 2)
         truthy(game.printed[1]:find("saved 3 topics", 1, true), game.printed[1])
+    end)
+
+    it("keep the mount's stamina stats beside the attribute groups", function()
+        loadGame()
+        SLASH_COMMANDS["/eox"]("save character.stats.resources")
+        eq(data("character.stats.resources").otherStats, {
+            record("STAT_MOUNT_STAMINA_MAX"),
+            record("STAT_MOUNT_STAMINA_REGEN_COMBAT"),
+            record("STAT_MOUNT_STAMINA_REGEN_MOVING"),
+        })
+    end)
+
+    it("export every known stat constant exactly once across the three topics", function()
+        loadGame()
+        SLASH_COMMANDS["/eox"]("save character.stats")
+        local resources = data("character.stats.resources")
+        local count = {}
+        local function tally(records)
+            for _, r in ipairs(records) do
+                count[r.stat] = (count[r.stat] or 0) + 1
+            end
+        end
+        for _, group in ipairs(resources.resources) do
+            tally(group.stats)
+        end
+        tally(resources.otherStats)
+        tally(data("character.stats.offense").stats)
+        tally(data("character.stats.defense").stats)
+        for _, name in ipairs(ESO.STAT_NAMES) do
+            eq(count[G[name]], 1, name)
+        end
     end)
 
     it("are part of a plain save", function()

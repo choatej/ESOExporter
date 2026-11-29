@@ -167,6 +167,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
 | [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
 | [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | open |
+| planned | Advanced stats extractor (`feat/topic-stats-advanced`) | M3 | planned |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
 | planned | Skills and skill bars extractor (`feat/topic-skills`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
@@ -212,7 +213,23 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Equipment extractor** (`feat/topic-equipment`, M3): `character.equipment.worn` and
+**Advanced stats extractor** (`feat/topic-stats-advanced`, M3), decided with the maintainer to
+come before equipment: a new `character.stats.advanced` topic for the game's Advanced Stats panel
+(block mitigation, roll dodge and sprint costs, and the panel's other categories). It is a
+different API from `GetPlayerStat`. Maintainer direction: export everything the API answers, not
+only what the default UI shows, because add-ons read the same API and show more. Ask:
+
+1. **Walk or list.** Recommendation: walk the panel from the API (`GetAdvancedStatsCategoryId`,
+   `GetAdvancedStatCategoryInfo`, `GetAdvancedStatInfo`) so new entries appear by themselves, and
+   also read every `ADVANCED_STAT_DISPLAY_TYPE_*` constant not reached by the walk.
+2. **Shape.** Recommendation: a list of raw `{ category, type, format, flat, percent }` records
+   from `GetAdvancedStatValue`; `flat` and `percent` stay `nil` when the game returns none. No
+   display names (they come from the game as text and can be resolved later).
+3. **Tree.** Recommendation: `character.stats.advanced`, `default: true`, `cost: light`, beside
+   the other stats topics. Compare its block mitigation with `STAT_SPELL_MITIGATION` (51 against
+   the panel's 52 in the stats PR).
+
+**Equipment extractor** (`feat/topic-equipment`, M3), after that: `character.equipment.worn` and
 `.quickslots`. Follow the stats PR's pattern: raw ids and item links, records in lists (never maps
 keyed by enum id, ARCHITECTURE.md 4.2), constants looked up by name so a missing one is skipped,
 an in-game run, then a scrubbed real fixture. Ask:
@@ -226,13 +243,6 @@ an in-game run, then a scrubbed real fixture. Ask:
    item link or collectible id; split them if the quickslot wheels need their own shape.
 4. **API reference.** If `docs/ESOUIDocumentation.txt` (101051) is still missing, build from
    `ESOUIDocumentationP50.txt` (101050) and confirm each function and constant in game.
-
-Proposed from the stats PR, not yet in the tree: a `character.stats.advanced` topic for the
-game's Advanced Stats panel (block mitigation, roll dodge and sprint costs, and the other "Core
-Abilities" and categories). It is a different API from `GetPlayerStat`: walk
-`GetAdvancedStatsCategoryId` / `GetAdvancedStatCategoryInfo` / `GetAdvancedStatInfo` and store raw
-`{ category, type, format, flat, percent }` records from `GetAdvancedStatValue`. Ask the maintainer
-whether it comes before equipment or after M3; it adds a tree node, a schema and a fixture.
 
 Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
 only. Check it in game once a slow topic exists (equipment is light; the first heavy topic is
