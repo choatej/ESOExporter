@@ -90,6 +90,11 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   `~/.local/bin` without sudo. The ESO API documentation file is now git-ignored.
 
 ### Fixed
+- A LibAsync save whose step raised outside an extractor's `pcall` (in the store or the summary)
+  left the task suspended and the save marked as running, so every later `/eox save` said "a save
+  is already running" until `/reloadui`. The LibAsync task now has an `OnError` handler that ends
+  the save and prints `ESOExporter: the save stopped: <error>`. The LibAsync path was checked in
+  game for the first time (LibAsync 3.1.6, API 101051).
 - `tools/dev-setup.sh` exited 1 after a successful check (its cleanup trap returned the status
   of a false test), and suggested the `apt`/`brew` command even when only StyLua, Task or uv
   was missing.

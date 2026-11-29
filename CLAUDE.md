@@ -67,8 +67,9 @@ far); extractors register by tree id (`ESOExporter.Register`), and the runner ru
 only, and its scrubbed output (`schema/fixtures/real/identity.lua`, made with
 `tools/python/scripts/scrub_export.py`) validates. M2 is done. The hand-built fixture stays for
 the synthetic topics. The async runner (`Runner.RunAsync`; LibAsync is an optional
-dependency, and a save without it runs in one go) is in; its LibAsync calls are unchecked in
-game. Next: the stats extractors, then one extractor pull request per topic.
+dependency, and a save without it runs in one go) is in, and its LibAsync path ran in game
+(LibAsync 3.1.6, API 101051) in the LibAsync check PR, which also ends a save cleanly when a step
+raises. Next: the stats extractors, then one extractor pull request per topic.
 
 The next step's questions and scope, and a ready-to-paste prompt for the next session,
 are in "Kickoff notes" in the plan. Ask those questions first.
