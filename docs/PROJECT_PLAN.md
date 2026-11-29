@@ -164,7 +164,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#14](https://github.com/choatej/ESOExporter/pull/14) | Topic tree v1 and gate resolution | M1 | merged |
 | [#15](https://github.com/choatej/ESOExporter/pull/15) | Add-on skeleton, data add-on, topic registry and runner | M2 | merged |
 | [#18](https://github.com/choatej/ESOExporter/pull/18) | Character identity extractor, the first real output | M2 | merged |
-| [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | open |
+| [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
 | planned | Stats extractor (`feat/topic-stats`) | M3 | planned |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
 | planned | Skills and skill bars extractor (`feat/topic-skills`) | M3 | planned |
@@ -200,6 +200,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#16](https://github.com/choatej/ESOExporter/pull/16) | Development environment guide and `tools/dev-setup.sh` | merged |
 | [#17](https://github.com/choatej/ESOExporter/pull/17) | Fix `tools/dev-setup.sh` exiting 1 on success and its package hint | merged |
 | [#19](https://github.com/choatej/ESOExporter/pull/19) | `task deploy` and `tools/deploy.sh` | merged |
+| [#21](https://github.com/choatej/ESOExporter/pull/21) | Track the `deploy-eso-addon` skill in `tools/claude-skills/`; `tools/dev-setup.sh --install` offers it | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -230,9 +231,10 @@ groups are a starting catalog: an extractor PR may split, merge or rename nodes,
 `tree.json`, the schema and the fixture together.
 
 **Tooling gap.** Neither ESO API documentation file named in `CLAUDE.md` is on disk in the
-background environment. The maintainer will copy them (and the personal deploy skill, if still
-wanted) from the other machine into `docs/ESOUIDocumentation.txt`; check that it is there before
-relying on any game function, and say if it is not.
+background environment. The maintainer will copy them from the other machine into
+`docs/ESOUIDocumentation.txt`; check that it is there before relying on any game function, and say
+if it is not. (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
+`tools/dev-setup.sh --install`.)
 
 **Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,
 `ci/release-please` and `ci/release-artifacts` do not depend on the product work
