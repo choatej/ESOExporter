@@ -227,6 +227,13 @@ an in-game run, then a scrubbed real fixture. Ask:
 4. **API reference.** If `docs/ESOUIDocumentation.txt` (101051) is still missing, build from
    `ESOUIDocumentationP50.txt` (101050) and confirm each function and constant in game.
 
+Proposed from the stats PR, not yet in the tree: a `character.stats.advanced` topic for the
+game's Advanced Stats panel (block mitigation, roll dodge and sprint costs, and the other "Core
+Abilities" and categories). It is a different API from `GetPlayerStat`: walk
+`GetAdvancedStatsCategoryId` / `GetAdvancedStatCategoryInfo` / `GetAdvancedStatInfo` and store raw
+`{ category, type, format, flat, percent }` records from `GetAdvancedStatValue`. Ask the maintainer
+whether it comes before equipment or after M3; it adds a tree node, a schema and a fixture.
+
 Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
 only. Check it in game once a slow topic exists (equipment is light; the first heavy topic is
 the likely one).

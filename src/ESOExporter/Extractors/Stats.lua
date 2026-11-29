@@ -17,8 +17,10 @@
 -- Spot-checked against the character sheet: max resources, combat recovery, weapon and spell
 -- damage, penetration and the resistances match. The critical stats are ratings: the sheet shows
 -- rating / 219.12 as a percentage (10008 -> 45.7%), which post-processing works out. The sheet does
--- not show idle recovery. Unconfirmed: STAT_SPELL_MITIGATION (51) may be what the sheet calls block
--- mitigation, and nothing on the sheet matches STAT_WEAPON_AND_SPELL_DAMAGE (3504 against 4584
+-- not show idle recovery. Unconfirmed: STAT_SPELL_MITIGATION (51) is near the Advanced Stats panel's
+-- block mitigation (52, under Core Abilities), but that panel reads a different API
+-- (GetAdvancedStatValue), so they may not be the same value. Nothing on the sheet matches
+-- STAT_WEAPON_AND_SPELL_DAMAGE (3504 against 4584
 -- weapon and spell damage) or STAT_CRITICAL_CHANCE (7039 against a 10008 rating); both are stored
 -- raw until their meaning is known.
 
