@@ -7,6 +7,18 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- Stats extractors (`src/ESOExporter/Extractors/Stats.lua`): `character.stats.resources` holds
+  health, magicka and stamina, each with its spent attribute points and its max and regen stats,
+  plus the unspent points; `character.stats.offense` (damage, critical, penetration, healing done)
+  and `character.stats.defense` (resistances, mitigation, block, dodge, healing taken, damage
+  resistance by type) are lists of stats. Every stat is a raw record `{ stat, value, base }`: the
+  game's DerivedStats id, `GetPlayerStat` with bonuses and without. Schemas in
+  `schema/v1/topics/`, synthetic entries in the hand-built fixture, and a scrubbed real fixture
+  (`schema/fixtures/real/stats.lua`). Checked in game on API 101051.
+
+### Changed
+- The topic tree drops `character.stats.attributes`: attribute points are part of
+  `character.stats.resources`, grouped with the stats of their resource.
 - `tools/dev-setup.sh` colors its output on a terminal (ok green, MISSING red, notes yellow;
   plain when piped or with `NO_COLOR` set) and ends with a summary that repeats every missing item
   and note, so they are not lost among the `ok` lines. When a check-only run finds something

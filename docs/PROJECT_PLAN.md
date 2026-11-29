@@ -212,25 +212,27 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Stats extractors** (`feat/topic-stats`, M3): `character.stats.attributes`, `.resources`,
-`.offense` and `.defense`. The LibAsync path was checked in game in its own PR first (start line,
-background run, summary). Already decided with the maintainer (2026-11-29), so do not ask again:
-all four topics in one PR, splitting offense and defense off only if their schemas grow large;
-raw numbers keyed by the game's stat enum ids (constant values, not names), no derived values;
-tree ids stay as they are unless a topic needs a split, and any change goes in the same PR as
-`tree.json`, its Lua copy, the schema and fixture. Ask:
+**Equipment extractor** (`feat/topic-equipment`, M3): `character.equipment.worn` and
+`.quickslots`. Follow the stats PR's pattern: raw ids and item links, records in lists (never maps
+keyed by enum id, ARCHITECTURE.md 4.2), constants looked up by name so a missing one is skipped,
+an in-game run, then a scrubbed real fixture. Ask:
 
-1. **API reference.** Recommendation: if `docs/ESOUIDocumentation.txt` (101051) is still missing,
-   build from `ESOUIDocumentationP50.txt` (101050) and confirm each stat function and `STAT_*`
-   constant in game before relying on it.
-2. **Which stats per topic.** Recommendation: propose the list of `STAT_*` ids for each of the
-   four topics from the API file, and have the maintainer confirm it before writing schemas.
-3. **Busy-lock check.** The refusal of a second save while one runs is covered offline only (in
-   game the save finished before a second could be typed). Recommendation: check it in game once a
-   slow topic exists, not in the stats PR.
+1. **Worn fields.** Recommendation: per equipped slot, the slot id (`EQUIP_SLOT_*`) and the raw
+   item link, plus only what the link cannot give (for example the item's current condition and
+   charge); traits, sets, quality and enchantment are resolved from the link in post-processing.
+2. **Which slots.** Recommendation: every `EQUIP_SLOT_*` the game defines, including the backup
+   weapon bar and the poison slots; an empty slot is left out rather than stored as an empty link.
+3. **Quickslots.** Recommendation: one PR for both topics if quickslots are only slot index plus
+   item link or collectible id; split them if the quickslot wheels need their own shape.
+4. **API reference.** If `docs/ESOUIDocumentation.txt` (101051) is still missing, build from
+   `ESOUIDocumentationP50.txt` (101050) and confirm each function and constant in game.
+
+Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
+only. Check it in game once a slow topic exists (equipment is light; the first heavy topic is
+the likely one).
 
 **After that,** the other M3 extractor pull requests, one per topic id in the tree
-(`character.equipment.*`, `character.skills.*`, `character.champion_points.*`). The tree's ids and
+(`character.skills.*`, `character.champion_points.*`). The tree's ids and
 groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes
 `tree.json`, the schema and the fixture together.
 

@@ -193,6 +193,10 @@ fields inside `meta` is not a breaking change. Adding a top-level key is.
 - Resolve names, bonuses and links in post-processing. This keeps the add-on
   free of set-data library dependencies and keeps display decisions out of the game.
 - Use `nil` for absent values, not placeholder strings.
+- Store values that are keyed by a game enum as a list of records carrying the id
+  (`{ { stat = 7, value = 32506 }, ... }`), not as a table keyed by the id. A Lua table whose
+  keys happen to be 1..n reads back as a list (attribute ids are 1, 2 and 3), so a map keyed by
+  ids would change shape with the ids it holds.
 
 ### 4.3 Limits and the report
 
