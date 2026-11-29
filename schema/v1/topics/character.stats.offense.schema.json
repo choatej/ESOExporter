@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.stats.offense.schema.json",
+  "title": "character.stats.offense",
+  "description": "The data of a character.stats.offense entry: damage, critical, penetration and healing done, as raw stat records (the stat record is defined in character.stats.resources.schema.json). Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "stats"
+  ],
+  "properties": {
+    "stats": {
+      "$ref": "character.stats.resources.schema.json#/$defs/statList"
+    }
+  }
+}

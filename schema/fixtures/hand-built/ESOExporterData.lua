@@ -75,6 +75,163 @@ ESOExporterData =
 						["truncated"] = false,
 					},
 				},
+				["character.stats.resources"] = {
+					["kind"] = "data",
+					["timestamp"] = 1795000000,
+					["data"] = {
+						["unspentPoints"] = 0,
+						["resources"] = {
+							{
+								["attribute"] = 1,
+								["points"] = 10,
+								["stats"] = {
+									{
+										["stat"] = 7,
+										["value"] = 21500,
+										["base"] = 16800,
+									},
+									{
+										["stat"] = 8,
+										["value"] = 1100,
+										["base"] = 900,
+									},
+									{
+										["stat"] = 9,
+										["value"] = 1650,
+										["base"] = 1350,
+									},
+								},
+							},
+							{
+								["attribute"] = 2,
+								["points"] = 44,
+								["stats"] = {
+									{
+										["stat"] = 4,
+										["value"] = 32100,
+										["base"] = 24400,
+									},
+									{
+										["stat"] = 5,
+										["value"] = 2150,
+										["base"] = 1600,
+									},
+									{
+										["stat"] = 6,
+										["value"] = 3225,
+										["base"] = 2400,
+									},
+								},
+							},
+							{
+								["attribute"] = 3,
+								["points"] = 10,
+								["stats"] = {
+									{
+										["stat"] = 29,
+										["value"] = 15200,
+										["base"] = 12900,
+									},
+									{
+										["stat"] = 30,
+										["value"] = 980,
+										["base"] = 780,
+									},
+									{
+										["stat"] = 31,
+										["value"] = 1470,
+										["base"] = 1170,
+									},
+								},
+							},
+						},
+					},
+					["report"] = {
+						["tables"] = 17,
+						["strings"] = 0,
+						["longStrings"] = 0,
+						["numbers"] = 34,
+						["booleans"] = 0,
+						["nodes"] = 51,
+						["stringBytes"] = 199,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["truncated"] = false,
+					},
+				},
+				["character.stats.offense"] = {
+					["kind"] = "data",
+					["timestamp"] = 1795000000,
+					["data"] = {
+						["stats"] = {
+							{
+								["stat"] = 25,
+								["value"] = 1200,
+								["base"] = 900,
+							},
+							{
+								["stat"] = 35,
+								["value"] = 4300,
+								["base"] = 2900,
+							},
+							{
+								["stat"] = 44,
+								["value"] = 6400,
+								["base"] = 2200,
+							},
+						},
+					},
+					["report"] = {
+						["tables"] = 5,
+						["strings"] = 0,
+						["longStrings"] = 0,
+						["numbers"] = 9,
+						["booleans"] = 0,
+						["nodes"] = 14,
+						["stringBytes"] = 44,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["truncated"] = false,
+					},
+				},
+				["character.stats.defense"] = {
+					["kind"] = "data",
+					["timestamp"] = 1795000000,
+					["data"] = {
+						["stats"] = {
+							{
+								["stat"] = 22,
+								["value"] = 18600,
+								["base"] = 13300,
+							},
+							{
+								["stat"] = 33,
+								["value"] = 18600,
+								["base"] = 13300,
+							},
+							{
+								["stat"] = 2,
+								["value"] = 1320,
+								["base"] = 0,
+							},
+						},
+					},
+					["report"] = {
+						["tables"] = 5,
+						["strings"] = 0,
+						["longStrings"] = 0,
+						["numbers"] = 9,
+						["booleans"] = 0,
+						["nodes"] = 14,
+						["stringBytes"] = 44,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["truncated"] = false,
+					},
+				},
 			},
 		},
 		["4500000000000002"] = {

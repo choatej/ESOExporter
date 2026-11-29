@@ -1,0 +1,107 @@
+-- character.stats.resources, .offense, .defense: the player's derived stats as raw numbers.
+--
+-- Every stat is a record { stat = <DerivedStats id>, value = <with bonuses>, base = <without> },
+-- read with GetPlayerStat under STAT_BONUS_OPTION_APPLY_BONUS and _DONT_APPLY_BONUS. Stat and
+-- attribute ids are the game's enum values; names are resolved in post-processing. Records are in
+-- a list, not a map keyed by id: a Lua table whose keys happen to be 1..n reads back as a list.
+--
+-- The stat lists below come from the API 101050 documentation (the 101051 file was not at hand).
+-- Constants are looked up by name when a save runs, so one the game no longer defines is skipped
+-- instead of failing the topic. *(verify in game: which of these ids read 0 on a level 50
+-- character, and that every constant exists on API 101051)*
+
+local APPLY = "STAT_BONUS_OPTION_APPLY_BONUS"
+local DONT_APPLY = "STAT_BONUS_OPTION_DONT_APPLY_BONUS"
+
+-- Health, magicka and stamina in the game's attribute order, each with the stats that belong to it.
+local RESOURCES = {
+    {
+        attribute = "ATTRIBUTE_HEALTH",
+        stats = { "STAT_HEALTH_MAX", "STAT_HEALTH_REGEN_COMBAT", "STAT_HEALTH_REGEN_IDLE" },
+    },
+    {
+        attribute = "ATTRIBUTE_MAGICKA",
+        stats = { "STAT_MAGICKA_MAX", "STAT_MAGICKA_REGEN_COMBAT", "STAT_MAGICKA_REGEN_IDLE" },
+    },
+    {
+        attribute = "ATTRIBUTE_STAMINA",
+        stats = { "STAT_STAMINA_MAX", "STAT_STAMINA_REGEN_COMBAT", "STAT_STAMINA_REGEN_IDLE" },
+    },
+}
+
+local OFFENSE = {
+    "STAT_POWER",
+    "STAT_SPELL_POWER",
+    "STAT_WEAPON_AND_SPELL_DAMAGE",
+    "STAT_CRITICAL_STRIKE",
+    "STAT_SPELL_CRITICAL",
+    "STAT_CRITICAL_CHANCE",
+    "STAT_PHYSICAL_PENETRATION",
+    "STAT_SPELL_PENETRATION",
+    "STAT_OFFENSIVE_PENETRATION",
+    "STAT_HEALING_DONE",
+}
+
+local DEFENSE = {
+    "STAT_PHYSICAL_RESIST",
+    "STAT_SPELL_RESIST",
+    "STAT_CRITICAL_RESISTANCE",
+    "STAT_ARMOR_RATING",
+    "STAT_MITIGATION",
+    "STAT_SPELL_MITIGATION",
+    "STAT_BLOCK",
+    "STAT_DODGE",
+    "STAT_HEALING_TAKEN",
+    "STAT_DAMAGE_RESIST_BLEED",
+    "STAT_DAMAGE_RESIST_COLD",
+    "STAT_DAMAGE_RESIST_DISEASE",
+    "STAT_DAMAGE_RESIST_DROWN",
+    "STAT_DAMAGE_RESIST_EARTH",
+    "STAT_DAMAGE_RESIST_FIRE",
+    "STAT_DAMAGE_RESIST_GENERIC",
+    "STAT_DAMAGE_RESIST_MAGIC",
+    "STAT_DAMAGE_RESIST_OBLIVION",
+    "STAT_DAMAGE_RESIST_PHYSICAL",
+    "STAT_DAMAGE_RESIST_POISON",
+    "STAT_DAMAGE_RESIST_SHOCK",
+}
+
+-- The records for the named stats, in order, skipping any constant the game does not define.
+local function statRecords(names)
+    local apply, dontApply = _G[APPLY], _G[DONT_APPLY]
+    local records = {}
+    for _, name in ipairs(names) do
+        local stat = _G[name]
+        if stat ~= nil then
+            records[#records + 1] = {
+                stat = stat,
+                value = GetPlayerStat(stat, apply),
+                base = GetPlayerStat(stat, dontApply),
+            }
+        end
+    end
+    return records
+end
+
+ESOExporter.Register("character.stats.resources", function()
+    local resources = {}
+    for _, resource in ipairs(RESOURCES) do
+        local attribute = _G[resource.attribute]
+        if attribute ~= nil then
+            resources[#resources + 1] = {
+                attribute = attribute,
+                points = GetAttributeSpentPoints(attribute),
+                stats = statRecords(resource.stats),
+            }
+        end
+    end
+    return { unspentPoints = GetAttributeUnspentPoints(), resources = resources }
+end)
+
+ESOExporter.Register("character.stats.offense", function()
+    return { stats = statRecords(OFFENSE) }
+end)
+
+ESOExporter.Register("character.stats.defense", function()
+    return { stats = statRecords(DEFENSE) }
+end)

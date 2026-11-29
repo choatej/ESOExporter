@@ -55,6 +55,18 @@
         "character.identity": {
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.identity.schema.json" } }
+        },
+        "character.stats.resources": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.stats.resources.schema.json" } }
+        },
+        "character.stats.offense": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.stats.offense.schema.json" } }
+        },
+        "character.stats.defense": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.stats.defense.schema.json" } }
         }
       },
       "additionalProperties": { "$ref": "#/$defs/entry" }

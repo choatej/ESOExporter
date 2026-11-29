@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.stats.resources.schema.json",
+  "title": "character.stats.resources",
+  "description": "The data of a character.stats.resources entry: health, magicka and stamina, each with its spent attribute points and its stats. Ids are the game's enum values (Attributes, DerivedStats); names are resolved in post-processing. Fields may be added without a schema bump, so extra keys are allowed. $defs holds the stat record shared with character.stats.offense and character.stats.defense.",
+  "type": "object",
+  "required": [
+    "unspentPoints",
+    "resources"
+  ],
+  "properties": {
+    "unspentPoints": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "GetAttributeUnspentPoints()."
+    },
+    "resources": {
+      "description": "One group per attribute, in the game's order (health, magicka, stamina). A Lua table has no empty-array/empty-object distinction, so an empty list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "required": [
+        "attribute",
+        "points",
+        "stats"
+      ],
+      "properties": {
+        "attribute": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The game's Attributes enum value (ATTRIBUTE_HEALTH and so on)."
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetAttributeSpentPoints(attribute)."
+        },
+        "stats": {
+          "$ref": "#/$defs/statList"
+        }
+      }
+    },
+    "statList": {
+      "description": "Stat records in a fixed order. A stat whose constant the game does not define is left out. A Lua table has no empty-array/empty-object distinction, so an empty list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stat"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    },
+    "stat": {
+      "type": "object",
+      "required": [
+        "stat",
+        "value",
+        "base"
+      ],
+      "properties": {
+        "stat": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The game's DerivedStats enum value (STAT_MAGICKA_MAX and so on)."
+        },
+        "value": {
+          "type": "integer",
+          "description": "GetPlayerStat(stat, STAT_BONUS_OPTION_APPLY_BONUS): with buffs and gear, as the character sheet shows it."
+        },
+        "base": {
+          "type": "integer",
+          "description": "GetPlayerStat(stat, STAT_BONUS_OPTION_DONT_APPLY_BONUS): without bonuses."
+        }
+      }
+    }
+  }
+}
