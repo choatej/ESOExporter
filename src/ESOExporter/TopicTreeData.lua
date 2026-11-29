@@ -76,17 +76,9 @@ ESOExporter.TopicTreeData = {
                     default = true,
                     children = {
                         {
-                            id = "character.stats.attributes",
-                            type = "topic",
-                            label = "Attribute points",
-                            default = true,
-                            scope = "character",
-                            cost = "light",
-                        },
-                        {
                             id = "character.stats.resources",
                             type = "topic",
-                            label = "Health, magicka and stamina",
+                            label = "Health, magicka and stamina, with attribute points",
                             default = true,
                             scope = "character",
                             cost = "light",

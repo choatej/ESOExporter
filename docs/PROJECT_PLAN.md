@@ -135,7 +135,7 @@ see "Order and dependencies" above.
 | M0 | Foundation | none | done | [#1](https://github.com/choatej/ESOExporter/pull/1), [#2](https://github.com/choatej/ESOExporter/pull/2), [#3](https://github.com/choatej/ESOExporter/pull/3) |
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
-| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23) |
+| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24) |
 | M4 | Settings and reminders | M3 | not started | |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
@@ -165,8 +165,9 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#15](https://github.com/choatej/ESOExporter/pull/15) | Add-on skeleton, data add-on, topic registry and runner | M2 | merged |
 | [#18](https://github.com/choatej/ESOExporter/pull/18) | Character identity extractor, the first real output | M2 | merged |
 | [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
-| [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | open |
-| planned | Stats extractor (`feat/topic-stats`) | M3 | planned |
+| [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
+| [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | open |
+| planned | Advanced stats extractor (`feat/topic-stats-advanced`) | M3 | planned |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
 | planned | Skills and skill bars extractor (`feat/topic-skills`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
@@ -212,25 +213,43 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Stats extractors** (`feat/topic-stats`, M3): `character.stats.attributes`, `.resources`,
-`.offense` and `.defense`. The LibAsync path was checked in game in its own PR first (start line,
-background run, summary). Already decided with the maintainer (2026-11-29), so do not ask again:
-all four topics in one PR, splitting offense and defense off only if their schemas grow large;
-raw numbers keyed by the game's stat enum ids (constant values, not names), no derived values;
-tree ids stay as they are unless a topic needs a split, and any change goes in the same PR as
-`tree.json`, its Lua copy, the schema and fixture. Ask:
+**Advanced stats extractor** (`feat/topic-stats-advanced`, M3), decided with the maintainer to
+come before equipment: a new `character.stats.advanced` topic for the game's Advanced Stats panel
+(block mitigation, roll dodge and sprint costs, and the panel's other categories). It is a
+different API from `GetPlayerStat`. Maintainer direction: export everything the API answers, not
+only what the default UI shows, because add-ons read the same API and show more. Ask:
 
-1. **API reference.** Recommendation: if `docs/ESOUIDocumentation.txt` (101051) is still missing,
-   build from `ESOUIDocumentationP50.txt` (101050) and confirm each stat function and `STAT_*`
-   constant in game before relying on it.
-2. **Which stats per topic.** Recommendation: propose the list of `STAT_*` ids for each of the
-   four topics from the API file, and have the maintainer confirm it before writing schemas.
-3. **Busy-lock check.** The refusal of a second save while one runs is covered offline only (in
-   game the save finished before a second could be typed). Recommendation: check it in game once a
-   slow topic exists, not in the stats PR.
+1. **Walk or list.** Recommendation: walk the panel from the API (`GetAdvancedStatsCategoryId`,
+   `GetAdvancedStatCategoryInfo`, `GetAdvancedStatInfo`) so new entries appear by themselves, and
+   also read every `ADVANCED_STAT_DISPLAY_TYPE_*` constant not reached by the walk.
+2. **Shape.** Recommendation: a list of raw `{ category, type, format, flat, percent }` records
+   from `GetAdvancedStatValue`; `flat` and `percent` stay `nil` when the game returns none. No
+   display names (they come from the game as text and can be resolved later).
+3. **Tree.** Recommendation: `character.stats.advanced`, `default: true`, `cost: light`, beside
+   the other stats topics. Compare its block mitigation with `STAT_SPELL_MITIGATION` (51 against
+   the panel's 52 in the stats PR).
+
+**Equipment extractor** (`feat/topic-equipment`, M3), after that: `character.equipment.worn` and
+`.quickslots`. Follow the stats PR's pattern: raw ids and item links, records in lists (never maps
+keyed by enum id, ARCHITECTURE.md 4.2), constants looked up by name so a missing one is skipped,
+an in-game run, then a scrubbed real fixture. Ask:
+
+1. **Worn fields.** Recommendation: per equipped slot, the slot id (`EQUIP_SLOT_*`) and the raw
+   item link, plus only what the link cannot give (for example the item's current condition and
+   charge); traits, sets, quality and enchantment are resolved from the link in post-processing.
+2. **Which slots.** Recommendation: every `EQUIP_SLOT_*` the game defines, including the backup
+   weapon bar and the poison slots; an empty slot is left out rather than stored as an empty link.
+3. **Quickslots.** Recommendation: one PR for both topics if quickslots are only slot index plus
+   item link or collectible id; split them if the quickslot wheels need their own shape.
+4. **API reference.** If `docs/ESOUIDocumentation.txt` (101051) is still missing, build from
+   `ESOUIDocumentationP50.txt` (101050) and confirm each function and constant in game.
+
+Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
+only. Check it in game once a slow topic exists (equipment is light; the first heavy topic is
+the likely one).
 
 **After that,** the other M3 extractor pull requests, one per topic id in the tree
-(`character.equipment.*`, `character.skills.*`, `character.champion_points.*`). The tree's ids and
+(`character.skills.*`, `character.champion_points.*`). The tree's ids and
 groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes
 `tree.json`, the schema and the fixture together.
 

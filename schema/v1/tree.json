@@ -43,8 +43,7 @@
           "label": "Stats",
           "default": true,
           "children": [
-            { "id": "character.stats.attributes", "type": "topic", "label": "Attribute points", "default": true, "scope": "character", "cost": "light" },
-            { "id": "character.stats.resources", "type": "topic", "label": "Health, magicka and stamina", "default": true, "scope": "character", "cost": "light" },
+            { "id": "character.stats.resources", "type": "topic", "label": "Health, magicka and stamina, with attribute points", "default": true, "scope": "character", "cost": "light" },
             { "id": "character.stats.offense", "type": "topic", "label": "Offensive stats", "default": true, "scope": "character", "cost": "light" },
             { "id": "character.stats.defense", "type": "topic", "label": "Defensive stats", "default": true, "scope": "character", "cost": "light" }
           ]

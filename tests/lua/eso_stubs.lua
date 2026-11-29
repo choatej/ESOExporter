@@ -34,6 +34,56 @@ function Stubs.LoadAddOn(folder)
     return text
 end
 
+-- Every DerivedStats constant in the API 101050 documentation except STAT_NONE, STAT_DEPRECATED_*
+-- and STAT_DAMAGE_RESIST_START; the stats spec checks that the extractor exports each exactly once.
+Stubs.STAT_NAMES = {
+    "STAT_HEALTH_MAX",
+    "STAT_HEALTH_REGEN_COMBAT",
+    "STAT_HEALTH_REGEN_IDLE",
+    "STAT_MAGICKA_MAX",
+    "STAT_MAGICKA_REGEN_COMBAT",
+    "STAT_MAGICKA_REGEN_IDLE",
+    "STAT_STAMINA_MAX",
+    "STAT_STAMINA_REGEN_COMBAT",
+    "STAT_STAMINA_REGEN_IDLE",
+    "STAT_POWER",
+    "STAT_SPELL_POWER",
+    "STAT_WEAPON_AND_SPELL_DAMAGE",
+    "STAT_CRITICAL_STRIKE",
+    "STAT_SPELL_CRITICAL",
+    "STAT_CRITICAL_CHANCE",
+    "STAT_PHYSICAL_PENETRATION",
+    "STAT_SPELL_PENETRATION",
+    "STAT_OFFENSIVE_PENETRATION",
+    "STAT_HEALING_DONE",
+    "STAT_PHYSICAL_RESIST",
+    "STAT_SPELL_RESIST",
+    "STAT_CRITICAL_RESISTANCE",
+    "STAT_ARMOR_RATING",
+    "STAT_MITIGATION",
+    "STAT_SPELL_MITIGATION",
+    "STAT_BLOCK",
+    "STAT_DODGE",
+    "STAT_HEALING_TAKEN",
+    "STAT_DAMAGE_RESIST_BLEED",
+    "STAT_DAMAGE_RESIST_COLD",
+    "STAT_DAMAGE_RESIST_DISEASE",
+    "STAT_DAMAGE_RESIST_EARTH",
+    "STAT_DAMAGE_RESIST_FIRE",
+    "STAT_DAMAGE_RESIST_GENERIC",
+    "STAT_DAMAGE_RESIST_MAGIC",
+    "STAT_DAMAGE_RESIST_OBLIVION",
+    "STAT_DAMAGE_RESIST_PHYSICAL",
+    "STAT_DAMAGE_RESIST_POISON",
+    "STAT_DAMAGE_RESIST_SHOCK",
+    "STAT_DAMAGE_RESIST_DROWN",
+    "STAT_MISS",
+    "STAT_ATTACK_POWER",
+    "STAT_MOUNT_STAMINA_MAX",
+    "STAT_MOUNT_STAMINA_REGEN_COMBAT",
+    "STAT_MOUNT_STAMINA_REGEN_MOVING",
+}
+
 -- Install the game globals ESOExporter.lua uses. Returns a handle: `fire(event, ...)` calls the
 -- handlers registered for an event, and `printed` collects chat lines. `values` overrides the
 -- answers the game functions give.
@@ -100,6 +150,34 @@ function Stubs.Game(values)
     end
     _G.GetPlayerChampionPointsEarned = function()
         return identity.championPoints or 810
+    end
+
+    -- Stats. The ids are stand-ins (the API documentation names the constants but not their
+    -- values): each constant gets its position in STAT_NAMES, and a stat reads `id * 100` without
+    -- bonuses and `id * 100 + 50` with them, unless values.stats[id] = { value = v, base = b }.
+    for i, name in ipairs(Stubs.STAT_NAMES) do
+        _G[name] = i
+    end
+    _G.STAT_BONUS_OPTION_DONT_APPLY_BONUS = 0
+    _G.STAT_BONUS_OPTION_APPLY_BONUS = 1
+    _G.ATTRIBUTE_HEALTH = 1
+    _G.ATTRIBUTE_MAGICKA = 2
+    _G.ATTRIBUTE_STAMINA = 3
+    local stats = values.stats or {}
+    _G.GetPlayerStat = function(stat, option)
+        local given = stats[stat]
+        local applied = option == _G.STAT_BONUS_OPTION_APPLY_BONUS
+        if given then
+            return applied and given.value or given.base
+        end
+        return stat * 100 + (applied and 50 or 0)
+    end
+    local spent = values.attributePoints or { 10, 44, 10 }
+    _G.GetAttributeSpentPoints = function(attribute)
+        return spent[attribute] or 0
+    end
+    _G.GetAttributeUnspentPoints = function()
+        return values.unspentPoints or 0
     end
     return game
 end

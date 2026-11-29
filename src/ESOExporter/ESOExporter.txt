@@ -16,3 +16,4 @@ Runner.lua
 Commands.lua
 ESOExporter.lua
 Extractors/Identity.lua
+Extractors/Stats.lua

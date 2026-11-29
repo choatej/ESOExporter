@@ -39,6 +39,10 @@ def _identity(d: dict[str, Any]) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"]["character.identity"]["data"]
 
 
+def _stats(d: dict[str, Any], topic: str) -> dict[str, Any]:
+    return d["characters"][CHARACTER_ONE]["topics"][f"character.stats.{topic}"]["data"]
+
+
 REJECTIONS: dict[str, Change] = {
     "no meta": lambda d: d.pop("meta"),
     "other schema version": lambda d: d["meta"].update(schema=2),
@@ -70,7 +74,32 @@ REJECTIONS: dict[str, Change] = {
     "reserved key beside others": lambda d: _currency(d)["data"].update(
         {"$parts": ["a"], "other": 1}
     ),
+    "resources without unspent points": lambda d: _stats(d, "resources").pop("unspentPoints"),
+    "resources without other stats": lambda d: _stats(d, "resources").pop("otherStats"),
+    "resource without points": lambda d: _stats(d, "resources")["resources"][0].pop("points"),
+    "resource with a name for the attribute": lambda d: _stats(d, "resources")["resources"][
+        0
+    ].update(attribute="Magicka"),
+    "resource stats as a map by id": lambda d: _stats(d, "resources")["resources"][0].update(
+        stats={"7": 21500}
+    ),
+    "stat record without base": lambda d: _stats(d, "offense")["stats"][0].pop("base"),
+    "stat record with a fractional value": lambda d: _stats(d, "offense")["stats"][0].update(
+        value=1200.5
+    ),
+    "stat record with a name for the stat": lambda d: _stats(d, "defense")["stats"][0].update(
+        stat="STAT_PHYSICAL_RESIST"
+    ),
+    "stat id of zero (STAT_NONE)": lambda d: _stats(d, "defense")["stats"][0].update(stat=0),
+    "defense without stats": lambda d: _stats(d, "defense").pop("stats"),
 }
+
+
+def test_stat_lists_may_arrive_as_empty_tables() -> None:
+    document = copy.deepcopy(FIXTURE)
+    _stats(document, "offense")["stats"] = {}
+    _stats(document, "resources")["resources"][0]["stats"] = {}
+    assert errors(document) == []
 
 
 def test_schema_is_a_valid_schema() -> None:
