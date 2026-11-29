@@ -23,7 +23,8 @@
 -- (GetAdvancedStatValue), so they may not be the same value. Nothing on the sheet matches
 -- STAT_WEAPON_AND_SPELL_DAMAGE (3504 against 4584
 -- weapon and spell damage) or STAT_CRITICAL_CHANCE (7039 against a 10008 rating); both are stored
--- raw until their meaning is known.
+-- raw until their meaning is known. STAT_ATTACK_POWER read the same 3504 as
+-- STAT_WEAPON_AND_SPELL_DAMAGE. Mount stamina read 7000 max, 100 in combat and 200 while moving.
 
 local APPLY = "STAT_BONUS_OPTION_APPLY_BONUS"
 local DONT_APPLY = "STAT_BONUS_OPTION_DONT_APPLY_BONUS"
