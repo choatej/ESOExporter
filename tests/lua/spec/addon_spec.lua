@@ -59,12 +59,12 @@ describe("ESOExporter add-on", function()
 
     it("saves meta from the game, and an extractor's entry under the current character", function()
         local game = loadAll({ characterId = "4500000000000007", characterName = "Test Character Seven" })
-        ESOExporter.Register("character.stats.offense", function()
+        ESOExporter.Register("character.inventory.backpack", function()
             return { level = 50 }
         end)
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
 
-        SLASH_COMMANDS["/eox"]("save character.stats.offense")
+        SLASH_COMMANDS["/eox"]("save character.inventory.backpack")
 
         eq(ESOExporterData.meta, {
             schema = 1,
@@ -76,8 +76,8 @@ describe("ESOExporter add-on", function()
         })
         local character = ESOExporterData.characters["4500000000000007"]
         eq(character.name, "Test Character Seven")
-        eq(character.topics["character.stats.offense"].data, { level = 50 })
-        eq(character.topics["character.stats.offense"].timestamp, 1795000000)
+        eq(character.topics["character.inventory.backpack"].data, { level = 50 })
+        eq(character.topics["character.inventory.backpack"].timestamp, 1795000000)
         truthy(game.printed[1]:find("saved 1 topic", 1, true), game.printed[1])
     end)
 

@@ -70,7 +70,14 @@ only, and its scrubbed output (`schema/fixtures/real/identity.lua`, made with
 the synthetic topics. The async runner (`Runner.RunAsync`; LibAsync is an optional
 dependency, and a save without it runs in one go) is in, and its LibAsync path ran in game
 (LibAsync 3.1.6, API 101051) in the LibAsync check PR, which also ends a save cleanly when a step
-raises. Next: the stats extractors, then one extractor pull request per topic.
+raises. The stats extractors (`Extractors/Stats.lua`) are in: decided with the maintainer,
+`character.stats.resources` groups attribute points with each resource's stats (the tree no longer
+has `character.stats.attributes`), offense and defense are their own topics, and every stat is a
+raw `{ stat, value, base }` record (with and without bonuses) in a list, never a map keyed by enum
+id (ARCHITECTURE.md 4.2). Maintainer direction: export everything the API answers, not only
+what the default UI shows (add-ons read the same API), so the stats topics hold every DerivedStats
+constant, zeros included. Next: `character.stats.advanced` (the Advanced Stats panel), then one
+extractor pull request per topic, starting with equipment.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,

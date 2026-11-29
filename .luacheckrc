@@ -34,6 +34,9 @@ files["src/ESOExporter/"] = {
         "GetUnitAlliance",
         "GetUnitLevel",
         "GetPlayerChampionPointsEarned",
+        "GetPlayerStat",
+        "GetAttributeSpentPoints",
+        "GetAttributeUnspentPoints",
     },
 }
 
