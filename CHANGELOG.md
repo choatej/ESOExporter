@@ -7,6 +7,12 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- `tools/dev-setup.sh` colors its output on a terminal (ok green, MISSING red, notes yellow;
+  plain when piped or with `NO_COLOR` set) and ends with a summary that repeats every missing item
+  and note, so they are not lost among the `ok` lines. When a check-only run finds something
+  `--install` can fix (StyLua, Task or uv, the commit email, a missing or out-of-date skill), it
+  offers to run `--install` now (y/N). The `--install` run never offers again, so a failure there
+  cannot loop: it says to fix the cause and rerun `--install` by hand.
 - The personal `deploy-eso-addon` Claude Code skill is tracked in `tools/claude-skills/` so it
   moves between machines. It stays a global skill (`~/.claude/skills`), since it is used in other
   repositories too: `tools/dev-setup.sh` reports whether it is installed and current, and
