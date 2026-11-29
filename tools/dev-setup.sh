@@ -14,6 +14,9 @@
 # --install also asks (y/N) whether to install or update the personal Claude Code skill
 # deploy-eso-addon in ~/.claude/skills from tools/claude-skills/. Answering no, or running without
 # a terminal, skips it with a note; it never makes the script fail.
+#
+# On a terminal, a check-only run that finds something --install can fix offers to run it (y/N).
+# Only check-only runs offer, so a failing --install stops and asks you to rerun it by hand.
 
 set -euo pipefail
 
@@ -94,6 +97,7 @@ esac
 MISSING=0
 LOCAL_MISSING=0  # StyLua, Task or uv, which --install provides
 SYSTEM_MISSING=0 # LuaJIT, Lua 5.1 or Luacheck, from the system package manager
+FIXABLE=0        # something --install can fix: the tools above, the commit email, a skill
 # Colors only on a terminal, and never when NO_COLOR is set (https://no-color.org).
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-}" != dumb ]; then
     C_OK=$'\033[32m' C_MISS=$'\033[1;31m' C_NOTE=$'\033[33m' C_BOLD=$'\033[1m' C_OFF=$'\033[0m'
@@ -203,10 +207,16 @@ offer_skills() {
 WORK=""
 # An if, not `[ ] && rm`: the trap's last status becomes the exit status, so a false test
 # here would make a successful run exit 1.
+INSTALL_STEP=0 # 1 while --install runs; an exit then means it stopped part way
 cleanup() {
+    local status=$?
     if [ -n "$WORK" ]; then
         rm -rf "$WORK"
     fi
+    if [ "$INSTALL_STEP" = 1 ] && [ "$status" != 0 ]; then
+        echo "--install stopped (see the error above). Fix the cause, then run tools/dev-setup.sh --install again." >&2
+    fi
+    exit "$status"
 }
 trap cleanup EXIT
 
@@ -255,6 +265,7 @@ install_uv() {
 }
 
 if [ "$INSTALL" = 1 ]; then
+    INSTALL_STEP=1
     if ! have curl || ! have python3; then
         echo "--install needs curl and python3" >&2
         exit 1
@@ -279,6 +290,7 @@ if [ "$INSTALL" = 1 ]; then
         (cd "$ROOT/tools/python" && uv sync --locked --quiet) && echo "  synced the Python project (tools/python)"
     fi
     offer_skills
+    INSTALL_STEP=0
 fi
 
 # ---------------------------------------------------------------- checks
@@ -340,19 +352,31 @@ if [ "$email" = "$NOREPLY_EMAIL" ]; then
     ok "commit email is the noreply address"
 else
     missing "commit email: run 'git config user.email $NOREPLY_EMAIL' (found '${email:-none}')"
+    FIXABLE=1
 fi
 if have claude; then
     ok "claude ($(claude --version 2>/dev/null | head -1))"
 else
     note "claude (Claude Code) not on PATH; only needed for agent sessions"
 fi
+# A skill counts toward offering --install unless this run already asked about it and was told no
+# (or had no terminal to ask): declining is a choice, not a failure.
+skill_fixable() {
+    case "$1" in
+        "" | "install failed"*) FIXABLE=1 ;;
+    esac
+}
 for name in "${SKILLS[@]}"; do
     state="$(skill_state "$name")"
     outcome="$(get_outcome "$name")"
     case "$state" in
         installed) ok "skill $name in $CLAUDE_DIR/skills${outcome:+ ($outcome)}" ;;
-        absent) note "skill $name not installed (optional; ${outcome:-tools/dev-setup.sh --install offers it})" ;;
-        differs) note "skill $name differs from tools/claude-skills/$name (${outcome:-tools/dev-setup.sh --install offers to update it})" ;;
+        absent)
+            skill_fixable "$outcome"
+            note "skill $name not installed (optional; ${outcome:-tools/dev-setup.sh --install offers it})" ;;
+        differs)
+            skill_fixable "$outcome"
+            note "skill $name differs from tools/claude-skills/$name (${outcome:-tools/dev-setup.sh --install offers to update it})" ;;
     esac
 done
 
@@ -424,10 +448,27 @@ if [ "$MISSING" -gt 0 ]; then
         echo "  Homebrew has no Lua 5.1; see docs/DEVELOPMENT.md."
     fi
     [ "$LOCAL_MISSING" = 0 ] || echo "User-local tools (StyLua, Task, uv): tools/dev-setup.sh --install"
-    exit 1
-fi
-if [ -n "$NOTE_LIST" ]; then
+    STATUS=1
+elif [ -n "$NOTE_LIST" ]; then
     printf "%sEverything required is in place%s (see the notes above). Run 'task check' to confirm.\n" "$C_OK" "$C_OFF"
+    STATUS=0
 else
     printf "%sEverything required is in place.%s Run 'task check' to confirm.\n" "$C_OK" "$C_OFF"
+    STATUS=0
 fi
+
+# Offer --install once, from a check-only run. The --install run never offers again: if it cannot
+# fix something (a failed download, say), it reports it and stops, and you rerun it yourself after
+# fixing the cause. That way a failure cannot turn into a prompt loop.
+if [ "$FIXABLE" = 1 ]; then
+    echo
+    if [ "$INSTALL" = 1 ]; then
+        printf '%s--install did not fix everything above.%s Fix the cause, then run tools/dev-setup.sh --install again.\n' "$C_NOTE" "$C_OFF"
+    elif [ -t 0 ] && [ -t 1 ] && ask "Run tools/dev-setup.sh --install now to fix what it can (user-local tools, commit email, skills; it asks before each skill)?"; then
+        echo
+        exec "$0" --install --bin-dir "$BIN_DIR"
+    else
+        echo "To fix what it can later: tools/dev-setup.sh --install"
+    fi
+fi
+exit "$STATUS"
