@@ -84,9 +84,9 @@ describe("stats extractors", function()
         eq(offense[2], record("STAT_SPELL_POWER"))
         eq(offense[10].stat, G.STAT_HEALING_DONE)
         local defense = data("character.stats.defense").stats
-        eq(#defense, 21)
+        eq(#defense, 20)
         eq(defense[1], record("STAT_PHYSICAL_RESIST"))
-        eq(defense[21].stat, G.STAT_DAMAGE_RESIST_SHOCK)
+        eq(defense[20].stat, G.STAT_DAMAGE_RESIST_SHOCK)
     end)
 
     it("skip a constant the game does not define, and keep the rest", function()

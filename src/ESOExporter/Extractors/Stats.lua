@@ -7,8 +7,12 @@
 --
 -- The stat lists below come from the API 101050 documentation (the 101051 file was not at hand).
 -- Constants are looked up by name when a save runs, so one the game no longer defines is skipped
--- instead of failing the topic. *(verify in game: which of these ids read 0 on a level 50
--- character, and that every constant exists on API 101051)*
+-- instead of failing the topic.
+--
+-- Checked in game on API 101051 (12.1.7): every constant below exists. Some read 0 on a level 50
+-- character (mitigation, block, dodge, healing done and taken) and are kept, because gear and
+-- buffs change them; STAT_DAMAGE_RESIST_DROWN read 0 and is left out. For the resources, the
+-- value with and without bonuses came out the same; for offense and defense `base` is mostly 0.
 
 local APPLY = "STAT_BONUS_OPTION_APPLY_BONUS"
 local DONT_APPLY = "STAT_BONUS_OPTION_DONT_APPLY_BONUS"
@@ -55,7 +59,6 @@ local DEFENSE = {
     "STAT_DAMAGE_RESIST_BLEED",
     "STAT_DAMAGE_RESIST_COLD",
     "STAT_DAMAGE_RESIST_DISEASE",
-    "STAT_DAMAGE_RESIST_DROWN",
     "STAT_DAMAGE_RESIST_EARTH",
     "STAT_DAMAGE_RESIST_FIRE",
     "STAT_DAMAGE_RESIST_GENERIC",
