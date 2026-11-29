@@ -3,7 +3,8 @@
 Guidance for Claude Code sessions in this repository. Read this first, then
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (the design) and
 [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (milestones, PR roadmap, open decisions);
-[docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) is the draft CI and release plan, and
+[docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) is the draft CI and release plan,
+[docs/BUILD_SITE_FORMATS.md](docs/BUILD_SITE_FORMATS.md) is the build-site format research, and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) sets up a machine.
 
 ## What this is
@@ -70,6 +71,10 @@ the synthetic topics. The async runner (`Runner.RunAsync`; LibAsync is an option
 dependency, and a save without it runs in one go) is in, and its LibAsync path ran in game
 (LibAsync 3.1.6, API 101051) in the LibAsync check PR, which also ends a save cleanly when a step
 raises. Next: the stats extractors, then one extractor pull request per topic.
+Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
+link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
+scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,
+vampire or werewolf). UESP is not planned until UESP is asked (open decision 9 in the plan).
 
 The next step's questions and scope, and a ready-to-paste prompt for the next session,
 are in "Kickoff notes" in the plan. Ask those questions first.

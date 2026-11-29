@@ -7,6 +7,12 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- `docs/BUILD_SITE_FORMATS.md`: which ESO build sites accept a build from a player and in what
+  format, read from the source of the add-ons and servers involved. The ESO-Hub Build Editor
+  import link (raw ids in one URL, as Combat Metrics produces it) is planned as the first
+  build-site output of both post-processors, with a matching preset; UESP's character upload is
+  recorded but not planned until UESP is asked. The plan gains an active-effects extractor, a
+  presets row, an ESO-Hub format row and an open decision for other sites.
 - `tools/dev-setup.sh` colors its output on a terminal (ok green, MISSING red, notes yellow;
   plain when piped or with `NO_COLOR` set) and ends with a summary that repeats every missing item
   and note, so they are not lost among the `ok` lines. When a check-only run finds something
