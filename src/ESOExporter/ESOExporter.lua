@@ -49,13 +49,21 @@ local function Meta()
 end
 
 --- A scheduler backed by LibAsync, and its task handle, or nil when LibAsync is not installed.
--- LibAsync is an optional dependency; without it a save runs in one go. *(verify in game: that
--- task:Call(fn) from inside a running call queues fn for a later slice of the frame budget)*
+-- LibAsync is an optional dependency; without it a save runs in one go. A task:Call(fn) made from
+-- inside the task's running call puts fn on the task's stack, and LibAsync's scheduler runs it as
+-- a later step within its per-frame budget (LibAsync 3.1.6; checked in game, see PROJECT_PLAN.md).
+-- A step that raises outside an extractor's pcall (the store, or the summary) would otherwise
+-- leave the task suspended and `saving` set until /reloadui; LibAsync calls OnError with the task,
+-- the message in task.Error, and drops the rest of the task's stack.
 local function AsyncScheduler()
     if not LibAsync then
         return nil
     end
     local task = LibAsync:Create(ADDON_NAME)
+    task:OnError(function(failed)
+        Exporter.saving = false
+        Print("ESOExporter: the save stopped: " .. tostring(failed.Error))
+    end)
     return function(step)
         task:Call(step)
     end, task

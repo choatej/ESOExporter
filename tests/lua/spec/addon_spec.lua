@@ -123,17 +123,37 @@ describe("ESOExporter add-on", function()
         eq(ESOExporterData, nil, "nothing is saved")
     end)
 
-    -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them.
+    -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them
+    -- with queue.runNext(). Like LibAsync 3.1.6, a step that raises sets task.Error, drops the
+    -- rest of the queue and calls the OnError handler with the task (or raises without one).
     local function installLibAsync()
         local queue = {}
+        local task = {}
+        function task.Call(_, fn)
+            queue[#queue + 1] = fn
+            return task
+        end
+        function task.OnError(_, fn)
+            task.onError = fn
+            return task
+        end
+        function queue.runNext()
+            local ok, err = pcall(table.remove(queue, 1), task)
+            if not ok then
+                task.Error = err
+                for i = #queue, 1, -1 do
+                    queue[i] = nil
+                end
+                if not task.onError then
+                    error(err, 0)
+                end
+                task.onError(task)
+            end
+        end
         LibAsync = {
             Create = function(_, name)
                 queue.name = name
-                return {
-                    Call = function(_, fn)
-                        queue[#queue + 1] = fn
-                    end,
-                }
+                return task
             end,
         }
         return queue
@@ -150,7 +170,7 @@ describe("ESOExporter add-on", function()
         eq(ESOExporterData, nil, "nothing is stored until the task runs")
 
         while #queue > 0 do
-            table.remove(queue, 1)()
+            queue.runNext()
         end
         truthy(ESOExporterData.characters["4500000000000001"].topics["character.identity"])
         eq(#game.printed, 2)
@@ -167,9 +187,29 @@ describe("ESOExporter add-on", function()
         eq(game.printed[2], "ESOExporter: a save is already running.")
 
         while #queue > 0 do
-            table.remove(queue, 1)()
+            queue.runNext()
         end
         SLASH_COMMANDS["/eox"]("save character.identity")
         eq(#queue, 1, "a new save was scheduled")
+    end)
+
+    it("with LibAsync, a step that raises outside an extractor ends the save and allows another", function()
+        local game = loadAll()
+        local queue = installLibAsync()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        local store = _G.LibExportStore -- reloaded by loadAll, so this does not leak into other specs
+        store.Put = function()
+            error("store broke", 0)
+        end
+
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        while #queue > 0 do
+            queue.runNext()
+        end
+        eq(game.printed[2], "ESOExporter: the save stopped: store broke")
+        falsy(ESOExporter.saving, "the save is no longer marked as running")
+
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        eq(game.printed[3], ESOExporter.Commands.StartLine(1), "a new save starts")
     end)
 end)
