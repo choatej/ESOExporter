@@ -218,8 +218,10 @@ fields inside `meta` is not a breaking change. Adding a top-level key is.
    without LibAsync the save runs in one go through `Run`. One chat line says a background save
    started, and the usual summary says it ended; a second save is refused while one runs.
    An extractor is called as `extractor(id, task)`, where `task` is the LibAsync task (nil
-   without it), for the heavy topics that need to yield inside their own work *(the
-   LibAsync calls are unchecked in game; verify with a slow topic)*.
+   without it), for the heavy topics that need to yield inside their own work. A step that
+   raises outside an extractor's `pcall` ends the save through the task's `OnError` handler.
+   Checked in game with LibAsync 3.1.6 (API 101051): start line, background run and summary.
+   *(Still unchecked: a save long enough to span frames; verify with the first slow topic.)*
 5. Sanitize each result into an entry and `Put` it into the container.
 6. Print a one-line summary (counts, size, dropped values) and remind the user
    that the file is written on `/reloadui`, logout or quit.
