@@ -17,6 +17,9 @@ task check                         # everything CI runs
 lua5.1 tests/lua/run.lua           # the specs under stock Lua 5.1 too
 ```
 
+The script ends with a summary of everything missing (red) and every note (yellow); it colors
+its output only on a terminal, and not when `NO_COLOR` is set.
+
 Run the `sudo apt-get` line in your own terminal. A command typed with `!` in Claude Code, or
 run by a Claude Code session, has no terminal to ask for a password and fails with "a terminal
 is required to read the password". `tools/dev-setup.sh` needs no password and works from either.

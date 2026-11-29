@@ -94,13 +94,34 @@ esac
 MISSING=0
 LOCAL_MISSING=0  # StyLua, Task or uv, which --install provides
 SYSTEM_MISSING=0 # LuaJIT, Lua 5.1 or Luacheck, from the system package manager
-ok() { printf '  ok      %s\n' "$*"; }
+# Colors only on a terminal, and never when NO_COLOR is set (https://no-color.org).
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-}" != dumb ]; then
+    C_OK=$'\033[32m' C_MISS=$'\033[1;31m' C_NOTE=$'\033[33m' C_BOLD=$'\033[1m' C_OFF=$'\033[0m'
+else
+    C_OK="" C_MISS="" C_NOTE="" C_BOLD="" C_OFF=""
+fi
+# Missing items and notes are also collected (one per line) for the summary at the end.
+MISSING_LIST=""
+NOTE_LIST=""
+ok() { printf '  %sok%s      %s\n' "$C_OK" "$C_OFF" "$*"; }
 missing() {
-    printf '  MISSING %s\n' "$*"
+    printf '  %sMISSING%s %s\n' "$C_MISS" "$C_OFF" "$*"
     MISSING=$((MISSING + 1))
+    MISSING_LIST="${MISSING_LIST}$*
+"
 }
-note() { printf '  note    %s\n' "$*"; }
-section() { printf '\n%s\n' "$*"; }
+note() {
+    printf '  %snote%s    %s\n' "$C_NOTE" "$C_OFF" "$*"
+    NOTE_LIST="${NOTE_LIST}$*
+"
+}
+section() { printf '\n%s%s%s\n' "$C_BOLD" "$*" "$C_OFF"; }
+list_items() { # color, label, newline-separated items
+    local item
+    printf '%s' "$3" | while IFS= read -r item; do
+        printf '  %s%s%s %s\n' "$1" "$2" "$C_OFF" "$item"
+    done
+}
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
@@ -381,9 +402,19 @@ fi
 
 # ---------------------------------------------------------------- summary
 
+section "Summary"
+if [ -n "$MISSING_LIST" ]; then
+    list_items "$C_MISS" "MISSING" "$MISSING_LIST"
+fi
+if [ -n "$NOTE_LIST" ]; then
+    list_items "$C_NOTE" "note   " "$NOTE_LIST"
+fi
+if [ -z "$MISSING_LIST$NOTE_LIST" ]; then
+    printf '  %snothing missing, no notes%s\n' "$C_OK" "$C_OFF"
+fi
 echo
 if [ "$MISSING" -gt 0 ]; then
-    echo "$MISSING required item(s) missing."
+    printf '%s%s required item(s) missing.%s\n' "$C_MISS" "$MISSING" "$C_OFF"
     if [ "$SYSTEM_MISSING" = 0 ]; then
         : # nothing to install from the package manager
     elif [ "$OS" = Linux ]; then
@@ -395,4 +426,8 @@ if [ "$MISSING" -gt 0 ]; then
     [ "$LOCAL_MISSING" = 0 ] || echo "User-local tools (StyLua, Task, uv): tools/dev-setup.sh --install"
     exit 1
 fi
-echo "Everything required is in place. Run 'task check' to confirm."
+if [ -n "$NOTE_LIST" ]; then
+    printf "%sEverything required is in place%s (see the notes above). Run 'task check' to confirm.\n" "$C_OK" "$C_OFF"
+else
+    printf "%sEverything required is in place.%s Run 'task check' to confirm.\n" "$C_OK" "$C_OFF"
+fi
