@@ -215,6 +215,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#19](https://github.com/choatej/ESOExporter/pull/19) | `task deploy` and `tools/deploy.sh` | merged |
 | [#21](https://github.com/choatej/ESOExporter/pull/21) | Track the `deploy-eso-addon` skill in `tools/claude-skills/`; `tools/dev-setup.sh --install` offers it | merged |
 | [#22](https://github.com/choatej/ESOExporter/pull/22) | Color `tools/dev-setup.sh` output, end it with a summary, and offer `--install` once from a check-only run | merged |
+| [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
