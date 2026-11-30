@@ -122,6 +122,12 @@ Both read a SavedVariables file, validate it against the schema, rejoin
 The two must produce the same normalized model from the same fixture. Output
 formats (JSON, lean Markdown, build summaries) are added per tool.
 
+Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
+of raw ids, so its encoder only rearranges exported data and needs no name resolution; the
+format, the topics it needs and the sites not supported (UESP for now) are in
+[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). A site format is fed by a preset (M4) that
+selects exactly its topics.
+
 #### Generated shared models
 
 The shape of the data is defined once, in the schema, and the post-processors do not
@@ -345,7 +351,7 @@ tools/codegen/         generates the shared data models from the schema (planned
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
 .github/               CI workflow (ci.yml), Dependabot, issue and PR templates
-docs/                  this file and the project plan
+docs/                  this file, the project plan, and build-site format research
 ```
 
 ## 14. Decisions

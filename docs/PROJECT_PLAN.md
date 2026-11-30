@@ -58,6 +58,11 @@ Character, stats, equipment, skills and skill bars, champion points. Async
 extraction under LibAsync. Extractors tested against stubbed game functions and
 checked in game.
 
+These are also the topics a shared build needs. To export everything the ESO-Hub Build Editor
+format takes ([BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)), the skills extractor carries
+scribed skills' script ids on the bars, identity carries the group role, and one more topic
+records the active effects at save time (mundus, food, vampire or werewolf) as raw ability ids.
+
 *Exit:* a real character exports these topics without errors and within a
 reasonable time and size.
 
@@ -66,7 +71,9 @@ reasonable time and size.
 - In-game settings screen driven by the topic tree, with fine-grained control: every group
   and topic can be switched on or off on its own.
 - Presets (named starting points) that a user can pick and then diverge from node by node.
-  Their design is deferred to this milestone; see "Presets" in the open decisions.
+  Their design is deferred to this milestone; see "Presets" in the open decisions. Besides
+  general presets, there is one per supported build-site format that selects exactly the
+  topics it needs, starting with ESO-Hub ([BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)).
 - Saved selection, applied by a no-argument `save`.
 - Login reminder about stored exports, and clear.
 
@@ -79,7 +86,8 @@ Port the existing Python tools, adapt them to schema v1, and test them against t
 golden fixtures. The shared data models are not ported by hand: this milestone adds the
 model generator (schema to typed models, with a CI check that the committed output is
 current) and the Python post-processor uses its Python output. Output: normalized JSON
-and a lean Markdown view.
+and a lean Markdown view, then build-site formats: first the ESO-Hub Build Editor import link
+(raw ids only, so no name resolution), see [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
 
 *Exit:* the fixture from M2 or M3 converts to the expected outputs, and CI fails if the
 generated models are out of date with the schema.
@@ -89,7 +97,8 @@ generated models are out of date with the schema.
 Browser-based, local, no installation. Same fixtures and the same normalized
 model as the Python tool. Its data models come from the same generator (the target
 language follows the technology decision), so only the parser, name resolution and
-interface are written by hand.
+interface are written by hand. It offers the same build-site formats as the Python tool, for
+example an "Open in ESO-Hub" button.
 
 *Exit:* both post-processors produce identical normalized output for every
 fixture.
@@ -166,17 +175,20 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#18](https://github.com/choatej/ESOExporter/pull/18) | Character identity extractor, the first real output | M2 | merged |
 | [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
 | [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
-| [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | open |
+| [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | merged |
 | planned | Advanced stats extractor (`feat/topic-stats-advanced`) | M3 | planned |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
-| planned | Skills and skill bars extractor (`feat/topic-skills`) | M3 | planned |
+| planned | Skills and skill bars extractor, with scribing scripts (`feat/topic-skills`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
+| planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
+| planned | Presets, including one per build-site format (`feat/presets`) | M4 | planned |
 | planned | Login reminder and clear (`feat/login-reminder`) | M4 | planned |
 | planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
 | planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
 | planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
+| planned | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | planned |
 | planned | Default post-processor: browser viewer (`feat/web-viewer`) | M6 | planned |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
@@ -204,6 +216,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#19](https://github.com/choatej/ESOExporter/pull/19) | `task deploy` and `tools/deploy.sh` | merged |
 | [#21](https://github.com/choatej/ESOExporter/pull/21) | Track the `deploy-eso-addon` skill in `tools/claude-skills/`; `tools/dev-setup.sh --install` offers it | merged |
 | [#22](https://github.com/choatej/ESOExporter/pull/22) | Color `tools/dev-setup.sh` output, end it with a summary, and offer `--install` once from a check-only run | merged |
+| [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -249,7 +262,10 @@ only. Check it in game once a slow topic exists (equipment is light; the first h
 the likely one).
 
 **After that,** the other M3 extractor pull requests, one per topic id in the tree
-(`character.skills.*`, `character.champion_points.*`). The tree's ids and
+(`character.skills.*`, `character.champion_points.*`), and a new active-effects topic.
+Each of these, equipment included, is checked against the ESO-Hub fields it feeds in
+[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md), so the ESO-Hub link can be built from them later
+(for example, scribing scripts on the bars and the group role in identity). The tree's ids and
 groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes
 `tree.json`, the schema and the fixture together.
 
@@ -312,7 +328,13 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
    shaped for it (every node toggles; saved choices are a flat `id -> boolean` overrides table
    holding only differences from the defaults), so a preset can be an overrides table. Open:
    whether presets ship in the add-on or live in settings, how a diverged preset is shown,
-   and which presets exist. Decide when M4 starts.
+   and which presets exist. Decide when M4 starts. Proposed (2026-11-29): one preset per
+   supported build-site format, starting with ESO-Hub; its topic list is in
+   [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
+9. Build-site formats beyond ESO-Hub. UESP's character viewer accepts an uploaded
+   `uespCharData` Lua file, but its format is uespLog's internal one, mixes in display text,
+   and is UESP's own upload endpoint. Proposed: not before the first release, and only after
+   asking UESP. See [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
 
 ## Assumptions to verify in game
 

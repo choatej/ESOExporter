@@ -3,7 +3,8 @@
 Guidance for Claude Code sessions in this repository. Read this first, then
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (the design) and
 [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (milestones, PR roadmap, open decisions);
-[docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) is the draft CI and release plan, and
+[docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) is the draft CI and release plan,
+[docs/BUILD_SITE_FORMATS.md](docs/BUILD_SITE_FORMATS.md) is the build-site format research, and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) sets up a machine.
 
 ## What this is
@@ -77,6 +78,10 @@ id (ARCHITECTURE.md 4.2). Maintainer direction: export everything the API answer
 what the default UI shows (add-ons read the same API), so the stats topics hold every DerivedStats
 constant, zeros included. Next: `character.stats.advanced` (the Advanced Stats panel), then one
 extractor pull request per topic, starting with equipment.
+Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
+link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
+scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,
+vampire or werewolf). UESP is not planned until UESP is asked (open decision 9 in the plan).
 
 The next step's questions and scope, and a ready-to-paste prompt for the next session,
 are in "Kickoff notes" in the plan. Ask those questions first.
