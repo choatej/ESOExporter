@@ -99,7 +99,7 @@ describe("stats extractors", function()
         eq(#offense, 10)
         falsy(statIds(offense)[6] == idOf("STAT_CRITICAL_CHANCE"))
         eq(#data("character.stats.resources").resources, 2)
-        truthy(game.printed[1]:find("saved 3 topics", 1, true), game.printed[1])
+        truthy(game.printed[1]:find("saved 4 topics", 1, true), game.printed[1])
     end)
 
     it("keep the mount's stamina stats beside the attribute groups", function()

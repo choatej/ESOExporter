@@ -226,23 +226,14 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Advanced stats extractor** (`feat/topic-stats-advanced`, M3), decided with the maintainer to
-come before equipment: a new `character.stats.advanced` topic for the game's Advanced Stats panel
-(block mitigation, roll dodge and sprint costs, and the panel's other categories). It is a
-different API from `GetPlayerStat`. Maintainer direction: export everything the API answers, not
-only what the default UI shows, because add-ons read the same API and show more. Ask:
+**Finish the advanced stats extractor first** (`feat/topic-stats-advanced`, M3). The code,
+schema, tests and synthetic fixture are in its draft pull request; the in-game check is left:
+`task deploy`, `/reloadui`, `/eox save character.stats`, `/reloadui`, then make a scrubbed
+`schema/fixtures/real/` file, compare the panel's block mitigation with `STAT_SPELL_MITIGATION`,
+note which constants the game lacks or the walk misses, and update the "Not yet checked" comment.
 
-1. **Walk or list.** Recommendation: walk the panel from the API (`GetAdvancedStatsCategoryId`,
-   `GetAdvancedStatCategoryInfo`, `GetAdvancedStatInfo`) so new entries appear by themselves, and
-   also read every `ADVANCED_STAT_DISPLAY_TYPE_*` constant not reached by the walk.
-2. **Shape.** Recommendation: a list of raw `{ category, type, format, flat, percent }` records
-   from `GetAdvancedStatValue`; `flat` and `percent` stay `nil` when the game returns none. No
-   display names (they come from the game as text and can be resolved later).
-3. **Tree.** Recommendation: `character.stats.advanced`, `default: true`, `cost: light`, beside
-   the other stats topics. Compare its block mitigation with `STAT_SPELL_MITIGATION` (51 against
-   the panel's 52 in the stats PR).
-
-**Equipment extractor** (`feat/topic-equipment`, M3), after that: `character.equipment.worn` and
+**Equipment extractor** (`feat/topic-equipment`, M3), after that. Its questions:
+ `character.equipment.worn` and
 `.quickslots`. Follow the stats PR's pattern: raw ids and item links, records in lists (never maps
 keyed by enum id, ARCHITECTURE.md 4.2), constants looked up by name so a missing one is skipped,
 an in-game run, then a scrubbed real fixture. Ask:

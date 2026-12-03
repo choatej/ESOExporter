@@ -76,8 +76,10 @@ has `character.stats.attributes`), offense and defense are their own topics, and
 raw `{ stat, value, base }` record (with and without bonuses) in a list, never a map keyed by enum
 id (ARCHITECTURE.md 4.2). Maintainer direction: export everything the API answers, not only
 what the default UI shows (add-ons read the same API), so the stats topics hold every DerivedStats
-constant, zeros included. Next: `character.stats.advanced` (the Advanced Stats panel), then one
-extractor pull request per topic, starting with equipment.
+constant, zeros included. `character.stats.advanced` (the Advanced Stats panel, `Extractors/AdvancedStats.lua`) is
+written, decided with the maintainer: walk the panel plus every other known constant, flat raw
+records, default on; its in-game check and real fixture are still to do. Then one extractor
+pull request per topic, starting with equipment.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,

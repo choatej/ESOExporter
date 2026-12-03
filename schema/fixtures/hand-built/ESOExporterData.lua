@@ -213,6 +213,38 @@ ESOExporterData =
 						["truncated"] = false,
 					},
 				},
+				["character.stats.advanced"] = {
+					["kind"] = "data",
+					["timestamp"] = 1795000000,
+					["data"] = {
+						["stats"] = {
+							{
+								["category"] = 1,
+								["type"] = 10,
+								["format"] = 2,
+								["flat"] = 1750,
+								["percent"] = 52.5,
+							},
+							{
+								["type"] = 3,
+								["format"] = 0,
+							},
+						},
+					},
+					["report"] = {
+						["tables"] = 4,
+						["strings"] = 0,
+						["longStrings"] = 0,
+						["numbers"] = 7,
+						["booleans"] = 0,
+						["nodes"] = 11,
+						["stringBytes"] = 44,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["truncated"] = false,
+					},
+				},
 				["character.stats.defense"] = {
 					["kind"] = "data",
 					["timestamp"] = 1795000000,
