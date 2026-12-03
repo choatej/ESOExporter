@@ -144,7 +144,7 @@ see "Order and dependencies" above.
 | M0 | Foundation | none | done | [#1](https://github.com/choatej/ESOExporter/pull/1), [#2](https://github.com/choatej/ESOExporter/pull/2), [#3](https://github.com/choatej/ESOExporter/pull/3) |
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
-| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24) |
+| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27) |
 | M4 | Settings and reminders | M3 | not started | |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
@@ -176,7 +176,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
 | [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
 | [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | merged |
-| planned | Advanced stats extractor (`feat/topic-stats-advanced`) | M3 | planned |
+| [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | open |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
 | planned | Skills and skill bars extractor, with scribing scripts (`feat/topic-skills`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
@@ -216,7 +216,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#19](https://github.com/choatej/ESOExporter/pull/19) | `task deploy` and `tools/deploy.sh` | merged |
 | [#21](https://github.com/choatej/ESOExporter/pull/21) | Track the `deploy-eso-addon` skill in `tools/claude-skills/`; `tools/dev-setup.sh --install` offers it | merged |
 | [#22](https://github.com/choatej/ESOExporter/pull/22) | Color `tools/dev-setup.sh` output, end it with a summary, and offer `--install` once from a check-only run | merged |
-| [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | open |
+| [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | merged |
+| [#26](https://github.com/choatej/ESOExporter/pull/26) | Bump `amannn/action-semantic-pull-request` to 6.1.4 | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
