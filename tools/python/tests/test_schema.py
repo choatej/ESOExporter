@@ -92,6 +92,14 @@ REJECTIONS: dict[str, Change] = {
     ),
     "stat id of zero (STAT_NONE)": lambda d: _stats(d, "defense")["stats"][0].update(stat=0),
     "defense without stats": lambda d: _stats(d, "defense").pop("stats"),
+    "advanced without stats": lambda d: _stats(d, "advanced").pop("stats"),
+    "advanced stat without a format": lambda d: _stats(d, "advanced")["stats"][0].pop("format"),
+    "advanced stat with a name for the type": lambda d: _stats(d, "advanced")["stats"][0].update(
+        type="ADVANCED_STAT_DISPLAY_TYPE_ARMOR"
+    ),
+    "advanced stat with a fractional flat value": lambda d: _stats(d, "advanced")["stats"][
+        0
+    ].update(flat=1.5),
 }
 
 

@@ -99,6 +99,14 @@ ESOExporter.TopicTreeData = {
                             scope = "character",
                             cost = "light",
                         },
+                        {
+                            id = "character.stats.advanced",
+                            type = "topic",
+                            label = "Advanced stats",
+                            default = true,
+                            scope = "character",
+                            cost = "light",
+                        },
                     },
                 },
                 {

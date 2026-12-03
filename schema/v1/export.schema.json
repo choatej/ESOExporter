@@ -64,6 +64,10 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.offense.schema.json" } }
         },
+        "character.stats.advanced": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.stats.advanced.schema.json" } }
+        },
         "character.stats.defense": {
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.defense.schema.json" } }

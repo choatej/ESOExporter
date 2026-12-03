@@ -7,6 +7,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- Advanced stats extractor (`character.stats.advanced`, `Extractors/AdvancedStats.lua`): walks the
+  Advanced Stats panel's categories and then reads every other known
+  `ADVANCED_STAT_DISPLAY_TYPE_*` constant, as raw `{ category, type, format, flat, percent }`
+  records. Schema and synthetic fixture entry included. Not yet checked in game.
 - Stats extractors (`src/ESOExporter/Extractors/Stats.lua`): `character.stats.resources` holds
   health, magicka and stamina, each with its spent attribute points and its max and regen stats,
   plus the unspent points and the mount's stamina stats; `character.stats.offense` (damage,
