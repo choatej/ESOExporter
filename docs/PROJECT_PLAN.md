@@ -227,14 +227,8 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Finish the advanced stats extractor first** (`feat/topic-stats-advanced`, M3). The code,
-schema, tests and synthetic fixture are in its draft pull request; the in-game check is left:
-`task deploy`, `/reloadui`, `/eox save character.stats`, `/reloadui`, then make a scrubbed
-`schema/fixtures/real/` file, compare the panel's block mitigation with `STAT_SPELL_MITIGATION`,
-note which constants the game lacks or the walk misses, and update the "Not yet checked" comment.
-
-**Equipment extractor** (`feat/topic-equipment`, M3), after that. Its questions:
- `character.equipment.worn` and
+**Equipment extractor** (`feat/topic-equipment`, M3) is next:
+`character.equipment.worn` and
 `.quickslots`. Follow the stats PR's pattern: raw ids and item links, records in lists (never maps
 keyed by enum id, ARCHITECTURE.md 4.2), constants looked up by name so a missing one is skipped,
 an in-game run, then a scrubbed real fixture. Ask:

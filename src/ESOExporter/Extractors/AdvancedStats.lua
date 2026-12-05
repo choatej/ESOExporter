@@ -9,7 +9,10 @@
 -- walk did not reach is read too and stored without a category. NONE is not a stat. Constants are
 -- looked up by name when a save runs, so one the game no longer defines is skipped.
 --
--- Not yet checked in game.
+-- Checked in game on API 101051 (12.1.7): the five functions answer, every listed constant exists
+-- (62 records, ids 1 to 62), the walk reaches 36 of them and the sweep the other 26, and nothing is
+-- dropped. The panel's category holding the core abilities has a 52 percent record, while
+-- STAT_SPELL_MITIGATION in character.stats.defense reads 51, so the two are not the same value.
 
 local TYPES = {
     "ADVANCED_STAT_DISPLAY_TYPE_ALLIANCE_POINTS_BONUS",
