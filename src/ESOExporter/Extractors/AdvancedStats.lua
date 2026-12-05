@@ -11,7 +11,7 @@
 --
 -- Checked in game on API 101051 (12.1.7): the five functions answer, every listed constant exists
 -- (62 records, ids 1 to 62), the walk reaches 36 of them and the sweep the other 26, and nothing is
--- dropped. The panel's category holding the core abilities has a 52 percent record, while
+-- dropped. Block mitigation reads 52 percent, the same as the panel shows in game, while
 -- STAT_SPELL_MITIGATION in character.stats.defense reads 51, so the two are not the same value.
 
 local TYPES = {
