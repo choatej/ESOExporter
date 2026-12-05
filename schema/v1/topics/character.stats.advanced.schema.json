@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.stats.advanced.schema.json",
+  "title": "character.stats.advanced",
+  "description": "The data of a character.stats.advanced entry: what the Advanced Stats panel's API answers, as raw records. The panel's stats come first in panel order, then the stats of the other known AdvancedStatDisplayType constants. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": ["stats"],
+  "properties": {
+    "stats": {
+      "description": "A Lua table has no empty-array/empty-object distinction, so an empty list may arrive as an empty object.",
+      "anyOf": [
+        { "type": "array", "items": { "$ref": "#/$defs/stat" } },
+        { "type": "object", "maxProperties": 0 }
+      ]
+    }
+  },
+  "$defs": {
+    "stat": {
+      "type": "object",
+      "required": ["type", "format"],
+      "properties": {
+        "category": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetAdvancedStatsCategoryId(index). Absent for a stat the panel does not list."
+        },
+        "type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The game's AdvancedStatDisplayType enum value."
+        },
+        "format": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The game's AdvancedStatDisplayFormat enum value, from GetAdvancedStatValue."
+        },
+        "flat": {
+          "type": "integer",
+          "description": "GetAdvancedStatValue's flat value. Absent when the game returns none."
+        },
+        "percent": {
+          "type": "number",
+          "description": "GetAdvancedStatValue's percent value. Absent when the game returns none."
+        }
+      }
+    }
+  }
+}

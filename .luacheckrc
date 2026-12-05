@@ -37,13 +37,18 @@ files["src/ESOExporter/"] = {
         "GetPlayerStat",
         "GetAttributeSpentPoints",
         "GetAttributeUnspentPoints",
+        "GetNumAdvancedStatCategories",
+        "GetAdvancedStatsCategoryId",
+        "GetAdvancedStatCategoryInfo",
+        "GetAdvancedStatInfo",
+        "GetAdvancedStatValue",
     },
 }
 
 -- Offline tests: the runner (tests/lua/run.lua) provides these globals to every spec. The add-on
 -- spec resets the add-on's globals and reads the game stand-ins from eso_stubs.lua.
 files["tests/"] = {
-    globals = { "ESOExporter", "ESOExporterData", "LibAsync" },
+    globals = { "ESOExporter", "ESOExporterData", "LibAsync", "ADVANCED_STAT_DISPLAY_TYPE_ARMOR" },
     read_globals = {
         "SLASH_COMMANDS",
         "EVENT_ADD_ON_LOADED",

@@ -84,6 +84,72 @@ Stubs.STAT_NAMES = {
     "STAT_MOUNT_STAMINA_REGEN_MOVING",
 }
 
+-- Every AdvancedStatDisplayType constant in the API 101050 documentation except NONE.
+Stubs.ADVANCED_STAT_NAMES = {
+    "ADVANCED_STAT_DISPLAY_TYPE_ALLIANCE_POINTS_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_ALL_XP",
+    "ADVANCED_STAT_DISPLAY_TYPE_ARMOR",
+    "ADVANCED_STAT_DISPLAY_TYPE_ARMOR_CAP",
+    "ADVANCED_STAT_DISPLAY_TYPE_BASH_COST",
+    "ADVANCED_STAT_DISPLAY_TYPE_BASH_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_BLEED_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_BLEED_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_BLOCK_COST",
+    "ADVANCED_STAT_DISPLAY_TYPE_BLOCK_MITIGATION",
+    "ADVANCED_STAT_DISPLAY_TYPE_BLOCK_SPEED",
+    "ADVANCED_STAT_DISPLAY_TYPE_CC_BREAK_COST",
+    "ADVANCED_STAT_DISPLAY_TYPE_COIN_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_COLD_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_COLD_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_CHANCE",
+    "ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_HEALING",
+    "ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_PERCENT",
+    "ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_PERCENT_CAP",
+    "ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_DISEASE_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_DISEASE_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_DODGE_COST",
+    "ADVANCED_STAT_DISPLAY_TYPE_EARTH_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_EARTH_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_FIRE_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_FIRE_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_FROST_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_GENERIC_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_GENERIC_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_HEALING_DONE",
+    "ADVANCED_STAT_DISPLAY_TYPE_HEALING_DONE_BONUSES",
+    "ADVANCED_STAT_DISPLAY_TYPE_HEALING_TAKEN",
+    "ADVANCED_STAT_DISPLAY_TYPE_HEALING_TAKEN_BONUSES",
+    "ADVANCED_STAT_DISPLAY_TYPE_INSPIRATION_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_MAGIC_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_MAGIC_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_MONSTER_KILL_XP",
+    "ADVANCED_STAT_DISPLAY_TYPE_OBLIVION_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_OBLIVION_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_PHYSICAL_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_PHYSICAL_PENETRATION",
+    "ADVANCED_STAT_DISPLAY_TYPE_PHYSICAL_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_PLAYER_KILL_XP",
+    "ADVANCED_STAT_DISPLAY_TYPE_POISON_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_POISON_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_SHOCK_DAMAGE",
+    "ADVANCED_STAT_DISPLAY_TYPE_SHOCK_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_SNEAK_COST",
+    "ADVANCED_STAT_DISPLAY_TYPE_SNEAK_SPEED_REDUCTION",
+    "ADVANCED_STAT_DISPLAY_TYPE_SPELL_PENETRATION",
+    "ADVANCED_STAT_DISPLAY_TYPE_SPELL_RESIST",
+    "ADVANCED_STAT_DISPLAY_TYPE_SPRINT_COST",
+    "ADVANCED_STAT_DISPLAY_TYPE_SPRINT_SPEED",
+    "ADVANCED_STAT_DISPLAY_TYPE_SUBSCRIBER_ALLIANCE_POINTS_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_SUBSCRIBER_ALL_XP",
+    "ADVANCED_STAT_DISPLAY_TYPE_SUBSCRIBER_COIN_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_SUBSCRIBER_INSPIRATION_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_SUBSCRIBER_TELVAR_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_TELVAR_BONUS",
+    "ADVANCED_STAT_DISPLAY_TYPE_ULTIMATE_REGEN_COMBAT",
+}
+
 -- Install the game globals ESOExporter.lua uses. Returns a handle: `fire(event, ...)` calls the
 -- handlers registered for an event, and `printed` collects chat lines. `values` overrides the
 -- answers the game functions give.
@@ -178,6 +244,40 @@ function Stubs.Game(values)
     end
     _G.GetAttributeUnspentPoints = function()
         return values.unspentPoints or 0
+    end
+
+    -- Advanced stats. Stand-in ids again: NONE is 0 and each constant gets its position in
+    -- ADVANCED_STAT_NAMES. The panel is values.advancedCategories, a list of { id = categoryId,
+    -- types = { statType, ... } }, and values.advancedValues[type] = { format, flat, percent }.
+    -- A stat without an entry reads format 1, flat `type * 10` and no percent.
+    _G.ADVANCED_STAT_DISPLAY_TYPE_NONE = 0
+    for i, name in ipairs(Stubs.ADVANCED_STAT_NAMES) do
+        _G[name] = i
+    end
+    local categories = values.advancedCategories or { { id = 1, types = { 1, 2 } } }
+    local byId = {}
+    for _, category in ipairs(categories) do
+        byId[category.id] = category
+    end
+    _G.GetNumAdvancedStatCategories = function()
+        return #categories
+    end
+    _G.GetAdvancedStatsCategoryId = function(index)
+        return categories[index].id
+    end
+    _G.GetAdvancedStatCategoryInfo = function(id)
+        return "Category " .. id, #byId[id].types
+    end
+    _G.GetAdvancedStatInfo = function(id, index)
+        return byId[id].types[index], "Name", "Description", "Flat", "Percent"
+    end
+    local advanced = values.advancedValues or {}
+    _G.GetAdvancedStatValue = function(statType)
+        local given = advanced[statType]
+        if given then
+            return given[1], given[2], given[3]
+        end
+        return 1, statType * 10, nil
     end
     return game
 end

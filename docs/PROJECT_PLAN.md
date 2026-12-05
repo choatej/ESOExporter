@@ -144,7 +144,7 @@ see "Order and dependencies" above.
 | M0 | Foundation | none | done | [#1](https://github.com/choatej/ESOExporter/pull/1), [#2](https://github.com/choatej/ESOExporter/pull/2), [#3](https://github.com/choatej/ESOExporter/pull/3) |
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
-| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24) |
+| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27) |
 | M4 | Settings and reminders | M3 | not started | |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
@@ -176,7 +176,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
 | [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
 | [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | merged |
-| planned | Advanced stats extractor (`feat/topic-stats-advanced`) | M3 | planned |
+| [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | open |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
 | planned | Skills and skill bars extractor, with scribing scripts (`feat/topic-skills`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
@@ -216,7 +216,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#19](https://github.com/choatej/ESOExporter/pull/19) | `task deploy` and `tools/deploy.sh` | merged |
 | [#21](https://github.com/choatej/ESOExporter/pull/21) | Track the `deploy-eso-addon` skill in `tools/claude-skills/`; `tools/dev-setup.sh --install` offers it | merged |
 | [#22](https://github.com/choatej/ESOExporter/pull/22) | Color `tools/dev-setup.sh` output, end it with a summary, and offer `--install` once from a check-only run | merged |
-| [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | open |
+| [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | merged |
+| [#26](https://github.com/choatej/ESOExporter/pull/26) | Bump `amannn/action-semantic-pull-request` to 6.1.4 | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -226,23 +227,8 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Advanced stats extractor** (`feat/topic-stats-advanced`, M3), decided with the maintainer to
-come before equipment: a new `character.stats.advanced` topic for the game's Advanced Stats panel
-(block mitigation, roll dodge and sprint costs, and the panel's other categories). It is a
-different API from `GetPlayerStat`. Maintainer direction: export everything the API answers, not
-only what the default UI shows, because add-ons read the same API and show more. Ask:
-
-1. **Walk or list.** Recommendation: walk the panel from the API (`GetAdvancedStatsCategoryId`,
-   `GetAdvancedStatCategoryInfo`, `GetAdvancedStatInfo`) so new entries appear by themselves, and
-   also read every `ADVANCED_STAT_DISPLAY_TYPE_*` constant not reached by the walk.
-2. **Shape.** Recommendation: a list of raw `{ category, type, format, flat, percent }` records
-   from `GetAdvancedStatValue`; `flat` and `percent` stay `nil` when the game returns none. No
-   display names (they come from the game as text and can be resolved later).
-3. **Tree.** Recommendation: `character.stats.advanced`, `default: true`, `cost: light`, beside
-   the other stats topics. Compare its block mitigation with `STAT_SPELL_MITIGATION` (51 against
-   the panel's 52 in the stats PR).
-
-**Equipment extractor** (`feat/topic-equipment`, M3), after that: `character.equipment.worn` and
+**Equipment extractor** (`feat/topic-equipment`, M3) is next:
+`character.equipment.worn` and
 `.quickslots`. Follow the stats PR's pattern: raw ids and item links, records in lists (never maps
 keyed by enum id, ARCHITECTURE.md 4.2), constants looked up by name so a missing one is skipped,
 an in-game run, then a scrubbed real fixture. Ask:
