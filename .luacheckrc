@@ -116,6 +116,10 @@ files["src/ESOExporter/"] = {
         "HOTBAR_CATEGORY_TOOL_WHEEL",
         "ACTION_TYPE_COLLECTIBLE",
         "GetCollectibleCategoryType",
+        "GetNumBuffs",
+        "GetUnitBuffInfo",
+        "GetUnitActiveMundusStoneBuffIndices",
+        "GetGameTimeSeconds",
     },
 }
 

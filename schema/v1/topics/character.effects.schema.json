@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.effects.schema.json",
+  "title": "character.effects",
+  "description": "The data of a character.effects entry: the buffs and debuffs active on the player at save time, as raw records. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "savedAt",
+    "effects"
+  ],
+  "properties": {
+    "savedAt": {
+      "type": "number",
+      "description": "GetGameTimeSeconds at the save; timeStarted and timeEnding are on the same clock."
+    },
+    "effects": {
+      "description": "An empty Lua list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "effect": {
+      "type": "object",
+      "required": [
+        "index",
+        "abilityId"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Buff index on the player."
+        },
+        "abilityId": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The effect's ability id; mundus stones, food and drink, and the vampire and werewolf curses are told apart by it."
+        },
+        "slot": {
+          "type": "integer",
+          "description": "GetUnitBuffInfo buffSlot."
+        },
+        "stacks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeStarted": {
+          "type": "number"
+        },
+        "timeEnding": {
+          "type": "number",
+          "description": "At or before timeStarted for an effect with no end."
+        },
+        "effectType": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "BuffEffectType enum value."
+        },
+        "abilityType": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "AbilityType enum value."
+        },
+        "statusEffectType": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "StatusEffectType enum value."
+        },
+        "canClickOff": {
+          "type": "boolean"
+        },
+        "castByPlayer": {
+          "type": "boolean"
+        },
+        "mundus": {
+          "type": "boolean",
+          "description": "True only for a buff GetUnitActiveMundusStoneBuffIndices names; absent otherwise."
+        }
+      }
+    }
+  }
+}
