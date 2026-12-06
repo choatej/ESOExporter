@@ -7,6 +7,11 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- Skills extractors (`Extractors/Skills.lua`): `character.skills.lines` holds every skill line and
+  ability, bought or not, as raw ids, ranks and purchased state (with the base ability id and
+  scribing scripts), and `character.skills.bars` the filled slots of the primary, backup, overload
+  and werewolf bars. Schemas, synthetic fixture entries and tests included. Checked in game on API 101051, with a scrubbed real fixture
+  (`schema/fixtures/real/skills.lua`).
 - Equipment extractors (`Extractors/Equipment.lua`): `character.equipment.worn` holds one record per
   occupied equipment slot (slot, raw item link, armor, weapon, trait, set and enchantment ids,
   stack size, condition and charges), and `character.equipment.quickslots` the filled quickslot

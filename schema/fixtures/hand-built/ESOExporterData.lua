@@ -258,6 +258,122 @@ ESOExporterData =
 					},
 					["timestamp"] = 1795000000,
 				},
+				["character.skills.bars"] = {
+					["data"] = {
+						["activeCategory"] = 0,
+						["bars"] = {
+							{
+								["category"] = 0,
+								["slots"] = {
+									{
+										["abilityId"] = 700003,
+										["craftedAbilityId"] = 5,
+										["id"] = 5,
+										["index"] = 3,
+										["scriptIds"] = {
+											11,
+											12,
+											13,
+										},
+										["type"] = 9,
+									},
+									{
+										["abilityId"] = 700001,
+										["id"] = 700001,
+										["index"] = 8,
+										["type"] = 1,
+									},
+								},
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 21,
+						["numbers"] = 14,
+						["stringBytes"] = 96,
+						["strings"] = 0,
+						["tables"] = 7,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.skills.lines"] = {
+					["data"] = {
+						["availableSkillPoints"] = 3,
+						["lines"] = {
+							{
+								["abilities"] = {
+									{
+										["abilityId"] = 700001,
+										["baseAbilityId"] = 700000,
+										["earnedRank"] = 1,
+										["index"] = 1,
+										["morph"] = 1,
+										["passive"] = false,
+										["progressionId"] = 70,
+										["progressionIndex"] = 7,
+										["purchased"] = true,
+										["rank"] = 4,
+										["ultimate"] = true,
+									},
+									{
+										["abilityId"] = 700002,
+										["earnedRank"] = 8,
+										["index"] = 2,
+										["maxUpgradeLevel"] = 2,
+										["passive"] = true,
+										["purchased"] = false,
+										["ultimate"] = false,
+										["upgradeLevel"] = 1,
+									},
+									{
+										["abilityId"] = 700003,
+										["craftedAbilityId"] = 5,
+										["earnedRank"] = 1,
+										["index"] = 3,
+										["passive"] = false,
+										["purchased"] = true,
+										["scriptIds"] = {
+											11,
+											12,
+											13,
+										},
+										["ultimate"] = false,
+									},
+								},
+								["classId"] = 6,
+								["id"] = 600,
+								["index"] = 1,
+								["isActive"] = true,
+								["isDiscovered"] = true,
+								["rank"] = 50,
+								["type"] = 1,
+							},
+						},
+						["skyShards"] = 12,
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 11,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 46,
+						["numbers"] = 27,
+						["stringBytes"] = 332,
+						["strings"] = 0,
+						["tables"] = 8,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.equipment.quickslots"] = {
 					["data"] = {
 						["current"] = 4,

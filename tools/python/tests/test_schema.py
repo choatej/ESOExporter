@@ -43,6 +43,10 @@ def _equipment(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.equipment.{topic}"]["data"]
 
 
+def _skills(d: dict[str, Any], topic: str) -> dict[str, Any]:
+    return d["characters"][CHARACTER_ONE]["topics"][f"character.skills.{topic}"]["data"]
+
+
 def _stats(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.stats.{topic}"]["data"]
 
@@ -111,6 +115,18 @@ REJECTIONS: dict[str, Change] = {
     ),
     "worn item with a name for the slot": lambda d: _equipment(d, "worn")["items"][0].update(
         slot="EQUIP_SLOT_HEAD"
+    ),
+    "skills without lines": lambda d: _skills(d, "lines").pop("lines"),
+    "skill ability without purchased": lambda d: _skills(d, "lines")["lines"][0]["abilities"][
+        0
+    ].pop("purchased"),
+    "skill ability with a name for an id": lambda d: _skills(d, "lines")["lines"][0]["abilities"][
+        0
+    ].update(abilityId="Some Skill"),
+    "skills without bars": lambda d: _skills(d, "bars").pop("bars"),
+    "bar slot without an id": lambda d: _skills(d, "bars")["bars"][0]["slots"][0].pop("id"),
+    "scribed slot with two scripts": lambda d: _skills(d, "bars")["bars"][0]["slots"][0].update(
+        scriptIds=[1, 2]
     ),
     "quickslots without slots": lambda d: _equipment(d, "quickslots").pop("slots"),
     "quickslot without an id": lambda d: _equipment(d, "quickslots")["slots"][0].pop("id"),
