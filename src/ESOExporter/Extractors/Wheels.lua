@@ -7,9 +7,11 @@
 -- emote wheel. `categoryType` is GetCollectibleCategoryType and is only present for a collectible
 -- slot. Empty slots have no record. Names are not stored.
 --
--- The hotbar categories are from the API 101051 documentation. Not yet checked in game: the slot
--- count of each wheel (the loop reads 1 to ACTION_BAR_UTILITY_BAR_SIZE, 8, as the quickslot wheel
--- does) and what each wheel's bound id is. The quickslot wheel is in Equipment.lua.
+-- The hotbar categories are from the API 101051 documentation. Checked in game on API 101051
+-- (12.1.7) with every wheel full of everything the character owns: the ally, memento and emote
+-- wheels each filled all 8 slots, the tool wheel had 4 (indexes 2 to 5, index 1 empty). Collectible
+-- slots are type 7 and emote slots type 8. Memento and tool wheel slots all have categoryType 5;
+-- the ally wheel has 8 and 27. Nothing dropped. The quickslot wheel is in Equipment.lua.
 
 local WHEELS = {
     ["character.wheels.ally"] = "HOTBAR_CATEGORY_ALLY_WHEEL",

@@ -9,8 +9,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ### Added
 - Wheels extractors (`Extractors/Wheels.lua`): `character.wheels.ally`, `.memento`, `.emote` and
   `.tool` hold the filled slots of each radial wheel as raw `{ index, type, id }` records, plus
-  `categoryType` for a collectible. Schemas, synthetic fixture entries and tests included. Not yet
-  checked in game.
+  `categoryType` for a collectible. Schemas, synthetic fixture entries and tests included. Checked in game on
+  API 101051, with a scrubbed real fixture (`schema/fixtures/real/wheels.lua`).
 - Champion points extractors (`Extractors/ChampionPoints.lua`): `character.champion_points.assigned`
   holds the points earned and, per discipline, the spent and unspent points and every champion star
   with its points (zeros included), and `character.champion_points.slotted` the filled champion bar

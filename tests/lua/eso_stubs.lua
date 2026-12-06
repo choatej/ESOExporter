@@ -551,7 +551,8 @@ function Stubs.Game(values)
         return previousBoundId(index, category)
     end
     -- The other wheels. values.wheels[name] = { [index] = { type, id, categoryType } }, name being
-    -- "ally", "memento", "emote" or "tool". The constants' values and all ids are stand-ins.
+    -- "ally", "memento", "emote" or "tool". The constants' values and all ids are stand-ins
+    -- (the game answered collectible type 7 and emote type 8; the stand-ins use 4 and 5).
     local wheelCategories = { ally = 30, memento = 31, emote = 32, tool = 33 }
     local wheelValues = values.wheels or {}
     local wheelByCategory = {}

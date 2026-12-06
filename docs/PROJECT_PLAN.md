@@ -237,14 +237,13 @@ points. The champion bar read works as written (12 slots, indexes 1 to 12, star 
 the API wants it. The scrubbed real fixture is `schema/fixtures/real/champion_points.lua`. Not
 seen: a character with the champion system locked, or with an empty bar (covered offline only).
 
-**The wheels are written, not yet run in game** (`feat/topic-wheels`): `character.wheels.ally`,
-`.memento`, `.emote` and `.tool` (`Extractors/Wheels.lua`), covered offline. The deploy is done;
-`/reloadui`, then `/esoexport save`, and check: each wheel's real slot count (the loop reads 1 to
-`ACTION_BAR_UTILITY_BAR_SIZE`, 8), what `GetSlotBoundId` answers per wheel (collectible id, emote
-index), that `categoryType` appears for collectibles, and that nothing is read from the skill bar.
-Then scrub the save into `schema/fixtures/real/wheels.lua` (`tools/python/scripts/scrub_export.py`)
-and note the result here. Still covered offline only from the equipment run: poisons and a
-collectible on the quickslot wheel.
+**The wheels ran in game** (API 101051, 12.1.7): all four topics saved and validate, nothing dropped.
+The ally, memento and emote wheels came back with 8 slots each, the tool wheel with 4 (indexes 2 to
+5). Collectible slots are type 7 and emote slots type 8; `categoryType` is 5 on every memento and
+tool slot and 8 or 27 on the ally wheel (which kinds those are is not yet pinned down). The scrubbed
+real fixture is `schema/fixtures/real/wheels.lua`. Not seen: a poison on the quickslot wheel (not
+slottable on this character), a collectible on the quickslot wheel, and a wheel with more than 8
+slots (the loop stops at 8).
 
 **Next: the active effects topic** (`feat/topic-effects`, M3): mundus, food, vampire or werewolf, per
 [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). Ask the maintainer what to include and its tree
