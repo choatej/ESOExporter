@@ -150,6 +150,32 @@ Stubs.ADVANCED_STAT_NAMES = {
     "ADVANCED_STAT_DISPLAY_TYPE_ULTIMATE_REGEN_COMBAT",
 }
 
+-- Every EquipSlot constant in the API 101050 documentation except NONE.
+Stubs.EQUIP_SLOT_NAMES = {
+    "EQUIP_SLOT_HEAD",
+    "EQUIP_SLOT_NECK",
+    "EQUIP_SLOT_CHEST",
+    "EQUIP_SLOT_SHOULDERS",
+    "EQUIP_SLOT_MAIN_HAND",
+    "EQUIP_SLOT_OFF_HAND",
+    "EQUIP_SLOT_POISON",
+    "EQUIP_SLOT_WAIST",
+    "EQUIP_SLOT_LEGS",
+    "EQUIP_SLOT_FEET",
+    "EQUIP_SLOT_COSTUME",
+    "EQUIP_SLOT_RING1",
+    "EQUIP_SLOT_RING2",
+    "EQUIP_SLOT_HAND",
+    "EQUIP_SLOT_BACKUP_MAIN",
+    "EQUIP_SLOT_BACKUP_OFF",
+    "EQUIP_SLOT_BACKUP_POISON",
+    "EQUIP_SLOT_WRIST",
+    "EQUIP_SLOT_RANGED",
+    "EQUIP_SLOT_CLASS1",
+    "EQUIP_SLOT_CLASS2",
+    "EQUIP_SLOT_CLASS3",
+}
+
 -- Install the game globals ESOExporter.lua uses. Returns a handle: `fire(event, ...)` calls the
 -- handlers registered for an event, and `printed` collects chat lines. `values` overrides the
 -- answers the game functions give.
@@ -278,6 +304,70 @@ function Stubs.Game(values)
             return given[1], given[2], given[3]
         end
         return 1, statType * 10, nil
+    end
+    -- Equipment. values.worn[slot] = { link, set, armorType, weaponType, trait, applied, final,
+    -- count, condition, charges = { current, max } }; values.quickslots[index] = { type, id, link,
+    -- count }. The slot ids are stand-ins: each is its position in EQUIP_SLOT_NAMES, from 0.
+    _G.BAG_WORN = 0
+    _G.LINK_STYLE_DEFAULT = 0
+    for i, name in ipairs(Stubs.EQUIP_SLOT_NAMES) do
+        _G[name] = i - 1
+    end
+    local worn = values.worn or {}
+    local byLink = {}
+    for _, item in pairs(worn) do
+        byLink[item.link] = item
+    end
+    _G.GetItemLink = function(_, slot)
+        return worn[slot] and worn[slot].link or ""
+    end
+    _G.GetItemLinkSetInfo = function(link)
+        local set = byLink[link].set
+        return set ~= nil, "Set name", 5, 0, 5, set or 0, 0
+    end
+    local function field(name)
+        return function(link)
+            return byLink[link][name] or 0
+        end
+    end
+    _G.GetItemLinkArmorType = field("armorType")
+    _G.GetItemLinkWeaponType = field("weaponType")
+    _G.GetItemLinkTraitType = field("trait")
+    _G.GetItemLinkAppliedEnchantId = field("applied")
+    _G.GetItemLinkFinalEnchantId = field("final")
+    _G.GetSlotStackSize = function(_, slot)
+        return worn[slot].count or 1, 200
+    end
+    _G.DoesItemHaveDurability = function(_, slot)
+        return worn[slot].condition ~= nil
+    end
+    _G.GetItemCondition = function(_, slot)
+        return worn[slot].condition
+    end
+    _G.IsItemChargeable = function(_, slot)
+        return worn[slot].charges ~= nil
+    end
+    _G.GetChargeInfoForItem = function(_, slot)
+        return worn[slot].charges[1], worn[slot].charges[2]
+    end
+    local wheel = values.quickslots or {}
+    _G.HOTBAR_CATEGORY_QUICKSLOT_WHEEL = 10
+    _G.ACTION_BAR_UTILITY_BAR_SIZE = 8
+    _G.ACTION_TYPE_NOTHING = 0
+    _G.GetSlotType = function(index)
+        return wheel[index] and wheel[index].type or 0
+    end
+    _G.GetSlotBoundId = function(index)
+        return wheel[index].id
+    end
+    _G.GetSlotItemLink = function(index)
+        return wheel[index].link or ""
+    end
+    _G.GetSlotItemCount = function(index)
+        return wheel[index].count
+    end
+    _G.GetCurrentQuickslot = function()
+        return values.currentQuickslot or 1
     end
     return game
 end

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.equipment.quickslots.schema.json",
+  "title": "character.equipment.quickslots",
+  "description": "The data of a character.equipment.quickslots entry: the filled slots of the quickslot wheel as raw records. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "slots"
+  ],
+  "properties": {
+    "current": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "GetCurrentQuickslot()."
+    },
+    "slots": {
+      "description": "A Lua table has no empty-array/empty-object distinction, so an empty list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "required": [
+        "index",
+        "type",
+        "id"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Slot index on the wheel."
+        },
+        "type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "ActionBarSlotType enum value."
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetSlotBoundId."
+        },
+        "link": {
+          "type": "string",
+          "pattern": "^\\|H",
+          "description": "The raw item link."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetSlotItemCount. Absent when the game returns none."
+        }
+      }
+    }
+  }
+}

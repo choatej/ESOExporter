@@ -50,7 +50,7 @@ the source comment gives them
 | 1 | class | class id | `character.identity` |
 | 2 | race | race id | `character.identity` |
 | 3 | role | LFG role id | none yet (gap) |
-| 4 | attributes | `stamina:magicka:health` attribute points | `character.stats.attributes` |
+| 4 | attributes | `stamina:magicka:health` attribute points | `character.stats.resources` |
 | 5 | curse | vampire or werewolf value, `0` for none *(verify encoding)* | none yet (gap) |
 | 6 | mundus | mundus id(s), comma-separated | none yet (gap) |
 | 7 | skill lines | class skill line ids, comma-separated (lets subclassed lines through) | `character.skills.lines` |

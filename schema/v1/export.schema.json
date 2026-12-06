@@ -56,6 +56,14 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.identity.schema.json" } }
         },
+        "character.equipment.worn": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.equipment.worn.schema.json" } }
+        },
+        "character.equipment.quickslots": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.equipment.quickslots.schema.json" } }
+        },
         "character.stats.resources": {
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.resources.schema.json" } }
