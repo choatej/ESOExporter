@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.champion_points.slotted.schema.json",
+  "title": "character.champion_points.slotted",
+  "description": "The data of a character.champion_points.slotted entry: the filled slots of the champion bar as raw records. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "slots"
+  ],
+  "properties": {
+    "slots": {
+      "description": "An empty Lua list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "required": [
+        "index",
+        "id"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The champion star id."
+        },
+        "disciplineId": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The discipline the slot requires; absent when the game answers none."
+        }
+      }
+    }
+  }
+}

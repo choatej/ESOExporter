@@ -475,6 +475,81 @@ function Stubs.Game(values)
             return bars[category][index].id
         end
     end
+    -- Champion points (points earned is the identity stub's championPoints). values.champion = {
+    -- unlocked, xp, disciplines = { { id, type, spent,
+    -- unspent, stars = { { id, type, abilityId, points, max } } } }, bar = { first, last, slots = {
+    -- [slot] = { id, discipline } } } }. The constants' values and all ids are stand-ins.
+    local champion = values.champion or {}
+    local disciplines = champion.disciplines or {}
+    local disciplineById = {}
+    local starById = {}
+    for _, discipline in ipairs(disciplines) do
+        disciplineById[discipline.id] = discipline
+        for _, star in ipairs(discipline.stars) do
+            starById[star.id] = star
+        end
+    end
+    local bar = champion.bar or { first = 1, last = 12, slots = {} }
+    _G.HOTBAR_CATEGORY_CHAMPION = 20
+    _G.ACTION_TYPE_CHAMPION_SKILL = 21
+    _G.IsChampionSystemUnlocked = function()
+        return champion.unlocked or false
+    end
+    _G.GetPlayerChampionXP = function()
+        return champion.xp or 0
+    end
+    _G.GetNumChampionDisciplines = function()
+        return #disciplines
+    end
+    _G.GetChampionDisciplineId = function(index)
+        return disciplines[index].id
+    end
+    _G.GetChampionDisciplineType = function(id)
+        return disciplineById[id].type
+    end
+    _G.GetNumSpentChampionPoints = function(id)
+        return disciplineById[id].spent or 0
+    end
+    _G.GetNumUnspentChampionPoints = function(id)
+        return disciplineById[id].unspent or 0
+    end
+    _G.GetNumChampionDisciplineSkills = function(index)
+        return #disciplines[index].stars
+    end
+    _G.GetChampionSkillId = function(disciplineIndex, index)
+        return disciplines[disciplineIndex].stars[index].id
+    end
+    _G.GetChampionSkillType = function(id)
+        return starById[id].type or 0
+    end
+    _G.GetChampionAbilityId = function(id)
+        return starById[id].abilityId
+    end
+    _G.GetNumPointsSpentOnChampionSkill = function(id)
+        return starById[id].points or 0
+    end
+    _G.GetChampionSkillMaxPoints = function(id)
+        return starById[id].max or 0
+    end
+    _G.GetAssignableChampionBarStartAndEndSlots = function()
+        return bar.first, bar.last
+    end
+    _G.GetRequiredChampionDisciplineIdForSlot = function(index)
+        return bar.slots[index] and bar.slots[index].discipline or 0
+    end
+    local previousSlotType, previousBoundId = _G.GetSlotType, _G.GetSlotBoundId
+    _G.GetSlotType = function(index, category)
+        if category == HOTBAR_CATEGORY_CHAMPION then
+            return bar.slots[index] and ACTION_TYPE_CHAMPION_SKILL or ACTION_TYPE_NOTHING
+        end
+        return previousSlotType(index, category)
+    end
+    _G.GetSlotBoundId = function(index, category)
+        if category == HOTBAR_CATEGORY_CHAMPION then
+            return bar.slots[index].id
+        end
+        return previousBoundId(index, category)
+    end
     return game
 end
 

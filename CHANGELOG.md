@@ -7,6 +7,11 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- Champion points extractors (`Extractors/ChampionPoints.lua`): `character.champion_points.assigned`
+  holds the points earned and, per discipline, the spent and unspent points and every champion star
+  with its points (zeros included), and `character.champion_points.slotted` the filled champion bar
+  slots, all as raw ids. Schemas, synthetic fixture entries and tests included. Not yet checked in
+  game, so there is no scrubbed real fixture yet.
 - Skills extractors (`Extractors/Skills.lua`): `character.skills.lines` holds every skill line and
   ability, bought or not, as raw ids, ranks and purchased state (with the base ability id and
   scribing scripts), and `character.skills.bars` the filled slots of the primary, backup, overload
