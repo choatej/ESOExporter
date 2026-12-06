@@ -16,7 +16,12 @@
 -- 8 ultimate): { index, type, id, abilityId, craftedAbilityId, scriptIds }. `id` is
 -- GetSlotBoundId as answered; for a scribed skill it is read as the crafted ability id.
 --
--- The functions and constants are from the API 101050 documentation. Not yet checked in game.
+-- The functions and constants are from the API 101050 documentation. Checked in game on API 101051
+-- (12.1.7): 105 lines, 756 abilities and 7612 nodes (about 58 KB of strings) came out, nothing
+-- dropped; a scribed skill on a bar has type ACTION_TYPE_CRAFTED_ABILITY (3) with the crafted
+-- ability id as `id`, and its three script ids read correctly. Ability ids are 0 and script ids
+-- 0,0,0 for a scribed skill that is not purchased. Not seen: the overload and werewolf bars (the
+-- character was in neither form, so both came out empty and were left out).
 
 local BARS = {
     "HOTBAR_CATEGORY_PRIMARY",

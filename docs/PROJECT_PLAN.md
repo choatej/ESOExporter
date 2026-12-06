@@ -228,19 +228,14 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Skills in-game check first.** The skills extractors are written but have not run in game.
-Decided with the maintainer: every line and ability including passives and purchased state; the
-primary, backup, overload and werewolf bars with scribing script ids; the other wheels in their own
-pull request. Check in game: both topics save without errors; the save time and node count of
-`character.skills.lines` (the first large topic; raise its `cost` in the tree if it is felt); that
-a scribed skill's slot has type `ACTION_TYPE_CRAFTED_ABILITY` and `GetSlotBoundId` returns the
-crafted ability id; which `abilityId` a passive and a morphed skill report; and whether the
-overload and werewolf bars answer outside those forms. Then add a scrubbed real fixture.
+**Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
+7612 nodes, nothing dropped. A scribed skill's slot is `ACTION_TYPE_CRAFTED_ABILITY` (3) and its
+`id` is the crafted ability id. Not seen: the overload and werewolf bars (the character was in
+neither form), the time the save takes (not measured), and the refusal of a second save while one
+runs (covered offline only; try it when a topic is slow enough to catch). Skills is large (the
+real fixture is 235 KB); raise its `cost` in the tree if the save is felt.
 
-Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
-only. Try it during the skills check.
-
-**Then champion points** (`feat/topic-champion-points`, M3). Ask:
+**Next: champion points** (`feat/topic-champion-points`, M3). Ask:
 
 1. **Stars.** Recommendation: every champion star the API answers with its points, including
    those with none, plus the slotted stars on the champion bar.

@@ -87,8 +87,8 @@ has a scrubbed real fixture. Only the quickslot wheel is read; the other wheels 
 pull request later.
 Skills (`Extractors/Skills.lua`, `character.skills.lines` and `.bars`) is written, decided with the
 maintainer: every line and ability with purchased state, and the primary, backup, overload and
-werewolf bars with scribing script ids. It has not run in game. Next: that in-game check, then the
-other extractor pull requests, one per topic.
+werewolf bars with scribing script ids. It ran in game (API 101051) and has a scrubbed real fixture.
+Next: the other extractor pull requests, one per topic.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,
