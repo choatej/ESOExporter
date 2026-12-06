@@ -177,7 +177,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
 | [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | merged |
 | [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | merged |
-| [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | open |
+| [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | merged |
 | planned | Skills and skill bars extractor, with scribing scripts (`feat/topic-skills`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
 | planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
