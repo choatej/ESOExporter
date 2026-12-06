@@ -7,6 +7,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- Equipment extractors (`Extractors/Equipment.lua`): `character.equipment.worn` holds one record per
+  occupied equipment slot (slot, raw item link, armor, weapon, trait, set and enchantment ids,
+  stack size, condition and charges), and `character.equipment.quickslots` the filled quickslot
+  wheel slots. Schemas and synthetic fixture entries included. Not yet checked in game.
 - Advanced stats extractor (`character.stats.advanced`, `Extractors/AdvancedStats.lua`): walks the
   Advanced Stats panel's categories and then reads every other known
   `ADVANCED_STAT_DISPLAY_TYPE_*` constant, as raw `{ category, type, format, flat, percent }`

@@ -39,6 +39,10 @@ def _identity(d: dict[str, Any]) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"]["character.identity"]["data"]
 
 
+def _equipment(d: dict[str, Any], topic: str) -> dict[str, Any]:
+    return d["characters"][CHARACTER_ONE]["topics"][f"character.equipment.{topic}"]["data"]
+
+
 def _stats(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.stats.{topic}"]["data"]
 
@@ -100,6 +104,17 @@ REJECTIONS: dict[str, Change] = {
     "advanced stat with a fractional flat value": lambda d: _stats(d, "advanced")["stats"][
         0
     ].update(flat=1.5),
+    "worn without items": lambda d: _equipment(d, "worn").pop("items"),
+    "worn item without a link": lambda d: _equipment(d, "worn")["items"][0].pop("link"),
+    "worn item with a name for a link": lambda d: _equipment(d, "worn")["items"][0].update(
+        link="Some Helmet"
+    ),
+    "worn item with a name for the slot": lambda d: _equipment(d, "worn")["items"][0].update(
+        slot="EQUIP_SLOT_HEAD"
+    ),
+    "quickslots without slots": lambda d: _equipment(d, "quickslots").pop("slots"),
+    "quickslot without an id": lambda d: _equipment(d, "quickslots")["slots"][0].pop("id"),
+    "quickslot index zero": lambda d: _equipment(d, "quickslots")["slots"][0].update(index=0),
 }
 
 

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.equipment.worn.schema.json",
+  "title": "character.equipment.worn",
+  "description": "The data of a character.equipment.worn entry: one raw record per occupied equipment slot. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "description": "A Lua table has no empty-array/empty-object distinction, so an empty list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "slot",
+        "link",
+        "armorType",
+        "weaponType",
+        "trait",
+        "appliedEnchantId",
+        "finalEnchantId",
+        "count"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The game's EquipSlot value."
+        },
+        "link": {
+          "type": "string",
+          "pattern": "^\\|H",
+          "description": "The raw item link."
+        },
+        "armorType": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "ArmorType enum value."
+        },
+        "weaponType": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "WeaponType enum value."
+        },
+        "trait": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "ItemTraitType enum value."
+        },
+        "setId": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Absent for an item of no set."
+        },
+        "appliedEnchantId": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetItemLinkAppliedEnchantId."
+        },
+        "finalEnchantId": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetItemLinkFinalEnchantId."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Stack size; above 1 for poisons."
+        },
+        "condition": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Absent for an item without durability."
+        },
+        "charges": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Absent for an item that cannot be charged."
+        },
+        "maxCharges": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Absent with charges."
+        }
+      }
+    }
+  }
+}

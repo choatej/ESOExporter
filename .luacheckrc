@@ -42,13 +42,35 @@ files["src/ESOExporter/"] = {
         "GetAdvancedStatCategoryInfo",
         "GetAdvancedStatInfo",
         "GetAdvancedStatValue",
+        "BAG_WORN",
+        "LINK_STYLE_DEFAULT",
+        "GetItemLink",
+        "GetItemLinkSetInfo",
+        "GetItemLinkArmorType",
+        "GetItemLinkWeaponType",
+        "GetItemLinkTraitType",
+        "GetItemLinkAppliedEnchantId",
+        "GetItemLinkFinalEnchantId",
+        "GetSlotStackSize",
+        "DoesItemHaveDurability",
+        "GetItemCondition",
+        "IsItemChargeable",
+        "GetChargeInfoForItem",
+        "HOTBAR_CATEGORY_QUICKSLOT_WHEEL",
+        "ACTION_BAR_UTILITY_BAR_SIZE",
+        "ACTION_TYPE_NOTHING",
+        "GetSlotType",
+        "GetSlotBoundId",
+        "GetSlotItemLink",
+        "GetSlotItemCount",
+        "GetCurrentQuickslot",
     },
 }
 
 -- Offline tests: the runner (tests/lua/run.lua) provides these globals to every spec. The add-on
 -- spec resets the add-on's globals and reads the game stand-ins from eso_stubs.lua.
 files["tests/"] = {
-    globals = { "ESOExporter", "ESOExporterData", "LibAsync", "ADVANCED_STAT_DISPLAY_TYPE_ARMOR" },
+    globals = { "ESOExporter", "ESOExporterData", "LibAsync", "ADVANCED_STAT_DISPLAY_TYPE_ARMOR", "EQUIP_SLOT_HEAD", "HOTBAR_CATEGORY_QUICKSLOT_WHEEL" },
     read_globals = {
         "SLASH_COMMANDS",
         "EVENT_ADD_ON_LOADED",

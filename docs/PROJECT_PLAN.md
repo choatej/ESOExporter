@@ -176,7 +176,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#20](https://github.com/choatej/ESOExporter/pull/20) | Async extraction under LibAsync | M3 | merged |
 | [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
 | [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | merged |
-| [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | open |
+| [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | merged |
 | planned | Equipment extractor (`feat/topic-equipment`) | M3 | planned |
 | planned | Skills and skill bars extractor, with scribing scripts (`feat/topic-skills`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
@@ -227,21 +227,20 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Equipment extractor** (`feat/topic-equipment`, M3) is next:
-`character.equipment.worn` and
-`.quickslots`. Follow the stats PR's pattern: raw ids and item links, records in lists (never maps
-keyed by enum id, ARCHITECTURE.md 4.2), constants looked up by name so a missing one is skipped,
-an in-game run, then a scrubbed real fixture. Ask:
+**Finish the equipment extractor** (`feat/topic-equipment`, M3). Decided with the maintainer: worn
+records carry slot, item link, armor and weapon type, set id, trait, enchant ids, count, condition
+and charges; every `EQUIP_SLOT_*` is read and empty slots are left out; quickslots are in the same
+pull request; functions come from the API 101050 documentation. Left to do: deploy, run
+`/eox save character.equipment` in game, confirm the constants, the wheel's slot numbering (1 to 8
+assumed) and what `GetCurrentQuickslot` answers, then add a scrubbed real fixture and drop the
+*(verify)* note in the extractor. Ask only whether that run has happened.
 
-1. **Worn fields.** Recommendation: per equipped slot, the slot id (`EQUIP_SLOT_*`) and the raw
-   item link, plus only what the link cannot give (for example the item's current condition and
-   charge); traits, sets, quality and enchantment are resolved from the link in post-processing.
-2. **Which slots.** Recommendation: every `EQUIP_SLOT_*` the game defines, including the backup
-   weapon bar and the poison slots; an empty slot is left out rather than stored as an empty link.
-3. **Quickslots.** Recommendation: one PR for both topics if quickslots are only slot index plus
-   item link or collectible id; split them if the quickslot wheels need their own shape.
-4. **API reference.** If `docs/ESOUIDocumentation.txt` (101051) is still missing, build from
-   `ESOUIDocumentationP50.txt` (101050) and confirm each function and constant in game.
+**Skills extractor** (`feat/topic-skills`, M3), after that. Ask:
+
+1. **Lines and passives.** Recommendation: every skill line the API answers, with raw ids, ranks
+   and the purchased state of each ability, passives included.
+2. **Bars.** Recommendation: both weapon bars (and the werewolf and overload bars when they answer),
+   with scribed skills' script ids, as the ESO-Hub link needs them.
 
 Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
 only. Check it in game once a slow topic exists (equipment is light; the first heavy topic is
