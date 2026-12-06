@@ -47,6 +47,10 @@ def _skills(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.skills.{topic}"]["data"]
 
 
+def _champion(d: dict[str, Any], topic: str) -> dict[str, Any]:
+    return d["characters"][CHARACTER_ONE]["topics"][f"character.champion_points.{topic}"]["data"]
+
+
 def _stats(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.stats.{topic}"]["data"]
 
@@ -128,6 +132,18 @@ REJECTIONS: dict[str, Change] = {
     "scribed slot with two scripts": lambda d: _skills(d, "bars")["bars"][0]["slots"][0].update(
         scriptIds=[1, 2]
     ),
+    "champion points without disciplines": lambda d: _champion(d, "assigned").pop("disciplines"),
+    "champion discipline without stars": lambda d: _champion(d, "assigned")["disciplines"][0].pop(
+        "stars"
+    ),
+    "champion star without points": lambda d: _champion(d, "assigned")["disciplines"][0]["stars"][
+        0
+    ].pop("points"),
+    "champion star with a name for the id": lambda d: _champion(d, "assigned")["disciplines"][0][
+        "stars"
+    ][0].update(id="Some Star"),
+    "champion bar without slots": lambda d: _champion(d, "slotted").pop("slots"),
+    "champion bar slot without an id": lambda d: _champion(d, "slotted")["slots"][0].pop("id"),
     "quickslots without slots": lambda d: _equipment(d, "quickslots").pop("slots"),
     "quickslot without an id": lambda d: _equipment(d, "quickslots")["slots"][0].pop("id"),
     "quickslot index zero": lambda d: _equipment(d, "quickslots")["slots"][0].update(index=0),

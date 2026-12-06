@@ -258,6 +258,102 @@ ESOExporterData =
 					},
 					["timestamp"] = 1795000000,
 				},
+				["character.champion_points.assigned"] = {
+					["data"] = {
+						["disciplines"] = {
+							{
+								["id"] = 1,
+								["index"] = 1,
+								["spentPoints"] = 300,
+								["stars"] = {
+									{
+										["abilityId"] = 900001,
+										["id"] = 11,
+										["index"] = 1,
+										["maxPoints"] = 100,
+										["points"] = 50,
+										["type"] = 2,
+									},
+									{
+										["abilityId"] = 900002,
+										["id"] = 12,
+										["index"] = 2,
+										["maxPoints"] = 100,
+										["points"] = 0,
+										["type"] = 0,
+									},
+								},
+								["type"] = 1,
+								["unspentPoints"] = 5,
+							},
+							{
+								["id"] = 2,
+								["index"] = 2,
+								["spentPoints"] = 0,
+								["stars"] = {
+									{
+										["abilityId"] = 900003,
+										["id"] = 21,
+										["index"] = 1,
+										["maxPoints"] = 1,
+										["points"] = 0,
+										["type"] = 1,
+									},
+								},
+								["type"] = 2,
+								["unspentPoints"] = 0,
+							},
+						},
+						["pointsEarned"] = 1200,
+						["unlocked"] = true,
+						["xp"] = 4500,
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 1,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 40,
+						["numbers"] = 30,
+						["stringBytes"] = 218,
+						["strings"] = 0,
+						["tables"] = 9,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.champion_points.slotted"] = {
+					["data"] = {
+						["slots"] = {
+							{
+								["disciplineId"] = 1,
+								["id"] = 11,
+								["index"] = 1,
+							},
+							{
+								["id"] = 21,
+								["index"] = 5,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 9,
+						["numbers"] = 5,
+						["stringBytes"] = 31,
+						["strings"] = 0,
+						["tables"] = 4,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.skills.bars"] = {
 					["data"] = {
 						["activeCategory"] = 0,

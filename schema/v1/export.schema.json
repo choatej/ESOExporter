@@ -72,6 +72,14 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.skills.bars.schema.json" } }
         },
+        "character.champion_points.assigned": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.champion_points.assigned.schema.json" } }
+        },
+        "character.champion_points.slotted": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.champion_points.slotted.schema.json" } }
+        },
         "character.stats.resources": {
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.resources.schema.json" } }

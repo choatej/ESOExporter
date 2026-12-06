@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.champion_points.assigned.schema.json",
+  "title": "character.champion_points.assigned",
+  "description": "The data of a character.champion_points.assigned entry: the champion points earned and, per discipline, the points spent and unspent and every star with its points, as raw records. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "unlocked",
+    "pointsEarned",
+    "disciplines"
+  ],
+  "properties": {
+    "unlocked": {
+      "type": "boolean"
+    },
+    "pointsEarned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "xp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "disciplines": {
+      "description": "An empty Lua list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/discipline"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "discipline": {
+      "type": "object",
+      "required": [
+        "index",
+        "id",
+        "type",
+        "spentPoints",
+        "unspentPoints",
+        "stars"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A ChampionDisciplineType constant."
+        },
+        "spentPoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unspentPoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stars": {
+          "description": "An empty Lua list may arrive as an empty object.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/star"
+              }
+            },
+            {
+              "type": "object",
+              "maxProperties": 0
+            }
+          ]
+        }
+      }
+    },
+    "star": {
+      "type": "object",
+      "required": [
+        "index",
+        "id",
+        "type",
+        "abilityId",
+        "points",
+        "maxPoints"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A ChampionSkillType constant."
+        },
+        "abilityId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxPoints": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

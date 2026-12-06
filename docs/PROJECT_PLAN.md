@@ -144,7 +144,8 @@ see "Order and dependencies" above.
 | M0 | Foundation | none | done | [#1](https://github.com/choatej/ESOExporter/pull/1), [#2](https://github.com/choatej/ESOExporter/pull/2), [#3](https://github.com/choatej/ESOExporter/pull/3) |
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
-| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29) |
+| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31) |
+
 | M4 | Settings and reminders | M3 | not started | |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
@@ -178,9 +179,9 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | merged |
 | [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | merged |
 | [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | merged |
-| [#29](https://github.com/choatej/ESOExporter/pull/29) | Skills and skill bars extractor, with scribing scripts | M3 | open |
+| [#29](https://github.com/choatej/ESOExporter/pull/29) | Skills and skill bars extractor, with scribing scripts | M3 | merged |
 | planned | Quickslot-style export of the ally, memento, emote and tool wheels (`feat/topic-wheels`) | M3 | planned |
-| planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
+| [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | open |
 | planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
@@ -229,23 +230,26 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
+**Champion points ran in game** (API 101051, 12.1.7): both topics saved and validate; 3 disciplines,
+118 stars, 852 nodes, nothing dropped, and each discipline's spent points equal the sum of its stars'
+points. The champion bar read works as written (12 slots, indexes 1 to 12, star ids found in
+`assigned`, disciplines matching). A discipline's id is not its index, and the code uses each where
+the API wants it. The scrubbed real fixture is `schema/fixtures/real/champion_points.lua`. Not
+seen: a character with the champion system locked, or with an empty bar (covered offline only).
+
+**Next: the other wheels** (`feat/topic-wheels`, M3): ally, memento, emote and tool wheels in the
+quickslot record shape. Ask the maintainer which wheels, and whether each is its own topic or one
+topic with a record per wheel. Not seen in the equipment in-game run, so covered offline only:
+poisons and a collectible on the quickslot wheel.
+
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
-7612 nodes, nothing dropped. A scribed skill's slot is `ACTION_TYPE_CRAFTED_ABILITY` (3) and its
-`id` is the crafted ability id. Not seen: the overload and werewolf bars (the character was in
+7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
 neither form), the time the save takes (not measured), and the refusal of a second save while one
-runs (covered offline only; try it when a topic is slow enough to catch). Skills is large (the
-real fixture is 235 KB); raise its `cost` in the tree if the save is felt.
-
-**Next: champion points** (`feat/topic-champion-points`, M3). Ask:
-
-1. **Stars.** Recommendation: every champion star the API answers with its points, including
-   those with none, plus the slotted stars on the champion bar.
-
-Not seen in the equipment in-game run, so covered offline only: poisons and a collectible on the
-quickslot wheel. The wheels topic (`feat/topic-wheels`) uses the quickslot record shape.
+runs (covered offline only). Skills is large (the real fixture is 235 KB); raise its `cost` in the
+tree if the save is felt.
 
 **After that,** the other M3 extractor pull requests, one per topic id in the tree
-(`character.champion_points.*`, the other wheels), and a new active-effects topic.
+(the remaining wheels), and a new active-effects topic.
 Each of these, equipment included, is checked against the ESO-Hub fields it feeds in
 [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md), so the ESO-Hub link can be built from them later
 (for example, scribing scripts on the bars and the group role in identity). The tree's ids and
