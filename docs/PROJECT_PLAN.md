@@ -180,7 +180,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | merged |
 | [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | merged |
 | [#29](https://github.com/choatej/ESOExporter/pull/29) | Skills and skill bars extractor, with scribing scripts | M3 | merged |
-| PRNUM | Wheels extractors: ally, memento, emote and tool, one topic each (`feat/topic-wheels`) | M3 | open |
+| [#32](https://github.com/choatej/ESOExporter/pull/32) | Wheels extractors: ally, memento, emote and tool, one topic each (`feat/topic-wheels`) | M3 | open |
 | [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | merged |
 | planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
