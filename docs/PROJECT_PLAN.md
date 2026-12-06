@@ -144,7 +144,7 @@ see "Order and dependencies" above.
 | M0 | Foundation | none | done | [#1](https://github.com/choatej/ESOExporter/pull/1), [#2](https://github.com/choatej/ESOExporter/pull/2), [#3](https://github.com/choatej/ESOExporter/pull/3) |
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
-| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31) |
+| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33) |
 
 | M4 | Settings and reminders | M3 | not started | |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
@@ -180,9 +180,9 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | merged |
 | [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | merged |
 | [#29](https://github.com/choatej/ESOExporter/pull/29) | Skills and skill bars extractor, with scribing scripts | M3 | merged |
-| [#32](https://github.com/choatej/ESOExporter/pull/32) | Wheels extractors: ally, memento, emote and tool, one topic each (`feat/topic-wheels`) | M3 | open |
+| [#32](https://github.com/choatej/ESOExporter/pull/32) | Wheels extractors: ally, memento, emote and tool, one topic each (`feat/topic-wheels`) | M3 | merged |
 | [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | merged |
-| planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
+| [#33](https://github.com/choatej/ESOExporter/pull/33) | Active effects extractor (`feat/topic-effects`) | M3 | open |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
 | planned | Presets, including one per build-site format (`feat/presets`) | M4 | planned |
@@ -248,9 +248,19 @@ wheel. All wheels have 8 slots. The scrubbed real fixtures are `schema/fixtures/
 and the quickslots in `schema/fixtures/real/equipment.lua`. Not seen: which kind `categoryType` 8
 is, with certainty.
 
-**Next: the active effects topic** (`feat/topic-effects`, M3): mundus, food, vampire or werewolf, per
-[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). Ask the maintainer what to include and its tree
-placement.
+**The active effects topic ran in game** (API 101051, 12.1.7): `character.effects` saved and validates,
+nothing dropped. It had 3 effects: a mundus stone (ability 13975, `abilityType` 5, flagged `mundus`) and
+two others (63569 and 135397, `abilityType` 0). Permanent effects have `timeEnding` equal to
+`timeStarted`. The scrubbed real fixture is `schema/fixtures/real/effects.lua`. Not seen: food or
+drink, vampire or werewolf (no curse was active), so their ability ids, `abilityType` and
+`statusEffectType` are not recorded here yet; the post-processor needs them, so check them with a
+character that has each active. Whether the curse is a buff at all, rather than a separate API
+call, is still *(verify)*.
+
+**Next: the group role in `character.identity`** (`feat/identity-role`, M3), the one ESO-Hub field
+still missing besides the curse and mundus mapping ([BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md),
+`GetSelectedLFGRole`). Ask the maintainer: the field name and whether to store the raw role enum
+only (recommended), and whether to also check the curse (vampire or werewolf) in game first.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
@@ -259,7 +269,7 @@ runs (covered offline only). Skills is large (the real fixture is 235 KB); raise
 tree if the save is felt.
 
 **After that,** the other M3 extractor pull requests, one per topic id in the tree
-(none left in the current tree besides active effects).
+(none left in the current tree).
 Each of these, equipment included, is checked against the ESO-Hub fields it feeds in
 [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md), so the ESO-Hub link can be built from them later
 (for example, scribing scripts on the bars and the group role in identity). The tree's ids and

@@ -1,0 +1,80 @@
+ESOExporterData =
+{
+	["meta"] = {
+		["gameVersion"] = "eso.live.12.1.7.3318083",
+		["apiVersion"] = 101051,
+		["server"] = "NA Megaserver",
+		["addonVersion"] = "0.1.0",
+		["schema"] = 1,
+		["addon"] = "ESOExporter",
+	},
+	["characters"] = {
+		["4500000000000001"] = {
+			["name"] = "Test Character One",
+			["topics"] = {
+				["character.effects"] = {
+					["data"] = {
+						["effects"] = {
+							[1] = {
+								["index"] = 1,
+								["abilityId"] = 63569,
+								["abilityType"] = 0,
+								["stacks"] = 0,
+								["canClickOff"] = false,
+								["castByPlayer"] = true,
+								["statusEffectType"] = 0,
+								["slot"] = 62,
+								["effectType"] = 1,
+								["timeStarted"] = 43.8009986877,
+								["timeEnding"] = 43.8009986877,
+							},
+							[2] = {
+								["index"] = 2,
+								["abilityId"] = 13975,
+								["abilityType"] = 5,
+								["stacks"] = 0,
+								["canClickOff"] = false,
+								["statusEffectType"] = 0,
+								["castByPlayer"] = true,
+								["mundus"] = true,
+								["slot"] = 79,
+								["effectType"] = 1,
+								["timeStarted"] = 43.8009986877,
+								["timeEnding"] = 43.8009986877,
+							},
+							[3] = {
+								["index"] = 3,
+								["abilityId"] = 135397,
+								["abilityType"] = 0,
+								["stacks"] = 0,
+								["canClickOff"] = false,
+								["castByPlayer"] = true,
+								["statusEffectType"] = 0,
+								["slot"] = 1,
+								["effectType"] = 1,
+								["timeStarted"] = 58.2249984741,
+								["timeEnding"] = 58.2249984741,
+							},
+						},
+						["savedAt"] = 79.7305194,
+					},
+					["kind"] = "data",
+					["timestamp"] = 1796599391,
+					["report"] = {
+						["strings"] = 0,
+						["longStrings"] = 0,
+						["tables"] = 5,
+						["stringBytes"] = 335,
+						["truncated"] = false,
+						["booleans"] = 7,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["numbers"] = 28,
+						["nodes"] = 40,
+					},
+				},
+			},
+		},
+	},
+}
