@@ -180,8 +180,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | merged |
 | [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | merged |
 | [#29](https://github.com/choatej/ESOExporter/pull/29) | Skills and skill bars extractor, with scribing scripts | M3 | merged |
-| planned | Quickslot-style export of the ally, memento, emote and tool wheels (`feat/topic-wheels`) | M3 | planned |
-| [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | open |
+| PRNUM | Wheels extractors: ally, memento, emote and tool, one topic each (`feat/topic-wheels`) | M3 | open |
+| [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | merged |
 | planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
@@ -237,10 +237,18 @@ points. The champion bar read works as written (12 slots, indexes 1 to 12, star 
 the API wants it. The scrubbed real fixture is `schema/fixtures/real/champion_points.lua`. Not
 seen: a character with the champion system locked, or with an empty bar (covered offline only).
 
-**Next: the other wheels** (`feat/topic-wheels`, M3): ally, memento, emote and tool wheels in the
-quickslot record shape. Ask the maintainer which wheels, and whether each is its own topic or one
-topic with a record per wheel. Not seen in the equipment in-game run, so covered offline only:
-poisons and a collectible on the quickslot wheel.
+**The wheels are written, not yet run in game** (`feat/topic-wheels`): `character.wheels.ally`,
+`.memento`, `.emote` and `.tool` (`Extractors/Wheels.lua`), covered offline. The deploy is done;
+`/reloadui`, then `/esoexport save`, and check: each wheel's real slot count (the loop reads 1 to
+`ACTION_BAR_UTILITY_BAR_SIZE`, 8), what `GetSlotBoundId` answers per wheel (collectible id, emote
+index), that `categoryType` appears for collectibles, and that nothing is read from the skill bar.
+Then scrub the save into `schema/fixtures/real/wheels.lua` (`tools/python/scripts/scrub_export.py`)
+and note the result here. Still covered offline only from the equipment run: poisons and a
+collectible on the quickslot wheel.
+
+**Next: the active effects topic** (`feat/topic-effects`, M3): mundus, food, vampire or werewolf, per
+[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). Ask the maintainer what to include and its tree
+placement.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
@@ -249,7 +257,7 @@ runs (covered offline only). Skills is large (the real fixture is 235 KB); raise
 tree if the save is felt.
 
 **After that,** the other M3 extractor pull requests, one per topic id in the tree
-(the remaining wheels), and a new active-effects topic.
+(none left in the current tree besides active effects).
 Each of these, equipment included, is checked against the ESO-Hub fields it feeds in
 [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md), so the ESO-Hub link can be built from them later
 (for example, scribing scripts on the bars and the group role in identity). The tree's ids and

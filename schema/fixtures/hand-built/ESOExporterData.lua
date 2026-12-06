@@ -354,6 +354,113 @@ ESOExporterData =
 					},
 					["timestamp"] = 1795000000,
 				},
+				["character.wheels.ally"] = {
+					["data"] = {
+						["slots"] = {
+							{
+								["categoryType"] = 12,
+								["id"] = 7000,
+								["index"] = 2,
+								["type"] = 4,
+							},
+							{
+								["categoryType"] = 12,
+								["id"] = 7001,
+								["index"] = 5,
+								["type"] = 4,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 12,
+						["numbers"] = 8,
+						["stringBytes"] = 51,
+						["strings"] = 0,
+						["tables"] = 4,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.wheels.memento"] = {
+					["data"] = {
+						["slots"] = {
+							{
+								["categoryType"] = 3,
+								["id"] = 100,
+								["index"] = 3,
+								["type"] = 4,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 7,
+						["numbers"] = 4,
+						["stringBytes"] = 28,
+						["strings"] = 0,
+						["tables"] = 3,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.wheels.emote"] = {
+					["data"] = {
+						["slots"] = {
+							{
+								["id"] = 42,
+								["index"] = 1,
+								["type"] = 5,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 6,
+						["numbers"] = 3,
+						["stringBytes"] = 16,
+						["strings"] = 0,
+						["tables"] = 3,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.wheels.tool"] = {
+					["data"] = {
+						["slots"] = {
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 2,
+						["numbers"] = 0,
+						["stringBytes"] = 5,
+						["strings"] = 0,
+						["tables"] = 2,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.skills.bars"] = {
 					["data"] = {
 						["activeCategory"] = 0,

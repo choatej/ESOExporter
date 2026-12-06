@@ -60,6 +60,18 @@
           ]
         },
         {
+          "id": "character.wheels",
+          "type": "group",
+          "label": "Wheels",
+          "default": true,
+          "children": [
+            { "id": "character.wheels.ally", "type": "topic", "label": "Ally wheel", "default": true, "scope": "character", "cost": "light" },
+            { "id": "character.wheels.memento", "type": "topic", "label": "Memento wheel", "default": true, "scope": "character", "cost": "light" },
+            { "id": "character.wheels.emote", "type": "topic", "label": "Emote wheel", "default": true, "scope": "character", "cost": "light" },
+            { "id": "character.wheels.tool", "type": "topic", "label": "Tool wheel", "default": true, "scope": "character", "cost": "light" }
+          ]
+        },
+        {
           "id": "character.skills",
           "type": "group",
           "label": "Skills",

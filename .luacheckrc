@@ -110,13 +110,19 @@ files["src/ESOExporter/"] = {
         "GetRequiredChampionDisciplineIdForSlot",
         "HOTBAR_CATEGORY_CHAMPION",
         "ACTION_TYPE_CHAMPION_SKILL",
+        "HOTBAR_CATEGORY_ALLY_WHEEL",
+        "HOTBAR_CATEGORY_MEMENTO_WHEEL",
+        "HOTBAR_CATEGORY_EMOTE_WHEEL",
+        "HOTBAR_CATEGORY_TOOL_WHEEL",
+        "ACTION_TYPE_COLLECTIBLE",
+        "GetCollectibleCategoryType",
     },
 }
 
 -- Offline tests: the runner (tests/lua/run.lua) provides these globals to every spec. The add-on
 -- spec resets the add-on's globals and reads the game stand-ins from eso_stubs.lua.
 files["tests/"] = {
-    globals = { "ESOExporter", "ESOExporterData", "LibAsync", "ADVANCED_STAT_DISPLAY_TYPE_ARMOR", "EQUIP_SLOT_HEAD", "HOTBAR_CATEGORY_QUICKSLOT_WHEEL", "HOTBAR_CATEGORY_OVERLOAD", "HOTBAR_CATEGORY_CHAMPION", "ACTION_TYPE_CHAMPION_SKILL", "ACTION_TYPE_NOTHING" },
+    globals = { "ESOExporter", "ESOExporterData", "LibAsync", "ADVANCED_STAT_DISPLAY_TYPE_ARMOR", "EQUIP_SLOT_HEAD", "HOTBAR_CATEGORY_QUICKSLOT_WHEEL", "HOTBAR_CATEGORY_OVERLOAD", "HOTBAR_CATEGORY_CHAMPION", "ACTION_TYPE_CHAMPION_SKILL", "ACTION_TYPE_NOTHING", "HOTBAR_CATEGORY_MEMENTO_WHEEL" },
     read_globals = {
         "SLASH_COMMANDS",
         "EVENT_ADD_ON_LOADED",

@@ -64,6 +64,22 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.equipment.quickslots.schema.json" } }
         },
+        "character.wheels.ally": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.wheels.ally.schema.json" } }
+        },
+        "character.wheels.memento": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.wheels.memento.schema.json" } }
+        },
+        "character.wheels.emote": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.wheels.emote.schema.json" } }
+        },
+        "character.wheels.tool": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.wheels.tool.schema.json" } }
+        },
         "character.skills.lines": {
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.skills.lines.schema.json" } }

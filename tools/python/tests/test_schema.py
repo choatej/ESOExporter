@@ -51,6 +51,10 @@ def _champion(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.champion_points.{topic}"]["data"]
 
 
+def _wheel(d: dict[str, Any], name: str) -> dict[str, Any]:
+    return d["characters"][CHARACTER_ONE]["topics"][f"character.wheels.{name}"]["data"]
+
+
 def _stats(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.stats.{topic}"]["data"]
 
@@ -144,6 +148,12 @@ REJECTIONS: dict[str, Change] = {
     ][0].update(id="Some Star"),
     "champion bar without slots": lambda d: _champion(d, "slotted").pop("slots"),
     "champion bar slot without an id": lambda d: _champion(d, "slotted")["slots"][0].pop("id"),
+    "wheel without slots": lambda d: _wheel(d, "ally").pop("slots"),
+    "wheel slot without an id": lambda d: _wheel(d, "ally")["slots"][0].pop("id"),
+    "wheel slot index zero": lambda d: _wheel(d, "memento")["slots"][0].update(index=0),
+    "wheel slot with a name for the id": lambda d: _wheel(d, "emote")["slots"][0].update(
+        id="Some Emote"
+    ),
     "quickslots without slots": lambda d: _equipment(d, "quickslots").pop("slots"),
     "quickslot without an id": lambda d: _equipment(d, "quickslots")["slots"][0].pop("id"),
     "quickslot index zero": lambda d: _equipment(d, "quickslots")["slots"][0].update(index=0),
