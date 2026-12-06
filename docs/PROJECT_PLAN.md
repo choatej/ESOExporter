@@ -227,20 +227,19 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Finish the equipment extractor** (`feat/topic-equipment`, M3). Decided with the maintainer: worn
-records carry slot, item link, armor and weapon type, set id, trait, enchant ids, count, condition
-and charges; every `EQUIP_SLOT_*` is read and empty slots are left out; quickslots are in the same
-pull request; functions come from the API 101050 documentation. Left to do: deploy, run
-`/eox save character.equipment` in game, confirm the constants, the wheel's slot numbering (1 to 8
-assumed) and what `GetCurrentQuickslot` answers, then add a scrubbed real fixture and drop the
-*(verify)* note in the extractor. Ask only whether that run has happened.
-
-**Skills extractor** (`feat/topic-skills`, M3), after that. Ask:
+**Skills extractor** (`feat/topic-skills`, M3) is next. Ask:
 
 1. **Lines and passives.** Recommendation: every skill line the API answers, with raw ids, ranks
    and the purchased state of each ability, passives included.
 2. **Bars.** Recommendation: both weapon bars (and the werewolf and overload bars when they answer),
    with scribed skills' script ids, as the ESO-Hub link needs them.
+
+3. **Other wheels.** The equipment PR reads only the quickslot wheel. The ally (companion), memento,
+   emote and tool wheels are not exported. Recommendation: add them as their own small topic or
+   topics, using the quickslot record shape, since the direction is to export what the API answers.
+
+Not seen in the equipment in-game run, so covered offline only: poisons and a collectible on the
+quickslot wheel.
 
 Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
 only. Check it in game once a slow topic exists (equipment is light; the first heavy topic is

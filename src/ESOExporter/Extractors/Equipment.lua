@@ -12,8 +12,11 @@
 -- quickslots: one record per filled slot of the quickslot wheel,
 --   { index, type, id, link, count }, plus `current`, GetCurrentQuickslot() as the game answers it.
 --
--- The functions and constants are from the API 101050 documentation. Not yet checked in game
--- (verify): which constants exist on 101051, and the wheel's slot numbering (1 to 8 assumed).
+-- The functions and constants are from the API 101050 documentation. Checked in game on API 101051
+-- (12.1.7): 13 worn items came out (slot ids 0 to 20, both weapon bars), nothing dropped. One
+-- consumable on the quickslot wheel came out at index 1 with `current` 1; its `id` (GetSlotBoundId)
+-- is not the item id in its link. Not seen in that run: poisons, a collectible on the wheel.
+-- Only the quickslot wheel is read, not the ally, memento, emote or tool wheels.
 
 -- Every EquipSlot constant except EQUIP_SLOT_NONE, looked up by name when a save runs.
 local SLOTS = {
