@@ -411,7 +411,7 @@ else
     note "game folder not found; set ESO_LIVE_DIR to the folder holding AddOns and SavedVariables"
 fi
 docs_found=0
-for doc in "$ROOT/docs/ESOUIDocumentation.txt" "$HOME/src/CharacterMarkdown/ESOUIDocumentationP50.txt"; do
+for doc in "$ROOT/docs/ESOUIDocumentationP51.txt" "$ROOT/docs/ESOUIDocumentationP50_2.txt"; do
     if [ -f "$doc" ]; then
         ok "API documentation: $doc"
         docs_found=1

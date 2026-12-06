@@ -82,8 +82,10 @@ git must already know how to authenticate.
   `src/ESOExporter` into `AddOns/`, then `/reloadui` in game. `task deploy` does it
   (`tools/deploy.sh`, which finds the game folder as above; `task deploy -- --dry-run` previews).
 - **API documentation.** ZOS publishes `ESOUIDocumentation.txt` with each API version; ESOUI
-  posts it with the API patch notes *(verify where for the current version)*. Keep a copy at
-  `docs/ESOUIDocumentation.txt`, which is git-ignored, and note its API version.
+  posts it with the API patch notes *(verify where for the current version)*. Keep copies in
+  `docs/` named `ESOUIDocumentationP<nn>.txt` (for example `ESOUIDocumentationP51.txt` for API
+  101051; a re-dump of the same version gets a suffix, as in `ESOUIDocumentationP50_2.txt`). They
+  are git-ignored (`docs/ESOUIDocumentation*.txt`); the first line of each names its API version.
 
 ## Working with Claude Code
 
@@ -101,7 +103,7 @@ recreate them on a new machine:
 | Claude Code memory for this project | `~/.claude/projects/<path-of-checkout>/memory/` | Keyed by the checkout's path, so keep the same path (`~/src/ESOExporter`) or copy it. |
 | Private notes | `~/src/ESOExporter/.local/` | Git-ignored, primary checkout only. |
 | Reference checkouts | `~/src/CharacterMarkdown`, `~/src/cm-dump-<date>/` | Read-only sources listed in `CLAUDE.md`. The dump holds real character data: copy it privately, never commit it. |
-| ESO API documentation | `docs/ESOUIDocumentation.txt` | See "The game". |
+| ESO API documentation | `docs/ESOUIDocumentationP<nn>.txt` | See "The game". |
 
 Background sessions work in `.claude/worktrees/<name>/` (git-ignored) on their own branch and
 can read, but not write, the primary checkout's `.local/`.

@@ -196,10 +196,11 @@ All read-only references. Nothing here is a dependency.
 - `~/src/cm-dump-2026-11-14/`: real exports from the maintainer's character,
   including a real `SavedVariables` file. Use them to design fixtures. They
   contain real character and account names, so scrub anything derived from them.
-- ESO API reference: `~/src/CharacterMarkdown/ESOUIDocumentationP50.txt` is for API
-  101050 and `docs/ESOUIDocumentation.txt` (git-ignored) for 101048. Both are older than the
-  live 101051, so confirm any function or constant in game before relying on it. Either may
-  be missing on a new machine; `docs/DEVELOPMENT.md` says where they come from.
+- ESO API reference (git-ignored, in the primary checkout's `docs/`): `docs/ESOUIDocumentationP51.txt`
+  is for the live API 101051 and is the reference to use; `docs/ESOUIDocumentationP50_2.txt` is an
+  updated copy for API 101050 and replaces the older one in CharacterMarkdown. Still confirm any
+  function or constant in game before relying on it. Either may be missing on a new machine;
+  `docs/DEVELOPMENT.md` says where they come from.
 - The upstream-PR hold on CharacterMarkdown is a separate matter and does not
   affect this repository.
 
