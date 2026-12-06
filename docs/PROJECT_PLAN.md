@@ -219,7 +219,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#22](https://github.com/choatej/ESOExporter/pull/22) | Color `tools/dev-setup.sh` output, end it with a summary, and offer `--install` once from a check-only run | merged |
 | [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | merged |
 | [#26](https://github.com/choatej/ESOExporter/pull/26) | Bump `amannn/action-semantic-pull-request` to 6.1.4 | merged |
-| [#30](https://github.com/choatej/ESOExporter/pull/30) | Point the docs and `tools/dev-setup.sh` at the P51 and P50_2 API documentation files | open |
+| [#30](https://github.com/choatej/ESOExporter/pull/30) | Point the docs and `tools/dev-setup.sh` at the P51 and P50_2 API documentation files | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
