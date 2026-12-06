@@ -118,6 +118,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ### Changed
 - The topic tree drops `character.stats.attributes`: attribute points are part of
   `character.stats.resources`, grouped with the stats of their resource.
+- The ESO API reference is now `docs/ESOUIDocumentationP51.txt` (API 101051, the live version) and
+  `docs/ESOUIDocumentationP50_2.txt` (updated API 101050, replacing the CharacterMarkdown copy).
+  `CLAUDE.md`, `docs/DEVELOPMENT.md`, the plan and `tools/dev-setup.sh` point at them and at the
+  ESOUI wiki page the files download from (a free ESOUI account is required).
 
 ### Fixed
 - A LibAsync save whose step raised outside an extractor's `pcall` (in the store or the summary)
