@@ -10,7 +10,7 @@
 -- no record. Names are not stored.
 --
 -- quickslots: one record per filled slot of the quickslot wheel,
---   { index, type, id, link, count }, plus `current`, GetCurrentQuickslot() as the game answers it.
+--   { index, type, id, link, count, categoryType }, plus `current`, GetCurrentQuickslot() as the game answers it.
 --
 -- The functions and constants are from the API 101050 documentation. Checked in game on API 101051
 -- (12.1.7): 13 worn items came out (slot ids 0 to 20, both weapon bars), nothing dropped. One
@@ -100,13 +100,17 @@ ESOExporter.Register("character.equipment.quickslots", function()
             if link == "" then
                 link = nil
             end
-            slots[#slots + 1] = {
+            local record = {
                 index = index,
                 type = actionType,
                 id = GetSlotBoundId(index, wheel),
                 link = link,
                 count = GetSlotItemCount(index, wheel),
             }
+            if actionType == ACTION_TYPE_COLLECTIBLE then
+                record.categoryType = GetCollectibleCategoryType(record.id)
+            end
+            slots[#slots + 1] = record
         end
     end
     return { current = GetCurrentQuickslot(), slots = slots }

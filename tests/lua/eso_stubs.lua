@@ -550,6 +550,47 @@ function Stubs.Game(values)
         end
         return previousBoundId(index, category)
     end
+    -- The other wheels. values.wheels[name] = { [index] = { type, id, categoryType } }, name being
+    -- "ally", "memento", "emote" or "tool". The constants' values and all ids are stand-ins
+    -- (the game answered collectible type 7 and emote type 8; the stand-ins use 4 and 5).
+    local wheelCategories = { ally = 30, memento = 31, emote = 32, tool = 33 }
+    local wheelValues = values.wheels or {}
+    local wheelByCategory = {}
+    for name, category in pairs(wheelCategories) do
+        _G["HOTBAR_CATEGORY_" .. string.upper(name) .. "_WHEEL"] = category
+        wheelByCategory[category] = wheelValues[name] or {}
+    end
+    _G.ACTION_TYPE_COLLECTIBLE = 4
+    _G.GetCollectibleCategoryType = function(id)
+        for _, slot in pairs(values.quickslots or {}) do
+            if slot.id == id and slot.categoryType then
+                return slot.categoryType
+            end
+        end
+        for _, slots in pairs(wheelByCategory) do
+            for _, slot in pairs(slots) do
+                if slot.id == id and slot.categoryType then
+                    return slot.categoryType
+                end
+            end
+        end
+        return 0
+    end
+    local beforeWheelsType, beforeWheelsBoundId = _G.GetSlotType, _G.GetSlotBoundId
+    _G.GetSlotType = function(index, category)
+        local slots = wheelByCategory[category]
+        if slots then
+            return slots[index] and slots[index].type or ACTION_TYPE_NOTHING
+        end
+        return beforeWheelsType(index, category)
+    end
+    _G.GetSlotBoundId = function(index, category)
+        local slots = wheelByCategory[category]
+        if slots then
+            return slots[index].id
+        end
+        return beforeWheelsBoundId(index, category)
+    end
     return game
 end
 

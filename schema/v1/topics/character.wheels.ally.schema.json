@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.wheels.ally.schema.json",
+  "title": "character.wheels.ally",
+  "description": "The data of a character.wheels.ally entry: the filled slots of the ally wheel as raw records. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "slots"
+  ],
+  "properties": {
+    "slots": {
+      "description": "An empty Lua list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "required": [
+        "index",
+        "type",
+        "id"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Slot index on the wheel."
+        },
+        "type": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "ActionBarSlotType enum value."
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetSlotBoundId: a collectible id, or an emote index on the emote wheel."
+        },
+        "categoryType": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetCollectibleCategoryType. Only for a collectible slot."
+        }
+      }
+    }
+  }
+}
