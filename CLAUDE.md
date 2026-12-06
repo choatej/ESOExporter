@@ -83,8 +83,12 @@ Equipment (`Extractors/Equipment.lua`, `character.equipment.worn` and `.quickslo
 decided with the maintainer: worn items carry the link plus raw set, type, trait and enchant ids
 (so the ESO-Hub link needs no reference data), every `EQUIP_SLOT_*` is read, empty slots are left
 out, and the API 101050 documentation is the reference. It ran in game (API 101051) and
-has a scrubbed real fixture. Only the quickslot wheel is read; whether to export the other wheels
-is open. Next: the skills extractor, then the other extractor pull requests, one per topic.
+has a scrubbed real fixture. Only the quickslot wheel is read; the other wheels get their own
+pull request later.
+Skills (`Extractors/Skills.lua`, `character.skills.lines` and `.bars`) is written, decided with the
+maintainer: every line and ability with purchased state, and the primary, backup, overload and
+werewolf bars with scribing script ids. It has not run in game. Next: that in-game check, then the
+other extractor pull requests, one per topic.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,

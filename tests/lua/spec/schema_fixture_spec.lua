@@ -50,7 +50,7 @@ describe("schema fixture", function()
 
     it("is summarized by the library", function()
         local summary = Lib.Summarize(loadFixture())
-        eq(summary.entries, 11)
+        eq(summary.entries, 13)
         eq(summary.oldest, 1795000000)
         eq(summary.newest, 1795000060)
         eq(summary.dropped, 1)

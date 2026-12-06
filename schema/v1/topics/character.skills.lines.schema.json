@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.skills.lines.schema.json",
+  "title": "character.skills.lines",
+  "description": "The data of a character.skills.lines entry: every skill line and ability as raw records. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "lines"
+  ],
+  "properties": {
+    "availableSkillPoints": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skyShards": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lines": {
+      "description": "An empty Lua list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "object",
+      "required": [
+        "type",
+        "index",
+        "id",
+        "rank",
+        "abilities"
+      ],
+      "properties": {
+        "type": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastRankXP": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nextRankXP": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currentXP": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isDiscovered": {
+          "type": "boolean"
+        },
+        "isAccountSkill": {
+          "type": "boolean"
+        },
+        "isAdvised": {
+          "type": "boolean"
+        },
+        "isInTraining": {
+          "type": "boolean"
+        },
+        "isClassMastery": {
+          "type": "boolean"
+        },
+        "abilities": {
+          "description": "An empty Lua list may arrive as an empty object.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ability"
+              }
+            },
+            {
+              "type": "object",
+              "maxProperties": 0
+            }
+          ]
+        }
+      }
+    },
+    "ability": {
+      "type": "object",
+      "required": [
+        "index",
+        "abilityId",
+        "passive",
+        "ultimate",
+        "purchased"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "abilityId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "earnedRank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "progressionIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "progressionId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseAbilityId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "morph": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "upgradeLevel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxUpgradeLevel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "craftedAbilityId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passive": {
+          "type": "boolean"
+        },
+        "ultimate": {
+          "type": "boolean"
+        },
+        "purchased": {
+          "type": "boolean"
+        },
+        "scriptIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "GetCraftedAbilityActiveScriptIds: primary, secondary, tertiary."
+        }
+      }
+    }
+  }
+}

@@ -177,8 +177,9 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#23](https://github.com/choatej/ESOExporter/pull/23) | LibAsync in-game check; end a save cleanly when a step raises | M3 | merged |
 | [#24](https://github.com/choatej/ESOExporter/pull/24) | Stats extractors: resources (with attribute points), offense, defense | M3 | merged |
 | [#27](https://github.com/choatej/ESOExporter/pull/27) | Advanced stats extractor | M3 | merged |
-| [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | open |
+| [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | merged |
 | planned | Skills and skill bars extractor, with scribing scripts (`feat/topic-skills`) | M3 | planned |
+| planned | Quickslot-style export of the ally, memento, emote and tool wheels (`feat/topic-wheels`) | M3 | planned |
 | planned | Champion points extractor (`feat/topic-champion-points`) | M3 | planned |
 | planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
@@ -227,26 +228,28 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Skills extractor** (`feat/topic-skills`, M3) is next. Ask:
-
-1. **Lines and passives.** Recommendation: every skill line the API answers, with raw ids, ranks
-   and the purchased state of each ability, passives included.
-2. **Bars.** Recommendation: both weapon bars (and the werewolf and overload bars when they answer),
-   with scribed skills' script ids, as the ESO-Hub link needs them.
-
-3. **Other wheels.** The equipment PR reads only the quickslot wheel. The ally (companion), memento,
-   emote and tool wheels are not exported. Recommendation: add them as their own small topic or
-   topics, using the quickslot record shape, since the direction is to export what the API answers.
-
-Not seen in the equipment in-game run, so covered offline only: poisons and a collectible on the
-quickslot wheel.
+**Skills in-game check first.** The skills extractors are written but have not run in game.
+Decided with the maintainer: every line and ability including passives and purchased state; the
+primary, backup, overload and werewolf bars with scribing script ids; the other wheels in their own
+pull request. Check in game: both topics save without errors; the save time and node count of
+`character.skills.lines` (the first large topic; raise its `cost` in the tree if it is felt); that
+a scribed skill's slot has type `ACTION_TYPE_CRAFTED_ABILITY` and `GetSlotBoundId` returns the
+crafted ability id; which `abilityId` a passive and a morphed skill report; and whether the
+overload and werewolf bars answer outside those forms. Then add a scrubbed real fixture.
 
 Still open from the LibAsync PR: the refusal of a second save while one runs is covered offline
-only. Check it in game once a slow topic exists (equipment is light; the first heavy topic is
-the likely one).
+only. Try it during the skills check.
+
+**Then champion points** (`feat/topic-champion-points`, M3). Ask:
+
+1. **Stars.** Recommendation: every champion star the API answers with its points, including
+   those with none, plus the slotted stars on the champion bar.
+
+Not seen in the equipment in-game run, so covered offline only: poisons and a collectible on the
+quickslot wheel. The wheels topic (`feat/topic-wheels`) uses the quickslot record shape.
 
 **After that,** the other M3 extractor pull requests, one per topic id in the tree
-(`character.skills.*`, `character.champion_points.*`), and a new active-effects topic.
+(`character.champion_points.*`, the other wheels), and a new active-effects topic.
 Each of these, equipment included, is checked against the ESO-Hub fields it feeds in
 [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md), so the ESO-Hub link can be built from them later
 (for example, scribing scripts on the bars and the group role in identity). The tree's ids and

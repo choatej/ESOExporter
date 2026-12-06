@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.skills.bars.schema.json",
+  "title": "character.skills.bars",
+  "description": "The data of a character.skills.bars entry: the filled slots of the skill bars as raw records. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "bars"
+  ],
+  "properties": {
+    "activeCategory": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bars": {
+      "description": "An empty Lua list may arrive as an empty object.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bar"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "bar": {
+      "type": "object",
+      "required": [
+        "category",
+        "slots"
+      ],
+      "properties": {
+        "category": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "index",
+        "type",
+        "id"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "abilityId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "craftedAbilityId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scriptIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "GetCraftedAbilityActiveScriptIds: primary, secondary, tertiary."
+        }
+      }
+    }
+  }
+}

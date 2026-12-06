@@ -369,6 +369,112 @@ function Stubs.Game(values)
     _G.GetCurrentQuickslot = function()
         return values.currentQuickslot or 1
     end
+    -- Skills. values.skills[type][line] = { id, classId, rank, abilities = { { id, passive,
+    -- purchased, progression = { index, id, base, morph, rank }, upgrade = { current, max },
+    -- crafted } } }; values.bars[category][slot] = { type, id }. Ids are stand-ins.
+    local skills = values.skills or {}
+    local function skillLine(skillType, line)
+        return skills[skillType][line]
+    end
+    local function ability(skillType, line, index)
+        return skills[skillType][line].abilities[index]
+    end
+    local progressions, progressionsById = {}, {}
+    for _, lines in ipairs(skills) do
+        for _, line in ipairs(lines) do
+            for _, a in ipairs(line.abilities) do
+                if a.progression then
+                    progressions[a.progression.index] = a.progression
+                    progressionsById[a.progression.id] = a.progression
+                end
+            end
+        end
+    end
+    _G.GetNumSkillTypes = function()
+        return #skills
+    end
+    _G.GetNumSkillLines = function(skillType)
+        return #skills[skillType]
+    end
+    _G.GetSkillLineId = function(skillType, line)
+        return skillLine(skillType, line).id
+    end
+    _G.GetSkillLineClassId = function(skillType, line)
+        return skillLine(skillType, line).classId or 0
+    end
+    _G.GetSkillLineDynamicInfo = function(skillType, line)
+        return skillLine(skillType, line).rank or 1, false, true, true, false, false, false
+    end
+    _G.GetSkillLineXPInfo = function()
+        return 100, 200, 150
+    end
+    _G.GetNumSkillAbilities = function(skillType, line)
+        return #skillLine(skillType, line).abilities
+    end
+    _G.GetSkillAbilityInfo = function(skillType, line, index)
+        local a = ability(skillType, line, index)
+        local progression = a.progression and a.progression.index
+        return "Name", "icon", 1, a.passive or false, false, a.purchased or false, progression, 1
+    end
+    _G.GetSkillAbilityId = function(skillType, line, index)
+        return ability(skillType, line, index).id
+    end
+    _G.GetProgressionSkillProgressionId = function(skillType, line, index)
+        return ability(skillType, line, index).progression.id
+    end
+    _G.GetAbilityProgressionInfo = function(index)
+        return "Name", progressions[index].morph, progressions[index].rank
+    end
+    _G.MORPH_SLOT_BASE = 0
+    _G.GetProgressionSkillMorphSlotAbilityId = function(id)
+        return progressionsById[id].base
+    end
+    _G.GetSkillAbilityUpgradeInfo = function(skillType, line, index)
+        local upgrade = ability(skillType, line, index).upgrade
+        if upgrade then
+            return upgrade[1], upgrade[2]
+        end
+    end
+    _G.IsCraftedAbilitySkill = function(skillType, line, index)
+        return ability(skillType, line, index).crafted ~= nil
+    end
+    _G.GetCraftedAbilitySkillCraftedAbilityId = function(skillType, line, index)
+        return ability(skillType, line, index).crafted
+    end
+    _G.GetCraftedAbilityActiveScriptIds = function(id)
+        return id + 1, id + 2, 0
+    end
+    _G.GetAbilityIdForCraftedAbilityId = function(id)
+        return id + 1000
+    end
+    _G.GetAvailableSkillPoints = function()
+        return values.skillPoints or 0
+    end
+    _G.GetNumSkyShards = function()
+        return values.skyShards or 0
+    end
+    _G.ACTION_TYPE_ABILITY = 1
+    _G.ACTION_TYPE_CRAFTED_ABILITY = 9
+    _G.ACTION_BAR_FIRST_NORMAL_SLOT_INDEX = 2
+    _G.ACTION_BAR_ULTIMATE_SLOT_INDEX = 7
+    _G.HOTBAR_CATEGORY_PRIMARY = 0
+    _G.HOTBAR_CATEGORY_BACKUP = 1
+    _G.HOTBAR_CATEGORY_OVERLOAD = 11
+    _G.HOTBAR_CATEGORY_WEREWOLF = 8
+    _G.GetActiveHotbarCategory = function()
+        return values.activeCategory or 0
+    end
+    local bars = values.bars
+    if bars then
+        -- A skill bar test: the slot functions answer by category instead of for the wheel.
+        _G.GetSlotType = function(index, category)
+            local slot = bars[category] and bars[category][index]
+            return slot and slot.type or 0
+        end
+        _G.GetSlotBoundId = function(index, category)
+            return bars[category][index].id
+        end
+    end
     return game
 end
 
