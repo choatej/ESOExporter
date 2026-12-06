@@ -90,10 +90,9 @@ maintainer: every line and ability with purchased state, and the primary, backup
 werewolf bars with scribing script ids. It ran in game (API 101051) and has a scrubbed real fixture.
 Champion points (`Extractors/ChampionPoints.lua`, `character.champion_points.assigned` and
 `.slotted`) is written, decided with the maintainer: every star with its points (zeros included),
-per-discipline spent and unspent points, and the filled champion bar slots. **It has not run in
-game** (the writing session could not start it) and has no real fixture yet: the in-game check is
-the first thing to do, per "Kickoff notes" in the plan. Next: the other wheels, then the other
-extractor pull requests, one per topic.
+per-discipline spent and unspent points, and the filled champion bar slots. It ran in game (API
+101051) and has a scrubbed real fixture. Next: the other wheels, then the other extractor pull
+requests, one per topic.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,

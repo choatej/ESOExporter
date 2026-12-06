@@ -181,7 +181,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#28](https://github.com/choatej/ESOExporter/pull/28) | Equipment extractor | M3 | merged |
 | [#29](https://github.com/choatej/ESOExporter/pull/29) | Skills and skill bars extractor, with scribing scripts | M3 | merged |
 | planned | Quickslot-style export of the ally, memento, emote and tool wheels (`feat/topic-wheels`) | M3 | planned |
-| [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors (not yet run in game) | M3 | open |
+| [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | open |
 | planned | Active effects extractor: mundus, food, vampire or werewolf (`feat/topic-effects`) | M3 | planned |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
@@ -230,25 +230,12 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Champion points are written but have not run in game.** The extractors
-(`Extractors/ChampionPoints.lua`) were written from the API 101051 documentation and tested offline
-only, because the session that wrote them could not start the game. Decided with the maintainer:
-every star with its points (zeros included), the per-discipline spent and unspent points, and the
-filled champion bar slots. To confirm in game, deploy (`task deploy`, then `/reloadui`), run
-`/esoexport save character.champion_points`, and check, in the `ESOExporterData` SavedVariables file:
-
-- `GetSlotType`/`GetSlotBoundId` on `HOTBAR_CATEGORY_CHAMPION` answer `ACTION_TYPE_CHAMPION_SKILL`
-  and the star id (the `slotted` topic depends on it); the slot indexes from
-  `GetAssignableChampionBarStartAndEndSlots` start at 1.
-- `GetChampionSkillId`, `GetChampionAbilityId` and the other star calls take the discipline's
-  *index* where the code passes it (`GetChampionSkillId(disciplineIndex, starIndex)`) and the
-  discipline's *id* elsewhere; a wrong base shows as nil or zero ids.
-- the save size and whether any value was dropped.
-
-Then scrub the real output with `tools/python/scripts/scrub_export.py` into
-`schema/fixtures/real/champion_points.lua`, and fix the code and the
-"NOT YET CHECKED IN GAME" note in `ChampionPoints.lua` to match what the game did. Until then the
-topics are covered only by the synthetic fixture entries.
+**Champion points ran in game** (API 101051, 12.1.7): both topics saved and validate; 3 disciplines,
+118 stars, 852 nodes, nothing dropped, and each discipline's spent points equal the sum of its stars'
+points. The champion bar read works as written (12 slots, indexes 1 to 12, star ids found in
+`assigned`, disciplines matching). A discipline's id is not its index, and the code uses each where
+the API wants it. The scrubbed real fixture is `schema/fixtures/real/champion_points.lua`. Not
+seen: a character with the champion system locked, or with an empty bar (covered offline only).
 
 **Next: the other wheels** (`feat/topic-wheels`, M3): ally, memento, emote and tool wheels in the
 quickslot record shape. Ask the maintainer which wheels, and whether each is its own topic or one

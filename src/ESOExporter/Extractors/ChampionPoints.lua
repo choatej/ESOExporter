@@ -11,9 +11,12 @@
 -- the champion star id (GetSlotBoundId on the champion hotbar), `disciplineId` the discipline the
 -- slot requires (GetRequiredChampionDisciplineIdForSlot), absent when the game answers none.
 --
--- The functions and constants are from the API 101051 documentation. NOT YET CHECKED IN GAME: the
--- slot reads (that GetSlotType answers ACTION_TYPE_CHAMPION_SKILL and GetSlotBoundId the star id on
--- HOTBAR_CATEGORY_CHAMPION) and the index bases are assumptions to confirm in an in-game run.
+-- The functions and constants are from the API 101051 documentation. Checked in game on API 101051
+-- (12.1.7): 3 disciplines (their ids are not their indexes), 118 stars, 852 nodes (about 4 KB of
+-- strings) and nothing dropped. Each discipline's spent points equal the sum of its stars' points.
+-- The champion bar answered 12 filled slots, indexes 1 to 12, four per discipline; GetSlotType gave
+-- ACTION_TYPE_CHAMPION_SKILL and GetSlotBoundId a star id found in `assigned` every time, with the
+-- required discipline matching that star's. Stars have types 0, 1 and 2 (ChampionSkillType).
 
 local function starRecord(disciplineIndex, index)
     local id = GetChampionSkillId(disciplineIndex, index)
