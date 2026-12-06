@@ -248,19 +248,21 @@ wheel. All wheels have 8 slots. The scrubbed real fixtures are `schema/fixtures/
 and the quickslots in `schema/fixtures/real/equipment.lua`. Not seen: which kind `categoryType` 8
 is, with certainty.
 
-**The active effects topic ran in game** (API 101051, 12.1.7): `character.effects` saved and validates,
-nothing dropped. It had 3 effects: a mundus stone (ability 13975, `abilityType` 5, flagged `mundus`) and
-two others (63569 and 135397, `abilityType` 0). Permanent effects have `timeEnding` equal to
-`timeStarted`. The scrubbed real fixture is `schema/fixtures/real/effects.lua`. Not seen: food or
-drink, vampire or werewolf (no curse was active), so their ability ids, `abilityType` and
-`statusEffectType` are not recorded here yet; the post-processor needs them, so check them with a
-character that has each active. Whether the curse is a buff at all, rather than a separate API
-call, is still *(verify)*.
+**The active effects topic ran in game** (API 101051, 12.1.7), twice: `character.effects` saved and
+validates, nothing dropped. First save: 3 effects, a mundus stone (ability 13975, `abilityType` 5, flagged
+`mundus`) and two permanent others (63569, and 135397 in slot 1). Second save, fed (vampire stage 2) and
+just after a crown fortifying meal: 4 effects. 63569 and the mundus are unchanged. New: 68411
+(`abilityType` 5, `canClickOff` true, 8400 s long), most likely the food, and 135399 in slot 1
+(`abilityType` 0, not clickable, 14400 s long) in place of the earlier permanent 135397, most likely the
+vampire stage buff. Neither mapping is confirmed by name, and `statusEffectType` was 0 on every effect, so
+it does not mark the curse. The post-processor's reference data must confirm both ids (and the other
+stages' ids) before relying on them. Permanent effects have `timeEnding` equal to `timeStarted`. The
+scrubbed real fixture is the second save, `schema/fixtures/real/effects.lua`. Not seen: werewolf.
 
 **Next: the group role in `character.identity`** (`feat/identity-role`, M3), the one ESO-Hub field
 still missing besides the curse and mundus mapping ([BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md),
 `GetSelectedLFGRole`). Ask the maintainer: the field name and whether to store the raw role enum
-only (recommended), and whether to also check the curse (vampire or werewolf) in game first.
+only (recommended), and whether to also confirm the food and vampire ability ids by name.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
