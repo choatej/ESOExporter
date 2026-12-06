@@ -11,7 +11,9 @@
 -- (12.1.7) with every wheel full of everything the character owns: the ally, memento and emote
 -- wheels each filled all 8 slots, the tool wheel had 4 (indexes 2 to 5, index 1 empty). Collectible
 -- slots are type 7 and emote slots type 8. Memento and tool wheel slots all have categoryType 5;
--- the ally wheel has 8 and 27. Nothing dropped. The quickslot wheel is in Equipment.lua.
+-- the ally wheel has 8 and 27, and a companion read on the quickslot wheel (same id as an ally slot)
+-- is 27. On the quickslot wheel a costume is 3, a memento and a tool 5, a non-combat pet 10. Nothing
+-- dropped. The quickslot wheel is in Equipment.lua.
 
 local WHEELS = {
     ["character.wheels.ally"] = "HOTBAR_CATEGORY_ALLY_WHEEL",

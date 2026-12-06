@@ -71,12 +71,14 @@ describe("equipment extractors", function()
             currentQuickslot = 4,
             quickslots = {
                 [4] = { type = 2, id = 30, link = "|H0:item:30|h|h", count = 87 },
+                [6] = { type = 4, id = 9448, link = "|H1:collectible:9448|h|h", categoryType = 5 },
                 [8] = { type = 3, id = 9000 },
             },
         })
         eq(data.current, 4)
         eq(data.slots, {
             { index = 4, type = 2, id = 30, link = "|H0:item:30|h|h", count = 87 },
+            { index = 6, type = 4, id = 9448, link = "|H1:collectible:9448|h|h", categoryType = 5 },
             { index = 8, type = 3, id = 9000 },
         })
     end)

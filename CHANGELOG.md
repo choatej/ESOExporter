@@ -7,6 +7,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- `character.equipment.quickslots` records `categoryType` (GetCollectibleCategoryType) for collectible
+  slots, as the wheel topics do. Checked in game on API 101051; the real equipment fixture now holds a
+  six-slot quickslot wheel.
 - Wheels extractors (`Extractors/Wheels.lua`): `character.wheels.ally`, `.memento`, `.emote` and
   `.tool` hold the filled slots of each radial wheel as raw `{ index, type, id }` records, plus
   `categoryType` for a collectible. Schemas, synthetic fixture entries and tests included. Checked in game on

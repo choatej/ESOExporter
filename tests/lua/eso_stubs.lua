@@ -562,6 +562,11 @@ function Stubs.Game(values)
     end
     _G.ACTION_TYPE_COLLECTIBLE = 4
     _G.GetCollectibleCategoryType = function(id)
+        for _, slot in pairs(values.quickslots or {}) do
+            if slot.id == id and slot.categoryType then
+                return slot.categoryType
+            end
+        end
         for _, slots in pairs(wheelByCategory) do
             for _, slot in pairs(slots) do
                 if slot.id == id and slot.categoryType then
