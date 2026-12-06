@@ -219,6 +219,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#22](https://github.com/choatej/ESOExporter/pull/22) | Color `tools/dev-setup.sh` output, end it with a summary, and offer `--install` once from a check-only run | merged |
 | [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | merged |
 | [#26](https://github.com/choatej/ESOExporter/pull/26) | Bump `amannn/action-semantic-pull-request` to 6.1.4 | merged |
+| [#30](https://github.com/choatej/ESOExporter/pull/30) | Point the docs and `tools/dev-setup.sh` at the P51 and P50_2 API documentation files | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -251,10 +252,11 @@ Each of these, equipment included, is checked against the ESO-Hub fields it feed
 groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes
 `tree.json`, the schema and the fixture together.
 
-**Tooling gap.** Neither ESO API documentation file named in `CLAUDE.md` is on disk in the
-background environment. The maintainer will copy them from the other machine into
-`docs/ESOUIDocumentation.txt`; check that it is there before relying on any game function, and say
-if it is not. (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
+**Tooling gap.** The ESO API documentation files (git-ignored, `docs/ESOUIDocumentationP51.txt`
+and `docs/ESOUIDocumentationP50_2.txt`) live in the primary checkout and are not in a worktree;
+read them by absolute path from `~/src/ESOExporter/docs/`, and say if they are missing before
+relying on any game function. They download from
+<https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
 `tools/dev-setup.sh --install`.)
 
 **Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,
