@@ -257,7 +257,8 @@ groups are a starting catalog: an extractor PR may split, merge or rename nodes,
 **Tooling gap.** The ESO API documentation files (git-ignored, `docs/ESOUIDocumentationP51.txt`
 and `docs/ESOUIDocumentationP50_2.txt`) live in the primary checkout and are not in a worktree;
 read them by absolute path from `~/src/ESOExporter/docs/`, and say if they are missing before
-relying on any game function. (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
+relying on any game function. They download from
+<https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
 `tools/dev-setup.sh --install`.)
 
 **Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,

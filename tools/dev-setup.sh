@@ -417,7 +417,7 @@ for doc in "$ROOT/docs/ESOUIDocumentationP51.txt" "$ROOT/docs/ESOUIDocumentation
         docs_found=1
     fi
 done
-[ "$docs_found" = 1 ] || note "no ESO API documentation file found (see docs/DEVELOPMENT.md)"
+[ "$docs_found" = 1 ] || note "no ESO API documentation file found (download from https://wiki.esoui.com/APIVersion#live_API_version, free ESOUI account needed; see docs/DEVELOPMENT.md)"
 if [ -d "$HOME/src/CharacterMarkdown/.git" ]; then
     ok "CharacterMarkdown checkout: ~/src/CharacterMarkdown"
 else

@@ -81,8 +81,10 @@ git must already know how to authenticate.
 - **Deploying** the add-ons copies `src/LibExportStore`, `src/ESOExporterData` and
   `src/ESOExporter` into `AddOns/`, then `/reloadui` in game. `task deploy` does it
   (`tools/deploy.sh`, which finds the game folder as above; `task deploy -- --dry-run` previews).
-- **API documentation.** ZOS publishes `ESOUIDocumentation.txt` with each API version; ESOUI
-  posts it with the API patch notes *(verify where for the current version)*. Keep copies in
+- **API documentation.** ZOS publishes `ESOUIDocumentation.txt` with each API version. Download
+  it from the ESOUI wiki's [API version page](https://wiki.esoui.com/APIVersion#live_API_version)
+  (the "live API version" section). **The files require a free ESOUI account**; register and log
+  in at esoui.com first. Keep copies in
   `docs/` named `ESOUIDocumentationP<nn>.txt` (for example `ESOUIDocumentationP51.txt` for API
   101051; a re-dump of the same version gets a suffix, as in `ESOUIDocumentationP50_2.txt`). They
   are git-ignored (`docs/ESOUIDocumentation*.txt`); the first line of each names its API version.

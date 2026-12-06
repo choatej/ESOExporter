@@ -199,8 +199,9 @@ All read-only references. Nothing here is a dependency.
 - ESO API reference (git-ignored, in the primary checkout's `docs/`): `docs/ESOUIDocumentationP51.txt`
   is for the live API 101051 and is the reference to use; `docs/ESOUIDocumentationP50_2.txt` is an
   updated copy for API 101050 and replaces the older one in CharacterMarkdown. Still confirm any
-  function or constant in game before relying on it. Either may be missing on a new machine;
-  `docs/DEVELOPMENT.md` says where they come from.
+  function or constant in game before relying on it. Either may be missing on a new machine; get
+  them from https://wiki.esoui.com/APIVersion#live_API_version (needs a free ESOUI account;
+  `docs/DEVELOPMENT.md` has the details).
 - The upstream-PR hold on CharacterMarkdown is a separate matter and does not
   affect this repository.
 
