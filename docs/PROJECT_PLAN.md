@@ -240,7 +240,7 @@ seen: a character with the champion system locked, or with an empty bar (covered
 **The wheels ran in game** (API 101051, 12.1.7): all four topics saved and validate, nothing dropped.
 The ally, memento and emote wheels came back with 8 slots each, the tool wheel with 4 (indexes 2 to
 5). Collectible slots are type 7 and emote slots type 8; `categoryType` is 5 on every memento and
-tool slot and 8 or 27 on the ally wheel. The quickslot wheel (6 filled of 8: food, a potion and four
+tool slot and 8 or 27 on the ally wheel. The quickslot wheel (7 filled of 8: food, a potion and four
 collectibles, then a companion) gave `categoryType` 3 for a costume, 5 for a memento and a tool, 10 for
 a non-combat pet and 27 for a companion, so 27 is companions and the ally wheel's 8 is most likely
 assistants (not confirmed against a named assistant). Poisons are not slottable on the quickslot
