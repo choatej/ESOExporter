@@ -461,6 +461,42 @@ ESOExporterData =
 					},
 					["timestamp"] = 1795000000,
 				},
+				["character.effects"] = {
+					["data"] = {
+						["savedAt"] = 91234.5,
+						["effects"] = {
+							{
+								["index"] = 1,
+								["abilityId"] = 13940,
+								["slot"] = 1,
+								["stacks"] = 0,
+								["timeStarted"] = 91000.5,
+								["timeEnding"] = 0,
+								["effectType"] = 1,
+								["abilityType"] = 1,
+								["statusEffectType"] = 0,
+								["canClickOff"] = false,
+								["castByPlayer"] = false,
+								["mundus"] = true,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 3,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 16,
+						["numbers"] = 10,
+						["stringBytes"] = 125,
+						["strings"] = 0,
+						["tables"] = 3,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.skills.bars"] = {
 					["data"] = {
 						["activeCategory"] = 0,

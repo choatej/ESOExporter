@@ -134,6 +134,15 @@ ESOExporter.TopicTreeData = {
                     },
                 },
                 {
+                    id = "character.effects",
+                    type = "topic",
+                    label = "Active effects",
+                    description = "Buffs and debuffs active at save time: mundus, food, curses.",
+                    default = true,
+                    scope = "character",
+                    cost = "light",
+                },
+                {
                     id = "character.wheels",
                     type = "group",
                     label = "Wheels",

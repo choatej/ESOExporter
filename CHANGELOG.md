@@ -7,6 +7,12 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- Active effects extractor (`Extractors/Effects.lua`): `character.effects` holds every buff and debuff on
+  the player at save time as raw `GetUnitBuffInfo` records (ability id, times, stacks, type enums), the
+  save's game time, and `mundus` on the buffs the game names as mundus stones. Schema, tree node,
+  synthetic fixture entry and tests included. Checked in game on API 101051 (a mundus stone, food and
+  vampire stage 2 active), with a scrubbed real
+  fixture (`schema/fixtures/real/effects.lua`).
 - `character.equipment.quickslots` records `categoryType` (GetCollectibleCategoryType) for collectible
   slots, as the wheel topics do. Checked in game on API 101051; the real equipment fixture now holds a
   six-slot quickslot wheel.

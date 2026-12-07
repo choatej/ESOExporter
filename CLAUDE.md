@@ -94,8 +94,12 @@ per-discipline spent and unspent points, and the filled champion bar slots. It r
 101051) and has a scrubbed real fixture. The other wheels (`Extractors/Wheels.lua`, `character.wheels.ally`, `.memento`, `.emote` and `.tool`) are
 written, decided with the maintainer: one topic per wheel in a new `character.wheels` group, records
 `{ index, type, id }` plus `categoryType` for a collectible, empty slots left out. It ran in game (API 101051) and has a
-scrubbed real fixture. Next: the active effects topic, then the other
-extractor pull requests, one per topic.
+scrubbed real fixture. The active effects topic
+(`Extractors/Effects.lua`, `character.effects`) is written, decided with the maintainer: every buff and
+debuff on the player as raw `GetUnitBuffInfo` fields plus `savedAt`, with `mundus` marked from the API's
+own mundus indices; food and curses are told apart by ability id in post-processing. It ran in game
+(API 101051, with a mundus, food and vampire stage 2 active) and has a scrubbed real fixture; which ids
+are the food and the vampire stage is likely but unconfirmed (see the plan). Next: the group role in identity, then the other extractor pull requests, one per topic.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,

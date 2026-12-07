@@ -64,6 +64,10 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.equipment.quickslots.schema.json" } }
         },
+        "character.effects": {
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.effects.schema.json" } }
+        },
         "character.wheels.ally": {
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.wheels.ally.schema.json" } }
