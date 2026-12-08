@@ -13,5 +13,7 @@ ESOExporter.Register("character.identity", function()
         alliance = GetUnitAlliance(TAG),
         level = GetUnitLevel(TAG),
         championPoints = GetPlayerChampionPointsEarned(),
+        -- The group finder role (LFG_ROLE_* enum value), raw; the ESO-Hub link needs it.
+        lfgRole = GetSelectedLFGRole(),
     }
 end)

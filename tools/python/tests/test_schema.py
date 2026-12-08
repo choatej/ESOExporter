@@ -91,6 +91,7 @@ REJECTIONS: dict[str, Change] = {
     "identity with a name for the race": lambda d: _identity(d).update(raceId="High Elf"),
     "identity with a fractional level": lambda d: _identity(d).update(level=50.5),
     "identity with negative champion points": lambda d: _identity(d).update(championPoints=-1),
+    "identity with a name for the role": lambda d: _identity(d).update(lfgRole="Tank"),
     "reserved key beside others": lambda d: _currency(d)["data"].update(
         {"$parts": ["a"], "other": 1}
     ),

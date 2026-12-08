@@ -99,7 +99,10 @@ scrubbed real fixture. The active effects topic
 debuff on the player as raw `GetUnitBuffInfo` fields plus `savedAt`, with `mundus` marked from the API's
 own mundus indices; food and curses are told apart by ability id in post-processing. It ran in game
 (API 101051, with a mundus, food and vampire stage 2 active) and has a scrubbed real fixture; which ids
-are the food and the vampire stage is likely but unconfirmed (see the plan). Next: the group role in identity, then the other extractor pull requests, one per topic.
+are the food and the vampire stage is likely but unconfirmed (see the plan). The group role is in
+`character.identity` as the raw `lfgRole` enum (`GetSelectedLFGRole`), optional in the schema; it ran in
+game (API 101051) with a scrubbed real fixture. Every topic in the tree has an extractor. Next: confirm
+M3's exit (save time and size) with the maintainer, then M4, starting with the settings screen.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,

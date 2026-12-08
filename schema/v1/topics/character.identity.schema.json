@@ -11,6 +11,7 @@
     "gender": { "type": "integer", "minimum": 1, "description": "The game's gender enum value." },
     "alliance": { "type": "integer", "minimum": 0, "description": "The game's alliance enum value." },
     "level": { "type": "integer", "minimum": 1 },
-    "championPoints": { "type": "integer", "minimum": 0 }
+    "championPoints": { "type": "integer", "minimum": 0 },
+    "lfgRole": { "type": "integer", "minimum": 0, "description": "The selected group finder role, the game's LFG_ROLE_* enum value (0 is LFG_ROLE_INVALID, no role chosen). Not required: exports made before it was added lack it." }
   }
 }
