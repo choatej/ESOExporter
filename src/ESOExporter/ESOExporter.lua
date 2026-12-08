@@ -2,7 +2,7 @@
 -- The game-facing core: builds the topic index and the registry when the file loads (so extractor
 -- files listed after this one in the manifest can register), registers the slash commands once
 -- the add-on has loaded, and gathers what the runner needs from the game. Everything that can be
--- pure lives in TopicTree, Registry, Runner and Commands.
+-- pure lives in TopicTree, Registry, Runner, Commands and Settings.
 --
 -- Extractor files call ESOExporter.Register("character.identity", function(id) ... end).
 
@@ -32,10 +32,9 @@ local function Print(line)
     end
 end
 
---- The user's saved topic choices. Settings arrive in M4; until then the tree's defaults apply.
-local function Overrides()
-    return {}
-end
+-- The user's topic choices, changed by the settings screen. Not saved yet, so the tree's defaults
+-- apply again after a UI reload.
+Exporter.overrides = {}
 
 local function Meta()
     return {
@@ -83,7 +82,7 @@ function Exporter.Save(ids)
         return
     end
     local index = Exporter.index
-    local effective = Exporter.TopicTree.Resolve(index, Overrides())
+    local effective = Exporter.TopicTree.Resolve(index, Exporter.overrides)
     local selected, problem = Exporter.Commands.SelectTopics(index, effective, ids)
     if not selected then
         Print(problem)
@@ -126,6 +125,27 @@ function Exporter.HandleCommand(text)
     end
 end
 
+-- The settings screen. LibAddonMenu-2.0 is an optional dependency; without it there is no screen
+-- and the slash commands work as before. Called after every extractor file has registered.
+local function RegisterSettingsPanel()
+    if not LibAddonMenu2 then
+        return
+    end
+    local panelName = ADDON_NAME .. "Settings"
+    LibAddonMenu2:RegisterAddonPanel(panelName, {
+        type = "panel",
+        name = ADDON_NAME,
+        author = "Jon Choate",
+        version = Exporter.VERSION,
+        registerForRefresh = true, -- greys and un-greys children when a parent changes
+        registerForDefaults = true,
+    })
+    local controls = Exporter.Settings.Controls(Exporter.index, Exporter.overrides, function(id)
+        return Exporter.registry:Get(id) ~= nil
+    end)
+    LibAddonMenu2:RegisterOptionControls(panelName, controls)
+end
+
 local function OnAddOnLoaded(_, name)
     if name ~= ADDON_NAME then
         return
@@ -133,6 +153,7 @@ local function OnAddOnLoaded(_, name)
     EVENT_MANAGER:UnregisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED)
     SLASH_COMMANDS["/esoexport"] = Exporter.HandleCommand
     SLASH_COMMANDS["/eox"] = Exporter.HandleCommand
+    RegisterSettingsPanel()
 end
 
 EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED, OnAddOnLoaded)

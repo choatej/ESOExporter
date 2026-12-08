@@ -70,9 +70,9 @@ An extractor file is listed in the manifest after `ESOExporter.lua` and calls
 that is not a topic of the tree, a group, or a topic twice raises at load. The runner calls the
 extractor with its topic id; an error or a result that is not a table fails that topic only, and
 a tree topic with no extractor is counted in the summary. `/esoexport save` with no ids runs the
-effective topics (the tree's defaults until settings exist); with ids, it runs every topic at or
-below each one whatever its setting. Until settings exist, the main add-on declares no
-SavedVariables of its own.
+effective topics (the tree's defaults plus the settings screen's choices); with ids, it runs every
+topic at or below each one whatever its setting. Until the choices are saved, the main add-on
+declares no SavedVariables of its own.
 
 ### 3.2 Export library (`LibExportStore`, name provisional)
 
@@ -266,8 +266,12 @@ fields inside `meta` is not a breaking change. Adding a top-level key is.
 - **Presets are deferred to the settings milestone (M4).** The direction is named starting
   points that a user can pick and then diverge from node by node. Because choices are an
   overrides table, a preset can be one. There is no CharacterMarkdown-style config layer.
-- **Panel.** The settings screen uses LibAddonMenu-2.0 *(verify that submenus
-  can express the tree depth; otherwise a small custom panel)*.
+- **Panel.** The settings screen uses LibAddonMenu-2.0, an optional dependency: without it there is
+  no screen and the commands work as before. `Settings.lua` (pure) turns the tree into the control
+  list: each root is a header, each group below it a submenu (nested as the tree is), and every node
+  a checkbox. A node under a switched-off ancestor is greyed out and keeps its value; a topic with
+  no extractor is greyed out. The checkboxes edit the overrides table, which is not saved yet.
+  *(Verify in game: the panel, and whether it is reachable in gamepad mode on Steam Deck.)*
 - **Commands** accept the same ids for one-off exports; a group id means every topic
   below it.
 
@@ -306,7 +310,7 @@ a chosen age automatically.
 | Library | Plan |
 |---|---|
 | LibAsync | Optional (`## OptionalDependsOn`): spread extraction across frames; a save runs in one go without it |
-| LibAddonMenu-2.0 | Required for the settings screen |
+| LibAddonMenu-2.0 | Optional (`## OptionalDependsOn`): the settings screen; without it, the slash commands only |
 | LibCharacterKnowledge | Use at export time only, for crafting knowledge |
 | LibItemSets | Optional, only if set data is needed in game |
 | LibDebugLogger, LibChatMessage | Optional |

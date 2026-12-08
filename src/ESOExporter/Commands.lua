@@ -3,7 +3,7 @@
 -- ESOExporter.lua registers /esoexport and its alias /eox and does the game calls.
 -- Commands are added as they are needed; so far there is only `save`.
 --
---   /esoexport save                   every effective topic (the tree's defaults, until settings exist)
+--   /esoexport save                   every effective topic (the tree's defaults plus the settings screen's choices)
 --   /esoexport save character.stats   every topic under a group, or one topic, whatever its setting
 
 local Commands = {}
