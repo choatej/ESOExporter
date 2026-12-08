@@ -49,17 +49,17 @@ the source comment gives them
 |---|---|---|---|
 | 1 | class | class id | `character.identity` |
 | 2 | race | race id | `character.identity` |
-| 3 | role | LFG role id | none yet (gap) |
+| 3 | role | LFG role id | `character.identity` (`lfgRole`; ESO-Hub's numbering *(verify)*) |
 | 4 | attributes | `stamina:magicka:health` attribute points | `character.stats.resources` |
-| 5 | curse | vampire or werewolf value, `0` for none *(verify encoding)* | none yet (gap) |
-| 6 | mundus | mundus id(s), comma-separated | none yet (gap) |
+| 5 | curse | vampire or werewolf value, `0` for none *(verify encoding)* | `character.effects` (a likely stage buff seen in game, unconfirmed) |
+| 6 | mundus | mundus id(s), comma-separated | `character.effects` (`mundus` records) |
 | 7 | skill lines | class skill line ids, comma-separated (lets subclassed lines through) | `character.skills.lines` |
 | 8, 9 | bar 1, bar 2 | six entries per bar for slots 3 to 8, comma-separated: the base ability id, or `abilityId:script1:script2:script3` for a scribed skill | `character.skills.bars` |
 | 10 | passives | passive ability ids, comma-separated | `character.skills.lines` |
 | 11 | slotted CP | four star ids per discipline, `0` for an empty slot, comma-separated | `character.champion_points.slotted` |
 | 12 | other CP | `starId:points`, comma-separated *(verify which stars are included)* | `character.champion_points.assigned` |
 | 13 | gear | per worn item `slotId:armorOrWeaponType:setId:traitId:enchantId`; per poison slot `slotId:itemId[:craftEffects]`; comma-separated | `character.equipment.worn` |
-| 14 | food | food or drink id(s), comma-separated | none yet (gap) |
+| 14 | food | food or drink id(s), comma-separated | `character.effects` (a likely food buff seen in game, unconfirmed) |
 | 15 | potions | `itemId[:craftEffects]`, comma-separated | not available outside a fight; leave empty |
 | 16 | (empty) | trailing field | |
 
@@ -72,12 +72,9 @@ post-processor only rearranges data and needs no name resolution. The string is 
 a URL. Both post-processors can produce it: the Python tool prints the link, and the browser tool
 offers an "Open in ESO-Hub" button.
 
-**Gaps in the topic tree.** Three things the format needs are not topics yet:
-
-- active effects at save time: mundus stone, food or drink, vampire or werewolf. A new topic,
-  for example `character.effects` (or `character.buffs`), with raw ability ids.
-- the group role (`GetSelectedLFGRole`). Small enough to add to `character.identity`.
-- scribed skills' script ids on the bars, which `character.skills.bars` must carry.
+**Topic tree coverage.** Everything the format needs from the add-on is exported: active effects are
+`character.effects`, the group role is `lfgRole` in `character.identity`, and scribed skills' script ids
+are on the bars in `character.skills.bars`.
 
 **Risks.** The format is not documented by ESO-Hub and is defined by one add-on; if ESO-Hub
 changes it, the output breaks without warning. Keep the encoder small, test it against a fixture,
@@ -128,7 +125,7 @@ tables; see "Presets" in [PROJECT_PLAN.md](PROJECT_PLAN.md) open decisions), the
 - `character.skills.lines`, `character.skills.bars`
 - `character.champion_points.assigned`, `character.champion_points.slotted`
 - `character.equipment.worn`
-- the active-effects topic, once it exists
+- `character.effects`
 
 and everything else off. A UESP preset, if that format is ever supported, would be close to the
 whole character scope.

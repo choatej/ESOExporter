@@ -243,6 +243,10 @@ function Stubs.Game(values)
     _G.GetPlayerChampionPointsEarned = function()
         return identity.championPoints or 810
     end
+    -- The enum values are stand-ins; the test only needs a number that comes back unchanged.
+    _G.GetSelectedLFGRole = function()
+        return identity.lfgRole or 3
+    end
 
     -- Stats. The ids are stand-ins (the API documentation names the constants but not their
     -- values): each constant gets its position in STAT_NAMES, and a stat reads `id * 100` without
@@ -590,6 +594,40 @@ function Stubs.Game(values)
             return slots[index].id
         end
         return beforeWheelsBoundId(index, category)
+    end
+    -- Active effects. values.effects = list of { abilityId, slot, stacks, timeStarted, timeEnding,
+    -- effectType, abilityType, statusEffectType, canClickOff, castByPlayer, mundus }; values.gameTime.
+    local effectValues = values.effects or {}
+    _G.GetGameTimeSeconds = function()
+        return values.gameTime or 1000
+    end
+    _G.GetNumBuffs = function()
+        return #effectValues
+    end
+    _G.GetUnitBuffInfo = function(_, index)
+        local e = effectValues[index]
+        return "Name " .. index,
+            e.timeStarted or 0,
+            e.timeEnding or 0,
+            e.slot or index,
+            e.stacks or 0,
+            "icon",
+            "",
+            e.effectType or 1,
+            e.abilityType or 1,
+            e.statusEffectType or 0,
+            e.abilityId,
+            e.canClickOff or false,
+            e.castByPlayer or false
+    end
+    _G.GetUnitActiveMundusStoneBuffIndices = function()
+        local indices = {}
+        for index, e in ipairs(effectValues) do
+            if e.mundus then
+                indices[#indices + 1] = index
+            end
+        end
+        return unpack(indices)
     end
     return game
 end

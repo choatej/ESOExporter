@@ -7,6 +7,15 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- `character.identity` records `lfgRole`, the selected group finder role as the raw `LFG_ROLE_*` value
+  (`GetSelectedLFGRole`). Optional in the schema, so earlier exports still validate. Checked in game on
+  API 101051, with a scrubbed real fixture.
+- Active effects extractor (`Extractors/Effects.lua`): `character.effects` holds every buff and debuff on
+  the player at save time as raw `GetUnitBuffInfo` records (ability id, times, stacks, type enums), the
+  save's game time, and `mundus` on the buffs the game names as mundus stones. Schema, tree node,
+  synthetic fixture entry and tests included. Checked in game on API 101051 (a mundus stone, food and
+  vampire stage 2 active), with a scrubbed real
+  fixture (`schema/fixtures/real/effects.lua`).
 - `character.equipment.quickslots` records `categoryType` (GetCollectibleCategoryType) for collectible
   slots, as the wheel topics do. Checked in game on API 101051; the real equipment fixture now holds a
   six-slot quickslot wheel.
@@ -141,6 +150,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   ESOUI wiki page the files download from (a free ESOUI account is required).
 
 ### Fixed
+- The `pr-title` check accepts the `deps-dev` scope, which Dependabot uses for development
+  dependency updates.
 - A LibAsync save whose step raised outside an extractor's `pcall` (in the store or the summary)
   left the task suspended and the save marked as running, so every later `/eox save` said "a save
   is already running" until `/reloadui`. The LibAsync task now has an `OnError` handler that ends

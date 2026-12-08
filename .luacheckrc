@@ -51,6 +51,7 @@ files["src/ESOExporter/"] = {
         "GetItemLinkTraitType",
         "GetItemLinkAppliedEnchantId",
         "GetItemLinkFinalEnchantId",
+        "GetSelectedLFGRole",
         "GetSlotStackSize",
         "DoesItemHaveDurability",
         "GetItemCondition",
@@ -116,6 +117,10 @@ files["src/ESOExporter/"] = {
         "HOTBAR_CATEGORY_TOOL_WHEEL",
         "ACTION_TYPE_COLLECTIBLE",
         "GetCollectibleCategoryType",
+        "GetNumBuffs",
+        "GetUnitBuffInfo",
+        "GetUnitActiveMundusStoneBuffIndices",
+        "GetGameTimeSeconds",
     },
 }
 

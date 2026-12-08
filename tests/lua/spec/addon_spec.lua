@@ -92,12 +92,23 @@ describe("ESOExporter add-on", function()
 
     it("saves the character's identity as raw ids and numbers", function()
         local game = loadAll({
-            identity = { raceId = 3, classId = 6, gender = 1, alliance = 2, level = 50, championPoints = 1234 },
+            identity = {
+                raceId = 3,
+                classId = 6,
+                gender = 1,
+                alliance = 2,
+                level = 50,
+                championPoints = 1234,
+                lfgRole = 2,
+            },
         })
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
         SLASH_COMMANDS["/eox"]("save character.identity")
         local entry = ESOExporterData.characters["4500000000000001"].topics["character.identity"]
-        eq(entry.data, { raceId = 3, classId = 6, gender = 1, alliance = 2, level = 50, championPoints = 1234 })
+        eq(
+            entry.data,
+            { raceId = 3, classId = 6, gender = 1, alliance = 2, level = 50, championPoints = 1234, lfgRole = 2 }
+        )
         eq(entry.report.dropped, 0)
         truthy(game.printed[1]:find("saved 1 topic", 1, true), game.printed[1])
     end)

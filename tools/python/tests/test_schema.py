@@ -51,6 +51,10 @@ def _champion(d: dict[str, Any], topic: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.champion_points.{topic}"]["data"]
 
 
+def _effects(d: dict[str, Any]) -> dict[str, Any]:
+    return d["characters"][CHARACTER_ONE]["topics"]["character.effects"]["data"]
+
+
 def _wheel(d: dict[str, Any], name: str) -> dict[str, Any]:
     return d["characters"][CHARACTER_ONE]["topics"][f"character.wheels.{name}"]["data"]
 
@@ -87,6 +91,7 @@ REJECTIONS: dict[str, Change] = {
     "identity with a name for the race": lambda d: _identity(d).update(raceId="High Elf"),
     "identity with a fractional level": lambda d: _identity(d).update(level=50.5),
     "identity with negative champion points": lambda d: _identity(d).update(championPoints=-1),
+    "identity with a name for the role": lambda d: _identity(d).update(lfgRole="Tank"),
     "reserved key beside others": lambda d: _currency(d)["data"].update(
         {"$parts": ["a"], "other": 1}
     ),
@@ -148,6 +153,12 @@ REJECTIONS: dict[str, Change] = {
     ][0].update(id="Some Star"),
     "champion bar without slots": lambda d: _champion(d, "slotted").pop("slots"),
     "champion bar slot without an id": lambda d: _champion(d, "slotted")["slots"][0].pop("id"),
+    "effects without the save time": lambda d: _effects(d).pop("savedAt"),
+    "effect without an ability id": lambda d: _effects(d)["effects"][0].pop("abilityId"),
+    "effect with a name for the ability id": lambda d: _effects(d)["effects"][0].update(
+        abilityId="Some Buff"
+    ),
+    "effect index zero": lambda d: _effects(d)["effects"][0].update(index=0),
     "wheel without slots": lambda d: _wheel(d, "ally").pop("slots"),
     "wheel slot without an id": lambda d: _wheel(d, "ally")["slots"][0].pop("id"),
     "wheel slot index zero": lambda d: _wheel(d, "memento")["slots"][0].update(index=0),
