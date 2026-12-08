@@ -144,7 +144,7 @@ see "Order and dependencies" above.
 | M0 | Foundation | none | done | [#1](https://github.com/choatej/ESOExporter/pull/1), [#2](https://github.com/choatej/ESOExporter/pull/2), [#3](https://github.com/choatej/ESOExporter/pull/3) |
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
-| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33) |
+| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
 
 | M4 | Settings and reminders | M3 | not started | |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
@@ -183,6 +183,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#32](https://github.com/choatej/ESOExporter/pull/32) | Wheels extractors: ally, memento, emote and tool, one topic each (`feat/topic-wheels`) | M3 | merged |
 | [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | merged |
 | [#33](https://github.com/choatej/ESOExporter/pull/33) | Active effects extractor (`feat/topic-effects`) | M3 | merged |
+| [#36](https://github.com/choatej/ESOExporter/pull/36) | Group role in `character.identity` (`feat/identity-role`) | M3 | open |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
 | planned | Presets, including one per build-site format (`feat/presets`) | M4 | planned |
@@ -221,6 +222,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#25](https://github.com/choatej/ESOExporter/pull/25) | Build-site format survey (`docs/BUILD_SITE_FORMATS.md`); plan the ESO-Hub link, presets and an active-effects topic | merged |
 | [#26](https://github.com/choatej/ESOExporter/pull/26) | Bump `amannn/action-semantic-pull-request` to 6.1.4 | merged |
 | [#30](https://github.com/choatej/ESOExporter/pull/30) | Point the docs and `tools/dev-setup.sh` at the P51 and P50_2 API documentation files | merged |
+| [#34](https://github.com/choatej/ESOExporter/pull/34) | Bump `astral-sh/setup-uv` to 10.4.2 | open |
+| [#35](https://github.com/choatej/ESOExporter/pull/35) | Bump `pyrefly` to 1.5.2 | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
