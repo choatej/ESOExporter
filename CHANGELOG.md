@@ -150,6 +150,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   ESOUI wiki page the files download from (a free ESOUI account is required).
 
 ### Fixed
+- The `pr-title` check accepts the `deps-dev` scope, which Dependabot uses for development
+  dependency updates.
 - A LibAsync save whose step raised outside an extractor's `pcall` (in the store or the summary)
   left the task suspended and the save marked as running, so every later `/eox save` said "a save
   is already running" until `/reloadui`. The LibAsync task now has an `OnError` handler that ends

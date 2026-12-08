@@ -54,6 +54,7 @@ jobs:
             release
             plan
             deps
+            deps-dev
           requireScope: false
 
   lua:
