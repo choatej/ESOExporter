@@ -182,7 +182,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#29](https://github.com/choatej/ESOExporter/pull/29) | Skills and skill bars extractor, with scribing scripts | M3 | merged |
 | [#32](https://github.com/choatej/ESOExporter/pull/32) | Wheels extractors: ally, memento, emote and tool, one topic each (`feat/topic-wheels`) | M3 | merged |
 | [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | merged |
-| [#33](https://github.com/choatej/ESOExporter/pull/33) | Active effects extractor (`feat/topic-effects`) | M3 | open |
+| [#33](https://github.com/choatej/ESOExporter/pull/33) | Active effects extractor (`feat/topic-effects`) | M3 | merged |
 | planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
 | planned | Presets, including one per build-site format (`feat/presets`) | M4 | planned |
@@ -259,10 +259,17 @@ it does not mark the curse. The post-processor's reference data must confirm bot
 stages' ids) before relying on them. Permanent effects have `timeEnding` equal to `timeStarted`. The
 scrubbed real fixture is the second save, `schema/fixtures/real/effects.lua`. Not seen: werewolf.
 
-**Next: the group role in `character.identity`** (`feat/identity-role`, M3), the one ESO-Hub field
-still missing besides the curse and mundus mapping ([BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md),
-`GetSelectedLFGRole`). Ask the maintainer: the field name and whether to store the raw role enum
-only (recommended), and whether to also confirm the food and vampire ability ids by name.
+**The group role ran in game** (API 101051, 12.1.7): `character.identity` saved with `lfgRole` 1,
+nothing dropped. The scrubbed real fixture is `schema/fixtures/real/identity.lua`. Not seen: the other
+roles, or a character with no role chosen. Which `LFG_ROLE_*` the value 1 is has not been confirmed,
+and neither has whether ESO-Hub's role id is the same number; the post-processor must check both.
+
+**Next: close M3, then start M4** with the settings screen (`feat/settings-panel`). Ask the maintainer:
+whether a full save is acceptably quick and small (M3's exit criterion; recommended: yes unless it was
+felt in game); whether to build the screen on LibAddonMenu-2.0 as an optional dependency (recommended,
+with a custom panel only if it cannot express the topic tree); and whether the first pull request is
+the screen alone, leaving saved selection to the next one (recommended: the screen with its saved
+selection if the library makes them inseparable, otherwise the screen alone).
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
@@ -270,13 +277,9 @@ neither form), the time the save takes (not measured), and the refusal of a seco
 runs (covered offline only). Skills is large (the real fixture is 235 KB); raise its `cost` in the
 tree if the save is felt.
 
-**After that,** the other M3 extractor pull requests, one per topic id in the tree
-(none left in the current tree).
-Each of these, equipment included, is checked against the ESO-Hub fields it feeds in
-[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md), so the ESO-Hub link can be built from them later
-(for example, scribing scripts on the bars and the group role in identity). The tree's ids and
-groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes
-`tree.json`, the schema and the fixture together.
+**The tree's topics all have extractors.** Later topics are M7. The tree's ids and groups are a
+starting catalog: an extractor PR may split, merge or rename nodes, and changes `tree.json`, the
+schema and the fixture together.
 
 **Tooling gap.** The ESO API documentation files (git-ignored, `docs/ESOUIDocumentationP51.txt`
 and `docs/ESOUIDocumentationP50_2.txt`) live in the primary checkout and are not in a worktree;

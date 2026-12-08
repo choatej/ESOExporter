@@ -243,6 +243,10 @@ function Stubs.Game(values)
     _G.GetPlayerChampionPointsEarned = function()
         return identity.championPoints or 810
     end
+    -- The enum values are stand-ins; the test only needs a number that comes back unchanged.
+    _G.GetSelectedLFGRole = function()
+        return identity.lfgRole or 3
+    end
 
     -- Stats. The ids are stand-ins (the API documentation names the constants but not their
     -- values): each constant gets its position in STAT_NAMES, and a stat reads `id * 100` without

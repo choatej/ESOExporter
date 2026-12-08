@@ -49,7 +49,7 @@ the source comment gives them
 |---|---|---|---|
 | 1 | class | class id | `character.identity` |
 | 2 | race | race id | `character.identity` |
-| 3 | role | LFG role id | none yet (gap) |
+| 3 | role | LFG role id | `character.identity` (`lfgRole`; ESO-Hub's numbering *(verify)*) |
 | 4 | attributes | `stamina:magicka:health` attribute points | `character.stats.resources` |
 | 5 | curse | vampire or werewolf value, `0` for none *(verify encoding)* | `character.effects` (a likely stage buff seen in game, unconfirmed) |
 | 6 | mundus | mundus id(s), comma-separated | `character.effects` (`mundus` records) |
@@ -72,10 +72,9 @@ post-processor only rearranges data and needs no name resolution. The string is 
 a URL. Both post-processors can produce it: the Python tool prints the link, and the browser tool
 offers an "Open in ESO-Hub" button.
 
-**Gaps in the topic tree.** Two things the format needs are not topics yet (active effects now are: `character.effects`):
-
-- the group role (`GetSelectedLFGRole`). Small enough to add to `character.identity`.
-- scribed skills' script ids on the bars, which `character.skills.bars` must carry.
+**Topic tree coverage.** Everything the format needs from the add-on is exported: active effects are
+`character.effects`, the group role is `lfgRole` in `character.identity`, and scribed skills' script ids
+are on the bars in `character.skills.bars`.
 
 **Risks.** The format is not documented by ESO-Hub and is defined by one add-on; if ESO-Hub
 changes it, the output breaks without warning. Keep the encoder small, test it against a fixture,

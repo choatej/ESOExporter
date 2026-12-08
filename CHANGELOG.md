@@ -7,6 +7,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- `character.identity` records `lfgRole`, the selected group finder role as the raw `LFG_ROLE_*` value
+  (`GetSelectedLFGRole`). Optional in the schema, so earlier exports still validate. Checked in game on
+  API 101051, with a scrubbed real fixture.
 - Active effects extractor (`Extractors/Effects.lua`): `character.effects` holds every buff and debuff on
   the player at save time as raw `GetUnitBuffInfo` records (ability id, times, stacks, type enums), the
   save's game time, and `mundus` on the buffs the game names as mundus stones. Schema, tree node,
