@@ -263,9 +263,9 @@ stages' ids) before relying on them. Permanent effects have `timeEnding` equal t
 scrubbed real fixture is the second save, `schema/fixtures/real/effects.lua`. Not seen: werewolf.
 
 **The group role ran in game** (API 101051, 12.1.7): `character.identity` saved with `lfgRole` 1,
-nothing dropped. The scrubbed real fixture is `schema/fixtures/real/identity.lua`. Not seen: the other
-roles, or a character with no role chosen. Which `LFG_ROLE_*` the value 1 is has not been confirmed,
-and neither has whether ESO-Hub's role id is the same number; the post-processor must check both.
+nothing dropped. The scrubbed real fixture is `schema/fixtures/real/identity.lua`. The character had
+DPS selected, so 1 is `LFG_ROLE_DPS`. Not seen: the tank and healer values, or a character with no role
+chosen. Whether ESO-Hub's role id is the same number is unconfirmed; the post-processor must check it.
 
 **Next: close M3, then start M4** with the settings screen (`feat/settings-panel`). Ask the maintainer:
 whether a full save is acceptably quick and small (M3's exit criterion; recommended: yes unless it was
