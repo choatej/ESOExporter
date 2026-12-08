@@ -26,7 +26,7 @@ versions, so changing the matrix means updating the ruleset's required checks to
 
 | Job | Runs | Notes |
 |---|---|---|
-| `pr-title` | Conventional Commits check on the PR title | Allowed types: `feat fix perf revert docs chore test refactor build ci style`. Scopes: `addon lib schema python web tools ci docs release plan deps` |
+| `pr-title` | Conventional Commits check on the PR title | Allowed types: `feat fix perf revert docs chore test refactor build ci style`. Scopes: `addon lib schema python web tools ci docs release plan deps deps-dev` |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked`, Black check, Ruff, Pyrefly, pytest with coverage | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
 | `package` (not yet) | Build the add-on zip and the Python wheel and sdist, and check them | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Added with the packaging pull request |
