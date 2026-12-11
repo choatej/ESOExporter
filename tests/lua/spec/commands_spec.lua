@@ -57,7 +57,7 @@ end)
 
 describe("Commands.Summary", function()
     it("says what was saved and where the file appears", function()
-        local lines = Commands.Summary({ stored = { "a.b" }, missing = {}, failed = {}, dropped = 0 })
+        local lines = Commands.Summary({ stored = { "a.b" }, removed = {}, missing = {}, failed = {}, dropped = 0 })
         eq(#lines, 1)
         truthy(lines[1]:find("^ESOExporter: saved 1 topic%."), lines[1])
         truthy(lines[1]:find("/reloadui", 1, true))
@@ -66,14 +66,14 @@ describe("Commands.Summary", function()
     it("counts missing extractors, failures and dropped values, and lists each failure", function()
         local lines = Commands.Summary({
             stored = {},
+            removed = { "a.e" },
             missing = { "a.b", "a.c" },
             failed = { { id = "a.d", message = "boom" } },
             dropped = 3,
         })
-        truthy(
-            lines[1]:find("saved 0 topics; 2 topics have no extractor yet; 1 topic failed; 3 values dropped.", 1, true),
-            lines[1]
-        )
+        local expected = "saved 0 topics; removed 1 switched-off topic; 2 topics have no extractor yet; "
+            .. "1 topic failed; 3 values dropped."
+        truthy(lines[1]:find(expected, 1, true), lines[1])
         eq(lines[2], "ESOExporter: a.d failed: boom")
     end)
 end)

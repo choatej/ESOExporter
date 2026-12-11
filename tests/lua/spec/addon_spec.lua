@@ -169,6 +169,23 @@ describe("ESOExporter add-on", function()
         eq(topics.topics["character.identity"], nil)
     end)
 
+    it("a plain save removes switched-off topics; a save that names topics removes nothing", function()
+        local game = loadAll()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        local topics = ESOExporterData.characters["4500000000000001"].topics
+        ESOExporterData.characters.other = { topics = { ["character.identity"] = { kind = "data" } } }
+        ESOExporter.overrides["character.identity"] = false
+
+        SLASH_COMMANDS["/eox"]("save character.stats")
+        truthy(topics["character.identity"], "a save that names other topics leaves it")
+
+        SLASH_COMMANDS["/eox"]("save")
+        eq(topics["character.identity"], nil)
+        truthy(game.printed[3]:find("removed 1 switched-off topic", 1, true), game.printed[3])
+        truthy(ESOExporterData.characters.other.topics["character.identity"], "another character's data stays")
+    end)
+
     -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them
     -- with queue.runNext(). Like LibAsync 3.1.6, a step that raises sets task.Error, drops the
     -- rest of the queue and calls the OnError handler with the task (or raises without one).

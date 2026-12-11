@@ -92,6 +92,7 @@ function Exporter.Save(ids)
         index = index,
         registry = Exporter.registry,
         ids = selected,
+        remove = Exporter.Commands.SwitchedOff(index, effective, ids),
         container = ESOExporterData,
         meta = Meta(),
         character = { id = GetCurrentCharacterId(), name = GetUnitName("player") },

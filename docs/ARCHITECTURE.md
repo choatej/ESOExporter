@@ -71,7 +71,9 @@ that is not a topic of the tree, a group, or a topic twice raises at load. The r
 extractor with its topic id; an error or a result that is not a table fails that topic only, and
 a tree topic with no extractor is counted in the summary. `/esoexport save` with no ids runs the
 effective topics (the tree's defaults plus the settings screen's choices); with ids, it runs every
-topic at or below each one whatever its setting. Until the choices are saved, the main add-on
+topic at or below each one whatever its setting. A save with no ids also removes the stored entry
+of every switched-off topic (the current character's and the account's), so the file matches the
+choices (maintainer's decision); a save that names ids removes nothing. Until the choices are saved, the main add-on
 declares no SavedVariables of its own.
 
 ### 3.2 Export library (`LibExportStore`, name provisional)

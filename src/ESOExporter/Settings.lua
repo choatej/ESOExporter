@@ -13,8 +13,8 @@
 
 local Settings = {}
 
-Settings.NOTE = "Choose what /esoexport save exports. For now these choices reset when you reload the UI "
-    .. "or log out."
+Settings.NOTE = "Choose what /esoexport save exports. It also removes what you switch off from this "
+    .. "character's saved data. For now these choices reset when you reload the UI or log out."
 
 --- The LibAddonMenu control list for the tree.
 -- `overrides` is read and written in place by the checkboxes. `isAvailable(id)` says whether a

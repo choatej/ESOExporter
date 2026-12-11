@@ -277,8 +277,9 @@ switched off in the panel wrote every other topic and left those three alone, an
 back after a UI reload. A save with the whole Wheels group switched off wrote none of the four wheel
 topics. **Not yet checked:** that switching a group off greys its children, that the
 Defaults button restores them, and whether the panel is reachable in gamepad mode on Steam Deck (M4's
-exit). A topic that is switched off keeps its entry from an earlier save in the file; ask whether a
-save should remove it.
+exit). Decided by the maintainer: switching a topic off removes its data, so a save with no topic
+names deletes the switched-off topics' entries (current character and account only; other
+characters' entries stay until they save). **The removal is not yet checked in game.**
 
 **Next: save the selection** (`feat/settings-selection`). Ask the maintainer: the result of the
 in-game check above; whether the choices are account-wide or per character (recommended:
