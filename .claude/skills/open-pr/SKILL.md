@@ -1,4 +1,5 @@
 ---
+model: sonnet
 name: open-pr
 description: Open a pull request for ESOExporter work, including every bookkeeping step the project requires (checks, changelog, plan rows, handoff docs, and the second push that adds the PR's own number). Use whenever you are about to commit, push or open a PR in this repository, or when asked to "open a PR", "ship this" or "finish the step".
 ---
