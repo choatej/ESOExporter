@@ -272,9 +272,12 @@ chosen. Whether ESO-Hub's role id is the same number is unconfirmed; the post-pr
 **The settings screen is written** (`feat/settings-panel`), on LibAddonMenu-2.0 as an optional
 dependency (maintainer's choice; a custom panel only if the library cannot express the tree, which it
 can). The first pull request is the screen alone: choices apply to `/esoexport save` but reset on a UI
-reload. **Not yet checked in game:** that the panel opens under Settings > Addons, submenus expand,
-switching a group off greys its children, a save honours the choices, and the Defaults button
-restores them; also whether the panel is reachable in gamepad mode on Steam Deck (M4's exit).
+reload. **Checked in game** (API 101051, 2026-12-10): a save with offense, defense and the tool wheel
+switched off in the panel wrote every other topic and left those three alone, and the defaults came
+back after a UI reload. **Not yet checked:** that switching a group off greys its children, that the
+Defaults button restores them, and whether the panel is reachable in gamepad mode on Steam Deck (M4's
+exit). A topic that is switched off keeps its entry from an earlier save in the file; ask whether a
+save should remove it.
 
 **Next: save the selection** (`feat/settings-selection`). Ask the maintainer: the result of the
 in-game check above; whether the choices are account-wide or per character (recommended:
