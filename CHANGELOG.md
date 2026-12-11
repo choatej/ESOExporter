@@ -7,6 +7,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- Presets in the settings screen: Default, Everything and ESO-Hub build. Picking one sets the
+  checkboxes, which can then be changed; the list shows "Custom" when they match no preset.
 - The settings screen's choices are saved, account-wide, in `ESOExporter`'s own SavedVariables, and
   the screen has "Save now" and "Reload UI" buttons, so an export needs no typing.
 - Settings screen (`Settings.lua`), drawn by LibAddonMenu-2.0 (a new optional dependency), with a

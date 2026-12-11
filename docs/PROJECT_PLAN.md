@@ -145,7 +145,7 @@ see "Order and dependencies" above.
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40) |
+| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41) |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
@@ -184,8 +184,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#33](https://github.com/choatej/ESOExporter/pull/33) | Active effects extractor (`feat/topic-effects`) | M3 | merged |
 | [#36](https://github.com/choatej/ESOExporter/pull/36) | Group role in `character.identity` (`feat/identity-role`) | M3 | merged |
 | [#38](https://github.com/choatej/ESOExporter/pull/38) | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | merged |
-| [#40](https://github.com/choatej/ESOExporter/pull/40) | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | open |
-| planned | Presets, including one per build-site format (`feat/presets`) | M4 | planned |
+| [#40](https://github.com/choatej/ESOExporter/pull/40) | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | merged |
+| [#41](https://github.com/choatej/ESOExporter/pull/41) | Presets, including one per build-site format (`feat/presets`) | M4 | open |
 | planned | Login reminder and clear (`feat/login-reminder`) | M4 | planned |
 | planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
 | planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
@@ -353,15 +353,8 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
    release pull requests, ESOUI upload automation, a Pages copy of the web tool, release
    candidates. See "Open decisions" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md); they are
    needed before the M8 release rows, not before.
-8. Presets (M4). Maintainer direction from the topic tree PR: users get fine-grained control
-   over what is exported, and presets are named starting points a user can pick and then
-   diverge from easily, with no CharacterMarkdown-style config layer. The tree is already
-   shaped for it (every node toggles; saved choices are a flat `id -> boolean` overrides table
-   holding only differences from the defaults), so a preset can be an overrides table. Open:
-   whether presets ship in the add-on or live in settings, how a diverged preset is shown,
-   and which presets exist. Decide when M4 starts. Proposed (2026-11-29): one preset per
-   supported build-site format, starting with ESO-Hub; its topic list is in
-   [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
+8. ~~Presets (M4).~~ Decided 2026-12-10: built into the add-on (Default, Everything, ESO-Hub
+   build), applied once and then freely changed, shown as "Custom" when diverged.
 9. Build-site formats beyond ESO-Hub. UESP's character viewer accepts an uploaded
    `uespCharData` Lua file, but its format is uespLog's internal one, mixes in display text,
    and is UESP's own upload endpoint. Proposed: not before the first release, and only after

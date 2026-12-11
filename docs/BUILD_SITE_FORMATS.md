@@ -121,7 +121,7 @@ pick it and save without choosing topics by hand. With the tree as it is (preset
 tables; see "Presets" in [PROJECT_PLAN.md](PROJECT_PLAN.md) open decisions), the ESO-Hub preset is:
 
 - `character.identity`
-- `character.stats.attributes`
+- `character.stats.resources` (attribute points are part of it)
 - `character.skills.lines`, `character.skills.bars`
 - `character.champion_points.assigned`, `character.champion_points.slotted`
 - `character.equipment.worn`

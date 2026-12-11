@@ -15,6 +15,7 @@ TopicTree.lua
 Registry.lua
 Runner.lua
 Commands.lua
+Presets.lua
 Settings.lua
 ESOExporter.lua
 Extractors/Identity.lua
