@@ -9,17 +9,19 @@
 -- out and says so.
 --
 -- The choices are the `overrides` table passed in (id -> boolean, only what differs from the
--- default). They are not saved yet: they last until the UI reloads.
+-- default). The caller keeps that table in SavedVariables.
 
 local Settings = {}
 
-Settings.NOTE = "Choose what /esoexport save exports. It also removes what you switch off from this "
-    .. "character's saved data. For now these choices reset when you reload the UI or log out."
+Settings.NOTE = "Choose what to export; your choices apply to all your characters. Saving also removes "
+    .. "what you switch off from this character's saved data. The game writes the file when you reload "
+    .. "the UI, log out or quit."
 
 --- The LibAddonMenu control list for the tree.
 -- `overrides` is read and written in place by the checkboxes. `isAvailable(id)` says whether a
--- topic can be exported.
-function Settings.Controls(index, overrides, isAvailable)
+-- topic can be exported. `actions`, if given, has the functions behind the buttons: `save` and
+-- `reload`.
+function Settings.Controls(index, overrides, isAvailable, actions)
     local TopicTree = ESOExporter.TopicTree
 
     local function ancestorOff(id)
@@ -74,6 +76,16 @@ function Settings.Controls(index, overrides, isAvailable)
     end
 
     local controls = { { type = "description", text = Settings.NOTE } }
+    if actions then
+        controls[#controls + 1] = { type = "button", name = "Save now", func = actions.save, width = "half" }
+        controls[#controls + 1] = {
+            type = "button",
+            name = "Reload UI",
+            tooltip = "Writes the saved export to disk.",
+            func = actions.reload,
+            width = "half",
+        }
+    end
     for _, id in ipairs(index.order) do
         if not index.parent[id] then
             local root = index.nodes[id]

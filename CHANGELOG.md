@@ -7,11 +7,13 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- The settings screen's choices are saved, account-wide, in `ESOExporter`'s own SavedVariables, and
+  the screen has "Save now" and "Reload UI" buttons, so an export needs no typing.
 - Settings screen (`Settings.lua`), drawn by LibAddonMenu-2.0 (a new optional dependency), with a
   checkbox for every group and topic of the topic tree; `/esoexport save` exports what is switched on.
   Topics without an extractor are greyed out.
   A save with no topic names removes switched-off topics from the current character's and the
-  account's saved data. Choices are not saved yet: they reset on a UI reload.
+  account's saved data.
 - `character.identity` records `lfgRole`, the selected group finder role as the raw `LFG_ROLE_*` value
   (`GetSelectedLFGRole`). Optional in the schema, so earlier exports still validate. Checked in game on
   API 101051, with a scrubbed real fixture.

@@ -39,9 +39,9 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 ## Where we are
 
 M0 to M3 are done; M4 (settings and reminders) is in progress. The settings screen
-(`Settings.lua`, LibAddonMenu-2.0 as an optional dependency) is merged (#38); it does not save its
-choices yet, and parts of its in-game check are open (see the plan). Next: save the selection.
-Merged work is in `git log` and the plan.
+(`Settings.lua`, LibAddonMenu-2.0 as an optional dependency) saves its choices account-wide. Next:
+presets, then the login reminder and clear; in-game testing waits until all of M4 is merged
+(maintainer). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:

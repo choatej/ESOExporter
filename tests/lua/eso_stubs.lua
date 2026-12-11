@@ -201,6 +201,23 @@ function Stubs.Game(values)
         end,
     }
     _G.SLASH_COMMANDS = {}
+    -- Like ZO_SavedVars: the named global holds the table, and missing keys get the defaults.
+    _G.ZO_SavedVars = {
+        NewAccountWide = function(_, name, _, _, defaults)
+            local saved = _G[name] or {}
+            _G[name] = saved
+            for key, value in pairs(defaults) do
+                if saved[key] == nil then
+                    saved[key] = value
+                end
+            end
+            return saved
+        end,
+    }
+    game.reloads = 0
+    _G.ReloadUI = function()
+        game.reloads = game.reloads + 1
+    end
     _G.CHAT_ROUTER = {
         AddSystemMessage = function(_, line)
             game.printed[#game.printed + 1] = line

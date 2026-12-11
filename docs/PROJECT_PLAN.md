@@ -224,7 +224,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#34](https://github.com/choatej/ESOExporter/pull/34) | Bump `astral-sh/setup-uv` to 10.4.2 | merged |
 | [#35](https://github.com/choatej/ESOExporter/pull/35) | Bump `pyrefly` to 1.5.2 | merged |
 | [#37](https://github.com/choatej/ESOExporter/pull/37) | Accept the Dependabot `deps-dev` scope in PR titles | merged |
-| [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | open |
+| [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -282,10 +282,12 @@ exit). Decided by the maintainer: switching a topic off removes its data, so a s
 names deletes the switched-off topics' entries (current character and account only; other
 characters' entries stay until they save). **The removal is not yet checked in game.**
 
-**Next: save the selection** (`feat/settings-selection`). Ask the maintainer: the result of the
-in-game check above; whether the choices are account-wide or per character (recommended:
-account-wide, with per-character later only if wanted); and whether the screen also gets a "Save now"
-button, so an export needs no typing (recommended: yes, it serves M4's exit on Steam Deck).
+**M4 decisions** (maintainer, 2026-12-10): choices are account-wide; the screen has separate "Save
+now" and "Reload UI" buttons; three built-in presets (Default, Everything, ESO-Hub build), applied
+once and then freely changed (the list shows "Custom"); the login reminder is on by default and can
+be turned off; auto-clear is a setting (never, 7 or 30 days), off by default; a manual clear removes
+every export, from a confirmed button or `/eox clear`, and keeps the settings. The maintainer asked
+for the rest of M4 to be merged before any more in-game testing.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
