@@ -145,7 +145,7 @@ see "Order and dependencies" above.
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42) |
+| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43) |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
@@ -186,7 +186,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#38](https://github.com/choatej/ESOExporter/pull/38) | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | merged |
 | [#40](https://github.com/choatej/ESOExporter/pull/40) | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | merged |
 | [#41](https://github.com/choatej/ESOExporter/pull/41) | Presets, including one per build-site format (`feat/presets`) | M4 | merged |
-| [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | open |
+| [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | merged |
+| [#43](https://github.com/choatej/ESOExporter/pull/43) | Fix settings lost on a UI reload (`fix/settings-global-name`) | M4 | open |
 | planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
 | planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
 | planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
@@ -278,6 +279,10 @@ default; auto-clear off by default; a clear removes every export and keeps the s
 
 Seen in game on the first settings screen (API 101051): a save left out switched-off topics, a whole
 group included, and the defaults came back after a reload (before choices were saved).
+
+The check found that settings were lost on reload (the panel's global name replaced the saved
+table), fixed in #43; with it, presets and removal worked in game (an ESO-Hub save held exactly
+its 8 topics).
 
 **Next: the M4 in-game check**, then corrections. Deploy, `/reloadui`, and check:
 
