@@ -145,7 +145,7 @@ see "Order and dependencies" above.
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41) |
+| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42) |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
@@ -185,8 +185,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#36](https://github.com/choatej/ESOExporter/pull/36) | Group role in `character.identity` (`feat/identity-role`) | M3 | merged |
 | [#38](https://github.com/choatej/ESOExporter/pull/38) | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | merged |
 | [#40](https://github.com/choatej/ESOExporter/pull/40) | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | merged |
-| [#41](https://github.com/choatej/ESOExporter/pull/41) | Presets, including one per build-site format (`feat/presets`) | M4 | open |
-| planned | Login reminder and clear (`feat/login-reminder`) | M4 | planned |
+| [#41](https://github.com/choatej/ESOExporter/pull/41) | Presets, including one per build-site format (`feat/presets`) | M4 | merged |
+| [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | open |
 | planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
 | planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
 | planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
@@ -270,24 +270,29 @@ chosen. Whether ESO-Hub's role id is the same number is unconfirmed; the post-pr
 
 **M3 is closed** (maintainer, 2026-12-08: a full save is acceptably quick and small).
 
-**The settings screen is written** (`feat/settings-panel`), on LibAddonMenu-2.0 as an optional
-dependency (maintainer's choice; a custom panel only if the library cannot express the tree, which it
-can). The first pull request is the screen alone: choices apply to `/esoexport save` but reset on a UI
-reload. **Checked in game** (API 101051, 2026-12-10): a save with offense, defense and the tool wheel
-switched off in the panel wrote every other topic and left those three alone, and the defaults came
-back after a UI reload. A save with the whole Wheels group switched off wrote none of the four wheel
-topics. **Not yet checked:** that switching a group off greys its children, that the
-Defaults button restores them, and whether the panel is reachable in gamepad mode on Steam Deck (M4's
-exit). Decided by the maintainer: switching a topic off removes its data, so a save with no topic
-names deletes the switched-off topics' entries (current character and account only; other
-characters' entries stay until they save). **The removal is not yet checked in game.**
+**M4 is code complete** (settings screen, saved selection, presets, login reminder and clear) and
+**mostly untested in game**: by the maintainer's choice it was all merged first (2026-12-10).
+Decided for M4: choices are account-wide; separate "Save now" and "Reload UI" buttons; the Default,
+Everything and ESO-Hub build presets, applied once and then freely changed; the reminder on by
+default; auto-clear off by default; a clear removes every export and keeps the settings.
 
-**M4 decisions** (maintainer, 2026-12-10): choices are account-wide; the screen has separate "Save
-now" and "Reload UI" buttons; three built-in presets (Default, Everything, ESO-Hub build), applied
-once and then freely changed (the list shows "Custom"); the login reminder is on by default and can
-be turned off; auto-clear is a setting (never, 7 or 30 days), off by default; a manual clear removes
-every export, from a confirmed button or `/eox clear`, and keeps the settings. The maintainer asked
-for the rest of M4 to be merged before any more in-game testing.
+Seen in game on the first settings screen (API 101051): a save left out switched-off topics, a whole
+group included, and the defaults came back after a reload (before choices were saved).
+
+**Next: the M4 in-game check**, then corrections. Deploy, `/reloadui`, and check:
+
+1. The panel opens; switching a group off greys its children; the Defaults button restores them.
+2. Choices survive `/reloadui` and apply on another character.
+3. "Save now" saves; "Reload UI" reloads (confirm `ReloadUI` is allowed from an add-on button).
+4. A save removes the topics switched off since the last one.
+5. Each preset ticks the expected boxes, and the list shows "Custom" after a change.
+6. The login reminder prints once and its size and age look right; switching it off silences it.
+7. "Clear exports" asks first; it and `/eox clear` empty the data file after a reload.
+8. Auto-clear: the setting survives a reload (its removal of old data needs a week to see).
+9. Steam Deck, gamepad mode: the panel is reachable (M4's exit). If not, decide about a custom panel.
+
+Then close M4 and start M5, which needs open decisions 3 and 6 answered first (the default
+post-processor's technology and the model generator).
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
@@ -364,8 +369,7 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 
 - All globals listed in an add-on's `## SavedVariables` are written to one file
   named after the add-on.
-- The event used for the login reminder fires once per session at a point where
-  chat output is visible.
+- `EVENT_PLAYER_ACTIVATED` fires at a point where the login reminder is visible in chat.
 - Character ids are stable and unique per account and server.
 - The settings panel (LibAddonMenu-2.0) is reachable and usable in gamepad mode on Steam Deck.
 

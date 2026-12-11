@@ -38,10 +38,9 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 
 ## Where we are
 
-M0 to M3 are done; M4 (settings and reminders) is in progress. The settings screen
-(`Settings.lua`, LibAddonMenu-2.0 as an optional dependency) saves its choices account-wide and has
-presets. Next: the login reminder and clear; in-game testing waits until all of M4 is merged
-(maintainer). Merged work is in `git log` and the plan.
+M0 to M3 are done. M4 (settings and reminders) is code complete and merged but mostly not checked
+in game (maintainer's choice). Next: the M4 in-game check in the plan's kickoff notes, then
+corrections, then M5. Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:

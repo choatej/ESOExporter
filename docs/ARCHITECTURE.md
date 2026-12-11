@@ -74,7 +74,7 @@ effective topics (the tree's defaults plus the settings screen's choices); with 
 topic at or below each one whatever its setting. A save with no ids also removes the stored entry
 of every switched-off topic (the current character's and the account's), so the file matches the
 choices (maintainer's decision); a save that names ids removes nothing. The choices are stored account-wide in the main add-on's
-own SavedVariables (`ESOExporterSettings`).
+own SavedVariables (`ESOExporterSettings`), as are the reminder and auto-clear settings.
 
 ### 3.2 Export library (`LibExportStore`, name provisional)
 
@@ -295,13 +295,15 @@ fields inside `meta` is not a breaking change. Adding a top-level key is.
 - The file is written only on `/reloadui`, logout or quit, so a clear reaches
   the file on the next one of those.
 
-## 8. Login reminder
+## 8. Login reminder and clearing
 
-On first player activation per session *(verify the event)*, if exports are
-stored, print one line: how many, how old, approximate size, and how to clear
-them. The add-on cannot know whether a post-processor ran, so it goes by age and
-size. A setting disables the message and a setting can clear exports older than
-a chosen age automatically.
+Once per UI load, at the first `EVENT_PLAYER_ACTIVATED` (so also after a reload), `Cleanup.lua`
+(pure) first removes entries older than the auto-clear setting (never, 7 or 30 days; never by
+default), then, unless the reminder is switched off, prints one line if exports are stored: how
+many topics, an estimated size, the oldest one's age and how to clear them. The add-on cannot know
+whether a post-processor ran, so it goes by age and size. `/esoexport clear`, or a confirmed button
+in the panel, removes every character's and the account's exports and keeps the settings. The file
+on disk follows at the next reload, logout or quit.
 
 ## 9. Versioning and compatibility
 

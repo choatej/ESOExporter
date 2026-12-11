@@ -1,0 +1,108 @@
+-- ESOExporter.Cleanup
+-- Stored exports stay in memory until they are cleared. This is the pure half of managing them:
+-- how much is stored, the login reminder's wording, and removing old entries. Uses
+-- LibExportStore; no game calls.
+
+local Cleanup = {}
+
+local DAY = 24 * 60 * 60
+
+-- Roughly what one stored value costs in the SavedVariables file, beside its string bytes
+-- (measured on a real export of about 650 KB).
+local BYTES_PER_NODE = 60
+
+local function plural(count, one, many)
+    return count .. " " .. (count == 1 and one or many)
+end
+
+--- What is stored: LibExportStore's summary.
+function Cleanup.Summary(container)
+    return LibExportStore.Summarize(container)
+end
+
+--- The estimated size in the file, as "about 640 KB" or "about 1.2 MB".
+function Cleanup.Size(summary)
+    local bytes = summary.stringBytes + summary.nodes * BYTES_PER_NODE
+    if bytes < 1024 * 1024 then
+        return "about " .. math.max(1, math.floor(bytes / 1024 + 0.5)) .. " KB"
+    end
+    return string.format("about %.1f MB", bytes / (1024 * 1024))
+end
+
+--- The login reminder line, or nil when nothing is stored.
+function Cleanup.Reminder(summary, now)
+    if summary.entries == 0 then
+        return nil
+    end
+    local age = ""
+    if summary.oldest then
+        local days = math.floor((now - summary.oldest) / DAY)
+        if days < 1 then
+            age = ", saved today"
+        else
+            age = ", the oldest saved " .. plural(days, "day", "days") .. " ago"
+        end
+    end
+    return "ESOExporter: "
+        .. plural(summary.entries, "exported topic is", "exported topics are")
+        .. " stored ("
+        .. Cleanup.Size(summary)
+        .. ")"
+        .. age
+        .. ". /eox clear removes them."
+end
+
+-- Remove the old entries of one owner (the account, or a character). Returns how many, and
+-- whether anything is left.
+local function prune(owner, cutoff)
+    local removed, left = 0, false
+    local topics = type(owner) == "table" and owner.topics
+    if type(topics) ~= "table" then
+        return 0, false
+    end
+    for id, entry in pairs(topics) do
+        -- An entry with no time is kept: its age cannot be known.
+        if type(entry) == "table" and type(entry.timestamp) == "number" and entry.timestamp < cutoff then
+            topics[id] = nil
+            removed = removed + 1
+        else
+            left = true
+        end
+    end
+    return removed, left
+end
+
+--- Remove, in place, the entries saved more than `days` days before `now`, and the account or
+-- character tables that leaves empty. Returns the container (nil once nothing is stored in it) and
+-- how many entries went. `days` of 0 or nil removes nothing.
+function Cleanup.RemoveOlderThan(container, days, now)
+    if type(container) ~= "table" or type(days) ~= "number" or days <= 0 then
+        return container, 0
+    end
+    local cutoff = now - days * DAY
+    local removed, left = 0, false
+    if container.account then
+        local count, some = prune(container.account, cutoff)
+        removed = removed + count
+        left = some
+        if not some then
+            container.account = nil
+        end
+    end
+    for characterId, character in pairs(container.characters or {}) do
+        local count, some = prune(character, cutoff)
+        removed = removed + count
+        left = left or some
+        if not some then
+            container.characters[characterId] = nil
+        end
+    end
+    if removed > 0 and not left then
+        return nil, removed
+    end
+    return container, removed
+end
+
+ESOExporter = ESOExporter or {}
+ESOExporter.Cleanup = Cleanup
+return Cleanup

@@ -23,6 +23,7 @@ files["src/ESOExporter/"] = {
         "ReloadUI",
         "EVENT_MANAGER",
         "EVENT_ADD_ON_LOADED",
+        "EVENT_PLAYER_ACTIVATED",
         "CHAT_ROUTER",
         "d",
         "GetAPIVersion",
@@ -134,6 +135,7 @@ files["tests/"] = {
     read_globals = {
         "SLASH_COMMANDS",
         "EVENT_ADD_ON_LOADED",
+        "EVENT_PLAYER_ACTIVATED",
         "describe",
         "it",
         "before_each",

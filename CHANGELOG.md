@@ -7,6 +7,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+- A login reminder saying how many exported topics are stored, how big and how old (on by default),
+  an optional auto-clear of exports older than 7 or 30 days, and clearing every stored export with
+  `/esoexport clear` or a confirmed button in the settings screen.
 - Presets in the settings screen: Default, Everything and ESO-Hub build. Picking one sets the
   checkboxes, which can then be changed; the list shows "Custom" when they match no preset.
 - The settings screen's choices are saved, account-wide, in `ESOExporter`'s own SavedVariables, and

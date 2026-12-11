@@ -1,14 +1,15 @@
 -- ESOExporter.Commands
 -- The pure half of the slash commands: parse the text, choose the topics, word the replies.
 -- ESOExporter.lua registers /esoexport and its alias /eox and does the game calls.
--- Commands are added as they are needed; so far there is only `save`.
+-- Commands are added as they are needed; so far `save` and `clear`.
 --
 --   /esoexport save                   every effective topic (the tree's defaults plus the settings screen's choices)
 --   /esoexport save character.stats   every topic under a group, or one topic, whatever its setting
+--   /esoexport clear                  removes every stored export, for all characters
 
 local Commands = {}
 
-Commands.USAGE = "Usage: /esoexport save [topic or group id ...]  (alias /eox)"
+Commands.USAGE = "Usage: /esoexport save [topic or group id ...] | clear  (alias /eox)"
 
 --- Split the command text into lower-case words.
 function Commands.Parse(text)
@@ -69,6 +70,13 @@ end
 --- The one line printed when a save that runs across frames starts.
 function Commands.StartLine(count)
     return "ESOExporter: saving " .. plural(count, "topic", "topics") .. " in the background..."
+end
+
+--- The line printed after stored exports are removed.
+function Commands.ClearedLine(count)
+    return "ESOExporter: cleared "
+        .. plural(count, "stored topic", "stored topics")
+        .. ". The file is updated on /reloadui, logout or quit."
 end
 
 --- Chat lines reporting a run: a summary, then one line per failed topic.

@@ -215,6 +215,66 @@ describe("ESOExporter add-on", function()
         eq(game.reloads, 1)
     end)
 
+    local function storeOne(daysAgo)
+        ESOExporterData = {
+            characters = {
+                a = {
+                    topics = {
+                        t = {
+                            kind = "data",
+                            timestamp = 1795000000 - daysAgo * 86400,
+                            data = {},
+                            report = { nodes = 1, stringBytes = 0 },
+                        },
+                    },
+                },
+            },
+        }
+    end
+
+    it("reminds once about stored exports, unless the reminder is off", function()
+        local game = loadAll()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        storeOne(2)
+        game.fire(EVENT_PLAYER_ACTIVATED)
+        game.fire(EVENT_PLAYER_ACTIVATED)
+        eq(#game.printed, 1)
+        truthy(game.printed[1]:find("1 exported topic is stored", 1, true), game.printed[1])
+
+        local quiet = loadAll()
+        ESOExporterSettings = { reminder = false }
+        quiet.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        storeOne(2)
+        quiet.fire(EVENT_PLAYER_ACTIVATED)
+        eq(#quiet.printed, 0)
+    end)
+
+    it("clears old exports at login when auto-clear is set", function()
+        local game = loadAll()
+        ESOExporterSettings = { autoClearDays = 7 }
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        storeOne(8)
+        game.fire(EVENT_PLAYER_ACTIVATED)
+        eq(ESOExporterData, nil)
+        eq(game.printed, { ESOExporter.Commands.ClearedLine(1) })
+    end)
+
+    it("clears every export on /eox clear and keeps the settings", function()
+        local game = loadAll()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        storeOne(0)
+        ESOExporter.saving = true
+        SLASH_COMMANDS["/eox"]("clear")
+        truthy(ESOExporterData, "not while a save is running")
+        ESOExporter.saving = false
+        SLASH_COMMANDS["/eox"]("clear")
+        eq(ESOExporterData, nil)
+        eq(game.printed[2], ESOExporter.Commands.ClearedLine(1))
+        eq(ESOExporterSettings.reminder, true)
+        SLASH_COMMANDS["/eox"]("clear")
+        eq(game.printed[3], "ESOExporter: there were no stored exports.")
+    end)
+
     -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them
     -- with queue.runNext(). Like LibAsync 3.1.6, a step that raises sets task.Error, drops the
     -- rest of the queue and calls the OnError handler with the task (or raises without one).
