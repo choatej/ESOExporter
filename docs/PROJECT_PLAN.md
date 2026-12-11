@@ -274,7 +274,8 @@ dependency (maintainer's choice; a custom panel only if the library cannot expre
 can). The first pull request is the screen alone: choices apply to `/esoexport save` but reset on a UI
 reload. **Checked in game** (API 101051, 2026-12-10): a save with offense, defense and the tool wheel
 switched off in the panel wrote every other topic and left those three alone, and the defaults came
-back after a UI reload. **Not yet checked:** that switching a group off greys its children, that the
+back after a UI reload. A save with the whole Wheels group switched off wrote none of the four wheel
+topics. **Not yet checked:** that switching a group off greys its children, that the
 Defaults button restores them, and whether the panel is reachable in gamepad mode on Steam Deck (M4's
 exit). A topic that is switched off keeps its entry from an earlier save in the file; ask whether a
 save should remove it.
