@@ -38,77 +38,23 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 
 ## Where we are
 
-Merged (#1 to #16): scaffold, docs, Lua tooling, `LibExportStore` (the export library),
-schema v1 (`schema/v1/export.schema.json`), a hand-built fixture
-(`schema/fixtures/hand-built/`), a Python SavedVariables reader and schema tests
-(`tools/python`, a uv project with black, ruff, pyrefly and pytest; `task python:check`),
-the CI and release plan, and CI (`.github/workflows/ci.yml`; jobs `pr-title`, `lua`,
-`python`, `repo-hygiene`; Dependabot), all required on `main`, the model-generator design (#12),
-the `open-pr` skill (#13), the topic tree (#14), the add-on skeleton (#15) and the development
-setup guide and `tools/dev-setup.sh` (#16). M0, M1 and M2 are done. Decided with the
-maintainer in #7: keep the name `LibExportStore`; export data lives in a separate small data
-add-on with its own SavedVariables file; JSON Schema draft 2020-12 validated with Python
-`jsonschema`; storage layout as in ARCHITECTURE.md 4.1.
-The CI and release plan is `docs/CI_AND_RELEASES.md` (semver from conventional commits
-via release-please, release artifacts, post-processor packaging); only the CI workflow is
-implemented, and the rest has open decisions for the maintainer.
-Decided with the maintainer in the topic tree PR: a fresh tree, nothing ported from
-CharacterMarkdown's config; topic ids are full dotted snake_case paths and are the storage
-keys; every topic has `scope` and `cost`; every node toggles on its own; **presets are
-deferred to M4** (users must be able to pick one and then diverge from it easily). The tree
-is `schema/v1/tree.json`; the game loads its generated Lua copy
-(`src/ESOExporter/TopicTreeData.lua`, regenerate with `tools/python/scripts/gen_tree_lua.py`)
-through `src/ESOExporter/TopicTree.lua`.
-Decided with the maintainer in the add-on skeleton PR (#15): the data add-on is
-`ESOExporterData` (`src/ESOExporterData/`, no code); API version 101051 only; one slash
-command `/esoexport` with the alias `/eox`, and subcommands added only when needed (`save` so
-far); extractors register by tree id (`ESOExporter.Register`), and the runner runs them under
-`pcall`. The character identity extractor (`src/ESOExporter/Extractors/Identity.lua`, schema in
-`schema/v1/topics/`, one file per topic) ran in game (API 101051, 12.1.7): raw ids and numbers
-only, and its scrubbed output (`schema/fixtures/real/identity.lua`, made with
-`tools/python/scripts/scrub_export.py`) validates. M2 is done. The hand-built fixture stays for
-the synthetic topics. The async runner (`Runner.RunAsync`; LibAsync is an optional
-dependency, and a save without it runs in one go) is in, and its LibAsync path ran in game
-(LibAsync 3.1.6, API 101051) in the LibAsync check PR, which also ends a save cleanly when a step
-raises. The stats extractors (`Extractors/Stats.lua`) are in: decided with the maintainer,
-`character.stats.resources` groups attribute points with each resource's stats (the tree no longer
-has `character.stats.attributes`), offense and defense are their own topics, and every stat is a
-raw `{ stat, value, base }` record (with and without bonuses) in a list, never a map keyed by enum
-id (ARCHITECTURE.md 4.2). Maintainer direction: export everything the API answers, not only
-what the default UI shows (add-ons read the same API), so the stats topics hold every DerivedStats
-constant, zeros included. `character.stats.advanced` (the Advanced Stats panel, `Extractors/AdvancedStats.lua`) is
-written, decided with the maintainer: walk the panel plus every other known constant, flat raw
-records, default on; it ran in game (API 101051) and has a scrubbed real fixture.
-Equipment (`Extractors/Equipment.lua`, `character.equipment.worn` and `.quickslots`) is written,
-decided with the maintainer: worn items carry the link plus raw set, type, trait and enchant ids
-(so the ESO-Hub link needs no reference data), every `EQUIP_SLOT_*` is read, empty slots are left
-out, and the API 101050 documentation is the reference. It ran in game (API 101051) and
-has a scrubbed real fixture. Only the quickslot wheel is read; the other wheels get their own
-pull request later.
-Skills (`Extractors/Skills.lua`, `character.skills.lines` and `.bars`) is written, decided with the
-maintainer: every line and ability with purchased state, and the primary, backup, overload and
-werewolf bars with scribing script ids. It ran in game (API 101051) and has a scrubbed real fixture.
-Champion points (`Extractors/ChampionPoints.lua`, `character.champion_points.assigned` and
-`.slotted`) is written, decided with the maintainer: every star with its points (zeros included),
-per-discipline spent and unspent points, and the filled champion bar slots. It ran in game (API
-101051) and has a scrubbed real fixture. The other wheels (`Extractors/Wheels.lua`, `character.wheels.ally`, `.memento`, `.emote` and `.tool`) are
-written, decided with the maintainer: one topic per wheel in a new `character.wheels` group, records
-`{ index, type, id }` plus `categoryType` for a collectible, empty slots left out. It ran in game (API 101051) and has a
-scrubbed real fixture. The active effects topic
-(`Extractors/Effects.lua`, `character.effects`) is written, decided with the maintainer: every buff and
-debuff on the player as raw `GetUnitBuffInfo` fields plus `savedAt`, with `mundus` marked from the API's
-own mundus indices; food and curses are told apart by ability id in post-processing. It ran in game
-(API 101051, with a mundus, food and vampire stage 2 active) and has a scrubbed real fixture; which ids
-are the food and the vampire stage is likely but unconfirmed (see the plan). The group role is in
-`character.identity` as the raw `lfgRole` enum (`GetSelectedLFGRole`), optional in the schema; it ran in
-game (API 101051) with a scrubbed real fixture. Every M3 topic has an extractor; the account topics and
-the backpack are M7. M3 is done (maintainer, 2026-12-08: a full save is quick and small enough).
-M4 has started: the settings screen (`Settings.lua`) is on LibAddonMenu-2.0 as an optional dependency,
-its choices not yet saved, and it still needs its in-game check. Next: save the selection.
-Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
-link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
-scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,
-vampire or werewolf). UESP is not planned until UESP is asked (open decision 9 in the plan).
+M0 to M3 are done; M4 (settings and reminders) is in progress. The settings screen
+(`Settings.lua`, LibAddonMenu-2.0 as an optional dependency) is merged (#38); it does not save its
+choices yet, and parts of its in-game check are open (see the plan). Next: save the selection.
+Merged work is in `git log` and the plan.
+Keep this section short: status and decisions the code cannot explain, not a history.
+
+Decisions made with the maintainer:
+- Keep the name `LibExportStore`. API version 101051 only. One slash command, `/esoexport` (alias
+  `/eox`); add subcommands only when needed.
+- The topic tree is a fresh one, nothing ported from CharacterMarkdown's config.
+- Presets are deferred to M4: users must be able to pick one and then diverge from it easily.
+- Export everything the API answers, not only what the default UI shows, zeros included.
+- A switched-off topic is removed from the saved data by a save with no topic names.
+- Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
+- Not confirmed in game: which effect ids are the food and the vampire stage (see the plan).
+- Build-site formats: ESO-Hub link first (M5, M6) with a matching preset (M4); no UESP format
+  until UESP is asked.
 
 The next step's questions and scope, and a ready-to-paste prompt for the next session,
 are in "Kickoff notes" in the plan. Ask those questions first.
