@@ -189,6 +189,7 @@ function Stubs.Game(values)
     end
 
     _G.EVENT_ADD_ON_LOADED = 65536
+    _G.EVENT_PLAYER_ACTIVATED = 589824
     _G.EVENT_MANAGER = {
         RegisterForEvent = function(_, namespace, event, handler)
             game.handlers[event] = game.handlers[event] or {}

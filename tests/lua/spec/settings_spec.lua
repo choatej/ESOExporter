@@ -142,6 +142,30 @@ describe("Settings.Controls", function()
         eq(dropdown.getFunc(), "everything")
     end)
 
+    it("adds the reminder, auto-clear and clear controls when given the settings", function()
+        local saved = { reminder = true, autoClearDays = 0 }
+        local cleared = false
+        local controls = Settings.Controls(index, {}, function()
+            return true
+        end, {
+            clear = function()
+                cleared = true
+            end,
+        }, saved)
+        local byName = {}
+        for _, control in ipairs(controls) do
+            if control.name then
+                byName[control.name] = control
+            end
+        end
+        byName["Remind me at login"].setFunc(false)
+        byName["Clear old exports automatically"].setFunc(30)
+        eq(saved, { reminder = false, autoClearDays = 30 })
+        truthy(byName["Clear exports"].isDangerous, "asks for confirmation")
+        byName["Clear exports"].func()
+        truthy(cleared)
+    end)
+
     it("has one checkbox for every node of the real tree", function()
         local real = TopicTree.Index(ESOExporter.TopicTreeData)
         local count = 0

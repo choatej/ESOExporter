@@ -16,6 +16,7 @@ Registry.lua
 Runner.lua
 Commands.lua
 Presets.lua
+Cleanup.lua
 Settings.lua
 ESOExporter.lua
 Extractors/Identity.lua

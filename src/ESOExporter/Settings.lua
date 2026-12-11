@@ -19,9 +19,10 @@ Settings.NOTE = "Choose what to export; your choices apply to all your character
 
 --- The LibAddonMenu control list for the tree.
 -- `overrides` is read and written in place by the checkboxes. `isAvailable(id)` says whether a
--- topic can be exported. `actions`, if given, has the functions behind the buttons: `save` and
--- `reload`.
-function Settings.Controls(index, overrides, isAvailable, actions)
+-- topic can be exported. `actions`, if given, has the functions behind the buttons: `save`,
+-- `reload` and `clear`. `saved`, if given, is the saved settings table with the `reminder` and
+-- `autoClearDays` settings.
+function Settings.Controls(index, overrides, isAvailable, actions, saved)
     local TopicTree = ESOExporter.TopicTree
 
     local function ancestorOff(id)
@@ -85,7 +86,7 @@ function Settings.Controls(index, overrides, isAvailable, actions)
     values[#values + 1] = Presets.CUSTOM
 
     local controls = { { type = "description", text = Settings.NOTE } }
-    if actions then
+    if actions and actions.save then
         controls[#controls + 1] = { type = "button", name = "Save now", func = actions.save, width = "half" }
         controls[#controls + 1] = {
             type = "button",
@@ -118,6 +119,44 @@ function Settings.Controls(index, overrides, isAvailable, actions)
                 add(controls, child)
             end
         end
+    end
+    if saved then
+        controls[#controls + 1] = { type = "header", name = "Stored exports" }
+        controls[#controls + 1] = {
+            type = "checkbox",
+            name = "Remind me at login",
+            tooltip = "A chat line saying how much is stored, when you log in or reload.",
+            default = true,
+            getFunc = function()
+                return saved.reminder
+            end,
+            setFunc = function(value)
+                saved.reminder = value
+            end,
+        }
+        controls[#controls + 1] = {
+            type = "dropdown",
+            name = "Clear old exports automatically",
+            tooltip = "Checked when you log in or reload.",
+            choices = { "Never", "After 7 days", "After 30 days" },
+            choicesValues = { 0, 7, 30 },
+            default = 0,
+            getFunc = function()
+                return saved.autoClearDays
+            end,
+            setFunc = function(value)
+                saved.autoClearDays = value
+            end,
+        }
+    end
+    if actions and actions.clear then
+        controls[#controls + 1] = {
+            type = "button",
+            name = "Clear exports",
+            func = actions.clear,
+            isDangerous = true,
+            warning = "Removes every stored export, for all your characters. Your settings are kept.",
+        }
     end
     return controls
 end

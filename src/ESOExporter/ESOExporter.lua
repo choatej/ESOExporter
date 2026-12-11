@@ -2,7 +2,7 @@
 -- The game-facing core: builds the topic index and the registry when the file loads (so extractor
 -- files listed after this one in the manifest can register), registers the slash commands once
 -- the add-on has loaded, and gathers what the runner needs from the game. Everything that can be
--- pure lives in TopicTree, Registry, Runner, Commands, Presets and Settings.
+-- pure lives in TopicTree, Registry, Runner, Commands, Presets, Cleanup and Settings.
 --
 -- Extractor files call ESOExporter.Register("character.identity", function(id) ... end).
 
@@ -113,6 +113,21 @@ function Exporter.Save(ids)
     end
 end
 
+--- Remove every stored export, for all characters. Settings are kept.
+function Exporter.Clear()
+    if Exporter.saving then
+        Print("ESOExporter: a save is still running; clear when it has finished.")
+        return
+    end
+    local count = Exporter.Cleanup.Summary(ESOExporterData).entries
+    ESOExporterData = nil
+    if count == 0 then
+        Print("ESOExporter: there were no stored exports.")
+    else
+        Print(Exporter.Commands.ClearedLine(count))
+    end
+end
+
 function Exporter.HandleCommand(text)
     local words = Exporter.Commands.Parse(text)
     if words[1] == "save" then
@@ -121,6 +136,8 @@ function Exporter.HandleCommand(text)
             ids[#ids + 1] = words[i]
         end
         Exporter.Save(ids)
+    elseif words[1] == "clear" and #words == 1 then
+        Exporter.Clear()
     else
         Print(Exporter.Commands.USAGE)
     end
@@ -128,7 +145,8 @@ end
 
 -- Settings live in this add-on's own SavedVariables, shared by every character on the account.
 local function LoadSettings()
-    local saved = ZO_SavedVars:NewAccountWide("ESOExporterSettings", 1, nil, { overrides = {} })
+    local defaults = { overrides = {}, reminder = true, autoClearDays = 0 }
+    local saved = ZO_SavedVars:NewAccountWide("ESOExporterSettings", 1, nil, defaults)
     -- Drops anything that is not a choice for a node of this version's tree.
     local overrides = type(saved.overrides) == "table" and saved.overrides or {}
     saved.overrides = Exporter.TopicTree.Compact(Exporter.index, overrides)
@@ -168,8 +186,26 @@ local function RegisterSettingsPanel()
             Exporter.Save({})
         end,
         reload = Exporter.Reload,
-    })
+        clear = Exporter.Clear,
+    }, Exporter.settings)
     LibAddonMenu2:RegisterOptionControls(panelName, controls)
+end
+
+-- Once per UI load, when chat can be seen: clear what is old, if asked to, then say what is left.
+local function OnPlayerActivated()
+    EVENT_MANAGER:UnregisterForEvent(ADDON_NAME, EVENT_PLAYER_ACTIVATED)
+    local now = GetTimeStamp()
+    local removed
+    ESOExporterData, removed = Exporter.Cleanup.RemoveOlderThan(ESOExporterData, Exporter.settings.autoClearDays, now)
+    if removed > 0 then
+        Print(Exporter.Commands.ClearedLine(removed))
+    end
+    if Exporter.settings.reminder then
+        local line = Exporter.Cleanup.Reminder(Exporter.Cleanup.Summary(ESOExporterData), now)
+        if line then
+            Print(line)
+        end
+    end
 end
 
 local function OnAddOnLoaded(_, name)
@@ -181,6 +217,7 @@ local function OnAddOnLoaded(_, name)
     SLASH_COMMANDS["/esoexport"] = Exporter.HandleCommand
     SLASH_COMMANDS["/eox"] = Exporter.HandleCommand
     RegisterSettingsPanel()
+    EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
 end
 
 EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED, OnAddOnLoaded)

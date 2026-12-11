@@ -1,0 +1,69 @@
+-- Summaries, the reminder line, and removing old exports.
+
+ESO.Load("src/LibExportStore/LibExportStore.lua")
+ESO.Load("src/ESOExporter/Cleanup.lua")
+
+local Cleanup = ESOExporter.Cleanup
+
+local DAY = 24 * 60 * 60
+local NOW = 1795000000
+
+local function entry(daysAgo)
+    return { kind = "data", timestamp = NOW - daysAgo * DAY, data = {}, report = { nodes = 100, stringBytes = 10 } }
+end
+
+describe("Cleanup", function()
+    it("says nothing when nothing is stored", function()
+        eq(Cleanup.Reminder(Cleanup.Summary(nil), NOW), nil)
+        eq(Cleanup.Reminder(Cleanup.Summary({ meta = {} }), NOW), nil)
+    end)
+
+    it("reminds with the count, size and age", function()
+        local one = { characters = { a = { topics = { t = entry(0) } } } }
+        eq(
+            Cleanup.Reminder(Cleanup.Summary(one), NOW),
+            "ESOExporter: 1 exported topic is stored (about 6 KB), saved today. /eox clear removes them."
+        )
+        local two = { characters = { a = { topics = { t = entry(0), u = entry(3) } } } }
+        eq(
+            Cleanup.Reminder(Cleanup.Summary(two), NOW),
+            "ESOExporter: 2 exported topics are stored (about 12 KB), the oldest saved 3 days ago."
+                .. " /eox clear removes them."
+        )
+    end)
+
+    it("gives a large size in MB", function()
+        eq(Cleanup.Size({ nodes = 40000, stringBytes = 0 }), "about 2.3 MB")
+    end)
+
+    it("removes only entries older than the limit, and the tables that leaves empty", function()
+        local container = {
+            meta = {},
+            account = { topics = { old = entry(40) } },
+            characters = {
+                a = { topics = { old = entry(8), new = entry(6) } },
+                b = { topics = { old = entry(31) } },
+            },
+        }
+        local kept, removed = Cleanup.RemoveOlderThan(container, 7, NOW)
+        eq(removed, 3)
+        eq(kept.account, nil)
+        eq(kept.characters.b, nil)
+        eq(kept.characters.a.topics.old, nil)
+        truthy(kept.characters.a.topics.new)
+    end)
+
+    it("drops the container once everything in it is old", function()
+        local kept, removed = Cleanup.RemoveOlderThan({ account = { topics = { t = entry(9) } } }, 7, NOW)
+        eq(kept, nil)
+        eq(removed, 1)
+    end)
+
+    it("removes nothing when auto-clear is off", function()
+        local container = { characters = { a = { topics = { t = entry(400) } } } }
+        local kept, removed = Cleanup.RemoveOlderThan(container, 0, NOW)
+        eq(kept, container)
+        eq(removed, 0)
+        truthy(container.characters.a.topics.t)
+    end)
+end)
