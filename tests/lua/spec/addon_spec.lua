@@ -20,6 +20,7 @@ describe("ESOExporter add-on", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
+        ESOExporterSettings = nil
         LibAsync = nil
         LibAddonMenu2 = nil
     end)
@@ -51,6 +52,11 @@ describe("ESOExporter add-on", function()
         eq(manifest:match("## OptionalDependsOn: ([^\n]+)"), "LibAsync LibAddonMenu-2.0")
         falsy(manifest:match("## DependsOn: ([^\n]+)"):find("LibAsync", 1, true))
         falsy(manifest:match("## DependsOn: ([^\n]+)"):find("LibAddonMenu", 1, true))
+    end)
+
+    it("keeps its settings in its own SavedVariables, apart from the export", function()
+        local _, manifest = loadAll()
+        eq(manifest:match("## SavedVariables: ([^\n]+)"), "ESOExporterSettings")
     end)
 
     it("names the export global as the data add-on's SavedVariables", function()
@@ -184,6 +190,29 @@ describe("ESOExporter add-on", function()
         eq(topics["character.identity"], nil)
         truthy(game.printed[3]:find("removed 1 switched-off topic", 1, true), game.printed[3])
         truthy(ESOExporterData.characters.other.topics["character.identity"], "another character's data stays")
+    end)
+
+    it("keeps the choices in its own SavedVariables, and drops ids the tree no longer has", function()
+        local game = loadAll()
+        ESOExporterSettings = { overrides = { ["character.identity"] = false, ["character.gone"] = false } }
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        eq(ESOExporterSettings.overrides, { ["character.identity"] = false })
+        eq(ESOExporter.overrides, ESOExporterSettings.overrides)
+
+        SLASH_COMMANDS["/eox"]("save")
+        local topics = ESOExporterData.characters["4500000000000001"].topics
+        eq(topics["character.identity"], nil)
+    end)
+
+    it("reloads the UI on request, but not while a save is running", function()
+        local game = loadAll()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        ESOExporter.saving = true
+        ESOExporter.Reload()
+        eq(game.reloads, 0)
+        ESOExporter.saving = false
+        ESOExporter.Reload()
+        eq(game.reloads, 1)
     end)
 
     -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them

@@ -32,8 +32,8 @@ local function Print(line)
     end
 end
 
--- The user's topic choices, changed by the settings screen. Not saved yet, so the tree's defaults
--- apply again after a UI reload.
+-- The user's topic choices, changed by the settings screen. Replaced by the saved table once the
+-- add-on has loaded.
 Exporter.overrides = {}
 
 local function Meta()
@@ -126,6 +126,25 @@ function Exporter.HandleCommand(text)
     end
 end
 
+-- Settings live in this add-on's own SavedVariables, shared by every character on the account.
+local function LoadSettings()
+    local saved = ZO_SavedVars:NewAccountWide("ESOExporterSettings", 1, nil, { overrides = {} })
+    -- Drops anything that is not a choice for a node of this version's tree.
+    local overrides = type(saved.overrides) == "table" and saved.overrides or {}
+    saved.overrides = Exporter.TopicTree.Compact(Exporter.index, overrides)
+    Exporter.settings = saved
+    Exporter.overrides = saved.overrides
+end
+
+--- Reload the UI, which is when the game writes the export file.
+function Exporter.Reload()
+    if Exporter.saving then
+        Print("ESOExporter: a save is still running; reload when it has finished.")
+        return
+    end
+    ReloadUI("ingame")
+end
+
 -- The settings screen. LibAddonMenu-2.0 is an optional dependency; without it there is no screen
 -- and the slash commands work as before. Called after every extractor file has registered.
 local function RegisterSettingsPanel()
@@ -141,9 +160,15 @@ local function RegisterSettingsPanel()
         registerForRefresh = true, -- greys and un-greys children when a parent changes
         registerForDefaults = true,
     })
-    local controls = Exporter.Settings.Controls(Exporter.index, Exporter.overrides, function(id)
+    local function isAvailable(id)
         return Exporter.registry:Get(id) ~= nil
-    end)
+    end
+    local controls = Exporter.Settings.Controls(Exporter.index, Exporter.overrides, isAvailable, {
+        save = function()
+            Exporter.Save({})
+        end,
+        reload = Exporter.Reload,
+    })
     LibAddonMenu2:RegisterOptionControls(panelName, controls)
 end
 
@@ -152,6 +177,7 @@ local function OnAddOnLoaded(_, name)
         return
     end
     EVENT_MANAGER:UnregisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED)
+    LoadSettings()
     SLASH_COMMANDS["/esoexport"] = Exporter.HandleCommand
     SLASH_COMMANDS["/eox"] = Exporter.HandleCommand
     RegisterSettingsPanel()

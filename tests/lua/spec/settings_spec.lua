@@ -109,6 +109,24 @@ describe("Settings.Controls", function()
         eq(boxes.Offense.tooltip, nil)
     end)
 
+    it("puts the buttons under the note when it is given their actions", function()
+        local pressed = {}
+        local controls = Settings.Controls(index, {}, function()
+            return true
+        end, {
+            save = function()
+                pressed[#pressed + 1] = "save"
+            end,
+            reload = function()
+                pressed[#pressed + 1] = "reload"
+            end,
+        })
+        eq({ controls[2].name, controls[3].name }, { "Save now", "Reload UI" })
+        controls[2].func()
+        controls[3].func()
+        eq(pressed, { "save", "reload" })
+    end)
+
     it("has one checkbox for every node of the real tree", function()
         local real = TopicTree.Index(ESOExporter.TopicTreeData)
         local count = 0

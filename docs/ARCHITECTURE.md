@@ -73,8 +73,8 @@ a tree topic with no extractor is counted in the summary. `/esoexport save` with
 effective topics (the tree's defaults plus the settings screen's choices); with ids, it runs every
 topic at or below each one whatever its setting. A save with no ids also removes the stored entry
 of every switched-off topic (the current character's and the account's), so the file matches the
-choices (maintainer's decision); a save that names ids removes nothing. Until the choices are saved, the main add-on
-declares no SavedVariables of its own.
+choices (maintainer's decision); a save that names ids removes nothing. The choices are stored account-wide in the main add-on's
+own SavedVariables (`ESOExporterSettings`).
 
 ### 3.2 Export library (`LibExportStore`, name provisional)
 
@@ -272,7 +272,9 @@ fields inside `meta` is not a breaking change. Adding a top-level key is.
   no screen and the commands work as before. `Settings.lua` (pure) turns the tree into the control
   list: each root is a header, each group below it a submenu (nested as the tree is), and every node
   a checkbox. A node under a switched-off ancestor is greyed out and keeps its value; a topic with
-  no extractor is greyed out. The checkboxes edit the overrides table, which is not saved yet.
+  no extractor is greyed out. The checkboxes edit the overrides table, saved
+  account-wide with `ZO_SavedVars`. "Save now" and "Reload UI" buttons make an export possible
+  without typing.
   *(Verify in game: the panel, and whether it is reachable in gamepad mode on Steam Deck.)*
 - **Commands** accept the same ids for one-off exports; a group id means every topic
   below it.

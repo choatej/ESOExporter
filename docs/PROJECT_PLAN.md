@@ -145,7 +145,7 @@ see "Order and dependencies" above.
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38) |
+| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40) |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
@@ -184,7 +184,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#33](https://github.com/choatej/ESOExporter/pull/33) | Active effects extractor (`feat/topic-effects`) | M3 | merged |
 | [#36](https://github.com/choatej/ESOExporter/pull/36) | Group role in `character.identity` (`feat/identity-role`) | M3 | merged |
 | [#38](https://github.com/choatej/ESOExporter/pull/38) | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | merged |
-| planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
+| [#40](https://github.com/choatej/ESOExporter/pull/40) | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | open |
 | planned | Presets, including one per build-site format (`feat/presets`) | M4 | planned |
 | planned | Login reminder and clear (`feat/login-reminder`) | M4 | planned |
 | planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
@@ -224,7 +224,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#34](https://github.com/choatej/ESOExporter/pull/34) | Bump `astral-sh/setup-uv` to 10.4.2 | merged |
 | [#35](https://github.com/choatej/ESOExporter/pull/35) | Bump `pyrefly` to 1.5.2 | merged |
 | [#37](https://github.com/choatej/ESOExporter/pull/37) | Accept the Dependabot `deps-dev` scope in PR titles | merged |
-| [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | open |
+| [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -282,10 +282,12 @@ exit). Decided by the maintainer: switching a topic off removes its data, so a s
 names deletes the switched-off topics' entries (current character and account only; other
 characters' entries stay until they save). **The removal is not yet checked in game.**
 
-**Next: save the selection** (`feat/settings-selection`). Ask the maintainer: the result of the
-in-game check above; whether the choices are account-wide or per character (recommended:
-account-wide, with per-character later only if wanted); and whether the screen also gets a "Save now"
-button, so an export needs no typing (recommended: yes, it serves M4's exit on Steam Deck).
+**M4 decisions** (maintainer, 2026-12-10): choices are account-wide; the screen has separate "Save
+now" and "Reload UI" buttons; three built-in presets (Default, Everything, ESO-Hub build), applied
+once and then freely changed (the list shows "Custom"); the login reminder is on by default and can
+be turned off; auto-clear is a setting (never, 7 or 30 days), off by default; a manual clear removes
+every export, from a confirmed button or `/eox clear`, and keeps the settings. The maintainer asked
+for the rest of M4 to be merged before any more in-game testing.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
