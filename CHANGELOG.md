@@ -6,6 +6,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ## [Unreleased]
 
+### Fixed
+- Settings were lost on a UI reload: the settings panel had the same global name as the saved
+  settings table and replaced it.
+
 ### Added
 - A login reminder saying how many exported topics are stored, how big and how old (on by default),
   an optional auto-clear of exports older than 7 or 30 days, and clearing every stored export with
