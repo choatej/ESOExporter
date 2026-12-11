@@ -75,6 +75,15 @@ function Settings.Controls(index, overrides, isAvailable, actions)
         controls[#controls + 1] = { type = "submenu", name = node.label, controls = inside }
     end
 
+    local Presets = ESOExporter.Presets
+    local names, values = {}, {}
+    for _, preset in ipairs(Presets.LIST) do
+        names[#names + 1] = preset.name
+        values[#values + 1] = preset.id
+    end
+    names[#names + 1] = "Custom"
+    values[#values + 1] = Presets.CUSTOM
+
     local controls = { { type = "description", text = Settings.NOTE } }
     if actions then
         controls[#controls + 1] = { type = "button", name = "Save now", func = actions.save, width = "half" }
@@ -86,6 +95,20 @@ function Settings.Controls(index, overrides, isAvailable, actions)
             width = "half",
         }
     end
+    controls[#controls + 1] = {
+        type = "dropdown",
+        name = "Preset",
+        tooltip = "Sets the checkboxes below. Change any of them afterwards; this then shows Custom.",
+        choices = names,
+        choicesValues = values,
+        default = "default",
+        getFunc = function()
+            return Presets.Match(index, overrides)
+        end,
+        setFunc = function(presetId)
+            Presets.Apply(index, overrides, presetId)
+        end,
+    }
     for _, id in ipairs(index.order) do
         if not index.parent[id] then
             local root = index.nodes[id]

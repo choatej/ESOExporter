@@ -2,7 +2,7 @@
 -- The game-facing core: builds the topic index and the registry when the file loads (so extractor
 -- files listed after this one in the manifest can register), registers the slash commands once
 -- the add-on has loaded, and gathers what the runner needs from the game. Everything that can be
--- pure lives in TopicTree, Registry, Runner, Commands and Settings.
+-- pure lives in TopicTree, Registry, Runner, Commands, Presets and Settings.
 --
 -- Extractor files call ESOExporter.Register("character.identity", function(id) ... end).
 

@@ -265,9 +265,12 @@ fields inside `meta` is not a breaking change. Adding a top-level key is.
 - **Code.** `src/ESOExporter/TopicTree.lua` is pure Lua with no game calls: `Index` (loads
   and validates the tree), `Resolve`, `Value`, `Topics` (effective topic ids, optionally of
   one scope), `TopicsUnder` (a group's topics, for command arguments) and `Compact`.
-- **Presets are deferred to the settings milestone (M4).** The direction is named starting
-  points that a user can pick and then diverge from node by node. Because choices are an
-  overrides table, a preset can be one. There is no CharacterMarkdown-style config layer.
+- **Presets** (`Presets.lua`, pure) are built-in named starting points: Default, Everything and
+  ESO-Hub build. Picking one writes its overrides into the user's choices, which can then be
+  changed node by node; nothing about the preset is saved. The list shows the preset that exports
+  the same topics as the current choices, else "Custom". A preset with a topic list switches off
+  only the highest nodes holding none of its topics, so switching a group back on gives its
+  defaults. There is no CharacterMarkdown-style config layer and no user-made presets.
 - **Panel.** The settings screen uses LibAddonMenu-2.0, an optional dependency: without it there is
   no screen and the commands work as before. `Settings.lua` (pure) turns the tree into the control
   list: each root is a header, each group below it a submenu (nested as the tree is), and every node

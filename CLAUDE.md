@@ -39,8 +39,8 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 ## Where we are
 
 M0 to M3 are done; M4 (settings and reminders) is in progress. The settings screen
-(`Settings.lua`, LibAddonMenu-2.0 as an optional dependency) saves its choices account-wide. Next:
-presets, then the login reminder and clear; in-game testing waits until all of M4 is merged
+(`Settings.lua`, LibAddonMenu-2.0 as an optional dependency) saves its choices account-wide and has
+presets. Next: the login reminder and clear; in-game testing waits until all of M4 is merged
 (maintainer). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
@@ -48,7 +48,7 @@ Decisions made with the maintainer:
 - Keep the name `LibExportStore`. API version 101051 only. One slash command, `/esoexport` (alias
   `/eox`); add subcommands only when needed.
 - The topic tree is a fresh one, nothing ported from CharacterMarkdown's config.
-- Presets are deferred to M4: users must be able to pick one and then diverge from it easily.
+- Presets are applied once and then freely changed; users make none of their own.
 - Export everything the API answers, not only what the default UI shows, zeros included.
 - A switched-off topic is removed from the saved data by a save with no topic names.
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
