@@ -23,6 +23,7 @@ describe("ESOExporter add-on", function()
         ESOExporterSettings = nil
         LibAsync = nil
         LibAddonMenu2 = nil
+        ESOExporterOptionsPanel = nil
     end)
 
     it("loads from its manifest and registers the slash commands once loaded", function()
@@ -146,15 +147,18 @@ describe("ESOExporter add-on", function()
         local game = loadAll()
         local panels, options = {}, {}
         LibAddonMenu2 = {
+            -- Like the real library, which creates a control that is a global of this name.
             RegisterAddonPanel = function(_, name, data)
                 panels[name] = data
+                _G[name] = { isControl = true }
             end,
             RegisterOptionControls = function(_, name, controls)
                 options[name] = controls
             end,
         }
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
-        eq(panels.ESOExporterSettings.type, "panel")
+        eq(panels.ESOExporterOptionsPanel.type, "panel")
+        eq(ESOExporterSettings.overrides, ESOExporter.overrides, "the saved table is still the global")
 
         local function find(controls, name)
             for _, control in ipairs(controls) do
@@ -167,7 +171,7 @@ describe("ESOExporter add-on", function()
                 end
             end
         end
-        local identity = find(options.ESOExporterSettings, "Identity")
+        local identity = find(options.ESOExporterOptionsPanel, "Identity")
         falsy(identity.disabled(), "a registered extractor makes the topic available")
         identity.setFunc(false)
         SLASH_COMMANDS["/eox"]("save")

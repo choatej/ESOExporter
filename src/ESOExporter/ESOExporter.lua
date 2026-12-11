@@ -169,7 +169,9 @@ local function RegisterSettingsPanel()
     if not LibAddonMenu2 then
         return
     end
-    local panelName = ADDON_NAME .. "Settings"
+    -- LibAddonMenu makes a global control with this name, so it must not be the name of the
+    -- SavedVariables table ("ESOExporterSettings"), which it would replace.
+    local panelName = ADDON_NAME .. "OptionsPanel"
     LibAddonMenu2:RegisterAddonPanel(panelName, {
         type = "panel",
         name = ADDON_NAME,
