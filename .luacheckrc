@@ -18,6 +18,7 @@ files["src/ESOExporter/"] = {
     read_globals = {
         "LibExportStore",
         "LibAsync",
+        "LibAddonMenu2",
         "EVENT_MANAGER",
         "EVENT_ADD_ON_LOADED",
         "CHAT_ROUTER",
@@ -127,7 +128,7 @@ files["src/ESOExporter/"] = {
 -- Offline tests: the runner (tests/lua/run.lua) provides these globals to every spec. The add-on
 -- spec resets the add-on's globals and reads the game stand-ins from eso_stubs.lua.
 files["tests/"] = {
-    globals = { "ESOExporter", "ESOExporterData", "LibAsync", "ADVANCED_STAT_DISPLAY_TYPE_ARMOR", "EQUIP_SLOT_HEAD", "HOTBAR_CATEGORY_QUICKSLOT_WHEEL", "HOTBAR_CATEGORY_OVERLOAD", "HOTBAR_CATEGORY_CHAMPION", "ACTION_TYPE_CHAMPION_SKILL", "ACTION_TYPE_NOTHING", "HOTBAR_CATEGORY_MEMENTO_WHEEL" },
+    globals = { "ESOExporter", "ESOExporterData", "LibAsync", "LibAddonMenu2", "ADVANCED_STAT_DISPLAY_TYPE_ARMOR", "EQUIP_SLOT_HEAD", "HOTBAR_CATEGORY_QUICKSLOT_WHEEL", "HOTBAR_CATEGORY_OVERLOAD", "HOTBAR_CATEGORY_CHAMPION", "ACTION_TYPE_CHAMPION_SKILL", "ACTION_TYPE_NOTHING", "HOTBAR_CATEGORY_MEMENTO_WHEEL" },
     read_globals = {
         "SLASH_COMMANDS",
         "EVENT_ADD_ON_LOADED",

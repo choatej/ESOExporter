@@ -7,6 +7,7 @@
 --       index = index,                 -- TopicTree.Index
 --       registry = registry,           -- Registry.New
 --       ids = { "character.identity" },-- topic ids to run, in order
+--       remove = { "character.stats.offense" }, -- optional: topic ids whose stored entry goes
 --       container = ESOExporterData,   -- may be nil; a new table is made
 --       meta = { schema = 1, addon = "ESOExporter", ... },
 --       character = { id = "8800000000000001", name = "..." }, -- needed for character topics
@@ -17,10 +18,11 @@
 -- Each extractor runs under pcall. One that raises, or returns something other than a table, is
 -- listed in result.failed and stores nothing; it never stops the others. A topic with no extractor
 -- is listed in result.missing. A topic that runs replaces its earlier entry; topics that do not run
--- keep theirs. Run is synchronous; RunAsync does the same work one topic per scheduled step (see
+-- keep theirs unless they are in `remove` (for a character topic, only this character's entry
+-- goes). Run is synchronous; RunAsync does the same work one topic per scheduled step (see
 -- below), which the game glue backs with LibAsync when it is installed.
 --
--- result = { stored = { ids }, missing = { ids }, failed = { { id = ..., message = ... } },
+-- result = { stored = { ids }, removed = { ids }, missing = { ids }, failed = { { id = ..., message = ... } },
 --            nodes = n, stringBytes = n, dropped = n }   -- the last three summed over stored entries
 
 local Runner = {}
@@ -46,12 +48,17 @@ local function begin(job)
     end
     local container = type(job.container) == "table" and job.container or {}
     container.meta = job.meta
-    return {
-        job = job,
-        store = store,
-        container = container,
-        result = { stored = {}, missing = {}, failed = {}, nodes = 0, stringBytes = 0, dropped = 0 },
-    }
+    local result = { stored = {}, removed = {}, missing = {}, failed = {}, nodes = 0, stringBytes = 0, dropped = 0 }
+    for _, id in ipairs(job.remove or {}) do
+        local node = index.nodes[id]
+        local character = job.character
+        if node and node.type == "topic" and (node.scope == "account" or (character and character.id)) then
+            if store.Remove(container, storePath(node, id, character)) then
+                result.removed[#result.removed + 1] = id
+            end
+        end
+    end
+    return { job = job, store = store, container = container, result = result }
 end
 
 -- Run the extractor for one topic id and store its entry, or record why it did not.

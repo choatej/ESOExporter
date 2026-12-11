@@ -3,7 +3,7 @@
 -- ESOExporter.lua registers /esoexport and its alias /eox and does the game calls.
 -- Commands are added as they are needed; so far there is only `save`.
 --
---   /esoexport save                   every effective topic (the tree's defaults, until settings exist)
+--   /esoexport save                   every effective topic (the tree's defaults plus the settings screen's choices)
 --   /esoexport save character.stats   every topic under a group, or one topic, whatever its setting
 
 local Commands = {}
@@ -47,6 +47,21 @@ function Commands.SelectTopics(index, effective, ids)
     return selected
 end
 
+--- The topic ids whose stored entries a `save` removes: with no ids, every topic that is switched
+-- off, so the saved data matches the choices. A save that names ids removes nothing.
+function Commands.SwitchedOff(index, effective, ids)
+    local off = {}
+    if ids and #ids > 0 then
+        return off
+    end
+    for _, topicId in ipairs(index.topics) do
+        if not effective[topicId] then
+            off[#off + 1] = topicId
+        end
+    end
+    return off
+end
+
 local function plural(count, one, many)
     return count .. " " .. (count == 1 and one or many)
 end
@@ -59,6 +74,9 @@ end
 --- Chat lines reporting a run: a summary, then one line per failed topic.
 function Commands.Summary(result)
     local parts = { "ESOExporter: saved " .. plural(#result.stored, "topic", "topics") }
+    if #result.removed > 0 then
+        parts[#parts + 1] = "removed " .. plural(#result.removed, "switched-off topic", "switched-off topics")
+    end
     if #result.missing > 0 then
         parts[#parts + 1] = plural(#result.missing, "topic has", "topics have") .. " no extractor yet"
     end

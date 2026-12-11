@@ -1,0 +1,92 @@
+-- ESOExporter.Settings
+-- The pure half of the settings screen: turns the topic tree into the list of controls
+-- LibAddonMenu-2.0 draws. ESOExporter.lua registers the panel. No game calls, so it is tested
+-- offline.
+--
+-- Layout: each root (account, character) is a header, each group below a root is a submenu, and
+-- every node has its own checkbox. A node under a switched-off ancestor is greyed out but keeps
+-- its value, which is how TopicTree.Resolve treats it. A topic with no extractor yet is greyed
+-- out and says so.
+--
+-- The choices are the `overrides` table passed in (id -> boolean, only what differs from the
+-- default). They are not saved yet: they last until the UI reloads.
+
+local Settings = {}
+
+Settings.NOTE = "Choose what /esoexport save exports. It also removes what you switch off from this "
+    .. "character's saved data. For now these choices reset when you reload the UI or log out."
+
+--- The LibAddonMenu control list for the tree.
+-- `overrides` is read and written in place by the checkboxes. `isAvailable(id)` says whether a
+-- topic can be exported.
+function Settings.Controls(index, overrides, isAvailable)
+    local TopicTree = ESOExporter.TopicTree
+
+    local function ancestorOff(id)
+        local parentId = index.parent[id]
+        while parentId do
+            if not TopicTree.Value(index, overrides, parentId) then
+                return true
+            end
+            parentId = index.parent[parentId]
+        end
+        return false
+    end
+
+    local function checkbox(node, name)
+        local id = node.id
+        local available = node.type ~= "topic" or isAvailable(id)
+        local tooltip = node.description
+        if node.cost == "heavy" then
+            tooltip = (tooltip and (tooltip .. " ") or "") .. "Large; off by default."
+        end
+        return {
+            type = "checkbox",
+            name = available and name or (name .. " (not available yet)"),
+            tooltip = tooltip,
+            default = node.default,
+            getFunc = function()
+                return TopicTree.Value(index, overrides, id)
+            end,
+            setFunc = function(value)
+                if value == node.default then
+                    overrides[id] = nil
+                else
+                    overrides[id] = value
+                end
+            end,
+            disabled = function()
+                return not available or ancestorOff(id)
+            end,
+        }
+    end
+
+    local function add(controls, node)
+        if node.type == "topic" then
+            controls[#controls + 1] = checkbox(node, node.label)
+            return
+        end
+        local inside = { checkbox(node, "Include " .. node.label:lower()) }
+        for _, child in ipairs(node.children) do
+            add(inside, child)
+        end
+        controls[#controls + 1] = { type = "submenu", name = node.label, controls = inside }
+    end
+
+    local controls = { { type = "description", text = Settings.NOTE } }
+    for _, id in ipairs(index.order) do
+        if not index.parent[id] then
+            local root = index.nodes[id]
+            controls[#controls + 1] = { type = "header", name = root.label }
+            controls[#controls + 1] = checkbox(root, "Include " .. root.label:lower() .. " data")
+            for _, child in ipairs(root.children) do
+                add(controls, child)
+            end
+        end
+    end
+    return controls
+end
+
+ESOExporter = ESOExporter or {}
+ESOExporter.Settings = Settings
+return Settings

@@ -21,6 +21,7 @@ describe("ESOExporter add-on", function()
         ESOExporter = nil
         ESOExporterData = nil
         LibAsync = nil
+        LibAddonMenu2 = nil
     end)
 
     it("loads from its manifest and registers the slash commands once loaded", function()
@@ -45,10 +46,11 @@ describe("ESOExporter add-on", function()
         truthy(depends and depends:find("ESOExporterData", 1, true), "depends on ESOExporterData")
     end)
 
-    it("lists LibAsync as optional, not required", function()
+    it("lists LibAsync and LibAddonMenu as optional, not required", function()
         local _, manifest = loadAll()
-        eq(manifest:match("## OptionalDependsOn: ([^\n]+)"), "LibAsync")
+        eq(manifest:match("## OptionalDependsOn: ([^\n]+)"), "LibAsync LibAddonMenu-2.0")
         falsy(manifest:match("## DependsOn: ([^\n]+)"):find("LibAsync", 1, true))
+        falsy(manifest:match("## DependsOn: ([^\n]+)"):find("LibAddonMenu", 1, true))
     end)
 
     it("names the export global as the data add-on's SavedVariables", function()
@@ -132,6 +134,56 @@ describe("ESOExporter add-on", function()
         eq(game.printed[2], ESOExporter.Commands.USAGE)
         eq(game.printed[3], "ESOExporter: 'character.nope' is not a topic or group.")
         eq(ESOExporterData, nil, "nothing is saved")
+    end)
+
+    it("with LibAddonMenu, registers a panel whose choices change what a save runs", function()
+        local game = loadAll()
+        local panels, options = {}, {}
+        LibAddonMenu2 = {
+            RegisterAddonPanel = function(_, name, data)
+                panels[name] = data
+            end,
+            RegisterOptionControls = function(_, name, controls)
+                options[name] = controls
+            end,
+        }
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        eq(panels.ESOExporterSettings.type, "panel")
+
+        local function find(controls, name)
+            for _, control in ipairs(controls) do
+                if control.type == "checkbox" and control.name == name then
+                    return control
+                end
+                local found = control.controls and find(control.controls, name)
+                if found then
+                    return found
+                end
+            end
+        end
+        local identity = find(options.ESOExporterSettings, "Identity")
+        falsy(identity.disabled(), "a registered extractor makes the topic available")
+        identity.setFunc(false)
+        SLASH_COMMANDS["/eox"]("save")
+        local topics = ESOExporterData.characters["4500000000000001"] or { topics = {} }
+        eq(topics.topics["character.identity"], nil)
+    end)
+
+    it("a plain save removes switched-off topics; a save that names topics removes nothing", function()
+        local game = loadAll()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        local topics = ESOExporterData.characters["4500000000000001"].topics
+        ESOExporterData.characters.other = { topics = { ["character.identity"] = { kind = "data" } } }
+        ESOExporter.overrides["character.identity"] = false
+
+        SLASH_COMMANDS["/eox"]("save character.stats")
+        truthy(topics["character.identity"], "a save that names other topics leaves it")
+
+        SLASH_COMMANDS["/eox"]("save")
+        eq(topics["character.identity"], nil)
+        truthy(game.printed[3]:find("removed 1 switched-off topic", 1, true), game.printed[3])
+        truthy(ESOExporterData.characters.other.topics["character.identity"], "another character's data stays")
     end)
 
     -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them

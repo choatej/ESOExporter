@@ -144,9 +144,8 @@ see "Order and dependencies" above.
 | M0 | Foundation | none | done | [#1](https://github.com/choatej/ESOExporter/pull/1), [#2](https://github.com/choatej/ESOExporter/pull/2), [#3](https://github.com/choatej/ESOExporter/pull/3) |
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
-| M3 | First extractors | M2 | in progress | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-
-| M4 | Settings and reminders | M3 | not started | |
+| M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
+| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38) |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
@@ -184,7 +183,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#31](https://github.com/choatej/ESOExporter/pull/31) | Champion points extractors | M3 | merged |
 | [#33](https://github.com/choatej/ESOExporter/pull/33) | Active effects extractor (`feat/topic-effects`) | M3 | merged |
 | [#36](https://github.com/choatej/ESOExporter/pull/36) | Group role in `character.identity` (`feat/identity-role`) | M3 | merged |
-| planned | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | planned |
+| [#38](https://github.com/choatej/ESOExporter/pull/38) | Settings screen driven by the topic tree (`feat/settings-panel`) | M4 | open |
 | planned | Saved selection and no-argument `save` (`feat/settings-selection`) | M4 | planned |
 | planned | Presets, including one per build-site format (`feat/presets`) | M4 | planned |
 | planned | Login reminder and clear (`feat/login-reminder`) | M4 | planned |
@@ -224,7 +223,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#30](https://github.com/choatej/ESOExporter/pull/30) | Point the docs and `tools/dev-setup.sh` at the P51 and P50_2 API documentation files | merged |
 | [#34](https://github.com/choatej/ESOExporter/pull/34) | Bump `astral-sh/setup-uv` to 10.4.2 | merged |
 | [#35](https://github.com/choatej/ESOExporter/pull/35) | Bump `pyrefly` to 1.5.2 | open |
-| [#37](https://github.com/choatej/ESOExporter/pull/37) | Accept the Dependabot `deps-dev` scope in PR titles | open |
+| [#37](https://github.com/choatej/ESOExporter/pull/37) | Accept the Dependabot `deps-dev` scope in PR titles | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -268,12 +267,24 @@ nothing dropped. The scrubbed real fixture is `schema/fixtures/real/identity.lua
 DPS selected, so 1 is `LFG_ROLE_DPS`. Not seen: the tank and healer values, or a character with no role
 chosen. Whether ESO-Hub's role id is the same number is unconfirmed; the post-processor must check it.
 
-**Next: close M3, then start M4** with the settings screen (`feat/settings-panel`). Ask the maintainer:
-whether a full save is acceptably quick and small (M3's exit criterion; recommended: yes unless it was
-felt in game); whether to build the screen on LibAddonMenu-2.0 as an optional dependency (recommended,
-with a custom panel only if it cannot express the topic tree); and whether the first pull request is
-the screen alone, leaving saved selection to the next one (recommended: the screen with its saved
-selection if the library makes them inseparable, otherwise the screen alone).
+**M3 is closed** (maintainer, 2026-12-08: a full save is acceptably quick and small).
+
+**The settings screen is written** (`feat/settings-panel`), on LibAddonMenu-2.0 as an optional
+dependency (maintainer's choice; a custom panel only if the library cannot express the tree, which it
+can). The first pull request is the screen alone: choices apply to `/esoexport save` but reset on a UI
+reload. **Checked in game** (API 101051, 2026-12-10): a save with offense, defense and the tool wheel
+switched off in the panel wrote every other topic and left those three alone, and the defaults came
+back after a UI reload. A save with the whole Wheels group switched off wrote none of the four wheel
+topics. **Not yet checked:** that switching a group off greys its children, that the
+Defaults button restores them, and whether the panel is reachable in gamepad mode on Steam Deck (M4's
+exit). Decided by the maintainer: switching a topic off removes its data, so a save with no topic
+names deletes the switched-off topics' entries (current character and account only; other
+characters' entries stay until they save). **The removal is not yet checked in game.**
+
+**Next: save the selection** (`feat/settings-selection`). Ask the maintainer: the result of the
+in-game check above; whether the choices are account-wide or per character (recommended:
+account-wide, with per-character later only if wanted); and whether the screen also gets a "Save now"
+button, so an export needs no typing (recommended: yes, it serves M4's exit on Steam Deck).
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
@@ -360,7 +371,7 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 - The event used for the login reminder fires once per session at a point where
   chat output is visible.
 - Character ids are stable and unique per account and server.
-- LibAddonMenu submenus nest deeply enough for the topic tree.
+- The settings panel (LibAddonMenu-2.0) is reachable and usable in gamepad mode on Steam Deck.
 
 ## Appendix: library survey (2026-11-21)
 

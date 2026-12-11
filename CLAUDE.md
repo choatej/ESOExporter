@@ -101,8 +101,10 @@ own mundus indices; food and curses are told apart by ability id in post-process
 (API 101051, with a mundus, food and vampire stage 2 active) and has a scrubbed real fixture; which ids
 are the food and the vampire stage is likely but unconfirmed (see the plan). The group role is in
 `character.identity` as the raw `lfgRole` enum (`GetSelectedLFGRole`), optional in the schema; it ran in
-game (API 101051) with a scrubbed real fixture. Every topic in the tree has an extractor. Next: confirm
-M3's exit (save time and size) with the maintainer, then M4, starting with the settings screen.
+game (API 101051) with a scrubbed real fixture. Every M3 topic has an extractor; the account topics and
+the backpack are M7. M3 is done (maintainer, 2026-12-08: a full save is quick and small enough).
+M4 has started: the settings screen (`Settings.lua`) is on LibAddonMenu-2.0 as an optional dependency,
+its choices not yet saved, and it still needs its in-game check. Next: save the selection.
 Build-site formats (2026-11-29, `docs/BUILD_SITE_FORMATS.md`): the ESO-Hub Build Editor import
 link is planned as the first site format (M5, M6) with a matching preset (M4); it needs scribing
 scripts on the skill bars, the group role in identity, and an active-effects topic (mundus, food,

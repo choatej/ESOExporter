@@ -1,0 +1,130 @@
+-- The settings screen's control list, built from a small tree and from the real one.
+
+ESO.Load("src/ESOExporter/TopicTreeData.lua")
+ESO.Load("src/ESOExporter/TopicTree.lua")
+ESO.Load("src/ESOExporter/Settings.lua")
+
+local TopicTree = ESOExporter.TopicTree
+local Settings = ESOExporter.Settings
+
+local function topic(id, label, extra)
+    local node = { id = id, type = "topic", label = label, default = true, scope = "character", cost = "light" }
+    for key, value in pairs(extra or {}) do
+        node[key] = value
+    end
+    return node
+end
+
+local function group(id, label, children)
+    return { id = id, type = "group", label = label, default = true, children = children }
+end
+
+local index = TopicTree.Index({
+    version = 1,
+    nodes = {
+        group("character", "Character", {
+            topic("character.identity", "Identity", { description = "Who you are." }),
+            group("character.stats", "Stats", {
+                topic("character.stats.offense", "Offense"),
+                group("character.stats.deep", "Deep", {
+                    topic("character.stats.deep.bag", "Bag", { default = false, cost = "heavy" }),
+                }),
+            }),
+            topic("character.later", "Later"),
+        }),
+    },
+})
+
+local function build(overrides)
+    return Settings.Controls(index, overrides, function(id)
+        return id ~= "character.later"
+    end)
+end
+
+-- Every checkbox by name, submenus included.
+local function checkboxes(controls, found)
+    found = found or {}
+    for _, control in ipairs(controls) do
+        if control.type == "checkbox" then
+            found[control.name] = control
+        elseif control.controls then
+            checkboxes(control.controls, found)
+        end
+    end
+    return found
+end
+
+describe("Settings.Controls", function()
+    it("makes a root a header, a group a submenu, nested as the tree is", function()
+        local controls = build({})
+        eq(controls[1], { type = "description", text = Settings.NOTE })
+        eq(controls[2], { type = "header", name = "Character" })
+        eq(controls[3].name, "Include character data")
+        eq(controls[4].name, "Identity")
+        eq(controls[5].type, "submenu")
+        eq(controls[5].name, "Stats")
+        eq(controls[5].controls[1].name, "Include stats")
+        eq(controls[5].controls[3].type, "submenu")
+        eq(controls[5].controls[3].controls[2].name, "Bag")
+    end)
+
+    it("shows defaults, and keeps only the choices that differ from them", function()
+        local overrides = {}
+        local boxes = checkboxes(build(overrides))
+        eq(boxes.Identity.getFunc(), true)
+        eq(boxes.Bag.getFunc(), false)
+        eq(boxes.Bag.default, false)
+
+        boxes.Identity.setFunc(false)
+        boxes.Bag.setFunc(true)
+        eq(overrides, { ["character.identity"] = false, ["character.stats.deep.bag"] = true })
+        eq(boxes.Identity.getFunc(), false)
+
+        boxes.Identity.setFunc(true)
+        boxes.Bag.setFunc(false)
+        eq(overrides, {})
+    end)
+
+    it("greys out everything under a switched-off group without losing its values", function()
+        local overrides = {}
+        local boxes = checkboxes(build(overrides))
+        boxes["Include stats"].setFunc(false)
+        falsy(boxes["Include stats"].disabled(), "the group itself can be switched back on")
+        truthy(boxes.Offense.disabled())
+        truthy(boxes.Bag.disabled())
+        eq(boxes.Offense.getFunc(), true)
+        falsy(boxes.Identity.disabled())
+    end)
+
+    it("greys out a topic with no extractor and says so", function()
+        local boxes = checkboxes(build({}))
+        truthy(boxes["Later (not available yet)"].disabled())
+        eq(boxes.Later, nil)
+    end)
+
+    it("uses the description as the tooltip and notes a heavy topic", function()
+        local boxes = checkboxes(build({}))
+        eq(boxes.Identity.tooltip, "Who you are.")
+        eq(boxes.Bag.tooltip, "Large; off by default.")
+        eq(boxes.Offense.tooltip, nil)
+    end)
+
+    it("has one checkbox for every node of the real tree", function()
+        local real = TopicTree.Index(ESOExporter.TopicTreeData)
+        local count = 0
+        local function walk(controls)
+            for _, control in ipairs(controls) do
+                if control.type == "checkbox" then
+                    count = count + 1
+                end
+                if control.controls then
+                    walk(control.controls)
+                end
+            end
+        end
+        walk(Settings.Controls(real, {}, function()
+            return true
+        end))
+        eq(count, #real.order)
+    end)
+end)
