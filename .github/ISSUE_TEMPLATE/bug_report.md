@@ -11,6 +11,7 @@ labels: bug
 **Steps to reproduce**
 
 **Environment**
+
 - ESOExporter version:
 - Game API version (`/script d(GetAPIVersion())`):
 - Platform (Windows / macOS / Linux / Steam Deck):

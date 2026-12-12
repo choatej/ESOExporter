@@ -14,7 +14,7 @@ turns that data into a readable or shareable format happens outside the game.
 The name is deliberately not "Character...": some data is account-level, and
 anything the game exposes is in scope over time.
 
-**Goals**
+### Goals
 
 - A settings screen in game, so users choose a default set of topics once and
   never type a long command line (important on Steam Deck).
@@ -24,7 +24,7 @@ anything the game exposes is in scope over time.
 - A reusable export library that other add-ons can adopt.
 - Two post-processors against one versioned contract.
 
-**Non-goals**
+### Non-goals
 
 - Writing files from the game (impossible) or any network access from the add-on.
 - Console support. Consoles cannot reach SavedVariables files.
@@ -32,7 +32,7 @@ anything the game exposes is in scope over time.
 
 ## 2. Overview
 
-```
+```text
  in game                                          outside the game
  ┌─────────────────────────────────────────┐     ┌───────────────────────┐
  │ Add-on                                  │     │ Post-processors       │
@@ -386,7 +386,7 @@ category is summarized in the project plan.
 
 ## 13. Repository layout
 
-```
+```text
 src/ESOExporter/       the add-on (folder name must match its manifest name)
 src/ESOExporterData/   the data add-on: owns the ESOExporterData SavedVariables, no code
 src/LibExportStore/    the export library (own manifest, IsLibrary)
