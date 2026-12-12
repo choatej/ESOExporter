@@ -44,6 +44,7 @@ model is done, next is its command line and Markdown view. Merged work is in `gi
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
+- Post-processors are core code, in `exporters/<language>/`; `tools/` is only development support.
 - Keep the name `LibExportStore`. API version 101051 only. One slash command, `/esoexport` (alias
   `/eox`); add subcommands only when needed.
 - The topic tree is a fresh one, nothing ported from CharacterMarkdown's config.
@@ -118,7 +119,7 @@ task format    # apply StyLua
 task test      # Lua tests only; `task test -- export` filters by spec name
 task hygiene       # repo hygiene: no personal data, fixture names, manifests
 task hygiene:prs   # also compare the plan's PR rows with GitHub (needs a logged-in gh)
-task python:check  # Python (tools/python, a uv project): black, ruff, pyrefly, pytest
+task python:check  # Python (exporters/python and tools, a uv workspace): black, ruff, pyrefly, pytest
 task test:python   # Python tests only, including schema validation
 lua5.1 tests/lua/run.lua   # also run under stock Lua 5.1, closer to the game
 ```

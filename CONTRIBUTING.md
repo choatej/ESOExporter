@@ -69,8 +69,9 @@ Say "stacked on #N" in the description. Merge in order, parent first:
 src/<AddOn>/       the add-on (folder name must match its manifest name)
 src/<Lib>/         the export library (own manifest, IsLibrary)
 schema/            the versioned data contract and golden fixtures
-tools/python/      Python post-processor
-tools/web/         default post-processor
+exporters/python/      Python post-processor
+exporters/typescript/  default post-processor
+tools/                 development scripts, not shipped
 docs/              design notes
 ```
 
@@ -81,8 +82,9 @@ Directories appear as the corresponding pull requests land.
 - **Lua** targets ESO's Lua 5.1: no `goto`, no 5.2+ features. Formatting is
   [StyLua](https://github.com/JohnnyMorganz/StyLua) (`stylua.toml`) and linting is
   [Luacheck](https://github.com/lunarmodules/luacheck) (`.luacheckrc`).
-- **Python** (`tools/python`, a [uv](https://docs.astral.sh/uv/) project) is formatted with
-  Black, linted with Ruff, type checked with Pyrefly and tested with pytest.
+- **Python**: `exporters/python` and `tools` are [uv](https://docs.astral.sh/uv/) projects in one
+  workspace. Each is formatted with Black, linted with Ruff, type checked with Pyrefly and tested
+  with pytest.
 - Add-ons cannot write files, and a SavedVariables string must stay under 2000
   characters; keep both in mind when touching storage code.
 

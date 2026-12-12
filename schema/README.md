@@ -14,7 +14,7 @@ Topic shapes are not part of the envelope. Each topic adds its own schema in the
 request that adds the topic, as `v1/topics/<topic id>.schema.json`, and the envelope's
 `$defs/topics` points at it by id; until then an entry's `data` is any sanitized value.
 `character.identity` is the first. Scrubbed real output goes in `fixtures/real/`
-(`tools/python/scripts/scrub_export.py` makes it), and the Python tests validate whatever is there.
+(`tools/scripts/scrub_export.py` makes it), and the Python tests validate whatever is there.
 
 Post-processors generate their data models from the envelope and topic schemas, so a topic
 property in the envelope has a `title` (`<topic id> entry`) that names its generated type.
@@ -43,8 +43,8 @@ or that a topic's scope is its root; the Python tests and the Lua loader check t
 The game cannot read JSON, so `src/ESOExporter/TopicTreeData.lua` is generated from `tree.json`:
 
 ```sh
-python3 tools/python/scripts/gen_tree_lua.py          # rewrite it after editing tree.json
-python3 tools/python/scripts/gen_tree_lua.py --check  # fail if it is out of date
+python3 tools/scripts/gen_tree_lua.py          # rewrite it after editing tree.json
+python3 tools/scripts/gen_tree_lua.py --check  # fail if it is out of date
 ```
 
 A test (`test_lua_copy_is_current`) fails when the two disagree.
@@ -57,10 +57,10 @@ support the current and previous version. Optional additions inside `meta` do no
 ## Checking
 
 ```sh
-task test:python        # needs uv; or `uv run pytest` in tools/python
+task test:python        # needs uv; or `uv run pytest` in exporters/python
 ```
 
-The Python tests parse the fixture with a safe reader (`tools/python/esoexporter/luadata.py`,
+The Python tests parse the fixture with a safe reader (`exporters/python/src/esoexporter/luadata.py`,
 which never executes the file), validate it, and confirm that deliberately broken copies fail.
 `task test` checks the same fixture from the Lua side.
 

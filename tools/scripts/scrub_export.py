@@ -1,6 +1,6 @@
 """Scrub a real ESOExporterData SavedVariables file into a fixture that is safe to commit.
 
-Usage: ``uv run python scripts/scrub_export.py <ESOExporterData.lua> <output.lua>``
+Usage: ``uv run python tools/scripts/scrub_export.py <ESOExporterData.lua> <output.lua>``
 
 Keeps `meta`, the account topics and the first character only. The character's id becomes
 4500000000000001 and its name "Test Character One" (a name `schema/fixtures/allowed-names.txt`

@@ -8,7 +8,7 @@
 #
 # --install downloads pinned releases of StyLua, Task and uv into the bin directory and verifies
 # their SHA-256 checksums, sets this checkout's commit email to the GitHub noreply address, and
-# runs `uv sync` in tools/python. It never uses sudo: system packages (LuaJIT, Lua 5.1, Luacheck)
+# runs `uv sync` for the uv workspace. It never uses sudo: system packages (LuaJIT, Lua 5.1, Luacheck)
 # are printed as a command for you to run. Linux (including WSL) and macOS are supported.
 #
 # --install also asks (y/N) whether to install or update the personal Claude Code skill
@@ -287,7 +287,7 @@ if [ "$INSTALL" = 1 ]; then
         echo "  set this checkout's commit email to $NOREPLY_EMAIL"
     fi
     if have uv; then
-        (cd "$ROOT/tools/python" && uv sync --locked --quiet) && echo "  synced the Python project (tools/python)"
+        (cd "$ROOT" && uv sync --locked --all-packages --quiet) && echo "  synced the Python projects"
     fi
     offer_skills
     INSTALL_STEP=0

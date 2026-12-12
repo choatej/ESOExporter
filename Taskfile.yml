@@ -40,44 +40,54 @@ tasks:
       - luajit tests/lua/run.lua {{.CLI_ARGS}}
 
   python:format:
-    desc: Format the Python project with Black and fix lint with Ruff
-    dir: tools/python
+    desc: Format the Python projects with Black and fix lint with Ruff
     cmds:
-      - uv run black .
-      - uv run ruff check --fix
+      - task: python:each
+        vars: { RUN: black . }
+      - task: python:each
+        vars: { RUN: ruff check --fix }
 
   python:models:
     desc: Generate the Python data models from the schema, if out of date (needs uv)
-    dir: tools/python
+    dir: exporters/python
     cmds:
       - uv run python scripts/gen_models.py {{.CLI_ARGS}}
 
   python:check:
-    desc: Python format check, lint, type check and tests (needs uv)
-    dir: tools/python
+    desc: Python format check, lint, type check and tests, for every Python project (needs uv)
     cmds:
-      - uv run python scripts/gen_models.py
-      - uv run black --check .
-      - uv run ruff check
-      - uv run pyrefly check
-      - uv run pytest {{.CLI_ARGS}}
+      - task: python:models
+      - task: python:each
+        vars: { RUN: black --check . }
+      - task: python:each
+        vars: { RUN: ruff check }
+      - task: python:each
+        vars: { RUN: pyrefly check }
+      - task: test:python
 
   test:python:
     desc: Run the Python tests, including schema validation (needs uv)
-    dir: tools/python
     cmds:
-      - uv run python scripts/gen_models.py
-      - uv run pytest {{.CLI_ARGS}}
+      - task: python:models
+      - task: python:each
+        vars: { RUN: pytest }
+
+  # One command in each Python project (the members of the uv workspace in pyproject.toml).
+  python:each:
+    internal: true
+    cmds:
+      - for: [exporters/python, tools]
+        cmd: cd {{.ITEM}} && uv run {{.RUN}}
 
   hygiene:
     desc: Repository hygiene (no personal data, allow-listed fixture names, manifests)
     cmds:
-      - python3 tools/python/scripts/check_hygiene.py
+      - python3 tools/scripts/check_hygiene.py
 
   hygiene:prs:
     desc: Compare the plan's pull request rows with GitHub (needs a logged-in gh; not run in CI)
     cmds:
-      - python3 tools/python/scripts/check_hygiene.py --prs
+      - python3 tools/scripts/check_hygiene.py --prs
 
   check:
     desc: Everything CI will run later - formatting, lint and tests

@@ -28,9 +28,9 @@ versions, so changing the matrix means updating the ruleset's required checks to
 |---|---|---|
 | `pr-title` | Conventional Commits check on the PR title | Allowed types: `feat fix perf revert docs chore test refactor build ci style`. Scopes: `addon lib schema python web tools ci docs release plan deps deps-dev` |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
-| `python` | `uv sync --locked`, Black check, Ruff, Pyrefly, pytest with coverage | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
+| `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
 | `package` (not yet) | Build the add-on zip and the Python wheel and sdist, and check them | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Added with the packaging pull request |
-| `repo-hygiene` | `tools/python/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
+| `repo-hygiene` | `tools/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
 
 **Manifest checks** (a script, unit tested): each add-on folder name equals its
 manifest file name; every file listed in a manifest exists; `## Title`, `## APIVersion`
@@ -79,7 +79,7 @@ live version can be read reliably; ESOUI does not publish it as an API)*.
 - **Where the version lives.** The release pull request edits these, using
   `x-release-please-version` markers where the format allows:
   - each add-on manifest's `## Version: X.Y.Z`;
-  - `tools/python/pyproject.toml` (`version`) and the lock file;
+  - `exporters/python/pyproject.toml` (`version`) and `uv.lock`;
   - the web tool's version constant, when it exists;
   - `CHANGELOG.md` (generated; see Open decisions).
 - **`## AddOnVersion`** is an integer the game compares, so it must grow with the
@@ -145,7 +145,7 @@ frozen binaries add platform builds and antivirus noise. Revisit if users ask.
 schema inlined, no external requests, no network access. This matches the
 architecture: the SavedVariables file never leaves the machine, and a single file can
 be saved, emailed or opened from a USB stick, including on a Steam Deck. A build
-step (`tools/web`) inlines the sources into that file; a CI test loads the built file
+step (`exporters/typescript`) inlines the sources into that file; a CI test loads the built file
 in a headless browser against the shared fixtures and compares the normalized output
 with the Python tool's. A Content-Security-Policy in the file forbids network access,
 so the claim is enforced rather than promised.

@@ -8,6 +8,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 - The Python post-processor's data models are generated from the schema.
+- The post-processors live in `exporters/`, apart from the development scripts in `tools/`.
 - The Python post-processor reads an export and produces the normalized model (raw ids, long
   strings joined, empty lists restored) as JSON, from code; the command line comes next.
 
@@ -111,7 +112,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   `schema/v1/topics/character.identity.schema.json`, referenced from the envelope by topic id
   (each topic PR adds one file under `topics/`). `/eox save` now stores it. The game calls it
   uses were checked in game (API 101051). Also a scrub script
-  (`tools/python/scripts/scrub_export.py`) that turns a real SavedVariables file into a committable
+  (`tools/scripts/scrub_export.py`) that turns a real SavedVariables file into a committable
   fixture for `schema/fixtures/real/`, which the Python tests validate; the first real output,
   `identity.lua`, is there.
 - Add-on skeleton: the `ESOExporterData` data add-on, which owns the export's SavedVariables
@@ -124,7 +125,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   with full dotted snake_case ids, `account` or `character` scope and a `light` or `heavy`
   cost, where every node can be switched on or off on its own. Not ported from
   CharacterMarkdown's config. A generated Lua copy (`src/ESOExporter/TopicTreeData.lua`,
-  `tools/python/scripts/gen_tree_lua.py`) is what the add-on loads, and a test keeps it current.
+  `tools/scripts/gen_tree_lua.py`) is what the add-on loads, and a test keeps it current.
 - `ESOExporter.TopicTree` (`src/ESOExporter/TopicTree.lua`): pure functions that index and
   validate the tree, derive effective state from overrides with the gate rules, list topics
   by scope or under a group, and compact overrides to the differences from the defaults. The
@@ -147,7 +148,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 - Developer tooling: StyLua and Luacheck configuration, a Taskfile, and an
   offline Lua test runner (LuaJIT).
 - Schema v1: a JSON Schema for the export envelope (`schema/v1/export.schema.json`), a
-  hand-built fixture, and a Python project (`tools/python`, managed with uv; Black, Ruff,
+  hand-built fixture, and a Python project (`exporters/python`, managed with uv; Black, Ruff,
   Pyrefly, pytest) with a safe SavedVariables reader and tests that validate the fixture
   and reject broken copies.
 - `main` is protected by one ruleset ("main checks") that requires the CI jobs; the classic

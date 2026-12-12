@@ -25,8 +25,8 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 
-# Data models generated from schema/ (tools/python/scripts/gen_models.py)
-/tools/python/src/esoexporter/models/
+# Data models generated from schema/ (exporters/python/scripts/gen_models.py)
+/exporters/python/src/esoexporter/models/
 
 # Node (web post-processor)
 node_modules/

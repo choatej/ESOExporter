@@ -14,7 +14,7 @@ match the pull request's, and every open or merged pull request must have a row.
 network access and a logged-in `gh`, so it is not part of the default run or CI; the `open-pr`
 skill runs it (`task hygiene:prs`).
 
-Usage: ``python3 tools/python/scripts/check_hygiene.py [--prs] [repository root]``
+Usage: ``python3 tools/scripts/check_hygiene.py [--prs] [repository root]``
 """
 
 from __future__ import annotations
@@ -232,7 +232,7 @@ def run_checks(root: Path, online: bool = False) -> list[str]:
 def main(argv: list[str]) -> int:
     args = [arg for arg in argv[1:] if arg != "--prs"]
     online = len(args) != len(argv) - 1
-    root = Path(args[0]) if args else Path(__file__).resolve().parents[3]
+    root = Path(args[0]) if args else Path(__file__).resolve().parents[2]
     problems = run_checks(root, online=online)
     for problem in problems:
         print(f"hygiene: {problem}", file=sys.stderr)
