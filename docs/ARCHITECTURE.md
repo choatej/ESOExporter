@@ -108,8 +108,8 @@ The versioned contract between the add-on and every post-processor, kept in
   screen and for the post-processors' topic selection. The game cannot read JSON, so the add-on
   loads a generated Lua copy (`src/ESOExporter/TopicTreeData.lua`); a test fails if the copy is
   out of date.
-- Golden fixtures: scrubbed SavedVariables files plus the expected output of each
-  post-processor.
+- Golden fixtures: scrubbed SavedVariables files plus the output every post-processor
+  must produce from them (`schema/fixtures/expected/`).
 
 ### 3.4 Post-processors
 
@@ -126,6 +126,25 @@ Both read a SavedVariables file, validate it against the schema, rejoin
 
 The two must produce the same normalized model from the same fixture. Output
 formats (JSON, lean Markdown, build summaries) are added per tool.
+
+#### The normalized model
+
+The normalized model keeps the storage envelope's layout (section 4.1) and the game's raw
+ids, so the generated `Export` type describes it and no second schema is needed. Names are
+not resolved; that and its reference data come later. It undoes what SavedVariables does to
+the data:
+
+- Validate the stored form against the schema first; a file with another `meta.schema` is
+  refused with a message that says so.
+- Join every `$parts` table into one string.
+- Write an empty table as `[]` where the schema allows a list and no non-empty object (read
+  from the schema, through `$ref` and `anyOf`, ignoring `$defs/value`, which allows
+  everything). Anything else stays `{}`.
+- Leave out topics the envelope schema has no shape for, and report their ids.
+
+`meta`, `timestamp` and `report` are kept. The expected output for every fixture is in
+`schema/fixtures/expected/`; it is compared as parsed JSON, so key order, indentation and
+`1` against `1.0` do not matter. The Python code is `esoexporter.model`.
 
 Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
 of raw ids, so its encoder only rearranges exported data and needs no name resolution; the
@@ -369,7 +388,7 @@ src/ESOExporter/       the add-on (folder name must match its manifest name)
 src/ESOExporterData/   the data add-on: owns the ESOExporterData SavedVariables, no code
 src/LibExportStore/    the export library (own manifest, IsLibrary)
 schema/                v1/ envelope schema, tree.json and its schema, topic schemas; fixtures/
-tools/python/          Python post-processor, a uv project (so far: a SavedVariables reader and schema tests)
+tools/python/          Python post-processor, a uv project (so far: the SavedVariables reader, the normalized model and schema tests)
 tools/web/             default post-processor
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests

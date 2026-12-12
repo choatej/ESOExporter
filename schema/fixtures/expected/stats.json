@@ -1,0 +1,323 @@
+{
+  "characters": {
+    "4500000000000001": {
+      "name": "Test Character One",
+      "topics": {
+        "character.stats.defense": {
+          "data": {
+            "stats": [
+              {
+                "base": 0,
+                "stat": 22,
+                "value": 16668
+              },
+              {
+                "base": 0,
+                "stat": 13,
+                "value": 17394
+              },
+              {
+                "base": 0,
+                "stat": 24,
+                "value": 1320
+              },
+              {
+                "base": 0,
+                "stat": 3,
+                "value": 16668
+              },
+              {
+                "base": 0,
+                "stat": 20,
+                "value": 0
+              },
+              {
+                "base": 51,
+                "stat": 26,
+                "value": 51
+              },
+              {
+                "base": 0,
+                "stat": 14,
+                "value": 0
+              },
+              {
+                "base": 0,
+                "stat": 11,
+                "value": 0
+              },
+              {
+                "base": 0,
+                "stat": 32,
+                "value": 0
+              },
+              {
+                "base": 0,
+                "stat": 10,
+                "value": 0
+              },
+              {
+                "base": 0,
+                "stat": 15,
+                "value": 16668
+              },
+              {
+                "base": 0,
+                "stat": 42,
+                "value": 17394
+              },
+              {
+                "base": 0,
+                "stat": 46,
+                "value": 16668
+              },
+              {
+                "base": 0,
+                "stat": 45,
+                "value": 0
+              },
+              {
+                "base": 0,
+                "stat": 43,
+                "value": 17394
+              },
+              {
+                "base": 0,
+                "stat": 39,
+                "value": 17394
+              },
+              {
+                "base": 0,
+                "stat": 37,
+                "value": 16668
+              },
+              {
+                "base": 0,
+                "stat": 44,
+                "value": 17394
+              },
+              {
+                "base": 0,
+                "stat": 41,
+                "value": 17394
+              },
+              {
+                "base": 0,
+                "stat": 38,
+                "value": 16668
+              },
+              {
+                "base": 0,
+                "stat": 47,
+                "value": 16668
+              },
+              {
+                "base": 0,
+                "stat": 40,
+                "value": 17394
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 90,
+            "numbers": 66,
+            "stringBytes": 291,
+            "strings": 0,
+            "tables": 24,
+            "truncated": false
+          },
+          "timestamp": 1795977800
+        },
+        "character.stats.offense": {
+          "data": {
+            "stats": [
+              {
+                "base": 1000,
+                "stat": 35,
+                "value": 4584
+              },
+              {
+                "base": 1000,
+                "stat": 25,
+                "value": 4584
+              },
+              {
+                "base": 0,
+                "stat": 2,
+                "value": 3504
+              },
+              {
+                "base": 2181,
+                "stat": 16,
+                "value": 10008
+              },
+              {
+                "base": 2181,
+                "stat": 23,
+                "value": 10008
+              },
+              {
+                "base": 0,
+                "stat": 28,
+                "value": 7039
+              },
+              {
+                "base": 0,
+                "stat": 33,
+                "value": 1639
+              },
+              {
+                "base": 0,
+                "stat": 34,
+                "value": 1639
+              },
+              {
+                "base": 0,
+                "stat": 27,
+                "value": 1639
+              },
+              {
+                "base": 0,
+                "stat": 12,
+                "value": 0
+              },
+              {
+                "base": 0,
+                "stat": 1,
+                "value": 3504
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 46,
+            "numbers": 33,
+            "stringBytes": 148,
+            "strings": 0,
+            "tables": 13,
+            "truncated": false
+          },
+          "timestamp": 1795977800
+        },
+        "character.stats.resources": {
+          "data": {
+            "otherStats": [
+              {
+                "base": 7000,
+                "stat": 48,
+                "value": 7000
+              },
+              {
+                "base": 100,
+                "stat": 49,
+                "value": 100
+              },
+              {
+                "base": 200,
+                "stat": 50,
+                "value": 200
+              }
+            ],
+            "resources": [
+              {
+                "attribute": 1,
+                "points": 39,
+                "stats": [
+                  {
+                    "base": 32506,
+                    "stat": 7,
+                    "value": 32506
+                  },
+                  {
+                    "base": 388,
+                    "stat": 8,
+                    "value": 388
+                  },
+                  {
+                    "base": 1291,
+                    "stat": 9,
+                    "value": 1291
+                  }
+                ]
+              },
+              {
+                "attribute": 2,
+                "points": 25,
+                "stats": [
+                  {
+                    "base": 25301,
+                    "stat": 4,
+                    "value": 25301
+                  },
+                  {
+                    "base": 659,
+                    "stat": 5,
+                    "value": 659
+                  },
+                  {
+                    "base": 1162,
+                    "stat": 6,
+                    "value": 1162
+                  }
+                ]
+              },
+              {
+                "attribute": 3,
+                "points": 0,
+                "stats": [
+                  {
+                    "base": 18131,
+                    "stat": 29,
+                    "value": 18131
+                  },
+                  {
+                    "base": 701,
+                    "stat": 30,
+                    "value": 701
+                  },
+                  {
+                    "base": 1296,
+                    "stat": 31,
+                    "value": 1296
+                  }
+                ]
+              }
+            ],
+            "unspentPoints": 0
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 64,
+            "numbers": 43,
+            "stringBytes": 248,
+            "strings": 0,
+            "tables": 21,
+            "truncated": false
+          },
+          "timestamp": 1795977800
+        }
+      }
+    }
+  },
+  "meta": {
+    "addon": "ESOExporter",
+    "addonVersion": "0.1.0",
+    "apiVersion": 101051,
+    "gameVersion": "eso.live.12.1.7.3318083",
+    "schema": 1,
+    "server": "NA Megaserver"
+  }
+}

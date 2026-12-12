@@ -146,7 +146,7 @@ see "Order and dependencies" above.
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
-| M5 | Python post-processor | real output from M2 or M3 | in progress | [#47](https://github.com/choatej/ESOExporter/pull/47) |
+| M5 | Python post-processor | real output from M2 or M3 | in progress | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48) |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
@@ -189,8 +189,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | merged |
 | [#43](https://github.com/choatej/ESOExporter/pull/43) | Fix settings lost on a UI reload (`fix/settings-global-name`) | M4 | merged |
 | [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
-| [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | open |
-| planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
+| [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | merged |
+| [#48](https://github.com/choatej/ESOExporter/pull/48) | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | open |
 | planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
 | planned | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | planned |
 | planned | Default post-processor: browser viewer (`feat/web-viewer`) | M6 | planned |
@@ -303,14 +303,21 @@ off by default; a clear removes every export and keeps the settings.
 
 **M4 is done** apart from those checks, which do not block M5.
 
-**Next: M5, the Python post-processor on the generated model** (`feat/python-model`). Import
-the models under `TYPE_CHECKING` only; run `task python:models` first. Ask the maintainer:
-1. Should the normalized JSON keep raw ids, or already resolve names? Recommendation: raw ids
-   first; name resolution and its reference data get their own pull request.
-2. Should character and account names be redactable? Recommendation: yes, a `--redact` option
-   on the command line (in `feat/python-cli`), off by default.
-3. How much of `CharacterMarkdown`'s `tools/cmdata` to port? Recommendation: ideas only. Its
-   shapes are upstream's, so write against the generated models.
+**The Python model is in** (`esoexporter.model`, ARCHITECTURE.md 3.4). Decided for M5
+(2026-12-12): the normalized model keeps raw ids, with name resolution and its reference data in
+a later pull request; `--redact` is a command-line option, off by default; `tools/cmdata` from
+CharacterMarkdown gives ideas only, no ported code. The model also normalized a real export
+(API 101051, 16 topics, none skipped).
+
+**Next: M5, the command line and the lean Markdown view** (`feat/python-cli`). Ask the maintainer:
+1. What should the command write by default? Recommendation: JSON to standard output,
+   `--format markdown` for the view, `-o` for a file.
+2. What does `--redact` replace? Recommendation: character names and character ids with
+   "Character 1", "Character 2" and so on, and drop `meta.server`; item links are left as they are
+   *(check first whether a crafted item's link carries anything that identifies its maker)*.
+3. What goes in the lean Markdown view while there are no names? Recommendation: per character,
+   identity, attributes and stats, gear and skill bars as ids and item links, and one line of
+   counts for each other topic; no full skill lines.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
