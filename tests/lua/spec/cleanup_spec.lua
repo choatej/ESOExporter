@@ -53,9 +53,10 @@ describe("Cleanup", function()
         truthy(kept.characters.a.topics.new)
     end)
 
-    it("drops the container once everything in it is old", function()
-        local kept, removed = Cleanup.RemoveOlderThan({ account = { topics = { t = entry(9) } } }, 7, NOW)
-        eq(kept, nil)
+    it("keeps the container, with its meta, once everything in it is old", function()
+        local kept, removed =
+            Cleanup.RemoveOlderThan({ meta = { schema = 1 }, account = { topics = { t = entry(9) } } }, 7, NOW)
+        eq(kept, { meta = { schema = 1 } })
         eq(removed, 1)
     end)
 

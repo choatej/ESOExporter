@@ -73,18 +73,18 @@ local function prune(owner, cutoff)
 end
 
 --- Remove, in place, the entries saved more than `days` days before `now`, and the account or
--- character tables that leaves empty. Returns the container (nil once nothing is stored in it) and
--- how many entries went. `days` of 0 or nil removes nothing.
+-- character tables that leaves empty. Returns the container, which keeps its `meta` and is never
+-- nil here (the game does not write a SavedVariables file whose global is nil), and how many
+-- entries went. `days` of 0 or nil removes nothing.
 function Cleanup.RemoveOlderThan(container, days, now)
     if type(container) ~= "table" or type(days) ~= "number" or days <= 0 then
         return container, 0
     end
     local cutoff = now - days * DAY
-    local removed, left = 0, false
+    local removed = 0
     if container.account then
         local count, some = prune(container.account, cutoff)
         removed = removed + count
-        left = some
         if not some then
             container.account = nil
         end
@@ -92,13 +92,12 @@ function Cleanup.RemoveOlderThan(container, days, now)
     for characterId, character in pairs(container.characters or {}) do
         local count, some = prune(character, cutoff)
         removed = removed + count
-        left = left or some
         if not some then
             container.characters[characterId] = nil
         end
     end
-    if removed > 0 and not left then
-        return nil, removed
+    if type(container.characters) == "table" and next(container.characters) == nil then
+        container.characters = nil
     end
     return container, removed
 end
