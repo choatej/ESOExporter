@@ -120,7 +120,9 @@ function Exporter.Clear()
         return
     end
     local count = Exporter.Cleanup.Summary(ESOExporterData).entries
-    ESOExporterData = nil
+    -- Not nil: the game does not write a SavedVariables file whose global is nil, so the old file
+    -- would stay on disk and load again. An export with only `meta` is valid and empty.
+    ESOExporterData = { meta = Meta() }
     if count == 0 then
         Print("ESOExporter: there were no stored exports.")
     else

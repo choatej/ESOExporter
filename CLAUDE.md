@@ -39,8 +39,8 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 ## Where we are
 
 M0 to M3 are done. M4 (settings and reminders) is code complete and merged; the settings screen,
-saving, buttons and the ESO-Hub preset are checked in game; the login reminder, clear and Steam Deck are not
-(see the plan). Merged work is in `git log` and the plan.
+saving, buttons, the ESO-Hub preset, the reminder and `/eox clear` are checked in game; Steam Deck
+and a few smaller items are not (see the plan). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:

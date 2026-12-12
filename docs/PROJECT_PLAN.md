@@ -145,7 +145,7 @@ see "Order and dependencies" above.
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43) |
+| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
@@ -188,6 +188,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#41](https://github.com/choatej/ESOExporter/pull/41) | Presets, including one per build-site format (`feat/presets`) | M4 | merged |
 | [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | merged |
 | [#43](https://github.com/choatej/ESOExporter/pull/43) | Fix settings lost on a UI reload (`fix/settings-global-name`) | M4 | merged |
+| [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
 | planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
 | planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
 | planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
@@ -284,12 +285,15 @@ off by default; a clear removes every export and keeps the settings.
   table and replaced it (fixed in #43; LibAddonMenu creates a global control named after the panel).
 - "Save now" and "Reload UI" work.
 - A save removes switched-off topics, and the ESO-Hub build preset saved exactly its 8 topics.
+- The login reminder prints, and `/eox clear` empties the data. It did not at first: the clear set
+  the export global to nil, and the game does not write a SavedVariables file whose global is nil,
+  so the old file loaded again (fixed in #45: a clear leaves an export holding only `meta`).
 
 **Not yet checked:**
 - Choices applying on another character.
 - The Everything preset, and the list showing "Custom" after a change.
-- The login reminder: it prints once, its size and age look right, and switching it off silences it.
-- "Clear exports" asks first; it and `/eox clear` empty the data file after a reload.
+- The login reminder's size and age look right, and switching it off silences it.
+- The "Clear exports" button asks first and clears (`/eox clear` is checked).
 - The auto-clear setting surviving a reload (its removal of old data needs a week to see).
 - **Steam Deck, gamepad mode** (M4's exit): the panel is reachable. The maintainer cannot test this
   yet. If it is not reachable, decide about a custom panel; M4's exit is not met until it is known.

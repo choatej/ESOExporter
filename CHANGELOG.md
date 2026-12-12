@@ -7,6 +7,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Fixed
+- `/esoexport clear` and auto-clear did not clear the file: the game does not write a SavedVariables
+  file whose global is nil, so the old data loaded again. They now leave an empty export (`meta` only).
+
+### Fixed
 - Settings were lost on a UI reload: the settings panel had the same global name as the saved
   settings table and replaced it.
 
