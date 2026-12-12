@@ -221,6 +221,7 @@ describe("ESOExporter add-on", function()
 
     local function storeOne(daysAgo)
         ESOExporterData = {
+            meta = { schema = 1 },
             characters = {
                 a = {
                     topics = {
@@ -259,7 +260,8 @@ describe("ESOExporter add-on", function()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
         storeOne(8)
         game.fire(EVENT_PLAYER_ACTIVATED)
-        eq(ESOExporterData, nil)
+        eq(ESOExporterData.characters, nil)
+        truthy(ESOExporterData.meta, "an empty export is still written")
         eq(game.printed, { ESOExporter.Commands.ClearedLine(1) })
     end)
 
@@ -272,7 +274,8 @@ describe("ESOExporter add-on", function()
         truthy(ESOExporterData, "not while a save is running")
         ESOExporter.saving = false
         SLASH_COMMANDS["/eox"]("clear")
-        eq(ESOExporterData, nil)
+        eq(ESOExporterData, { meta = ESOExporterData.meta }, "only meta is left, not nil")
+        truthy(ESOExporterData.meta.schema)
         eq(game.printed[2], ESOExporter.Commands.ClearedLine(1))
         eq(ESOExporterSettings.reminder, true)
         SLASH_COMMANDS["/eox"]("clear")

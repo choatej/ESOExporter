@@ -303,7 +303,9 @@ default), then, unless the reminder is switched off, prints one line if exports 
 many topics, an estimated size, the oldest one's age and how to clear them. The add-on cannot know
 whether a post-processor ran, so it goes by age and size. `/esoexport clear`, or a confirmed button
 in the panel, removes every character's and the account's exports and keeps the settings. The file
-on disk follows at the next reload, logout or quit.
+on disk follows at the next reload, logout or quit. A clear leaves an export holding only `meta`,
+never nil: the game does not write a SavedVariables file whose global is nil, so the old file would
+stay and load again (found in game).
 
 ## 9. Versioning and compatibility
 
