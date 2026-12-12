@@ -294,7 +294,8 @@ off by default; a clear removes every export and keeps the settings.
   so the old file loaded again (fixed in #45: a clear leaves an export holding only `meta`).
 
 **Not yet checked:**
-- The auto-clear setting surviving a reload (its removal of old data needs a week to see).
+- Auto-clear removing data older than its limit (needs a week to see; tested offline). The setting
+  itself survives a reload.
 - **Steam Deck, gamepad mode:** deferred by the maintainer (2026-12-12) until one is available.
   Another handheld, such as an Asus one, may stand in for it. A Windows handheld would check the
   settings panel in gamepad mode, not the Steam Deck's Linux setup. If the panel is not reachable in
