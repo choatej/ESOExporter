@@ -229,7 +229,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
 | [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | merged |
 | [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | merged |
-| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | open |
+| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | merged |
+| [#54](https://github.com/choatej/ESOExporter/pull/54) | Markdown lint config and fixes (`docs/markdown-lint`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
