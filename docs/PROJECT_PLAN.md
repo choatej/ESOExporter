@@ -146,7 +146,7 @@ see "Order and dependencies" above.
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
-| M5 | Python post-processor | real output from M2 or M3 | in progress | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48) |
+| M5 | Python post-processor | real output from M2 or M3 | in progress | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53) |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
@@ -191,7 +191,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
 | [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | merged |
 | [#48](https://github.com/choatej/ESOExporter/pull/48) | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | merged |
-| planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
+| [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | open |
 | planned | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | planned |
 | planned | Default post-processor: browser viewer (`feat/web-viewer`) | M6 | planned |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
@@ -229,7 +229,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
 | [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | merged |
 | [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | merged |
-| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | merged |
+| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
