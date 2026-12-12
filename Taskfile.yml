@@ -79,6 +79,13 @@ tasks:
       - for: [exporters/python, tools]
         cmd: cd {{.ITEM}} && uv run {{.RUN}}
 
+  markdown:check:
+    desc: Lint Markdown and check links between files (needs Node and lychee)
+    cmds:
+      # The version the CI action bundles.
+      - npx --yes markdownlint-cli2@0.24.2
+      - lychee --no-progress '**/*.md'
+
   hygiene:
     desc: Repository hygiene (no personal data, allow-listed fixture names, manifests)
     cmds:

@@ -45,6 +45,7 @@ and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
+
 - Post-processors are core code, in `exporters/<language>/`; `tools/` is only development support.
 - Keep the name `LibExportStore`. API version 101051 only. One slash command, `/esoexport` (alias
   `/eox`); add subcommands only when needed.
@@ -168,7 +169,7 @@ All read-only references. Nothing here is a dependency.
   is for the live API 101051 and is the reference to use; `docs/ESOUIDocumentationP50_2.txt` is an
   updated copy for API 101050 and replaces the older one in CharacterMarkdown. Still confirm any
   function or constant in game before relying on it. Either may be missing on a new machine; get
-  them from https://wiki.esoui.com/APIVersion#live_API_version (needs a free ESOUI account;
+  them from <https://wiki.esoui.com/APIVersion#live_API_version> (needs a free ESOUI account;
   `docs/DEVELOPMENT.md` has the details).
 - The upstream-PR hold on CharacterMarkdown is a separate matter and does not
   affect this repository.

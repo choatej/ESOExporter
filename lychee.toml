@@ -1,0 +1,8 @@
+# Link check (lychee): `task markdown:check`, and the `markdown` job in CI. Offline on purpose:
+# it checks links and heading anchors between files here, so another site cannot fail a build.
+offline = true
+include_fragments = "anchor-only"
+# .github/ and .claude/ hold Markdown too.
+hidden = true
+# Git-ignored folders that a developer's checkout can have.
+exclude_path = ["\\.venv/", "\\.pytest_cache/", "node_modules/"]

@@ -191,7 +191,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
 | [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | merged |
 | [#48](https://github.com/choatej/ESOExporter/pull/48) | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | merged |
-| [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | open |
+| [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | merged |
 | planned | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | planned |
 | planned | Default post-processor: browser viewer (`feat/web-viewer`) | M6 | planned |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
@@ -229,7 +229,9 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
 | [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | merged |
 | [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | merged |
-| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | open |
+| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | merged |
+| [#52](https://github.com/choatej/ESOExporter/pull/52) | CI runs only the jobs a pull request affects (`tj-actions/changed-files`), `main` runs everything; `markdown` job (`ci/change-filters`) | merged |
+| [#54](https://github.com/choatej/ESOExporter/pull/54) | Markdown lint config and fixes (`docs/markdown-lint`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -282,6 +284,7 @@ ESO-Hub build presets, applied once and then freely changed; the reminder on by 
 off by default; a clear removes every export and keeps the settings.
 
 **Checked in game** (API 101051, 2026-12-10 and 11):
+
 - The panel opens; switching a group off greys its children; the Defaults button restores them.
 - Choices survive `/reloadui`. They did not at first: the panel had the same global name as the saved
   table and replaced it (fixed in #43; LibAddonMenu creates a global control named after the panel).
@@ -295,6 +298,7 @@ off by default; a clear removes every export and keeps the settings.
   so the old file loaded again (fixed in #45: a clear leaves an export holding only `meta`).
 
 **Not yet checked:**
+
 - Auto-clear removing data older than its limit (needs a week to see; tested offline). The setting
   itself survives a reload.
 - **Steam Deck, gamepad mode:** deferred by the maintainer (2026-12-12) until one is available.
@@ -317,6 +321,7 @@ character names and ids and drops the server; the Markdown view is a build summa
 **Next: M5, the ESO-Hub Build Editor link** (`feat/format-esohub`,
 [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md); recheck the Combat Metrics source first). Ask the
 maintainer:
+
 1. How is the link asked for? Recommendation: `--format esohub`, one URL per character on its own
    line, with `--character NAME` to pick one.
 2. Which language goes in the URL? Recommendation: `en` by default, `--lang de|fr|ru|es` to change.
@@ -385,15 +390,15 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 6. ~~Model generator.~~ Decided 2026-12-12: each post-processor has its own generator and
    idioms; output is not committed and is rebuilt when a content hash of the inputs changes.
    Python: `datamodel-code-generator` writing `TypedDict`s.
-6. ~~Name of the data add-on that owns `ESOExporterData`.~~ Decided in the add-on skeleton
+7. ~~Name of the data add-on that owns `ESOExporterData`.~~ Decided in the add-on skeleton
    pull request: `ESOExporterData` (folder, manifest and SavedVariables global).
-7. CI and release choices: generated changelog, one repository version, the token for
+8. CI and release choices: generated changelog, one repository version, the token for
    release pull requests, ESOUI upload automation, a Pages copy of the web tool, release
    candidates. See "Open decisions" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md); they are
    needed before the M8 release rows, not before.
-8. ~~Presets (M4).~~ Decided 2026-12-10: built into the add-on (Default, Everything, ESO-Hub
+9. ~~Presets (M4).~~ Decided 2026-12-10: built into the add-on (Default, Everything, ESO-Hub
    build), applied once and then freely changed, shown as "Custom" when diverged.
-9. Build-site formats beyond ESO-Hub. UESP's character viewer accepts an uploaded
+10. Build-site formats beyond ESO-Hub. UESP's character viewer accepts an uploaded
    `uespCharData` Lua file, but its format is uespLog's internal one, mixes in display text,
    and is UESP's own upload endpoint. Proposed: not before the first release, and only after
    asking UESP. See [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).

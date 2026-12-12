@@ -12,7 +12,7 @@ Wraps `scripts/deploy.sh`. Never copy over an installed add-on by hand; always g
 
 ## Backup layout (outside the ESO folders)
 
-```
+```text
 ~/eso-addon-backups/
   <AddonName>/
     original/            # first time the add-on was replaced
@@ -37,15 +37,19 @@ Script path: `~/.claude/skills/deploy-eso-addon/scripts/deploy.sh`
 
 1. **Preview first** when unsure: add `--dry-run`.
 2. **Source dir is the add-on root**: the folder that directly contains `<AddonName>.txt`. The script checks for it.
-   ```
+
+   ```sh
    deploy.sh <AddonName> <source-dir>
    ```
+
    It backs up, then mirrors the source into `AddOns/<AddonName>` (files removed from the source are removed from the install).
 3. **Projects with their own install command** (ESOExporter's `task deploy`, CharacterMarkdown's `task install:live`, which copies only a whitelist of files): back up first, then run the project's command.
-   ```
+
+   ```sh
    deploy.sh CharacterMarkdown --backup-only
    task install:live ESO_LIVE_ADDONS="<AddOns folder>"
    ```
+
 4. Report the backup path to the user and tell them to type `/reloadui` in game. Only the user can run in-game steps.
 
 ## Rules
