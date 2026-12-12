@@ -145,7 +145,7 @@ see "Order and dependencies" above.
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-| M4 | Settings and reminders | M3 | in progress | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
+| M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
 | M5 | Python post-processor | real output from M2 or M3 | not started | |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
@@ -227,7 +227,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#35](https://github.com/choatej/ESOExporter/pull/35) | Bump `pyrefly` to 1.5.2 | merged |
 | [#37](https://github.com/choatej/ESOExporter/pull/37) | Accept the Dependabot `deps-dev` scope in PR titles | merged |
 | [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
-| [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | open |
+| [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | merged |
+| [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -285,21 +286,25 @@ off by default; a clear removes every export and keeps the settings.
   table and replaced it (fixed in #43; LibAddonMenu creates a global control named after the panel).
 - "Save now" and "Reload UI" work.
 - A save removes switched-off topics, and the ESO-Hub build preset saved exactly its 8 topics.
-- The login reminder prints, and `/eox clear` empties the data. It did not at first: the clear set
+- Choices carry over to another character, and the preset list's "Custom" works.
+- The Everything preset saved every topic that has an extractor.
+- The "Clear exports" button asks first, and a clear removed two characters' exports.
+- The login reminder prints, reads well and can be switched off, and `/eox clear` empties the data. It did not at first: the clear set
   the export global to nil, and the game does not write a SavedVariables file whose global is nil,
   so the old file loaded again (fixed in #45: a clear leaves an export holding only `meta`).
 
 **Not yet checked:**
-- Choices applying on another character.
-- The Everything preset, and the list showing "Custom" after a change.
-- The login reminder's size and age look right, and switching it off silences it.
-- The "Clear exports" button asks first and clears (`/eox clear` is checked).
-- The auto-clear setting surviving a reload (its removal of old data needs a week to see).
-- **Steam Deck, gamepad mode** (M4's exit): the panel is reachable. The maintainer cannot test this
-  yet. If it is not reachable, decide about a custom panel; M4's exit is not met until it is known.
+- Auto-clear removing data older than its limit (needs a week to see; tested offline). The setting
+  itself survives a reload.
+- **Steam Deck, gamepad mode:** deferred by the maintainer (2026-12-12) until one is available.
+  Another handheld, such as an Asus one, may stand in for it. A Windows handheld would check the
+  settings panel in gamepad mode, not the Steam Deck's Linux setup. If the panel is not reachable in
+  gamepad mode, decide about a custom panel.
 
-**Next:** finish those checks, make corrections, then M5, which needs open decisions 3 and 6
-answered first (the default post-processor's technology and the model generator).
+**M4 is done** apart from those checks, which do not block M5.
+
+**Next: M5.** Ask the maintainer about open decisions 3 and 6 first: the default post-processor's
+technology, and the model generator (tool per target, location, schema annotations).
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in

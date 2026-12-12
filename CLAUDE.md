@@ -38,9 +38,9 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 
 ## Where we are
 
-M0 to M3 are done. M4 (settings and reminders) is code complete and merged; the settings screen,
-saving, buttons, the ESO-Hub preset, the reminder and `/eox clear` are checked in game; Steam Deck
-and a few smaller items are not (see the plan). Merged work is in `git log` and the plan.
+M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is deferred until a
+device (or another handheld as a stand-in) is available. Next: M5, after asking open decisions 3 and
+6 in the plan. Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
