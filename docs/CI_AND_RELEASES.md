@@ -30,6 +30,7 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
 | `package` (not yet) | Build the add-on zip and the Python wheel and sdist, and check them | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Added with the packaging pull request |
+| `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check`. Not yet a required check in the ruleset |
 | `repo-hygiene` | `tools/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
 
 **Manifest checks** (a script, unit tested): each add-on folder name equals its
@@ -49,7 +50,8 @@ replacement for it.
 touched, and the `lua` and `python` jobs do their work only when something they depend on is in
 it. The path lists are in `ci.yml` and follow what each job reads rather than its language: the
 Python tests read `schema/` and `src/`, so those trigger them too, and any workflow change
-triggers both. `pr-title` and `repo-hygiene` always run.
+triggers both. The Markdown lint runs when Markdown, its config or a workflow changed. `pr-title`,
+`repo-hygiene` and the link check always run.
 
 - Every other event runs everything. A pre-release trigger, when it is added, does too.
 - A skipped job still passes under its own name, because its *steps* are skipped. The ruleset
