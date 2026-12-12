@@ -231,6 +231,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | merged |
 | [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | merged |
 | [#52](https://github.com/choatej/ESOExporter/pull/52) | CI runs only the jobs a pull request affects (`tj-actions/changed-files`); `main` runs everything (`ci/change-filters`) | open |
+| [#54](https://github.com/choatej/ESOExporter/pull/54) | Markdown lint config and fixes (`docs/markdown-lint`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -283,6 +284,7 @@ ESO-Hub build presets, applied once and then freely changed; the reminder on by 
 off by default; a clear removes every export and keeps the settings.
 
 **Checked in game** (API 101051, 2026-12-10 and 11):
+
 - The panel opens; switching a group off greys its children; the Defaults button restores them.
 - Choices survive `/reloadui`. They did not at first: the panel had the same global name as the saved
   table and replaced it (fixed in #43; LibAddonMenu creates a global control named after the panel).
@@ -296,6 +298,7 @@ off by default; a clear removes every export and keeps the settings.
   so the old file loaded again (fixed in #45: a clear leaves an export holding only `meta`).
 
 **Not yet checked:**
+
 - Auto-clear removing data older than its limit (needs a week to see; tested offline). The setting
   itself survives a reload.
 - **Steam Deck, gamepad mode:** deferred by the maintainer (2026-12-12) until one is available.
@@ -312,6 +315,7 @@ CharacterMarkdown gives ideas only, no ported code. The model also normalized a 
 (API 101051, 16 topics, none skipped).
 
 **Next: M5, the command line and the lean Markdown view** (`feat/python-cli`). Ask the maintainer:
+
 1. What should the command write by default? Recommendation: JSON to standard output,
    `--format markdown` for the view, `-o` for a file.
 2. What does `--redact` replace? Recommendation: character names and character ids with
@@ -381,15 +385,15 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 6. ~~Model generator.~~ Decided 2026-12-12: each post-processor has its own generator and
    idioms; output is not committed and is rebuilt when a content hash of the inputs changes.
    Python: `datamodel-code-generator` writing `TypedDict`s.
-6. ~~Name of the data add-on that owns `ESOExporterData`.~~ Decided in the add-on skeleton
+7. ~~Name of the data add-on that owns `ESOExporterData`.~~ Decided in the add-on skeleton
    pull request: `ESOExporterData` (folder, manifest and SavedVariables global).
-7. CI and release choices: generated changelog, one repository version, the token for
+8. CI and release choices: generated changelog, one repository version, the token for
    release pull requests, ESOUI upload automation, a Pages copy of the web tool, release
    candidates. See "Open decisions" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md); they are
    needed before the M8 release rows, not before.
-8. ~~Presets (M4).~~ Decided 2026-12-10: built into the add-on (Default, Everything, ESO-Hub
+9. ~~Presets (M4).~~ Decided 2026-12-10: built into the add-on (Default, Everything, ESO-Hub
    build), applied once and then freely changed, shown as "Custom" when diverged.
-9. Build-site formats beyond ESO-Hub. UESP's character viewer accepts an uploaded
+10. Build-site formats beyond ESO-Hub. UESP's character viewer accepts an uploaded
    `uespCharData` Lua file, but its format is uespLog's internal one, mixes in display text,
    and is UESP's own upload endpoint. Proposed: not before the first release, and only after
    asking UESP. See [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).

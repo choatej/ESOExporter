@@ -1,0 +1,8 @@
+// Issue and pull request templates are form text: GitHub supplies the title, and the bold
+// prompts are not document headings.
+{
+  "config": {
+    "MD036": false,
+    "MD041": false
+  }
+}

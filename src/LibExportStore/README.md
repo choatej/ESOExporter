@@ -20,7 +20,7 @@ that file is the only way data leaves the game. Two limits get in the way:
 
 In your add-on manifest:
 
-```
+```text
 ## DependsOn: LibExportStore
 ## SavedVariables: MyAddonData
 ```

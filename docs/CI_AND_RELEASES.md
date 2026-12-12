@@ -1,7 +1,7 @@
 # CI and release plan
 
 Status: **draft, for the maintainer's review.** The CI workflow is implemented (
-https://github.com/choatej/ESOExporter/pull/10); the `package` job and everything under "Release process" onwards are not. It is
+<https://github.com/choatej/ESOExporter/pull/10>); the `package` job and everything under "Release process" onwards are not. It is
 delivered as the pull requests in the table at the end, and the decisions it needs are in
 "Open decisions". Anything marked *(verify)* is an assumption to check before relying on it.
 

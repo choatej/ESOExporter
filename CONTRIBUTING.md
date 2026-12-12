@@ -65,7 +65,7 @@ Say "stacked on #N" in the description. Merge in order, parent first:
 
 ## Repository layout (planned)
 
-```
+```text
 src/<AddOn>/       the add-on (folder name must match its manifest name)
 src/<Lib>/         the export library (own manifest, IsLibrary)
 schema/            the versioned data contract and golden fixtures

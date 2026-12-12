@@ -6,6 +6,9 @@ description: Open a pull request for ESOExporter work, including every bookkeepi
 
 # Open a pull request (ESOExporter)
 
+<!-- Steps are numbered across sections and cited by number, so: -->
+<!-- markdownlint-disable MD029 -->
+
 The rules behind this are in `CLAUDE.md` ("Git workflow") and `CONTRIBUTING.md`. This skill is the
 order to do them in. The part that gets forgotten is the plan row, because the PR number does not
 exist until the PR is opened: **open the PR, then add its row, then push again.**

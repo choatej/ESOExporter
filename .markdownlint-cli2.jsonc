@@ -1,0 +1,14 @@
+// Markdown lint (markdownlint-cli2): `task lint:markdown`, and the `markdown` job in CI.
+{
+  "config": {
+    // Prose is wrapped by hand at about 100 columns; tables, links and some files are not.
+    "MD013": false,
+    // Table pipe spacing does not change how a table renders.
+    "MD060": false,
+    // "Added", "Fixed" and the like repeat under each release in the changelog.
+    "MD024": { "siblings_only": true }
+  },
+  "globs": ["**/*.md"],
+  "gitignore": true,
+  "ignores": [".claude/worktrees/**", ".local/**", ".venv/**", "node_modules/**"]
+}
