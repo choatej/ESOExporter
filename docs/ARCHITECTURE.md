@@ -156,14 +156,16 @@ per character, identity, attributes and stats, worn gear and skill bars as ids a
 and one line of counts for each other topic. Strings from the file are escaped, since it may be
 another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
 character names become "Character N", character ids "N" (digits, so the result still validates)
-and `meta.server` is dropped. Nothing else in an export identifies the player: there is no
+and `meta.server` is dropped. `--character NAME` limits any format to one character. Nothing else in an export identifies the player: there is no
 account name, and item links carry no maker's name.
 
 Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
 of raw ids, so its encoder only rearranges exported data and needs no name resolution; the
 format, the topics it needs and the sites not supported (UESP for now) are in
 [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). A site format is fed by a preset (M4) that
-selects exactly its topics.
+selects exactly its topics. `esoexport --format esohub` (`esoexporter.esohub`) writes one link per
+character; its expected output for the hand-built fixture is `schema/fixtures/expected/esohub.txt`,
+which the default post-processor must match too.
 
 #### Generated shared models
 

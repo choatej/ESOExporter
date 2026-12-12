@@ -146,7 +146,7 @@ see "Order and dependencies" above.
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
-| M5 | Python post-processor | real output from M2 or M3 | in progress | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53) |
+| M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53) |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
@@ -192,7 +192,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | merged |
 | [#48](https://github.com/choatej/ESOExporter/pull/48) | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | merged |
 | [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | merged |
-| planned | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | planned |
+| planned | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | open |
 | planned | Default post-processor: browser viewer (`feat/web-viewer`) | M6 | planned |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
@@ -318,17 +318,34 @@ CharacterMarkdown gives ideas only, no ported code. The model also normalized a 
 standard output by default, `-o` for a file, `--format markdown` for the view; `--redact` replaces
 character names and ids and drops the server; the Markdown view is a build summary with raw ids.
 
-**Next: M5, the ESO-Hub Build Editor link** (`feat/format-esohub`,
-[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md); recheck the Combat Metrics source first). Ask the
-maintainer:
+**The ESO-Hub link is in** (`esoexport --format esohub`), which finishes M5. Decided (2026-12-12):
+one URL per character, `--character NAME` to pick one, `en` unless `--lang` says otherwise, and best
+guesses for the unconfirmed values, to be confirmed before release (below).
 
-1. How is the link asked for? Recommendation: `--format esohub`, one URL per character on its own
-   line, with `--character NAME` to pick one.
-2. Which language goes in the URL? Recommendation: `en` by default, `--lang de|fr|ru|es` to change.
-3. The role id numbering, the curse encoding and the food and vampire effect ids are unconfirmed.
-   Will you check them on ESO-Hub and in game? Recommendation: yes. Send the role id as exported,
-   send curse `0` and no food until each id is confirmed, then open a generated link and compare
-   the build with the character.
+**Next: M6, the default post-processor's browser viewer** (`feat/web-viewer`, TypeScript,
+ARCHITECTURE.md 3.4). Ask the maintainer:
+
+1. Which tooling? Recommendation: a project in `exporters/typescript/` with npm, `tsc` in strict
+   mode, Vitest and esbuild, checked by a new `task ts:check` and CI job. It needs Node installed,
+   and a new required status check is a ruleset change only the maintainer makes.
+2. What does the first pull request cover? Recommendation: the model generator, the SavedVariables
+   parser and normalization, matching the shared fixtures; the interface and the single-file build
+   follow.
+3. How does the page take the file? Recommendation: a file picker and drag and drop, with nothing
+   uploaded.
+
+### Confirm before release
+
+The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, open the link and
+compare the build with the character:
+
+- [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
+- [ ] Curse: `1` shows a vampire and `2` a werewolf, and the stage buff ids (135397, 135399, 135400,
+  135402) and lycanthropy (35658) are what the game reports. Exporting `GetPlayerCurseType` from the
+  add-on would replace the effect ids with the game's own answer.
+- [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
+- [ ] Gear: a shield and a backup-bar poison import correctly.
+- [ ] Skills, scribed skills, passives, champion points and mundus match.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in

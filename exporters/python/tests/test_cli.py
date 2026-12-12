@@ -2,6 +2,7 @@
 
 import copy
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,7 @@ import pytest
 
 from esoexporter import markdown
 from esoexporter.cli import main
+from esoexporter.esohub import TOPICS, esohub_link
 from esoexporter.model import load_export, to_json
 from esoexporter.redact import redact
 from esoexporter.schema import ROOT, export_registry, export_validator
@@ -136,3 +138,84 @@ def test_markdown_escapes_strings_from_the_file() -> None:
 def test_markdown_of_an_export_with_no_characters() -> None:
     export: Any = {"meta": hand_built()["meta"]}
     assert "No characters in this export." in markdown.to_markdown(export)
+
+
+def test_esohub_format_writes_the_expected_links(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([str(HAND_BUILT), "--format", "esohub"]) == 0
+    captured = capsys.readouterr()
+    expected = FIXTURES / "expected" / "esohub.txt"
+    if os.environ.get("UPDATE_EXPECTED"):
+        expected.write_text(captured.out, encoding="utf-8")
+    assert captured.out == expected.read_text(encoding="utf-8")
+    assert "Test Character" not in captured.out
+    assert ONE not in captured.out
+
+
+def test_esohub_fields_from_real_exports() -> None:
+    topics: dict[str, Any] = {}
+    for path in sorted((FIXTURES / "real").glob("*.lua")):
+        for character in load_export(path).export.get("characters", {}).values():
+            topics |= character["topics"]
+    link = esohub_link(topics, "de")
+    assert link is not None
+    assert link.missing_topics == []
+    url, data = link.url.split("?addondata=")
+    assert url == "https://eso-hub.com/de/build-editor"
+    fields = data.split(";")
+    assert len(fields) == 16
+    class_id, race_id, role, attributes, curse, mundus, lines, bar1, bar2 = fields[:9]
+    passives, slotted, points, gear, food, potions, end = fields[9:]
+    assert (class_id, race_id, role) == ("6", "3", "1")
+    assert attributes == "0:25:39"  # stamina:magicka:health
+    assert (curse, mundus, food) == ("1", "13975", "68411")
+    assert lines == "22,27,28"
+    assert bar1.split(",")[1] == "215731:5:24:64"  # a scribed skill and its scripts
+    assert len(bar1.split(",")) == len(bar2.split(",")) == 6
+    assert len(passives.split(",")) > 0
+    assert slotted == "8,12,3,32,2,34,35,270,88,78,92,66"  # disciplines 1, 2, 3
+    assert all(":" in entry for entry in points.split(","))
+    assert gear.startswith("4:11:207:2:10,5:11:207:3:24,20:15:207:3:10,0:2:640:18:19,")
+    assert (potions, end) == ("", "")
+
+
+def test_esohub_without_optional_topics() -> None:
+    identity = {"raceId": 3, "classId": 6, "lfgRole": 0}
+    link = esohub_link({"character.identity": {"data": identity}})
+    assert link is not None
+    assert link.url == "https://eso-hub.com/en/build-editor?addondata=6;3;;;0;;;;;;;;;;;"
+    assert link.missing_topics == list(TOPICS[1:])
+    assert esohub_link({}) is None
+
+
+def test_esohub_poisons_carry_their_item_id_and_effects() -> None:
+    items = [
+        {"slot": 13, "link": "|H0:item:76827:36:50:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:6|h|h"},
+        {"slot": 14, "link": "|H0:item:79690:6:1:0:0:0:0:0:0:0:0:0:0:0:0:36:0:0:0:0:0|h|h"},
+    ]
+    identity = {"raceId": 3, "classId": 6}
+    link = esohub_link(
+        {
+            "character.identity": {"data": identity},
+            "character.equipment.worn": {"data": {"items": items}},
+        }
+    )
+    assert link is not None
+    assert link.url.split(";")[12] == "13:76827:6,14:79690"
+
+
+def test_character_picks_one_by_name(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([str(HAND_BUILT), "--character", "test character one"]) == 0
+    assert list(json.loads(capsys.readouterr().out)["characters"]) == [ONE]
+
+
+def test_an_unknown_character_is_an_error(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([str(HAND_BUILT), "--format", "esohub", "--character", "Nobody"]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "no character named 'Nobody'" in captured.err
+
+
+def test_lang_needs_the_esohub_format(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        main([str(HAND_BUILT), "--lang", "de"])
+    assert "only to --format esohub" in capsys.readouterr().err

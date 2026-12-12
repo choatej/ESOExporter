@@ -39,9 +39,9 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 ## Where we are
 
 M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is deferred until a
-device (or another handheld as a stand-in) is available. M5 is in progress: the Python model and
-command line (JSON and Markdown) are done, next is the ESO-Hub link. Merged work is in `git log`
-and the plan.
+device (or another handheld as a stand-in) is available. M5 is done: the Python command line writes JSON,
+Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
+Next is M6, the browser post-processor. Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
