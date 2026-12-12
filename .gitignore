@@ -30,6 +30,10 @@ __pycache__/
 
 # Node (web post-processor)
 node_modules/
+/exporters/typescript/dist/
+# Data models generated from schema/ (exporters/typescript/scripts/gen-models.mjs)
+/exporters/typescript/src/generated/
+/exporters/typescript/src/.generating-*/
 
 # Logs and scratch
 *.log

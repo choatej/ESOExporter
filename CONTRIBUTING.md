@@ -85,21 +85,24 @@ Directories appear as the corresponding pull requests land.
 - **Python**: `exporters/python` and `tools` are [uv](https://docs.astral.sh/uv/) projects in one
   workspace. Each is formatted with Black, linted with Ruff, type checked with Pyrefly and tested
   with pytest.
+- **TypeScript**: `exporters/typescript` is an npm project, type checked with `tsc` in strict mode,
+  tested with Vitest and bundled with esbuild.
 - Add-ons cannot write files, and a SavedVariables string must stay under 2000
   characters; keep both in mind when touching storage code.
 
 ## Tests
 
-You need [Task](https://taskfile.dev), LuaJIT, StyLua, Luacheck and
-[uv](https://docs.astral.sh/uv/) on your path.
+You need [Task](https://taskfile.dev), LuaJIT, StyLua, Luacheck,
+[uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org) 22.12 or later on your path.
 
 ```sh
-task check    # formatting, lint, the offline Lua tests and the Python tests
+task check    # formatting, lint, and the Lua, Python and TypeScript tests
 task format   # apply formatting
 task test     # Lua tests only; see tests/README.md
 task test:python   # Python tests, including schema validation (needs uv)
 task python:check  # Python format check, lint, type check and tests
 task python:models # generate the data models from the schema (python:check does this too)
+task ts:check      # TypeScript models, type check, tests and browser bundle
 ```
 
 CI runs the same checks (`.github/workflows/ci.yml`): on a pull request, those for what

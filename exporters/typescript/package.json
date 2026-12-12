@@ -1,0 +1,28 @@
+{
+  "name": "esoexporter-web",
+  "version": "0.1.0",
+  "description": "The default post-processor for ESOExporter SavedVariables exports",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "models": "node scripts/gen-models.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "esbuild src/index.ts --bundle --platform=browser --format=esm --target=es2022 --outfile=dist/esoexporter.js",
+    "check": "npm run models && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
