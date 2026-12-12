@@ -7,20 +7,11 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 ## [Unreleased]
 
 ### Added
+
 - The Python post-processor's data models are generated from the schema.
 - The post-processors live in `exporters/`, apart from the development scripts in `tools/`.
 - The Python post-processor reads an export and produces the normalized model (raw ids, long
   strings joined, empty lists restored) as JSON, from code; the command line comes next.
-
-### Fixed
-- `/esoexport clear` and auto-clear did not clear the file: the game does not write a SavedVariables
-  file whose global is nil, so the old data loaded again. They now leave an empty export (`meta` only).
-
-### Fixed
-- Settings were lost on a UI reload: the settings panel had the same global name as the saved
-  settings table and replaced it.
-
-### Added
 - A login reminder saying how many exported topics are stored, how big and how old (on by default),
   an optional auto-clear of exports older than 7 or 30 days, and clearing every stored export with
   `/esoexport clear` or a confirmed button in the settings screen.
@@ -168,6 +159,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   `~/.local/bin` without sudo. The ESO API documentation file is now git-ignored.
 
 ### Changed
+
 - The topic tree drops `character.stats.attributes`: attribute points are part of
   `character.stats.resources`, grouped with the stats of their resource.
 - The ESO API reference is now `docs/ESOUIDocumentationP51.txt` (API 101051, the live version) and
@@ -176,6 +168,11 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   ESOUI wiki page the files download from (a free ESOUI account is required).
 
 ### Fixed
+
+- `/esoexport clear` and auto-clear did not clear the file: the game does not write a SavedVariables
+  file whose global is nil, so the old data loaded again. They now leave an empty export (`meta` only).
+- Settings were lost on a UI reload: the settings panel had the same global name as the saved
+  settings table and replaced it.
 - The `pr-title` check accepts the `deps-dev` scope, which Dependabot uses for development
   dependency updates.
 - A LibAsync save whose step raised outside an extractor's `pcall` (in the store or the summary)
