@@ -8,6 +8,7 @@ The versioned contract between the add-on and every post-processor.
 | `v1/tree.json` | The topic tree: every group and topic a user can switch on or off |
 | `v1/tree.schema.json` | The shape of `tree.json` |
 | `fixtures/hand-built/ESOExporterData.lua` | A fixture written by hand to the schema; no real data |
+| `fixtures/expected/*.json` | The normalized model every post-processor must produce from each fixture (ARCHITECTURE.md 3.4) |
 
 Topic shapes are not part of the envelope. Each topic adds its own schema in the pull
 request that adds the topic, as `v1/topics/<topic id>.schema.json`, and the envelope's

@@ -1,0 +1,42 @@
+{
+  "characters": {
+    "4500000000000001": {
+      "name": "Test Character One",
+      "topics": {
+        "character.identity": {
+          "data": {
+            "alliance": 3,
+            "championPoints": 1090,
+            "classId": 6,
+            "gender": 2,
+            "level": 50,
+            "lfgRole": 1,
+            "raceId": 3
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 8,
+            "numbers": 7,
+            "stringBytes": 53,
+            "strings": 0,
+            "tables": 1,
+            "truncated": false
+          },
+          "timestamp": 1796692937
+        }
+      }
+    }
+  },
+  "meta": {
+    "addon": "ESOExporter",
+    "addonVersion": "0.1.0",
+    "apiVersion": 101051,
+    "gameVersion": "eso.live.12.1.7.3318083",
+    "schema": 1,
+    "server": "NA Megaserver"
+  }
+}

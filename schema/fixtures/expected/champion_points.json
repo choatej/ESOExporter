@@ -1,0 +1,1091 @@
+{
+  "characters": {
+    "4500000000000001": {
+      "name": "Test Character One",
+      "topics": {
+        "character.champion_points.assigned": {
+          "data": {
+            "disciplines": [
+              {
+                "id": 3,
+                "index": 1,
+                "spentPoints": 360,
+                "stars": [
+                  {
+                    "abilityId": 242521,
+                    "id": 279,
+                    "index": 1,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142204,
+                    "id": 68,
+                    "index": 2,
+                    "maxPoints": 30,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142213,
+                    "id": 76,
+                    "index": 3,
+                    "maxPoints": 25,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142228,
+                    "id": 84,
+                    "index": 4,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142235,
+                    "id": 90,
+                    "index": 5,
+                    "maxPoints": 25,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142219,
+                    "id": 80,
+                    "index": 6,
+                    "maxPoints": 75,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142217,
+                    "id": 78,
+                    "index": 7,
+                    "maxPoints": 75,
+                    "points": 15,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142218,
+                    "id": 79,
+                    "index": 8,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142211,
+                    "id": 75,
+                    "index": 9,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142230,
+                    "id": 85,
+                    "index": 10,
+                    "maxPoints": 30,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142231,
+                    "id": 86,
+                    "index": 11,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142234,
+                    "id": 89,
+                    "index": 12,
+                    "maxPoints": 25,
+                    "points": 25,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142233,
+                    "id": 88,
+                    "index": 13,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142236,
+                    "id": 91,
+                    "index": 14,
+                    "maxPoints": 25,
+                    "points": 25,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142206,
+                    "id": 70,
+                    "index": 15,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142220,
+                    "id": 81,
+                    "index": 16,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142223,
+                    "id": 82,
+                    "index": 17,
+                    "maxPoints": 75,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 149286,
+                    "id": 92,
+                    "index": 18,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142224,
+                    "id": 83,
+                    "index": 19,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142208,
+                    "id": 72,
+                    "index": 20,
+                    "maxPoints": 45,
+                    "points": 15,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142207,
+                    "id": 71,
+                    "index": 21,
+                    "maxPoints": 50,
+                    "points": 10,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142215,
+                    "id": 77,
+                    "index": 22,
+                    "maxPoints": 25,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142203,
+                    "id": 67,
+                    "index": 23,
+                    "maxPoints": 40,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142210,
+                    "id": 74,
+                    "index": 24,
+                    "maxPoints": 50,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142205,
+                    "id": 69,
+                    "index": 25,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142232,
+                    "id": 87,
+                    "index": 26,
+                    "maxPoints": 30,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142125,
+                    "id": 66,
+                    "index": 27,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 2
+                  },
+                  {
+                    "abilityId": 142123,
+                    "id": 65,
+                    "index": 28,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 2
+                  },
+                  {
+                    "abilityId": 142121,
+                    "id": 1,
+                    "index": 29,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  }
+                ],
+                "type": 2,
+                "unspentPoints": 4
+              },
+              {
+                "id": 1,
+                "index": 2,
+                "spentPoints": 360,
+                "stars": [
+                  {
+                    "abilityId": 141898,
+                    "id": 11,
+                    "index": 1,
+                    "maxPoints": 20,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 141899,
+                    "id": 12,
+                    "index": 2,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 149439,
+                    "id": 108,
+                    "index": 3,
+                    "maxPoints": 20,
+                    "points": 10,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 156017,
+                    "id": 262,
+                    "index": 4,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 156008,
+                    "id": 263,
+                    "index": 5,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 155992,
+                    "id": 261,
+                    "index": 6,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 155978,
+                    "id": 260,
+                    "index": 7,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141998,
+                    "id": 24,
+                    "index": 8,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141942,
+                    "id": 9,
+                    "index": 9,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 59526,
+                    "id": 163,
+                    "index": 10,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142003,
+                    "id": 29,
+                    "index": 11,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142000,
+                    "id": 26,
+                    "index": 12,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142002,
+                    "id": 28,
+                    "index": 13,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141895,
+                    "id": 10,
+                    "index": 14,
+                    "maxPoints": 20,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 63880,
+                    "id": 277,
+                    "index": 15,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 174250,
+                    "id": 276,
+                    "index": 16,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 92134,
+                    "id": 264,
+                    "index": 17,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 155859,
+                    "id": 259,
+                    "index": 18,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 149275,
+                    "id": 17,
+                    "index": 19,
+                    "maxPoints": 40,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 141931,
+                    "id": 21,
+                    "index": 20,
+                    "maxPoints": 30,
+                    "points": 30,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 149276,
+                    "id": 18,
+                    "index": 21,
+                    "maxPoints": 40,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 141930,
+                    "id": 22,
+                    "index": 22,
+                    "maxPoints": 30,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 141999,
+                    "id": 25,
+                    "index": 23,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141997,
+                    "id": 23,
+                    "index": 24,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142001,
+                    "id": 27,
+                    "index": 25,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142007,
+                    "id": 30,
+                    "index": 26,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141941,
+                    "id": 8,
+                    "index": 27,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142010,
+                    "id": 32,
+                    "index": 28,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142006,
+                    "id": 31,
+                    "index": 29,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 147888,
+                    "id": 6,
+                    "index": 30,
+                    "maxPoints": 20,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 141929,
+                    "id": 20,
+                    "index": 31,
+                    "maxPoints": 20,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 159972,
+                    "id": 265,
+                    "index": 32,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141900,
+                    "id": 13,
+                    "index": 33,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141901,
+                    "id": 14,
+                    "index": 34,
+                    "maxPoints": 20,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 149273,
+                    "id": 15,
+                    "index": 35,
+                    "maxPoints": 20,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 149274,
+                    "id": 16,
+                    "index": 36,
+                    "maxPoints": 20,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 151750,
+                    "id": 136,
+                    "index": 37,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 64067,
+                    "id": 160,
+                    "index": 38,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 60229,
+                    "id": 162,
+                    "index": 39,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 64079,
+                    "id": 159,
+                    "index": 40,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 60413,
+                    "id": 161,
+                    "index": 41,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142012,
+                    "id": 33,
+                    "index": 42,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 151749,
+                    "id": 134,
+                    "index": 43,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 151748,
+                    "id": 133,
+                    "index": 44,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 149305,
+                    "id": 99,
+                    "index": 45,
+                    "maxPoints": 20,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 141773,
+                    "id": 5,
+                    "index": 46,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 2
+                  },
+                  {
+                    "abilityId": 146960,
+                    "id": 4,
+                    "index": 47,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 2
+                  },
+                  {
+                    "abilityId": 141744,
+                    "id": 3,
+                    "index": 48,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 2
+                  }
+                ],
+                "type": 0,
+                "unspentPoints": 3
+              },
+              {
+                "id": 2,
+                "index": 3,
+                "spentPoints": 363,
+                "stars": [
+                  {
+                    "abilityId": 142079,
+                    "id": 38,
+                    "index": 1,
+                    "maxPoints": 20,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142083,
+                    "id": 42,
+                    "index": 2,
+                    "maxPoints": 16,
+                    "points": 8,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 160045,
+                    "id": 272,
+                    "index": 3,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 160044,
+                    "id": 270,
+                    "index": 4,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 160048,
+                    "id": 271,
+                    "index": 5,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 149311,
+                    "id": 113,
+                    "index": 6,
+                    "maxPoints": 20,
+                    "points": 20,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 149283,
+                    "id": 63,
+                    "index": 7,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142090,
+                    "id": 46,
+                    "index": 8,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142109,
+                    "id": 58,
+                    "index": 9,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142102,
+                    "id": 57,
+                    "index": 10,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142100,
+                    "id": 56,
+                    "index": 11,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142113,
+                    "id": 61,
+                    "index": 12,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142089,
+                    "id": 45,
+                    "index": 13,
+                    "maxPoints": 30,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 141993,
+                    "id": 48,
+                    "index": 14,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141995,
+                    "id": 49,
+                    "index": 15,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142096,
+                    "id": 53,
+                    "index": 16,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 160072,
+                    "id": 274,
+                    "index": 17,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 160065,
+                    "id": 275,
+                    "index": 18,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 160057,
+                    "id": 273,
+                    "index": 19,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 141991,
+                    "id": 47,
+                    "index": 20,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142115,
+                    "id": 62,
+                    "index": 21,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142080,
+                    "id": 39,
+                    "index": 22,
+                    "maxPoints": 20,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142081,
+                    "id": 40,
+                    "index": 23,
+                    "maxPoints": 30,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142091,
+                    "id": 50,
+                    "index": 24,
+                    "maxPoints": 20,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142088,
+                    "id": 44,
+                    "index": 25,
+                    "maxPoints": 6,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 160199,
+                    "id": 268,
+                    "index": 26,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 160162,
+                    "id": 267,
+                    "index": 27,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 160190,
+                    "id": 266,
+                    "index": 28,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142111,
+                    "id": 60,
+                    "index": 29,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142086,
+                    "id": 43,
+                    "index": 30,
+                    "maxPoints": 30,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142077,
+                    "id": 37,
+                    "index": 31,
+                    "maxPoints": 30,
+                    "points": 15,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142092,
+                    "id": 51,
+                    "index": 32,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 149624,
+                    "id": 128,
+                    "index": 33,
+                    "maxPoints": 20,
+                    "points": 0,
+                    "type": 0
+                  },
+                  {
+                    "abilityId": 142094,
+                    "id": 52,
+                    "index": 34,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 149282,
+                    "id": 64,
+                    "index": 35,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142110,
+                    "id": 59,
+                    "index": 36,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142097,
+                    "id": 54,
+                    "index": 37,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142099,
+                    "id": 55,
+                    "index": 38,
+                    "maxPoints": 50,
+                    "points": 0,
+                    "type": 1
+                  },
+                  {
+                    "abilityId": 142074,
+                    "id": 35,
+                    "index": 39,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 2
+                  },
+                  {
+                    "abilityId": 142035,
+                    "id": 34,
+                    "index": 40,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 2
+                  },
+                  {
+                    "abilityId": 142034,
+                    "id": 2,
+                    "index": 41,
+                    "maxPoints": 50,
+                    "points": 50,
+                    "type": 2
+                  }
+                ],
+                "type": 1,
+                "unspentPoints": 0
+              }
+            ],
+            "pointsEarned": 1090,
+            "unlocked": true,
+            "xp": 188768
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 1,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 852,
+            "numbers": 725,
+            "stringBytes": 4283,
+            "strings": 0,
+            "tables": 126,
+            "truncated": false
+          },
+          "timestamp": 1796574758
+        },
+        "character.champion_points.slotted": {
+          "data": {
+            "slots": [
+              {
+                "disciplineId": 3,
+                "id": 88,
+                "index": 1
+              },
+              {
+                "disciplineId": 3,
+                "id": 78,
+                "index": 2
+              },
+              {
+                "disciplineId": 3,
+                "id": 92,
+                "index": 3
+              },
+              {
+                "disciplineId": 3,
+                "id": 66,
+                "index": 4
+              },
+              {
+                "disciplineId": 1,
+                "id": 8,
+                "index": 5
+              },
+              {
+                "disciplineId": 1,
+                "id": 12,
+                "index": 6
+              },
+              {
+                "disciplineId": 1,
+                "id": 3,
+                "index": 7
+              },
+              {
+                "disciplineId": 1,
+                "id": 32,
+                "index": 8
+              },
+              {
+                "disciplineId": 2,
+                "id": 2,
+                "index": 9
+              },
+              {
+                "disciplineId": 2,
+                "id": 34,
+                "index": 10
+              },
+              {
+                "disciplineId": 2,
+                "id": 35,
+                "index": 11
+              },
+              {
+                "disciplineId": 2,
+                "id": 270,
+                "index": 12
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 50,
+            "numbers": 36,
+            "stringBytes": 233,
+            "strings": 0,
+            "tables": 14,
+            "truncated": false
+          },
+          "timestamp": 1796574758
+        }
+      }
+    }
+  },
+  "meta": {
+    "addon": "ESOExporter",
+    "addonVersion": "0.1.0",
+    "apiVersion": 101051,
+    "gameVersion": "eso.live.12.1.7.3318083",
+    "schema": 1,
+    "server": "NA Megaserver"
+  }
+}

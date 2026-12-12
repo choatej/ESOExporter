@@ -1,10 +1,23 @@
 # esoexporter (Python post-processor)
 
 Reads an ESOExporter SavedVariables file outside the game, validates it against the
-schema in `../../schema`, and (in later steps) writes normalized JSON and Markdown.
+schema in `../../schema`, and turns it into the normalized model; a command line and
+Markdown output come in later steps.
 
-So far it holds a safe SavedVariables reader (`esoexporter.luadata`) and the schema
-tests. It is a [uv](https://docs.astral.sh/uv/) project.
+It holds a safe SavedVariables reader (`esoexporter.luadata`), the normalized model
+(`esoexporter.model`, described in ARCHITECTURE.md 3.4) and the schema tests. It is a
+[uv](https://docs.astral.sh/uv/) project.
+
+```python
+from esoexporter.model import load_export, to_json
+
+result = load_export("ESOExporterData.lua")  # raises ExportError if it cannot be read
+print(to_json(result.export))
+print(result.skipped_topics)  # topics this version has no schema for
+```
+
+After a deliberate change to the model or a fixture, rewrite the expected output with
+`UPDATE_EXPECTED=1 uv run pytest tests/test_model.py` and review the diff.
 
 The `TypedDict` models in `src/esoexporter/models/` are generated from `../../schema`, are
 git-ignored and are never edited. A content hash makes the generator do nothing when they are

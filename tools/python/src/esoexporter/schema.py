@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from typing import Any
 
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
@@ -11,13 +12,22 @@ ROOT = Path(__file__).resolve().parents[4]
 SCHEMA_DIR = ROOT / "schema" / "v1"
 
 
-def export_validator() -> Draft202012Validator:
-    """A validator for the export envelope that also resolves each topic's own schema."""
+def export_registry() -> tuple[dict[str, Any], Registry]:
+    """The export envelope, and a registry that resolves it and each topic's own schema."""
     envelope = json.loads((SCHEMA_DIR / "export.schema.json").read_text(encoding="utf-8"))
     registry: Registry = Registry()
-    for path in sorted((SCHEMA_DIR / "topics").glob("*.schema.json")):
-        document = json.loads(path.read_text(encoding="utf-8"))
+    documents = [envelope] + [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted((SCHEMA_DIR / "topics").glob("*.schema.json"))
+    ]
+    for document in documents:
         registry = registry.with_resource(
             document["$id"], Resource.from_contents(document, DRAFT202012)
         )
+    return envelope, registry
+
+
+def export_validator() -> Draft202012Validator:
+    """A validator for the export envelope that also resolves each topic's own schema."""
+    envelope, registry = export_registry()
     return Draft202012Validator(envelope, registry=registry)

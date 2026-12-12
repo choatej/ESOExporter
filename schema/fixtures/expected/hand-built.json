@@ -1,0 +1,698 @@
+{
+  "account": {
+    "topics": {}
+  },
+  "characters": {
+    "4500000000000001": {
+      "name": "Test Character One",
+      "topics": {
+        "character.champion_points.assigned": {
+          "data": {
+            "disciplines": [
+              {
+                "id": 1,
+                "index": 1,
+                "spentPoints": 300,
+                "stars": [
+                  {
+                    "abilityId": 900001,
+                    "id": 11,
+                    "index": 1,
+                    "maxPoints": 100,
+                    "points": 50,
+                    "type": 2
+                  },
+                  {
+                    "abilityId": 900002,
+                    "id": 12,
+                    "index": 2,
+                    "maxPoints": 100,
+                    "points": 0,
+                    "type": 0
+                  }
+                ],
+                "type": 1,
+                "unspentPoints": 5
+              },
+              {
+                "id": 2,
+                "index": 2,
+                "spentPoints": 0,
+                "stars": [
+                  {
+                    "abilityId": 900003,
+                    "id": 21,
+                    "index": 1,
+                    "maxPoints": 1,
+                    "points": 0,
+                    "type": 1
+                  }
+                ],
+                "type": 2,
+                "unspentPoints": 0
+              }
+            ],
+            "pointsEarned": 1200,
+            "unlocked": true,
+            "xp": 4500
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 1,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 40,
+            "numbers": 30,
+            "stringBytes": 218,
+            "strings": 0,
+            "tables": 9,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.champion_points.slotted": {
+          "data": {
+            "slots": [
+              {
+                "disciplineId": 1,
+                "id": 11,
+                "index": 1
+              },
+              {
+                "id": 21,
+                "index": 5
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 9,
+            "numbers": 5,
+            "stringBytes": 31,
+            "strings": 0,
+            "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.effects": {
+          "data": {
+            "effects": [
+              {
+                "abilityId": 13940,
+                "abilityType": 1,
+                "canClickOff": false,
+                "castByPlayer": false,
+                "effectType": 1,
+                "index": 1,
+                "mundus": true,
+                "slot": 1,
+                "stacks": 0,
+                "statusEffectType": 0,
+                "timeEnding": 0,
+                "timeStarted": 91000.5
+              }
+            ],
+            "savedAt": 91234.5
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 3,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 16,
+            "numbers": 10,
+            "stringBytes": 125,
+            "strings": 0,
+            "tables": 3,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.equipment.quickslots": {
+          "data": {
+            "current": 4,
+            "slots": [
+              {
+                "count": 87,
+                "id": 100003,
+                "index": 4,
+                "link": "|H0:item:100003:364:50:0:0:0|h|h",
+                "type": 2
+              },
+              {
+                "id": 9000,
+                "index": 5,
+                "type": 3
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 13,
+            "numbers": 8,
+            "stringBytes": 75,
+            "strings": 1,
+            "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.equipment.worn": {
+          "data": {
+            "items": [
+              {
+                "appliedEnchantId": 0,
+                "armorType": 3,
+                "condition": 96,
+                "count": 1,
+                "finalEnchantId": 200,
+                "link": "|H0:item:100001:364:50:0:0:0|h|h",
+                "setId": 500,
+                "slot": 0,
+                "trait": 18,
+                "weaponType": 0
+              },
+              {
+                "appliedEnchantId": 210,
+                "armorType": 0,
+                "charges": 320,
+                "count": 1,
+                "finalEnchantId": 210,
+                "link": "|H0:item:100002:364:50:0:0:0|h|h",
+                "maxCharges": 500,
+                "slot": 4,
+                "trait": 7,
+                "weaponType": 12
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 24,
+            "numbers": 18,
+            "stringBytes": 234,
+            "strings": 2,
+            "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.identity": {
+          "data": {
+            "alliance": 1,
+            "championPoints": 810,
+            "classId": 2,
+            "gender": 2,
+            "level": 50,
+            "lfgRole": 3,
+            "raceId": 1
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 8,
+            "numbers": 7,
+            "stringBytes": 53,
+            "strings": 0,
+            "tables": 1,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.skills.bars": {
+          "data": {
+            "activeCategory": 0,
+            "bars": [
+              {
+                "category": 0,
+                "slots": [
+                  {
+                    "abilityId": 700003,
+                    "craftedAbilityId": 5,
+                    "id": 5,
+                    "index": 3,
+                    "scriptIds": [
+                      11,
+                      12,
+                      13
+                    ],
+                    "type": 9
+                  },
+                  {
+                    "abilityId": 700001,
+                    "id": 700001,
+                    "index": 8,
+                    "type": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 21,
+            "numbers": 14,
+            "stringBytes": 96,
+            "strings": 0,
+            "tables": 7,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.skills.lines": {
+          "data": {
+            "availableSkillPoints": 3,
+            "lines": [
+              {
+                "abilities": [
+                  {
+                    "abilityId": 700001,
+                    "baseAbilityId": 700000,
+                    "earnedRank": 1,
+                    "index": 1,
+                    "morph": 1,
+                    "passive": false,
+                    "progressionId": 70,
+                    "progressionIndex": 7,
+                    "purchased": true,
+                    "rank": 4,
+                    "ultimate": true
+                  },
+                  {
+                    "abilityId": 700002,
+                    "earnedRank": 8,
+                    "index": 2,
+                    "maxUpgradeLevel": 2,
+                    "passive": true,
+                    "purchased": false,
+                    "ultimate": false,
+                    "upgradeLevel": 1
+                  },
+                  {
+                    "abilityId": 700003,
+                    "craftedAbilityId": 5,
+                    "earnedRank": 1,
+                    "index": 3,
+                    "passive": false,
+                    "purchased": true,
+                    "scriptIds": [
+                      11,
+                      12,
+                      13
+                    ],
+                    "ultimate": false
+                  }
+                ],
+                "classId": 6,
+                "id": 600,
+                "index": 1,
+                "isActive": true,
+                "isDiscovered": true,
+                "rank": 50,
+                "type": 1
+              }
+            ],
+            "skyShards": 12
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 11,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 46,
+            "numbers": 27,
+            "stringBytes": 332,
+            "strings": 0,
+            "tables": 8,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.stats.advanced": {
+          "data": {
+            "stats": [
+              {
+                "category": 1,
+                "flat": 1750,
+                "format": 2,
+                "percent": 52.5,
+                "type": 10
+              },
+              {
+                "format": 0,
+                "type": 3
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 11,
+            "numbers": 7,
+            "stringBytes": 44,
+            "strings": 0,
+            "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.stats.defense": {
+          "data": {
+            "stats": [
+              {
+                "base": 13300,
+                "stat": 22,
+                "value": 18600
+              },
+              {
+                "base": 13300,
+                "stat": 33,
+                "value": 18600
+              },
+              {
+                "base": 0,
+                "stat": 2,
+                "value": 1320
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 14,
+            "numbers": 9,
+            "stringBytes": 44,
+            "strings": 0,
+            "tables": 5,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.stats.offense": {
+          "data": {
+            "stats": [
+              {
+                "base": 900,
+                "stat": 25,
+                "value": 1200
+              },
+              {
+                "base": 2900,
+                "stat": 35,
+                "value": 4300
+              },
+              {
+                "base": 2200,
+                "stat": 44,
+                "value": 6400
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 14,
+            "numbers": 9,
+            "stringBytes": 44,
+            "strings": 0,
+            "tables": 5,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.stats.resources": {
+          "data": {
+            "otherStats": [
+              {
+                "base": 120,
+                "stat": 48,
+                "value": 120
+              },
+              {
+                "base": 9,
+                "stat": 49,
+                "value": 9
+              },
+              {
+                "base": 7,
+                "stat": 50,
+                "value": 7
+              }
+            ],
+            "resources": [
+              {
+                "attribute": 1,
+                "points": 10,
+                "stats": [
+                  {
+                    "base": 16800,
+                    "stat": 7,
+                    "value": 21500
+                  },
+                  {
+                    "base": 900,
+                    "stat": 8,
+                    "value": 1100
+                  },
+                  {
+                    "base": 1350,
+                    "stat": 9,
+                    "value": 1650
+                  }
+                ]
+              },
+              {
+                "attribute": 2,
+                "points": 44,
+                "stats": [
+                  {
+                    "base": 24400,
+                    "stat": 4,
+                    "value": 32100
+                  },
+                  {
+                    "base": 1600,
+                    "stat": 5,
+                    "value": 2150
+                  },
+                  {
+                    "base": 2400,
+                    "stat": 6,
+                    "value": 3225
+                  }
+                ]
+              },
+              {
+                "attribute": 3,
+                "points": 10,
+                "stats": [
+                  {
+                    "base": 12900,
+                    "stat": 29,
+                    "value": 15200
+                  },
+                  {
+                    "base": 780,
+                    "stat": 30,
+                    "value": 980
+                  },
+                  {
+                    "base": 1170,
+                    "stat": 31,
+                    "value": 1470
+                  }
+                ]
+              }
+            ],
+            "unspentPoints": 0
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 64,
+            "numbers": 43,
+            "stringBytes": 248,
+            "strings": 0,
+            "tables": 21,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.wheels.ally": {
+          "data": {
+            "slots": [
+              {
+                "categoryType": 12,
+                "id": 7000,
+                "index": 2,
+                "type": 4
+              },
+              {
+                "categoryType": 12,
+                "id": 7001,
+                "index": 5,
+                "type": 4
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 12,
+            "numbers": 8,
+            "stringBytes": 51,
+            "strings": 0,
+            "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.wheels.emote": {
+          "data": {
+            "slots": [
+              {
+                "id": 42,
+                "index": 1,
+                "type": 5
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 6,
+            "numbers": 3,
+            "stringBytes": 16,
+            "strings": 0,
+            "tables": 3,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.wheels.memento": {
+          "data": {
+            "slots": [
+              {
+                "categoryType": 3,
+                "id": 100,
+                "index": 3,
+                "type": 4
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 7,
+            "numbers": 4,
+            "stringBytes": 28,
+            "strings": 0,
+            "tables": 3,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.wheels.tool": {
+          "data": {
+            "slots": []
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 2,
+            "numbers": 0,
+            "stringBytes": 5,
+            "strings": 0,
+            "tables": 2,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        }
+      }
+    },
+    "4500000000000002": {
+      "name": "Test Character Two",
+      "topics": {
+        "character.identity": {
+          "data": {
+            "alliance": 3,
+            "championPoints": 0,
+            "classId": 1,
+            "gender": 1,
+            "level": 12,
+            "raceId": 5
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 7,
+            "numbers": 6,
+            "stringBytes": 46,
+            "strings": 0,
+            "tables": 1,
+            "truncated": false
+          },
+          "timestamp": 1795000060
+        }
+      }
+    }
+  },
+  "meta": {
+    "addon": "ESOExporter",
+    "addonVersion": "0.1.0",
+    "apiVersion": 101051,
+    "gameVersion": "eso.live.12.1.7.3318083",
+    "schema": 1,
+    "server": "NA Megaserver"
+  }
+}
