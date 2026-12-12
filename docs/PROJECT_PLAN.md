@@ -84,19 +84,19 @@ arguments, on desktop and on Steam Deck.
 
 Port the existing Python tools, adapt them to schema v1, and test them against the
 golden fixtures. The shared data models are not ported by hand: this milestone adds the
-model generator (schema to typed models, with a CI check that the committed output is
-current) and the Python post-processor uses its Python output. Output: normalized JSON
+Python model generator (schema to `TypedDict`s, generated when needed and not committed).
+Output: normalized JSON
 and a lean Markdown view, then build-site formats: first the ESO-Hub Build Editor import link
 (raw ids only, so no name resolution), see [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
 
-*Exit:* the fixture from M2 or M3 converts to the expected outputs, and CI fails if the
-generated models are out of date with the schema.
+*Exit:* the fixture from M2 or M3 converts to the expected outputs, and CI generates the
+models from the schema before type checking and testing.
 
 ### M6: Default post-processor
 
-Browser-based, local, no installation. Same fixtures and the same normalized
-model as the Python tool. Its data models come from the same generator (the target
-language follows the technology decision), so only the parser, name resolution and
+TypeScript, built into one self-contained HTML file: browser-based, local, no installation.
+Same fixtures and the same normalized model as the Python tool. Its data models come from its
+own generator over the same schema, so only the parser, name resolution and
 interface are written by hand. It offers the same build-site formats as the Python tool, for
 example an "Open in ESO-Hub" button.
 
@@ -146,7 +146,7 @@ see "Order and dependencies" above.
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
-| M5 | Python post-processor | real output from M2 or M3 | not started | |
+| M5 | Python post-processor | real output from M2 or M3 | in progress | [#47](https://github.com/choatej/ESOExporter/pull/47) |
 | M6 | Default post-processor | M5 | not started | |
 | M7 | Remaining extractors | M3 | not started | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
@@ -189,7 +189,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | merged |
 | [#43](https://github.com/choatej/ESOExporter/pull/43) | Fix settings lost on a UI reload (`fix/settings-global-name`) | M4 | merged |
 | [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
-| planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
+| [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | open |
 | planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
 | planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
 | planned | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | planned |
@@ -228,7 +228,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#37](https://github.com/choatej/ESOExporter/pull/37) | Accept the Dependabot `deps-dev` scope in PR titles | merged |
 | [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
 | [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | merged |
-| [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | open |
+| [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -303,8 +303,14 @@ off by default; a clear removes every export and keeps the settings.
 
 **M4 is done** apart from those checks, which do not block M5.
 
-**Next: M5.** Ask the maintainer about open decisions 3 and 6 first: the default post-processor's
-technology, and the model generator (tool per target, location, schema annotations).
+**Next: M5, the Python post-processor on the generated model** (`feat/python-model`). Import
+the models under `TYPE_CHECKING` only; run `task python:models` first. Ask the maintainer:
+1. Should the normalized JSON keep raw ids, or already resolve names? Recommendation: raw ids
+   first; name resolution and its reference data get their own pull request.
+2. Should character and account names be redactable? Recommendation: yes, a `--redact` option
+   on the command line (in `feat/python-cli`), off by default.
+3. How much of `CharacterMarkdown`'s `tools/cmdata` to port? Recommendation: ideas only. Its
+   shapes are upstream's, so write against the generated models.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
@@ -343,7 +349,7 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 |---|---|
 | SavedVariables size or load time grows with exports | Report size, opt-in heavy topics, login reminder, clear command |
 | Game updates change API results | Raw storage, `meta` records versions, per-extractor error isolation |
-| Two post-processors drift apart | Shared schema, shared golden fixtures, identical-output test, and shared data models generated from the schema with a CI freshness check |
+| Two post-processors drift apart | Shared schema, shared golden fixtures, identical-output test, and data models generated from the schema on every CI run |
 | Generated models do not capture schema semantics (enums, nil, `$parts`) | Annotate the schema instead of editing models; keep behavior in hand-written code |
 | LibAddonMenu cannot express the topic tree | Fall back to a small custom panel; decide in M4 |
 | Dependency libraries break or go stale | Optional dependencies with fallbacks; check update history before adopting |
@@ -356,14 +362,16 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
    [#7](https://github.com/choatej/ESOExporter/pull/7)).
 2. ~~Whether export data lives in a separate small add-on to get its own file.~~
    Decided in [#7](https://github.com/choatej/ESOExporter/pull/7): separate.
-3. Technology and distribution of the default post-processor. This also picks the
-   second model-generator target (item 6).
+3. ~~Technology and distribution of the default post-processor.~~ Decided 2026-12-12:
+   TypeScript, one self-contained HTML file. Ship it in the add-on's download if ESOUI allows
+   it (check before M8), and on the GitHub release.
 4. ~~Schema language details and validation.~~ Decided in [#7](https://github.com/choatej/ESOExporter/pull/7): JSON Schema draft
    2020-12, validated with Python `jsonschema` in `task test:python`.
 5. ~~Slash command names.~~ Decided in the add-on skeleton pull request: `/esoexport` with
    the alias `/eox`, and subcommands added only when needed (`save` so far).
-6. Model generator: tool per target, location (`tools/codegen/` or per project), and
-   schema annotations needed. Decide before M5 starts, together with item 3.
+6. ~~Model generator.~~ Decided 2026-12-12: each post-processor has its own generator and
+   idioms; output is not committed and is rebuilt when a content hash of the inputs changes.
+   Python: `datamodel-code-generator` writing `TypedDict`s.
 6. ~~Name of the data add-on that owns `ESOExporterData`.~~ Decided in the add-on skeleton
    pull request: `ESOExporterData` (folder, manifest and SavedVariables global).
 7. CI and release choices: generated changelog, one repository version, the token for

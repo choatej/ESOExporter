@@ -6,6 +6,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ## [Unreleased]
 
+### Added
+- The Python post-processor's data models are generated from the schema.
+
 ### Fixed
 - `/esoexport clear` and auto-clear did not clear the file: the game does not write a SavedVariables
   file whose global is nil, so the old data loaded again. They now leave an empty export (`meta` only).

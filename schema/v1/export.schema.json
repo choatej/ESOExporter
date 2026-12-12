@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/choatej/ESOExporter/schema/v1/export.schema.json",
-  "title": "ESOExporter export, schema version 1",
+  "title": "Export",
   "description": "The storage envelope written to the ESOExporterData SavedVariables global. It fixes the layout (meta, account and character scopes, entries) and the value rules every post-processor relies on. The shape of each topic's data is not part of the envelope; each topic adds its own schema in the pull request that adds the topic.",
   "type": "object",
   "required": ["meta"],
@@ -53,66 +53,82 @@
       "propertyNames": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$" },
       "properties": {
         "character.identity": {
+          "title": "character.identity entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.identity.schema.json" } }
         },
         "character.equipment.worn": {
+          "title": "character.equipment.worn entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.equipment.worn.schema.json" } }
         },
         "character.equipment.quickslots": {
+          "title": "character.equipment.quickslots entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.equipment.quickslots.schema.json" } }
         },
         "character.effects": {
+          "title": "character.effects entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.effects.schema.json" } }
         },
         "character.wheels.ally": {
+          "title": "character.wheels.ally entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.wheels.ally.schema.json" } }
         },
         "character.wheels.memento": {
+          "title": "character.wheels.memento entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.wheels.memento.schema.json" } }
         },
         "character.wheels.emote": {
+          "title": "character.wheels.emote entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.wheels.emote.schema.json" } }
         },
         "character.wheels.tool": {
+          "title": "character.wheels.tool entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.wheels.tool.schema.json" } }
         },
         "character.skills.lines": {
+          "title": "character.skills.lines entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.skills.lines.schema.json" } }
         },
         "character.skills.bars": {
+          "title": "character.skills.bars entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.skills.bars.schema.json" } }
         },
         "character.champion_points.assigned": {
+          "title": "character.champion_points.assigned entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.champion_points.assigned.schema.json" } }
         },
         "character.champion_points.slotted": {
+          "title": "character.champion_points.slotted entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.champion_points.slotted.schema.json" } }
         },
         "character.stats.resources": {
+          "title": "character.stats.resources entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.resources.schema.json" } }
         },
         "character.stats.offense": {
+          "title": "character.stats.offense entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.offense.schema.json" } }
         },
         "character.stats.advanced": {
+          "title": "character.stats.advanced entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.advanced.schema.json" } }
         },
         "character.stats.defense": {
+          "title": "character.stats.defense entry",
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.stats.defense.schema.json" } }
         }

@@ -103,6 +103,8 @@ jobs:
           enable-cache: true
           cache-dependency-glob: tools/python/uv.lock
       - run: uv sync --locked
+      # Git-ignored output, needed before the type check.
+      - run: uv run python scripts/gen_models.py
       - run: uv run black --check .
       - run: uv run ruff check
       - run: uv run pyrefly check

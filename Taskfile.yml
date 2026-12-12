@@ -46,10 +46,17 @@ tasks:
       - uv run black .
       - uv run ruff check --fix
 
+  python:models:
+    desc: Generate the Python data models from the schema, if out of date (needs uv)
+    dir: tools/python
+    cmds:
+      - uv run python scripts/gen_models.py {{.CLI_ARGS}}
+
   python:check:
     desc: Python format check, lint, type check and tests (needs uv)
     dir: tools/python
     cmds:
+      - uv run python scripts/gen_models.py
       - uv run black --check .
       - uv run ruff check
       - uv run pyrefly check
@@ -59,6 +66,7 @@ tasks:
     desc: Run the Python tests, including schema validation (needs uv)
     dir: tools/python
     cmds:
+      - uv run python scripts/gen_models.py
       - uv run pytest {{.CLI_ARGS}}
 
   hygiene:

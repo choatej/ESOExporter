@@ -116,8 +116,11 @@ The versioned contract between the add-on and every post-processor, kept in
 Both read a SavedVariables file, validate it against the schema, rejoin
 `$parts` strings, resolve names from reference data, and write output formats.
 
-- **Default:** runs locally in a browser, nothing to install. Parses the Lua
-  table text in the page; the file never leaves the machine.
+- **Default:** written in TypeScript and built into one self-contained HTML file that runs
+  locally in a browser, nothing to install. It parses the Lua table text in the page; the file
+  never leaves the machine. The intent is to ship that file inside the add-on's download (the
+  game loads only the files a manifest lists, so it is inert there) as well as on the GitHub
+  release. *(verify ESOUI's upload rules allow it)*
 - **Python:** a command-line tool for scripting. Already prototyped in the
   author's earlier work and ported here under test.
 
@@ -134,11 +137,17 @@ selects exactly its topics.
 
 The shape of the data is defined once, in the schema, and the post-processors do not
 hand-write it. The **shared data models** (the typed definitions of the envelope, the
-topics and their fields) are **generated** from `schema/v1/` for each target language:
-Python types for `tools/python`, and types for the default post-processor in whatever
-language it ends up using. The generated files are committed, are marked as generated,
-and are never edited by hand. CI regenerates them and fails if the result differs from
-what is committed, so a schema change cannot reach one post-processor without the other.
+topics and their fields) are **generated** from `schema/v1/`. Each post-processor owns its
+own generator, so the output uses that language's idioms. The output is **not committed**:
+it is git-ignored and generated when needed, and a content hash of the generator's inputs
+makes a run with nothing changed do nothing.
+
+- Python: `tools/python/scripts/gen_models.py` runs `datamodel-code-generator` (pinned by
+  `uv.lock`) to write `TypedDict`s into `src/esoexporter/models/`. They are types only, so
+  runtime code imports them under `TYPE_CHECKING` and the `jsonschema` validator stays the
+  check on real data.
+- TypeScript: `tools/web` gets its own generator in M6 (candidate:
+  `json-schema-to-typescript`).
 
 Only the shared data models are generated. Everything else is specific to a
 post-processor and is ordinary static code that each one owns: the Lua table parser, the
@@ -146,10 +155,10 @@ post-processor and is ordinary static code that each one owns: the Lua table par
 browser interface. Those are behavior, not shape, and the golden fixtures plus the
 identical-output test are what keep them in agreement.
 
-The generator's input is the schema only. Where the schema cannot express something the
-models need (for example which raw integer enum values map to which names), the fix is
-an annotation in the schema, not a hand-edited model. The generators and the default
-post-processor's language are chosen together; see the open questions.
+The generators' input is the envelope and topic schemas only (not the topic tree). Where the
+schema cannot express something the models need (for example which raw integer enum values
+map to which names), the fix is an annotation in the schema, not a hand-edited model. So far
+the only annotations are the `title`s that name the generated types.
 
 ## 4. Data model
 
@@ -340,8 +349,8 @@ category is summarized in the project plan.
   the same fixture loads the way the game loads it and that its reports match the
   library's. Both post-processors validate against the same schema file.
 - **Golden fixtures** shared by both post-processors.
-- **Generated models are checked, not trusted:** a CI job regenerates them and fails on
-  any difference from the committed files (see 3.4).
+- **Generated models are built in CI,** before the type check, and tests confirm that each
+  topic's model has the keys and required keys of its schema.
 - **In-game checklist** for what cannot be stubbed: settings panel, login
   reminder, real extraction on a real character, SavedVariables round trip.
 
@@ -362,7 +371,6 @@ src/LibExportStore/    the export library (own manifest, IsLibrary)
 schema/                v1/ envelope schema, tree.json and its schema, topic schemas; fixtures/
 tools/python/          Python post-processor, a uv project (so far: a SavedVariables reader and schema tests)
 tools/web/             default post-processor
-tools/codegen/         generates the shared data models from the schema (planned, M5)
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
 .github/               CI workflow (ci.yml), Dependabot, issue and PR templates
@@ -379,16 +387,12 @@ docs/                  this file, the project plan, and build-site format resear
 5. Data is stored raw; names and links are resolved outside the game.
 6. Account-level and character-level scopes are first-class.
 7. PC, macOS and Steam Deck only.
-8. The shared data models are generated from the schema into each post-processor and
-   checked in CI. Nothing else is generated; the rest of each post-processor is static
-   code. (The generator tools are an open question.)
+8. The shared data models are generated from the schema by each post-processor's own
+   generator, are not committed, and are rebuilt when a content hash of the inputs changes.
+   Nothing else is generated; the rest of each post-processor is static code.
+9. The default post-processor is TypeScript, built into one self-contained HTML file.
 
 ## 15. Open questions
 
-- The default post-processor's technology and how it is distributed.
-- The model generator: which tool per target (candidates are `datamodel-code-generator` for
-  Python and `json-schema-to-typescript` for TypeScript), where it lives (`tools/codegen/`
-  or in each project), and which schema annotations the models need. Depends on the
-  default post-processor's technology.
 - Whether LibAddonMenu can express the topic tree directly.
 - The final name of the export library.
