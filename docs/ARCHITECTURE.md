@@ -167,6 +167,17 @@ selects exactly its topics. `esoexport --format esohub` (`esoexporter.esohub`) w
 character; its expected output for the hand-built fixture is `schema/fixtures/expected/esohub.txt`,
 which the default post-processor must match too.
 
+#### The default post-processor's data layer
+
+`exporters/typescript/src` holds the SavedVariables parser (`luadata.ts`), the schema validator
+(`schema.ts`, with Ajv, bundled into the page) and the normalization (`model.ts`). It does the same
+steps as the Python code, and its tests compare against the same expected output. It uses no Node
+API, and CI bundles it for the browser to keep it so. One difference: a JavaScript number cannot
+hold every integer beyond 2^53, so such a literal is refused rather than rounded.
+
+The page will take the file from a file picker or drag and drop and upload nothing. It, the other
+output formats and the single-file build are not written yet.
+
 #### Generated shared models
 
 The shape of the data is defined once, in the schema, and the post-processors do not
@@ -180,8 +191,11 @@ makes a run with nothing changed do nothing.
   `uv.lock`) to write `TypedDict`s into `src/esoexporter/models/`. They are types only, so
   runtime code imports them under `TYPE_CHECKING` and the `jsonschema` validator stays the
   check on real data.
-- TypeScript: `exporters/typescript` gets its own generator in M6 (candidate:
-  `json-schema-to-typescript`).
+- TypeScript: `exporters/typescript/scripts/gen-models.mjs` runs `json-schema-to-typescript`
+  (pinned by `package-lock.json`) to write interfaces into `src/generated/`. It first merges the
+  shared entry definition into each topic property, because the generator treats a `$ref` as
+  replacing its neighbours. It also writes `schemas.ts`, which imports the schema files for the
+  validator, so a new topic schema needs no list to be edited.
 
 Only the shared data models are generated. Everything else is specific to a
 post-processor and is ordinary static code that each one owns: the Lua table parser, the

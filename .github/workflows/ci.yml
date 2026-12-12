@@ -15,7 +15,7 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# On a pull request the lua and python jobs, and the Markdown lint, do their work only when files
+# On a pull request the lua, python and typescript jobs, and the Markdown lint, do their work only when files
 # they depend on changed.
 # Every other event (push to main, workflow_dispatch and any added later) runs everything. The
 # skip is per step, not per job: the ruleset requires each check by name, and a matrix job skipped
@@ -74,6 +74,7 @@ jobs:
       lua: ${{ github.event_name != 'pull_request' || steps.filter.outputs.lua_any_modified }}
       python: ${{ github.event_name != 'pull_request' || steps.filter.outputs.python_any_modified }}
       markdown: ${{ github.event_name != 'pull_request' || steps.filter.outputs.markdown_any_modified }}
+      typescript: ${{ github.event_name != 'pull_request' || steps.filter.outputs.typescript_any_modified }}
     steps:
       # No checkout: on a pull request the action lists the files through the GitHub API.
       - uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
@@ -111,6 +112,12 @@ jobs:
               # and manifests.
               - 'schema/**'
               - 'src/**'
+              - '.github/workflows/**'
+            typescript:
+              - 'exporters/typescript/**'
+              - '.gitattributes'
+              # The models are generated from the schema, and the tests read the fixtures.
+              - 'schema/**'
               - '.github/workflows/**'
 
   lua:
@@ -202,6 +209,41 @@ jobs:
       - if: needs.changes.outputs.python != 'false'
         run: uv run pytest
         working-directory: tools
+
+  typescript:
+    name: typescript
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: exporters/typescript
+    steps:
+      - if: needs.changes.outputs.typescript == 'false'
+        run: echo "No TypeScript dependencies changed in this pull request; nothing to check."
+        working-directory: .
+      - if: needs.changes.outputs.typescript != 'false'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.typescript != 'false'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: exporters/typescript/package-lock.json
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm ci --no-audit --no-fund
+      # Git-ignored output, needed before the type check.
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm run models
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm run typecheck
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm test
+      # Bundling for the browser fails if the code reaches for a Node module.
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm run build
 
   markdown:
     name: markdown

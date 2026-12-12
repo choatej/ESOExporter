@@ -21,3 +21,18 @@ updates:
     groups:
       python:
         patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /exporters/typescript
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      # The types follow the oldest Node we support, not the newest release.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]

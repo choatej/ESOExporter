@@ -50,12 +50,12 @@ their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 | Luacheck | `task lint` | any | `apt install lua-check` | `brew install luarocks && luarocks install luacheck` |
 | [StyLua](https://github.com/JohnnyMorganz/StyLua) | `task format`, `task format:check` | **0.20.0, the version CI pins**; other versions format differently | `--install` | `--install` |
 | [uv](https://docs.astral.sh/uv/) | the Python projects in `exporters/python` and `tools` (it fetches Python and the dev tools itself) | 0.13.7 (`--install`) | `--install` | `--install` |
-| [Node.js](https://nodejs.org) (`npx`) | `task markdown:check`, which fetches `markdownlint-cli2`; only for Markdown changes | any supported release | [packages](https://nodejs.org/en/download) | `brew install node` |
+| [Node.js](https://nodejs.org) (`node`, `npm`, `npx`) | the TypeScript post-processor in `exporters/typescript` (`task ts:check`, part of `task check`), and `task markdown:check` | 22.12 or later; CI uses 22 | [packages](https://nodejs.org/en/download) | `brew install node` |
 | [lychee](https://github.com/lycheeverse/lychee) | `task markdown:check`, the link check; only for Markdown changes | 0.24.2, the version CI uses | [releases](https://github.com/lycheeverse/lychee/releases) | `brew install lychee` |
 | [gh](https://cli.github.com) | pull requests, `task hygiene:prs` | any | [packages](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) | `brew install gh` |
 
 The versions pinned in `tools/dev-setup.sh` are bumped by hand. StyLua must stay equal to the
-version in `.github/workflows/ci.yml`. `tools/dev-setup.sh` does not check Node or lychee.
+version in `.github/workflows/ci.yml`. `tools/dev-setup.sh` does not check lychee.
 
 ## Git and GitHub
 
@@ -115,7 +115,7 @@ can read, but not write, the primary checkout's `.local/`.
 ## Platforms and CI
 
 CI runs the Lua job (LuaJIT, Lua 5.1, Luacheck, StyLua) and the hygiene job on Ubuntu, and the
-Python job on Ubuntu (two Python versions), Windows and macOS. The Markdown job runs on Ubuntu. Linux players need no extra CI
+Python job on Ubuntu (two Python versions), Windows and macOS. The TypeScript and Markdown jobs run on Ubuntu. Linux players need no extra CI
 job:
 
 - **The add-on** runs inside the game's own Lua 5.1, which is the same on every platform. On

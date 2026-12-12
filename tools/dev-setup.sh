@@ -300,7 +300,7 @@ platform_label="$OS $ARCH"
 echo "ESOExporter development environment: $platform_label"
 
 section "Required for the checks (task check)"
-for tool in git python3 task luajit lua5.1 luacheck stylua uv; do
+for tool in git python3 task luajit lua5.1 luacheck stylua uv node npm; do
     if have "$tool"; then
         case "$tool" in
             stylua)
@@ -319,12 +319,22 @@ for tool in git python3 task luajit lua5.1 luacheck stylua uv; do
                     missing "python3 3.11 or later (found $(python3 --version 2>&1))"
                 fi
                 ;;
+            node)
+                if node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 12) ? 0 : 1)'; then
+                    ok "node $(node --version)"
+                else
+                    missing "node 22.12 or later (found $(node --version 2>&1); see https://nodejs.org)"
+                fi
+                ;;
             luajit) ok "$(luajit -v 2>&1 | head -1)" ;;
             lua5.1) ok "$(lua5.1 -v 2>&1 | head -1)" ;;
             *) ok "$tool ($(command -v "$tool"))" ;;
         esac
     else
-        missing "$tool"
+        case "$tool" in
+            node | npm) missing "$tool (Node 22.12 or later: https://nodejs.org)" ;;
+            *) missing "$tool" ;;
+        esac
         case "$tool" in
             stylua | task | uv) LOCAL_MISSING=1 ;;
             luajit | lua5.1 | luacheck) SYSTEM_MISSING=1 ;;

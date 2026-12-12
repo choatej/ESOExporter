@@ -1,6 +1,6 @@
 version: "3"
 
-# Developer tasks. Requires: task, luajit, stylua, luacheck, uv (see CONTRIBUTING.md).
+# Developer tasks. Requires: task, luajit, stylua, luacheck, uv, Node (see CONTRIBUTING.md).
 
 tasks:
   default:
@@ -79,6 +79,29 @@ tasks:
       - for: [exporters/python, tools]
         cmd: cd {{.ITEM}} && uv run {{.RUN}}
 
+  ts:models:
+    desc: Generate the TypeScript data models from the schema, if out of date (needs Node)
+    dir: exporters/typescript
+    deps: [ts:install]
+    cmds:
+      - npm run models
+
+  ts:check:
+    desc: TypeScript models, type check, tests and browser bundle (needs Node 22.12+)
+    dir: exporters/typescript
+    deps: [ts:install]
+    cmds:
+      - npm run check
+
+  # Reinstalls only when the lock file is newer than what is installed.
+  ts:install:
+    internal: true
+    dir: exporters/typescript
+    status:
+      - test node_modules/.package-lock.json -nt package-lock.json
+    cmds:
+      - npm ci --no-audit --no-fund
+
   markdown:check:
     desc: Lint Markdown and check links between files (needs Node and lychee)
     cmds:
@@ -103,4 +126,5 @@ tasks:
       - task: lint
       - task: test
       - task: python:check
+      - task: ts:check
       - task: hygiene

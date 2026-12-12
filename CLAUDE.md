@@ -41,7 +41,8 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is deferred until a
 device (or another handheld as a stand-in) is available. M5 is done: the Python command line writes JSON,
 Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
-Next is M6, the browser post-processor. Merged work is in `git log` and the plan.
+M6, the browser post-processor, is in progress: the TypeScript data layer is done, next are
+the other output formats and the page. Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -89,7 +90,8 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
   protected by the repository ruleset "main checks" (there is no classic branch
   protection): PR required, 0 approvals, review threads resolved, squash merge only,
   no force-push or deletion, no bypass actors (admins included), and the required status
-  checks `pr-title`, `lua`, `repo-hygiene` and the four `python (...)` jobs. Merge
+  checks `pr-title`, `lua`, `repo-hygiene` and the four `python (...)` jobs (the `typescript` job
+  is not yet one of them; adding it is the maintainer's call). Merge
   commits and rebase merges are disabled. **Do not rebase.** Ruleset and branch settings
   are the maintainer's: do not change them unasked. If a CI job is renamed, the ruleset's
   required check names must change with it.
@@ -112,7 +114,7 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
 
 ## Commands
 
-Needs Task, LuaJIT, Lua 5.1, Luacheck, StyLua 0.20.0 and [uv](https://docs.astral.sh/uv/);
+Needs Task, LuaJIT, Lua 5.1, Luacheck, StyLua 0.20.0, [uv](https://docs.astral.sh/uv/) and Node 22.12+;
 `tools/dev-setup.sh` checks them and `docs/DEVELOPMENT.md` says how to get them.
 
 ```sh
@@ -123,6 +125,7 @@ task hygiene       # repo hygiene: no personal data, fixture names, manifests
 task hygiene:prs   # also compare the plan's PR rows with GitHub (needs a logged-in gh)
 task python:check  # Python (exporters/python and tools, a uv workspace): black, ruff, pyrefly, pytest
 task test:python   # Python tests only, including schema validation
+task ts:check      # TypeScript (exporters/typescript): models, tsc, Vitest, browser bundle
 lua5.1 tests/lua/run.lua   # also run under stock Lua 5.1, closer to the game
 ```
 
