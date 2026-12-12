@@ -287,13 +287,12 @@ off by default; a clear removes every export and keeps the settings.
 - "Save now" and "Reload UI" work.
 - A save removes switched-off topics, and the ESO-Hub build preset saved exactly its 8 topics.
 - Choices carry over to another character, and the preset list's "Custom" works.
-- The login reminder prints and can be switched off, and `/eox clear` empties the data. It did not at first: the clear set
+- The login reminder prints, reads well and can be switched off, and `/eox clear` empties the data. It did not at first: the clear set
   the export global to nil, and the game does not write a SavedVariables file whose global is nil,
   so the old file loaded again (fixed in #45: a clear leaves an export holding only `meta`).
 
 **Not yet checked:**
 - The Everything preset.
-- The login reminder's size and age look right.
 - The "Clear exports" button asks first and clears (`/eox clear` is checked).
 - The auto-clear setting surviving a reload (its removal of old data needs a week to see).
 - **Steam Deck, gamepad mode:** deferred by the maintainer (2026-12-12) until one is available.
