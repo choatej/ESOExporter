@@ -97,6 +97,7 @@ task format   # apply formatting
 task test     # Lua tests only; see tests/README.md
 task test:python   # Python tests, including schema validation (needs uv)
 task python:check  # Python format check, lint, type check and tests
+task python:models # generate the data models from the schema (python:check does this too)
 ```
 
 CI runs the same checks on every pull request (`.github/workflows/ci.yml`), and the PR

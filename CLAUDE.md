@@ -39,8 +39,8 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 ## Where we are
 
 M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is deferred until a
-device (or another handheld as a stand-in) is available. Next: M5, after asking open decisions 3 and
-6 in the plan. Merged work is in `git log` and the plan.
+device (or another handheld as a stand-in) is available. M5 is in progress: next is the Python
+post-processor on the generated models. Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -52,6 +52,8 @@ Decisions made with the maintainer:
 - A switched-off topic is removed from the saved data by a save with no topic names.
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
 - Not confirmed in game: which effect ids are the food and the vampire stage (see the plan).
+- The default post-processor is TypeScript in one HTML file, shipped with the add-on if ESOUI
+  allows. Generated data models are never committed; each language generates its own.
 - Build-site formats: ESO-Hub link first (M5, M6) with a matching preset (M4); no UESP format
   until UESP is asked.
 
@@ -59,8 +61,7 @@ The next step's questions and scope, and a ready-to-paste prompt for the next se
 are in "Kickoff notes" in the plan. Ask those questions first.
 
 **Decisions that belong to the maintainer. Ask, do not decide silently:**
-the export library's final name (`LibExportStore` is provisional, kept for now) and the
-default post-processor's technology.
+the export library's final name (`LibExportStore` is provisional, kept for now).
 
 ## Session handoff
 

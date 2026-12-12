@@ -15,6 +15,9 @@ request that adds the topic, as `v1/topics/<topic id>.schema.json`, and the enve
 `character.identity` is the first. Scrubbed real output goes in `fixtures/real/`
 (`tools/python/scripts/scrub_export.py` makes it), and the Python tests validate whatever is there.
 
+Post-processors generate their data models from the envelope and topic schemas, so a topic
+property in the envelope has a `title` (`<topic id> entry`) that names its generated type.
+
 ## What the envelope fixes
 
 - The export is the `ESOExporterData` global: `meta`, optional `account.topics`, and
