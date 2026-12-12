@@ -188,7 +188,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#41](https://github.com/choatej/ESOExporter/pull/41) | Presets, including one per build-site format (`feat/presets`) | M4 | merged |
 | [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | merged |
 | [#43](https://github.com/choatej/ESOExporter/pull/43) | Fix settings lost on a UI reload (`fix/settings-global-name`) | M4 | merged |
-| [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | open |
+| [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
 | planned | Model generator: shared data models from the schema, with a CI freshness check (`feat/model-codegen`) | M5 | planned |
 | planned | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | planned |
 | planned | Lean Markdown view and command-line entry point (`feat/python-cli`) | M5 | planned |
@@ -227,6 +227,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#35](https://github.com/choatej/ESOExporter/pull/35) | Bump `pyrefly` to 1.5.2 | merged |
 | [#37](https://github.com/choatej/ESOExporter/pull/37) | Accept the Dependabot `deps-dev` scope in PR titles | merged |
 | [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
+| [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -272,33 +273,33 @@ chosen. Whether ESO-Hub's role id is the same number is unconfirmed; the post-pr
 
 **M3 is closed** (maintainer, 2026-12-08: a full save is acceptably quick and small).
 
-**M4 is code complete** (settings screen, saved selection, presets, login reminder and clear) and
-**mostly untested in game**: by the maintainer's choice it was all merged first (2026-12-10).
-Decided for M4: choices are account-wide; separate "Save now" and "Reload UI" buttons; the Default,
-Everything and ESO-Hub build presets, applied once and then freely changed; the reminder on by
-default; auto-clear off by default; a clear removes every export and keeps the settings.
+**M4 is code complete** (settings screen, saved selection, presets, login reminder and clear). By the
+maintainer's choice it was all merged before any in-game testing (2026-12-10). Decided for M4:
+choices are account-wide; separate "Save now" and "Reload UI" buttons; the Default, Everything and
+ESO-Hub build presets, applied once and then freely changed; the reminder on by default; auto-clear
+off by default; a clear removes every export and keeps the settings.
 
-Seen in game on the first settings screen (API 101051): a save left out switched-off topics, a whole
-group included, and the defaults came back after a reload (before choices were saved).
+**Checked in game** (API 101051, 2026-12-10 and 11):
+- The panel opens; switching a group off greys its children; the Defaults button restores them.
+- Choices survive `/reloadui`. They did not at first: the panel had the same global name as the saved
+  table and replaced it (fixed in #43; LibAddonMenu creates a global control named after the panel).
+- "Save now" and "Reload UI" work.
+- A save removes switched-off topics, and the ESO-Hub build preset saved exactly its 8 topics.
+- The login reminder prints, and `/eox clear` empties the data. It did not at first: the clear set
+  the export global to nil, and the game does not write a SavedVariables file whose global is nil,
+  so the old file loaded again (fixed in #45: a clear leaves an export holding only `meta`).
 
-The check found that settings were lost on reload (the panel's global name replaced the saved
-table), fixed in #43; with it, presets and removal worked in game (an ESO-Hub save held exactly
-its 8 topics).
+**Not yet checked:**
+- Choices applying on another character.
+- The Everything preset, and the list showing "Custom" after a change.
+- The login reminder's size and age look right, and switching it off silences it.
+- The "Clear exports" button asks first and clears (`/eox clear` is checked).
+- The auto-clear setting surviving a reload (its removal of old data needs a week to see).
+- **Steam Deck, gamepad mode** (M4's exit): the panel is reachable. The maintainer cannot test this
+  yet. If it is not reachable, decide about a custom panel; M4's exit is not met until it is known.
 
-**Next: the M4 in-game check**, then corrections. Deploy, `/reloadui`, and check:
-
-1. The panel opens; switching a group off greys its children; the Defaults button restores them.
-2. Choices survive `/reloadui` and apply on another character.
-3. "Save now" saves; "Reload UI" reloads (confirm `ReloadUI` is allowed from an add-on button).
-4. A save removes the topics switched off since the last one.
-5. Each preset ticks the expected boxes, and the list shows "Custom" after a change.
-6. The login reminder prints once and its size and age look right; switching it off silences it.
-7. "Clear exports" asks first; it and `/eox clear` empty the data file after a reload.
-8. Auto-clear: the setting survives a reload (its removal of old data needs a week to see).
-9. Steam Deck, gamepad mode: the panel is reachable (M4's exit). If not, decide about a custom panel.
-
-Then close M4 and start M5, which needs open decisions 3 and 6 answered first (the default
-post-processor's technology and the model generator).
+**Next:** finish those checks, make corrections, then M5, which needs open decisions 3 and 6
+answered first (the default post-processor's technology and the model generator).
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
