@@ -4,7 +4,7 @@ import pytest
 
 import check_hygiene as hygiene
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def write(root: Path, relative: str, text: str) -> None:

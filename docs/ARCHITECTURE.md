@@ -113,6 +113,9 @@ The versioned contract between the add-on and every post-processor, kept in
 
 ### 3.4 Post-processors
 
+The post-processors are a core part of the repository and live in `exporters/`, one folder per
+language. `tools/` is only for what supports development.
+
 Both read a SavedVariables file, validate it against the schema, rejoin
 `$parts` strings, resolve names from reference data, and write output formats.
 
@@ -161,11 +164,11 @@ own generator, so the output uses that language's idioms. The output is **not co
 it is git-ignored and generated when needed, and a content hash of the generator's inputs
 makes a run with nothing changed do nothing.
 
-- Python: `tools/python/scripts/gen_models.py` runs `datamodel-code-generator` (pinned by
+- Python: `exporters/python/scripts/gen_models.py` runs `datamodel-code-generator` (pinned by
   `uv.lock`) to write `TypedDict`s into `src/esoexporter/models/`. They are types only, so
   runtime code imports them under `TYPE_CHECKING` and the `jsonschema` validator stays the
   check on real data.
-- TypeScript: `tools/web` gets its own generator in M6 (candidate:
+- TypeScript: `exporters/typescript` gets its own generator in M6 (candidate:
   `json-schema-to-typescript`).
 
 Only the shared data models are generated. Everything else is specific to a
@@ -388,8 +391,10 @@ src/ESOExporter/       the add-on (folder name must match its manifest name)
 src/ESOExporterData/   the data add-on: owns the ESOExporterData SavedVariables, no code
 src/LibExportStore/    the export library (own manifest, IsLibrary)
 schema/                v1/ envelope schema, tree.json and its schema, topic schemas; fixtures/
-tools/python/          Python post-processor, a uv project (so far: the SavedVariables reader, the normalized model and schema tests)
-tools/web/             default post-processor
+exporters/python/      Python post-processor, a uv project (so far: the SavedVariables reader, the normalized model and schema tests)
+exporters/typescript/  default post-processor
+tools/                 development scripts, not shipped: hygiene checks, fixture scrubbing, topic tree and setup, deploy
+pyproject.toml         the uv workspace of the two Python projects, with one lock file (uv.lock)
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
 .github/               CI workflow (ci.yml), Dependabot, issue and PR templates

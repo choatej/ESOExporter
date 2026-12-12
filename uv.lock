@@ -11,6 +11,12 @@ resolution-markers = [
     "python_full_version < '3.14' and sys_platform == 'emscripten'",
 ]
 
+[manifest]
+members = [
+    "esoexporter",
+    "esoexporter-tools",
+]
+
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -242,7 +248,7 @@ wheels = [
 [[package]]
 name = "esoexporter"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "exporters/python" }
 dependencies = [
     { name = "jsonschema" },
 ]
@@ -272,6 +278,39 @@ dev = [
     { name = "ruff", specifier = ">=0.8" },
     { name = "types-jsonschema", specifier = ">=4.26.0.20261006" },
     { name = "typing-extensions", specifier = ">=4.13" },
+]
+
+[[package]]
+name = "esoexporter-tools"
+version = "0.0.0"
+source = { virtual = "tools" }
+dependencies = [
+    { name = "esoexporter" },
+    { name = "jsonschema" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "black" },
+    { name = "pyrefly" },
+    { name = "pytest" },
+    { name = "ruff" },
+    { name = "types-jsonschema" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "esoexporter", editable = "exporters/python" },
+    { name = "jsonschema", specifier = ">=4.18" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "black", specifier = ">=24.10" },
+    { name = "pyrefly", specifier = ">=0.40" },
+    { name = "pytest", specifier = ">=8.3" },
+    { name = "ruff", specifier = ">=0.8" },
+    { name = "types-jsonschema", specifier = ">=4.26.0.20261006" },
 ]
 
 [[package]]

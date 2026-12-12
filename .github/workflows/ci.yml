@@ -90,9 +90,6 @@ jobs:
           - { os: ubuntu-latest, python: "3.13" }
           - { os: windows-latest, python: "3.12" }
           - { os: macos-latest, python: "3.12" }
-    defaults:
-      run:
-        working-directory: tools/python
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -101,14 +98,28 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           enable-cache: true
-          cache-dependency-glob: tools/python/uv.lock
-      - run: uv sync --locked
+          cache-dependency-glob: uv.lock
+      # Every project in the uv workspace, from the one lock file at the root.
+      - run: uv sync --locked --all-packages
       # Git-ignored output, needed before the type check.
       - run: uv run python scripts/gen_models.py
+        working-directory: exporters/python
       - run: uv run black --check .
+        working-directory: exporters/python
       - run: uv run ruff check
+        working-directory: exporters/python
       - run: uv run pyrefly check
+        working-directory: exporters/python
       - run: uv run pytest --cov=esoexporter --cov-report=term-missing
+        working-directory: exporters/python
+      - run: uv run black --check .
+        working-directory: tools
+      - run: uv run ruff check
+        working-directory: tools
+      - run: uv run pyrefly check
+        working-directory: tools
+      - run: uv run pytest
+        working-directory: tools
 
   repo-hygiene:
     name: repo-hygiene
@@ -119,4 +130,4 @@ jobs:
           persist-credentials: false
       # Standard library only: no personal data in tracked files, only allow-listed names
       # in fixtures, and well-formed add-on manifests.
-      - run: python3 tools/python/scripts/check_hygiene.py
+      - run: python3 tools/scripts/check_hygiene.py

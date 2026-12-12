@@ -1,28 +1,16 @@
-"""Validate scrubbed real exports in schema/fixtures/real/, and the scrub script itself."""
+"""The script that scrubs a real export into a fixture (tools/scripts/scrub_export.py)."""
 
 import copy
-import sys
 from pathlib import Path
 
-import pytest
-
-from esoexporter import luadata
-from esoexporter.schema import ROOT, export_validator
-
-sys.path.insert(0, str(ROOT / "tools" / "python" / "scripts"))
 import scrub_export
+from esoexporter import luadata
+from esoexporter.schema import export_validator
 
-REAL = sorted((ROOT / "schema" / "fixtures" / "real").glob("*.lua"))
+ROOT = Path(__file__).resolve().parents[2]
 HAND_BUILT = luadata.load(ROOT / "schema/fixtures/hand-built/ESOExporterData.lua")[
     "ESOExporterData"
 ]
-
-
-@pytest.mark.parametrize("path", REAL, ids=[p.name for p in REAL])
-def test_real_fixture_is_valid(path: Path) -> None:
-    export = luadata.load(path)["ESOExporterData"]
-    errors = [e.message for e in export_validator().iter_errors(export)]
-    assert errors == []
 
 
 def test_scrub_keeps_one_character_under_a_fake_id_and_name() -> None:

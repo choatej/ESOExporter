@@ -1,5 +1,5 @@
--- GENERATED from schema/v1/tree.json by tools/python/scripts/gen_tree_lua.py. Do not edit.
--- Edit tree.json, then run `python3 tools/python/scripts/gen_tree_lua.py`. A test fails when
+-- GENERATED from schema/v1/tree.json by tools/scripts/gen_tree_lua.py. Do not edit.
+-- Edit tree.json, then run `python3 tools/scripts/gen_tree_lua.py`. A test fails when
 -- this file is out of date.
 
 ESOExporter = ESOExporter or {}

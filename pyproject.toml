@@ -1,0 +1,4 @@
+# The uv workspace: one lock file and one environment for every Python project here.
+# Each member has its own pyproject.toml with its lint, format, type check and test settings.
+[tool.uv.workspace]
+members = ["exporters/python", "tools"]

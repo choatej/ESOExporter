@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Python TypedDict models from schema v1.
 
-Writes tools/python/src/esoexporter/models/, which is git-ignored: the schema is the only
+Writes exporters/python/src/esoexporter/models/, which is git-ignored: the schema is the only
 committed definition of the data. A content hash of everything that shapes the output is
 stored beside it, so a run with nothing changed does nothing.
 

@@ -28,7 +28,7 @@ run by a Claude Code session, has no terminal to ask for a password and fails wi
 is required to read the password". `tools/dev-setup.sh` needs no password and works from either.
 
 `--install` never uses `sudo` and touches nothing outside `~/.local/bin` (or `--bin-dir`),
-this checkout's git config and `tools/python/.venv`. It downloads pinned releases and checks
+this checkout's git config and `.venv`. It downloads pinned releases and checks
 their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 
 ## Supported systems
@@ -49,7 +49,7 @@ their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 | Lua 5.1 | the specs again under stock Lua, closer to the game | 5.1.5 | `apt install lua5.1` | build from [lua.org](https://www.lua.org/ftp/) (`make macosx`) *(verify)*; CI runs it either way |
 | Luacheck | `task lint` | any | `apt install lua-check` | `brew install luarocks && luarocks install luacheck` |
 | [StyLua](https://github.com/JohnnyMorganz/StyLua) | `task format`, `task format:check` | **0.20.0, the version CI pins**; other versions format differently | `--install` | `--install` |
-| [uv](https://docs.astral.sh/uv/) | the Python project in `tools/python` (it fetches Python and the dev tools itself) | 0.13.7 (`--install`) | `--install` | `--install` |
+| [uv](https://docs.astral.sh/uv/) | the Python projects in `exporters/python` and `tools` (it fetches Python and the dev tools itself) | 0.13.7 (`--install`) | `--install` | `--install` |
 | [gh](https://cli.github.com) | pull requests, `task hygiene:prs` | any | [packages](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) | `brew install gh` |
 
 The versions pinned in `tools/dev-setup.sh` are bumped by hand. StyLua must stay equal to the

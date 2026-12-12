@@ -5,7 +5,7 @@ post-processors read) is also shipped as a Lua table, `src/ESOExporter/TopicTree
 Lua file is generated and never edited by hand; a test fails if it differs from what this script
 would write.
 
-Usage: ``python3 tools/python/scripts/gen_tree_lua.py [--check] [repository root]``
+Usage: ``python3 tools/scripts/gen_tree_lua.py [--check] [repository root]``
 Without ``--check`` it rewrites the file. With it, it only reports whether the file is current.
 """
 
@@ -23,8 +23,8 @@ OUTPUT = "src/ESOExporter/TopicTreeData.lua"
 KEYS = ("id", "type", "label", "description", "default", "scope", "cost", "children")
 
 HEADER = """\
--- GENERATED from schema/v1/tree.json by tools/python/scripts/gen_tree_lua.py. Do not edit.
--- Edit tree.json, then run `python3 tools/python/scripts/gen_tree_lua.py`. A test fails when
+-- GENERATED from schema/v1/tree.json by tools/scripts/gen_tree_lua.py. Do not edit.
+-- Edit tree.json, then run `python3 tools/scripts/gen_tree_lua.py`. A test fails when
 -- this file is out of date.
 
 ESOExporter = ESOExporter or {}
@@ -85,12 +85,12 @@ def generate(root: Path) -> str:
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     rest = [a for a in argv if a != "--check"]
-    root = Path(rest[0]) if rest else Path(__file__).resolve().parents[3]
+    root = Path(rest[0]) if rest else Path(__file__).resolve().parents[2]
     expected = generate(root)
     target = root / OUTPUT
     if check:
         if not target.is_file() or target.read_text(encoding="utf-8") != expected:
-            print(f"{OUTPUT} is out of date; run tools/python/scripts/gen_tree_lua.py")
+            print(f"{OUTPUT} is out of date; run tools/scripts/gen_tree_lua.py")
             return 1
         return 0
     target.write_text(expected, encoding="utf-8")

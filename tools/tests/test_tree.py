@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 import gen_tree_lua
 from esoexporter import luadata
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 TREE_SCHEMA = json.loads((ROOT / "schema/v1/tree.schema.json").read_text(encoding="utf-8"))
 EXPORT_SCHEMA = json.loads((ROOT / "schema/v1/export.schema.json").read_text(encoding="utf-8"))
 TREE = json.loads((ROOT / "schema/v1/tree.json").read_text(encoding="utf-8"))
