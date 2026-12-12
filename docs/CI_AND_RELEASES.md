@@ -18,7 +18,7 @@ delivered as the pull requests in the table at the end, and the decisions it nee
 
 ## Continuous integration
 
-A single workflow, `ci.yml`, on `pull_request` and on pushes to `main`. Jobs are
+A single workflow, `ci.yml`, on `pull_request`, on pushes to `main` and on `workflow_dispatch`. Jobs are
 independent so a failure names its cause. Their names become the required status checks
 on `main`, enforced by the repository ruleset "main checks" (the maintainer's setting; the
 workflow does not change repository settings). The `python` job names include the matrix
@@ -30,6 +30,7 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
 | `package` (not yet) | Build the add-on zip and the Python wheel and sdist, and check them | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Added with the packaging pull request |
+| `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check`. Not yet a required check in the ruleset |
 | `repo-hygiene` | `tools/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
 
 **Manifest checks** (a script, unit tested): each add-on folder name equals its
@@ -43,6 +44,19 @@ blocks, or if a fixture contains an `@account` name or a character name not on t
 allow list of invented names, `schema/fixtures/allowed-names.txt`. Add a name there
 when a new fixture needs one. This is a backstop for the scrubbing rule, not a
 replacement for it.
+
+**Only what changed, on pull requests.** A `changes` job asks
+[`tj-actions/changed-files`](https://github.com/tj-actions/changed-files) what the pull request
+touched, and the `lua` and `python` jobs do their work only when something they depend on is in
+it. The path lists are in `ci.yml` and follow what each job reads rather than its language: the
+Python tests read `schema/` and `src/`, so those trigger them too, and any workflow change
+triggers both. The Markdown lint runs when Markdown, its config or a workflow changed. `pr-title`,
+`repo-hygiene` and the link check always run.
+
+- Every other event runs everything. A pre-release trigger, when it is added, does too.
+- A skipped job still passes under its own name, because its *steps* are skipped. The ruleset
+  requires each name, and a matrix job skipped as a whole never reports them.
+- If change detection fails, everything runs.
 
 What CI cannot do: run the game. In-game behaviour stays a manual check, recorded in
 the PR template with the game version.

@@ -102,8 +102,8 @@ task python:check  # Python format check, lint, type check and tests
 task python:models # generate the data models from the schema (python:check does this too)
 ```
 
-CI runs the same checks on every pull request (`.github/workflows/ci.yml`), and the PR
-title must be a Conventional Commit. For behaviour that cannot be tested offline,
+CI runs the same checks (`.github/workflows/ci.yml`): on a pull request, those for what
+it changed; on `main`, all of them. The PR title must be a Conventional Commit. For behaviour that cannot be tested offline,
 describe how you verified it in game and which game version you used.
 
 ## Reporting bugs

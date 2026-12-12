@@ -15,6 +15,12 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# On a pull request the lua and python jobs, and the Markdown lint, do their work only when files
+# they depend on changed.
+# Every other event (push to main, workflow_dispatch and any added later) runs everything. The
+# skip is per step, not per job: the ruleset requires each check by name, and a matrix job skipped
+# as a whole never reports its names, which would leave the pull request waiting on them.
+#
 # Third-party actions are pinned to full commit SHAs (the comment names the release);
 # Dependabot keeps them current. The job names below are the required status checks.
 jobs:
@@ -57,30 +63,92 @@ jobs:
             deps-dev
           requireScope: false
 
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    # "true" unless this is a pull request that touched none of the group's files. The jobs below
+    # test for != 'false', so they also run if this job fails or leaves an output empty.
+    outputs:
+      lua: ${{ github.event_name != 'pull_request' || steps.filter.outputs.lua_any_modified }}
+      python: ${{ github.event_name != 'pull_request' || steps.filter.outputs.python_any_modified }}
+      markdown: ${{ github.event_name != 'pull_request' || steps.filter.outputs.markdown_any_modified }}
+    steps:
+      # No checkout: on a pull request the action lists the files through the GitHub API.
+      - uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
+        id: filter
+        if: github.event_name == 'pull_request'
+        with:
+          # So that moving a file out of a group counts as a change to the group.
+          output_renamed_files_as_deleted_and_added: true
+          # Each group lists what its job reads, not only its own language. A new dependency
+          # between a job and a folder belongs here.
+          files_yaml: |
+            markdown:
+              - '**/*.md'
+              - '**/.markdownlint-cli2.jsonc'
+              - '.github/workflows/**'
+            lua:
+              - '**/*.lua'
+              - 'src/**'
+              - 'tests/lua/**'
+              - 'stylua.toml'
+              - '.styluaignore'
+              - '.luacheckrc'
+              - '.editorconfig'
+              - '.github/workflows/**'
+            python:
+              - 'exporters/python/**'
+              - 'tools/scripts/**'
+              - 'tools/tests/**'
+              - 'tools/pyproject.toml'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.python-version'
+              - '.gitattributes'
+              # The tests read the schema and fixtures, and compare the add-on's generated tree
+              # and manifests.
+              - 'schema/**'
+              - 'src/**'
+              - '.github/workflows/**'
+
   lua:
     name: lua
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: needs.changes.outputs.lua == 'false'
+        run: echo "No Lua dependencies changed in this pull request; nothing to check."
+      - if: needs.changes.outputs.lua != 'false'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: JohnnyMorganz/stylua-action@76fd70c03e6340ceaf673366712db9b20560b402 # v5.0.0
+      - if: needs.changes.outputs.lua != 'false'
+        uses: JohnnyMorganz/stylua-action@76fd70c03e6340ceaf673366712db9b20560b402 # v5.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: v0.20.0
           args: --check .
-      - name: Install LuaJIT, Lua 5.1 and Luacheck
+      - if: needs.changes.outputs.lua != 'false'
+        name: Install LuaJIT, Lua 5.1 and Luacheck
         run: sudo apt-get update && sudo apt-get install -y luajit lua5.1 lua-check
-      - name: Luacheck
+      - if: needs.changes.outputs.lua != 'false'
+        name: Luacheck
         run: luacheck .
       # Both interpreters: they differ, and the game runs stock Lua 5.1.
-      - name: Offline specs (LuaJIT)
+      - if: needs.changes.outputs.lua != 'false'
+        name: Offline specs (LuaJIT)
         run: luajit tests/lua/run.lua
-      - name: Offline specs (Lua 5.1)
+      - if: needs.changes.outputs.lua != 'false'
+        name: Offline specs (Lua 5.1)
         run: lua5.1 tests/lua/run.lua
 
   python:
     name: python (${{ matrix.os }}, ${{ matrix.python }})
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -91,35 +159,66 @@ jobs:
           - { os: windows-latest, python: "3.12" }
           - { os: macos-latest, python: "3.12" }
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: needs.changes.outputs.python == 'false'
+        run: echo "No Python dependencies changed in this pull request; nothing to check."
+      - if: needs.changes.outputs.python != 'false'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - if: needs.changes.outputs.python != 'false'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python }}
           enable-cache: true
           cache-dependency-glob: uv.lock
       # Every project in the uv workspace, from the one lock file at the root.
-      - run: uv sync --locked --all-packages
+      - if: needs.changes.outputs.python != 'false'
+        run: uv sync --locked --all-packages
       # Git-ignored output, needed before the type check.
-      - run: uv run python scripts/gen_models.py
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run python scripts/gen_models.py
         working-directory: exporters/python
-      - run: uv run black --check .
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run black --check .
         working-directory: exporters/python
-      - run: uv run ruff check
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run ruff check
         working-directory: exporters/python
-      - run: uv run pyrefly check
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run pyrefly check
         working-directory: exporters/python
-      - run: uv run pytest --cov=esoexporter --cov-report=term-missing
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run pytest --cov=esoexporter --cov-report=term-missing
         working-directory: exporters/python
-      - run: uv run black --check .
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run black --check .
         working-directory: tools
-      - run: uv run ruff check
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run ruff check
         working-directory: tools
-      - run: uv run pyrefly check
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run pyrefly check
         working-directory: tools
-      - run: uv run pytest
+      - if: needs.changes.outputs.python != 'false'
+        run: uv run pytest
         working-directory: tools
+
+  markdown:
+    name: markdown
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.markdown != 'false'
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+      # Not filtered: moving or deleting any file, not only Markdown, can break a link to it.
+      # Options are in lychee.toml.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress '**/*.md'
 
   repo-hygiene:
     name: repo-hygiene
