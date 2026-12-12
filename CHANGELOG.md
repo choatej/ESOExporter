@@ -11,7 +11,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 - The Python post-processor's data models are generated from the schema.
 - The post-processors live in `exporters/`, apart from the development scripts in `tools/`.
 - The Python post-processor reads an export and produces the normalized model (raw ids, long
-  strings joined, empty lists restored) as JSON, from code; the command line comes next.
+  strings joined, empty lists restored).
+- The `esoexport` command: JSON to standard output by default or to a file with `-o`, a lean
+  Markdown build summary with `--format markdown`, and `--redact` to remove character names, ids
+  and the server name.
 - A login reminder saying how many exported topics are stored, how big and how old (on by default),
   an optional auto-clear of exports older than 7 or 30 days, and clearing every stored export with
   `/esoexport clear` or a confirmed button in the settings screen.

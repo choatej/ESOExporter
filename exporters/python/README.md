@@ -1,12 +1,34 @@
 # esoexporter (Python post-processor)
 
 Reads an ESOExporter SavedVariables file outside the game, validates it against the
-schema in `../../schema`, and turns it into the normalized model; a command line and
-Markdown output come in later steps.
+schema in `../../schema`, and writes it as JSON or as a Markdown summary. It is a
+[uv](https://docs.astral.sh/uv/) project. It reads the schema from the repository, so run it
+from a checkout.
 
-It holds a safe SavedVariables reader (`esoexporter.luadata`), the normalized model
-(`esoexporter.model`, described in ARCHITECTURE.md 3.4) and the schema tests. It is a
-[uv](https://docs.astral.sh/uv/) project.
+## Command line
+
+From this directory (from the repository root, use `uv run --package esoexporter esoexport`):
+
+```sh
+uv run esoexport ESOExporterData.lua                        # JSON to standard output
+uv run esoexport ESOExporterData.lua -o export.json         # JSON to a file
+uv run esoexport ESOExporterData.lua --format markdown -o build.md
+uv run esoexport ESOExporterData.lua --redact               # safe to share
+```
+
+| Option | Meaning |
+|---|---|
+| `--format json\|markdown` | `json` (default) is the whole normalized model. `markdown` is a summary per character: identity, stats, worn gear, skill bars, and a count for each other topic. |
+| `-o FILE`, `--output FILE` | Write to a file instead of standard output. It refuses to overwrite the input. |
+| `--redact` | Character names become "Character 1", "Character 2" and so on, character ids "1", "2", and the server name is left out. Item links are unchanged. |
+
+Names of items, sets, abilities and the like are not resolved yet, so the Markdown view shows
+the game's ids and item links. Errors and skipped topics go to standard error.
+
+## From Python
+
+`esoexporter.luadata` is a safe SavedVariables reader and `esoexporter.model` the normalized
+model (ARCHITECTURE.md 3.4).
 
 ```python
 from esoexporter.model import load_export, to_json
