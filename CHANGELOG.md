@@ -10,7 +10,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 - The Python post-processor's data models are generated from the schema.
 - The post-processors live in `exporters/`, apart from the development scripts in `tools/`.
 - The Python post-processor reads an export and produces the normalized model (raw ids, long
-  strings joined, empty lists restored) as JSON, from code; the command line comes next.
+  strings joined, empty lists restored).
+- The `esoexport` command: JSON to standard output by default or to a file with `-o`, a lean
+  Markdown build summary with `--format markdown`, and `--redact` to remove character names, ids
+  and the server name.
 
 ### Fixed
 - `/esoexport clear` and auto-clear did not clear the file: the game does not write a SavedVariables

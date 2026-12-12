@@ -1,0 +1,208 @@
+"""A lean Markdown view of a normalized export: one build summary per character.
+
+Identity, attributes and stats, worn gear and skill bars are written out; every other topic gets
+one line of counts. Names of races, sets, abilities and so on are not resolved yet, so the game's
+ids and item links appear as they are. Strings come from a file that may be another person's, so
+each is escaped or put in a code span.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Iterable, Mapping
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from esoexporter.models.export_schema import Export
+
+_SPECIAL = re.compile(r"([\\`*_\[\]<>#|~&])")
+_IDENTITY = (
+    ("level", "Level"),
+    ("championPoints", "Champion points"),
+    ("raceId", "Race id"),
+    ("classId", "Class id"),
+    ("alliance", "Alliance id"),
+    ("gender", "Gender id"),
+    ("lfgRole", "Group role id"),
+)
+_STAT_TOPICS = (
+    ("character.stats.offense", "Offense"),
+    ("character.stats.defense", "Defense"),
+)
+
+_Topics = Mapping[str, Any]
+
+
+def _text(value: object) -> str:
+    """`value` as inline Markdown text that cannot add formatting of its own."""
+    return _SPECIAL.sub(r"\\\1", " ".join(str(value).split()))
+
+
+def _code(value: str) -> str:
+    """`value` in a code span, fenced with more backticks than it contains."""
+    value = " ".join(value.splitlines())
+    longest = max((len(run) for run in re.findall(r"`+", value)), default=0)
+    fence = "`" * (longest + 1)
+    pad = " " if value.startswith("`") or value.endswith("`") else ""
+    return f"{fence}{pad}{value}{pad}{fence}"
+
+
+def _fields(record: Mapping[str, Any], labels: Iterable[tuple[str, str]]) -> str:
+    """The labelled fields the record has, comma separated."""
+    return ", ".join(f"{label} {_text(record[key])}" for key, label in labels if key in record)
+
+
+def _table(headings: list[str], rows: Iterable[list[object]]) -> list[str]:
+    lines = ["| " + " | ".join(headings) + " |", "|" + " --- |" * len(headings)]
+    return lines + ["| " + " | ".join(_text(cell) for cell in row) + " |" for row in rows]
+
+
+def _stat_table(stats: Iterable[Mapping[str, Any]]) -> list[str]:
+    rows = [[stat["stat"], stat["value"], stat["base"]] for stat in stats]
+    return _table(["Stat id", "Value", "Base"], rows) if rows else ["None."]
+
+
+def _identity(topics: _Topics) -> list[str]:
+    data = topics.get("character.identity")
+    if data is None:
+        return []
+    return [
+        "### Identity",
+        "",
+        *(f"- {label}: {_text(data[k])}" for k, label in _IDENTITY if k in data),
+    ]
+
+
+def _stats(topics: _Topics) -> list[str]:
+    lines: list[str] = []
+    resources = topics.get("character.stats.resources")
+    if resources is not None:
+        lines += ["### Attributes", "", f"Unspent points: {resources['unspentPoints']}"]
+        for resource in resources["resources"]:
+            heading = f"#### Attribute id {resource['attribute']}: {resource['points']} points"
+            lines += ["", heading, "", *_stat_table(resource["stats"])]
+        if resources["otherStats"]:
+            lines += ["", "#### Other resource stats", "", *_stat_table(resources["otherStats"])]
+    for topic_id, heading in _STAT_TOPICS:
+        if topic_id in topics:
+            lines += ["", f"### {heading}", "", *_stat_table(topics[topic_id]["stats"])]
+    advanced = topics.get("character.stats.advanced")
+    if advanced is not None:
+        rows = [
+            [stat["type"], stat["format"], stat.get("flat", ""), stat.get("percent", "")]
+            for stat in advanced["stats"]
+        ]
+        table = _table(["Type id", "Format id", "Flat", "Percent"], rows) if rows else ["None."]
+        lines += ["", "### Advanced stats", "", *table]
+    return lines[1:] if lines[:1] == [""] else lines
+
+
+def _gear(topics: _Topics) -> list[str]:
+    data = topics.get("character.equipment.worn")
+    if data is None:
+        return []
+    labels = (
+        ("setId", "set"),
+        ("trait", "trait"),
+        ("finalEnchantId", "enchant"),
+        ("count", "count"),
+        ("condition", "condition"),
+        ("charges", "charges"),
+    )
+    items = [
+        f"- Slot {item['slot']}: {_code(item['link'])} ({_fields(item, labels)})"
+        for item in data["items"]
+    ]
+    return ["### Gear", "", *(items or ["None."])]
+
+
+def _bars(topics: _Topics) -> list[str]:
+    data = topics.get("character.skills.bars")
+    if data is None:
+        return []
+    lines = ["### Skill bars"]
+    labels = (("abilityId", "ability"), ("craftedAbilityId", "crafted ability"))
+    for bar in data["bars"]:
+        lines += ["", f"#### Bar category {bar['category']}", ""]
+        for slot in bar["slots"]:
+            details = _fields(slot, labels) or _fields(slot, (("id", "id"), ("type", "type")))
+            if "scriptIds" in slot:
+                details += ", scripts " + " ".join(str(script) for script in slot["scriptIds"])
+            lines.append(f"- Slot {slot['index']}: {details}")
+    return lines if data["bars"] else [*lines, "", "None."]
+
+
+def _number(count: int, noun: str) -> str:
+    return f"{count} {noun}" if count == 1 else f"{count} {noun}s"
+
+
+def _skill_lines(data: Mapping[str, Any]) -> str:
+    abilities = [ability for line in data["lines"] for ability in line["abilities"]]
+    purchased = sum(1 for ability in abilities if ability["purchased"])
+    return (
+        f"{_number(len(data['lines']), 'line')}, {len(abilities)} abilities, {purchased} purchased"
+    )
+
+
+def _champion_points(data: Mapping[str, Any]) -> str:
+    disciplines = data["disciplines"]
+    stars = sum(1 for d in disciplines for star in d["stars"] if star["points"] > 0)
+    spent = sum(d["spentPoints"] for d in disciplines)
+    return (
+        f"{data['pointsEarned']} earned, {spent} spent on {_number(stars, 'star')} "
+        f"in {_number(len(disciplines), 'discipline')}"
+    )
+
+
+def _slots(data: Mapping[str, Any]) -> str:
+    return _number(len(data["slots"]), "filled slot")
+
+
+# The topics that get one line: id -> (label, what to say about its data).
+_COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
+    "character.skills.lines": ("Skill lines", _skill_lines),
+    "character.champion_points.assigned": ("Champion points", _champion_points),
+    "character.champion_points.slotted": ("Champion bar", _slots),
+    "character.effects": ("Active effects", lambda d: _number(len(d["effects"]), "effect")),
+    "character.equipment.quickslots": ("Quickslots", _slots),
+    "character.wheels.ally": ("Ally wheel", _slots),
+    "character.wheels.memento": ("Memento wheel", _slots),
+    "character.wheels.emote": ("Emote wheel", _slots),
+    "character.wheels.tool": ("Tool wheel", _slots),
+}
+_SECTIONS = (_identity, _stats, _gear, _bars)
+
+
+def _counts(topics: _Topics) -> list[str]:
+    lines = [
+        f"- {label}: {describe(topics[topic_id])}"
+        for topic_id, (label, describe) in _COUNTED.items()
+        if topic_id in topics
+    ]
+    return ["### Other topics", "", *lines] if lines else []
+
+
+def to_markdown(export: Export) -> str:
+    """The Markdown view of `export`, ending with a newline. Characters are ordered by name."""
+    meta = export["meta"]
+    lines = ["# ESO export", ""]
+    labels = (
+        ("addonVersion", "add-on"),
+        ("apiVersion", "API"),
+        ("gameVersion", "game"),
+        ("server", "server"),
+    )
+    lines.append(_fields(meta, labels))
+
+    characters = export.get("characters", {})
+    for character_id in sorted(characters, key=lambda c: (characters[c]["name"], c)):
+        character = characters[character_id]
+        topics = {key: entry["data"] for key, entry in character["topics"].items()}
+        lines += ["", f"## {_text(character['name'])}"]
+        for section in (*_SECTIONS, _counts):
+            body = section(topics)
+            if body:
+                lines += ["", *body]
+    if not characters:
+        lines += ["", "No characters in this export."]
+    return "\n".join(lines) + "\n"

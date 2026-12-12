@@ -229,7 +229,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#39](https://github.com/choatej/ESOExporter/pull/39) | Trim `CLAUDE.md` and run the `open-pr` skill on Sonnet | merged |
 | [#44](https://github.com/choatej/ESOExporter/pull/44) | Record the M4 in-game check results | merged |
 | [#46](https://github.com/choatej/ESOExporter/pull/46) | Close M4 and defer the Steam Deck check | merged |
-| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | open |
+| [#49](https://github.com/choatej/ESOExporter/pull/49) | Move the post-processors to `exporters/`; development scripts stay in `tools/`, one uv workspace (`refactor/exporters-layout`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -310,15 +310,20 @@ a later pull request; `--redact` is a command-line option, off by default; `tool
 CharacterMarkdown gives ideas only, no ported code. The model also normalized a real export
 (API 101051, 16 topics, none skipped).
 
-**Next: M5, the command line and the lean Markdown view** (`feat/python-cli`). Ask the maintainer:
-1. What should the command write by default? Recommendation: JSON to standard output,
-   `--format markdown` for the view, `-o` for a file.
-2. What does `--redact` replace? Recommendation: character names and character ids with
-   "Character 1", "Character 2" and so on, and drop `meta.server`; item links are left as they are
-   *(check first whether a crafted item's link carries anything that identifies its maker)*.
-3. What goes in the lean Markdown view while there are no names? Recommendation: per character,
-   identity, attributes and stats, gear and skill bars as ids and item links, and one line of
-   counts for each other topic; no full skill lines.
+**The command line is in** (`esoexport`, ARCHITECTURE.md 3.4). Decided (2026-12-12): JSON to
+standard output by default, `-o` for a file, `--format markdown` for the view; `--redact` replaces
+character names and ids and drops the server; the Markdown view is a build summary with raw ids.
+
+**Next: M5, the ESO-Hub Build Editor link** (`feat/format-esohub`,
+[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md); recheck the Combat Metrics source first). Ask the
+maintainer:
+1. How is the link asked for? Recommendation: `--format esohub`, one URL per character on its own
+   line, with `--character NAME` to pick one.
+2. Which language goes in the URL? Recommendation: `en` by default, `--lang de|fr|ru|es` to change.
+3. The role id numbering, the curse encoding and the food and vampire effect ids are unconfirmed.
+   Will you check them on ESO-Hub and in game? Recommendation: yes. Send the role id as exported,
+   send curse `0` and no food until each id is confirmed, then open a generated link and compare
+   the build with the character.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in

@@ -9,6 +9,9 @@ dependencies = [
     "jsonschema>=4.18",
 ]
 
+[project.scripts]
+esoexport = "esoexporter.cli:main"
+
 [dependency-groups]
 dev = [
     "black>=24.10",

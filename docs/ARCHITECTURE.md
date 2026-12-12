@@ -124,8 +124,7 @@ Both read a SavedVariables file, validate it against the schema, rejoin
   never leaves the machine. The intent is to ship that file inside the add-on's download (the
   game loads only the files a manifest lists, so it is inert there) as well as on the GitHub
   release. *(verify ESOUI's upload rules allow it)*
-- **Python:** a command-line tool for scripting. Already prototyped in the
-  author's earlier work and ported here under test.
+- **Python:** a command-line tool for scripting, `esoexport`.
 
 The two must produce the same normalized model from the same fixture. Output
 formats (JSON, lean Markdown, build summaries) are added per tool.
@@ -148,6 +147,17 @@ the data:
 `meta`, `timestamp` and `report` are kept. The expected output for every fixture is in
 `schema/fixtures/expected/`; it is compared as parsed JSON, so key order, indentation and
 `1` against `1.0` do not matter. The Python code is `esoexporter.model`.
+
+#### The Python command line
+
+`esoexport FILE` writes the normalized model as JSON to standard output; `-o` writes a file and
+never the input file. `--format markdown` writes a lean view instead (`esoexporter.markdown`):
+per character, identity, attributes and stats, worn gear and skill bars as ids and item links,
+and one line of counts for each other topic. Strings from the file are escaped, since it may be
+another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
+character names become "Character N", character ids "N" (digits, so the result still validates)
+and `meta.server` is dropped. Nothing else in an export identifies the player: there is no
+account name, and item links carry no maker's name.
 
 Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
 of raw ids, so its encoder only rearranges exported data and needs no name resolution; the
@@ -391,7 +401,7 @@ src/ESOExporter/       the add-on (folder name must match its manifest name)
 src/ESOExporterData/   the data add-on: owns the ESOExporterData SavedVariables, no code
 src/LibExportStore/    the export library (own manifest, IsLibrary)
 schema/                v1/ envelope schema, tree.json and its schema, topic schemas; fixtures/
-exporters/python/      Python post-processor, a uv project (so far: the SavedVariables reader, the normalized model and schema tests)
+exporters/python/      Python post-processor, a uv project (the SavedVariables reader, the normalized model, the `esoexport` command and schema tests)
 exporters/typescript/  default post-processor
 tools/                 development scripts, not shipped: hygiene checks, fixture scrubbing, topic tree and setup, deploy
 pyproject.toml         the uv workspace of the two Python projects, with one lock file (uv.lock)
