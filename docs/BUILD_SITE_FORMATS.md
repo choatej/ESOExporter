@@ -35,6 +35,11 @@ the player titles and saves it (an account is needed to keep it).
 `CombatMetrics/CombatMetricsUI.lua`, function `exportBuild` and its helpers (added 2026-02 to
 2026-06, last changed 2026-08-05). Licence Artistic-2.0.
 
+**Written by** `esoexporter.esohub` (`esoexport --format esohub`). Rechecked against Combat Metrics
+on 2026-12-12, with [Solinur/LibCombat](https://github.com/Solinur/LibCombat), which fills most of
+its values. The encodings below are what we send; those marked *(guess)* or *(verify)* are listed
+under "Confirm before release" in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+
 **Format.** One URL:
 
 ```text
@@ -49,17 +54,17 @@ the source comment gives them
 |---|---|---|---|
 | 1 | class | class id | `character.identity` |
 | 2 | race | race id | `character.identity` |
-| 3 | role | LFG role id | `character.identity` (`lfgRole`; ESO-Hub's numbering *(verify)*) |
+| 3 | role | the game's `GetSelectedLFGRole` value, empty for no role | `character.identity` (`lfgRole`) |
 | 4 | attributes | `stamina:magicka:health` attribute points | `character.stats.resources` |
-| 5 | curse | vampire or werewolf value, `0` for none *(verify encoding)* | `character.effects` (a likely stage buff seen in game, unconfirmed) |
+| 5 | curse | `GetPlayerCurseType`: `0` none, `1` vampire, `2` werewolf *(verify numbers)* | `character.effects`: vampire stage buffs 135397, 135399, 135400, 135402 and lycanthropy 35658 *(guess)* |
 | 6 | mundus | mundus id(s), comma-separated | `character.effects` (`mundus` records) |
-| 7 | skill lines | class skill line ids, comma-separated (lets subclassed lines through) | `character.skills.lines` |
+| 7 | skill lines | the active class skill line ids, comma-separated (lets subclassed lines through), not the class mastery line | `character.skills.lines` |
 | 8, 9 | bar 1, bar 2 | six entries per bar for slots 3 to 8, comma-separated: the base ability id, or `abilityId:script1:script2:script3` for a scribed skill | `character.skills.bars` |
-| 10 | passives | passive ability ids, comma-separated | `character.skills.lines` |
-| 11 | slotted CP | four star ids per discipline, `0` for an empty slot, comma-separated | `character.champion_points.slotted` |
-| 12 | other CP | `starId:points`, comma-separated *(verify which stars are included)* | `character.champion_points.assigned` |
-| 13 | gear | per worn item `slotId:armorOrWeaponType:setId:traitId:enchantId`; per poison slot `slotId:itemId[:craftEffects]`; comma-separated | `character.equipment.worn` |
-| 14 | food | food or drink id(s), comma-separated | `character.effects` (a likely food buff seen in game, unconfirmed) |
+| 10 | passives | purchased passives' ability ids, crafting lines left out, comma-separated | `character.skills.lines` |
+| 11 | slotted CP | four star ids per discipline in discipline id order, `0` for an empty slot, comma-separated | `character.champion_points.slotted` |
+| 12 | other CP | `starId:points` for stars with points that are slotted or always on, comma-separated | `character.champion_points.assigned` |
+| 13 | gear | per worn item `slotId:armorOrWeaponType:setId:traitId:enchantId` (`0` for no set; shields *(verify)*); per poison slot `slotId:itemId[:craftEffects]` (backup slot id *(verify)*); comma-separated | `character.equipment.worn` |
+| 14 | food | food or drink ability id(s), comma-separated | `character.effects`: clickable bonus effects other than mundus *(guess)* |
 | 15 | potions | `itemId[:craftEffects]`, comma-separated | not available outside a fight; leave empty |
 | 16 | (empty) | trailing field | |
 

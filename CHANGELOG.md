@@ -8,6 +8,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- `esoexport --format esohub` writes one ESO-Hub Build Editor link per character, `--lang` picks the
+  page's language, and `--character` limits any format to one character. Some values in the link are
+  not yet confirmed against the site.
 - The Python post-processor's data models are generated from the schema.
 - The post-processors live in `exporters/`, apart from the development scripts in `tools/`.
 - The Python post-processor reads an export and produces the normalized model (raw ids, long

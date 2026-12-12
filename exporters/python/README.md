@@ -1,7 +1,7 @@
 # esoexporter (Python post-processor)
 
 Reads an ESOExporter SavedVariables file outside the game, validates it against the
-schema in `../../schema`, and writes it as JSON or as a Markdown summary. It is a
+schema in `../../schema`, and writes it as JSON, as a Markdown summary or as ESO-Hub Build Editor links. It is a
 [uv](https://docs.astral.sh/uv/) project. It reads the schema from the repository, so run it
 from a checkout.
 
@@ -14,13 +14,24 @@ uv run esoexport ESOExporterData.lua                        # JSON to standard o
 uv run esoexport ESOExporterData.lua -o export.json         # JSON to a file
 uv run esoexport ESOExporterData.lua --format markdown -o build.md
 uv run esoexport ESOExporterData.lua --redact               # safe to share
+uv run esoexport ESOExporterData.lua --format esohub --character "My Character"
 ```
 
 | Option | Meaning |
 |---|---|
-| `--format json\|markdown` | `json` (default) is the whole normalized model. `markdown` is a summary per character: identity, stats, worn gear, skill bars, and a count for each other topic. |
+| `--format json\|markdown\|esohub` | `json` (default) is the whole normalized model. `markdown` is a summary per character: identity, stats, worn gear, skill bars, and a count for each other topic. `esohub` is one [Build Editor](https://eso-hub.com/en/build-editor) link per character, one per line. |
+| `--character NAME` | Only the character with this name, ignoring case. |
+| `--lang en\|de\|fr\|ru\|es` | The language of the ESO-Hub page (default `en`), with `--format esohub` only. |
 | `-o FILE`, `--output FILE` | Write to a file instead of standard output. It refuses to overwrite the input. |
 | `--redact` | Character names become "Character 1", "Character 2" and so on, character ids "1", "2", and the server name is left out. Item links are unchanged. |
+
+## ESO-Hub links
+
+Open the link in a browser; the build appears in ESO-Hub's editor. Save in game with the "ESO-Hub
+build" preset first. A character without identity data gets no link, and other missing topics leave
+their part empty; both are reported on standard error. The link holds no character name or id.
+ESO-Hub does not document the format, so some values (curse, food, shields, poisons) are not yet
+confirmed: compare the build with your character.
 
 Names of items, sets, abilities and the like are not resolved yet, so the Markdown view shows
 the game's ids and item links. Errors and skipped topics go to standard error.
