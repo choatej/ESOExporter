@@ -18,7 +18,7 @@ delivered as the pull requests in the table at the end, and the decisions it nee
 
 ## Continuous integration
 
-A single workflow, `ci.yml`, on `pull_request` and on pushes to `main`. Jobs are
+A single workflow, `ci.yml`, on `pull_request`, on pushes to `main` and on `workflow_dispatch`. Jobs are
 independent so a failure names its cause. Their names become the required status checks
 on `main`, enforced by the repository ruleset "main checks" (the maintainer's setting; the
 workflow does not change repository settings). The `python` job names include the matrix
@@ -43,6 +43,18 @@ blocks, or if a fixture contains an `@account` name or a character name not on t
 allow list of invented names, `schema/fixtures/allowed-names.txt`. Add a name there
 when a new fixture needs one. This is a backstop for the scrubbing rule, not a
 replacement for it.
+
+**Only what changed, on pull requests.** A `changes` job asks
+[`tj-actions/changed-files`](https://github.com/tj-actions/changed-files) what the pull request
+touched, and the `lua` and `python` jobs do their work only when something they depend on is in
+it. The path lists are in `ci.yml` and follow what each job reads rather than its language: the
+Python tests read `schema/` and `src/`, so those trigger them too, and any workflow change
+triggers both. `pr-title` and `repo-hygiene` always run.
+
+- Every other event runs everything. A pre-release trigger, when it is added, does too.
+- A skipped job still passes under its own name, because its *steps* are skipped. The ruleset
+  requires each name, and a matrix job skipped as a whole never reports them.
+- If change detection fails, everything runs.
 
 What CI cannot do: run the game. In-game behaviour stays a manual check, recorded in
 the PR template with the game version.
