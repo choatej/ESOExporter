@@ -79,8 +79,9 @@ function Commands.ClearedLine(count)
         .. ". The file is updated on /reloadui, logout or quit."
 end
 
---- Chat lines reporting a run: a summary, then one line per failed topic.
-function Commands.Summary(result)
+--- Chat lines reporting a run: a summary, then one line per failed topic. `written` says the UI has
+-- reloaded since, so the file is on disk.
+function Commands.Summary(result, written)
     local parts = { "ESOExporter: saved " .. plural(#result.stored, "topic", "topics") }
     if #result.removed > 0 then
         parts[#parts + 1] = "removed " .. plural(#result.removed, "switched-off topic", "switched-off topics")
@@ -94,10 +95,11 @@ function Commands.Summary(result)
     if result.dropped > 0 then
         parts[#parts + 1] = plural(result.dropped, "value", "values") .. " dropped"
     end
-    local lines = {
-        table.concat(parts, "; ")
-            .. ". The file is written on /reloadui, logout or quit (SavedVariables/ESOExporterData.lua).",
-    }
+    local file = ". The file is written on /reloadui, logout or quit (SavedVariables/ESOExporterData.lua)."
+    if written then
+        file = ". The export file is written (SavedVariables/ESOExporterData.lua)."
+    end
+    local lines = { table.concat(parts, "; ") .. file }
     if result.discarded then
         table.insert(
             lines,
@@ -107,6 +109,18 @@ function Commands.Summary(result)
     end
     for _, failure in ipairs(result.failed) do
         lines[#lines + 1] = "ESOExporter: " .. failure.id .. " failed: " .. failure.message
+    end
+    return lines
+end
+
+-- A saved string of 2000 characters or more is dropped by the game, and a failure's message can be long.
+local NOTE_LINE_BYTES = 500
+
+--- The summary to keep over a reload and print after it.
+function Commands.ReloadNote(result)
+    local lines = Commands.Summary(result, true)
+    for i, line in ipairs(lines) do
+        lines[i] = line:sub(1, NOTE_LINE_BYTES)
     end
     return lines
 end

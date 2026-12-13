@@ -355,8 +355,10 @@ two game accounts on one PC, which the file cannot tell apart (see the open deci
   list: each root is a header, each group below it a submenu (nested as the tree is), and every node
   a checkbox. A node under a switched-off ancestor is greyed out and keeps its value; a topic with
   no extractor is greyed out. The checkboxes edit the overrides table, saved
-  account-wide with `ZO_SavedVars`. "Save now" and "Reload UI" buttons make an export possible
-  without typing.
+  account-wide with `ZO_SavedVars`. A "Save and reload" button makes an export possible
+  without typing. It reloads only when the
+  save has finished (a LibAsync save spans frames), not at all if the save stops with an error, and
+  keeps the summary in the settings to print after the reload, which empties the chat.
   *(Verify in game: the panel, and whether it is reachable in gamepad mode on Steam Deck.)*
 - **Commands** accept the same ids for one-off exports; a group id means every topic
   below it.

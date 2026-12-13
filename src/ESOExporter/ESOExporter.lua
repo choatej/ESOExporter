@@ -76,7 +76,9 @@ local function Finish(container, result)
     end
 end
 
-function Exporter.Save(ids)
+--- Save the topics named in `ids`, or every effective one. `onDone(result)`, if given, is called once
+-- the save has finished; not when it could not start or stopped with an error.
+function Exporter.Save(ids, onDone)
     if Exporter.saving then
         Print("ESOExporter: a save is already running.")
         return
@@ -98,19 +100,34 @@ function Exporter.Save(ids)
         character = { id = GetCurrentCharacterId(), name = GetUnitName("player") },
         timestamp = GetTimeStamp(),
     }
+    local function finish(container, result)
+        Finish(container, result)
+        if onDone then
+            onDone(result)
+        end
+    end
     local scheduler, task = AsyncScheduler()
     if not scheduler then
-        Finish(Exporter.Runner.Run(job))
+        finish(Exporter.Runner.Run(job))
         return
     end
     job.task = task
     Exporter.saving = true
     Print(Exporter.Commands.StartLine(#selected))
-    local started, err = pcall(Exporter.Runner.RunAsync, job, scheduler, Finish)
+    local started, err = pcall(Exporter.Runner.RunAsync, job, scheduler, finish)
     if not started then
         Exporter.saving = false
         Print("ESOExporter: could not start the save: " .. tostring(err))
     end
+end
+
+--- Save, then reload the UI, which is when the game writes the export file. What was saved is said
+-- again after the reload, which empties the chat.
+function Exporter.SaveAndReload()
+    Exporter.Save({}, function(result)
+        Exporter.settings.reloadNote = Exporter.Commands.ReloadNote(result)
+        ReloadUI("ingame")
+    end)
 end
 
 --- Remove every stored export, for all characters. Settings are kept.
@@ -156,15 +173,6 @@ local function LoadSettings()
     Exporter.overrides = saved.overrides
 end
 
---- Reload the UI, which is when the game writes the export file.
-function Exporter.Reload()
-    if Exporter.saving then
-        Print("ESOExporter: a save is still running; reload when it has finished.")
-        return
-    end
-    ReloadUI("ingame")
-end
-
 -- The settings screen. LibAddonMenu-2.0 is an optional dependency; without it there is no screen
 -- and the slash commands work as before. Called after every extractor file has registered.
 local function RegisterSettingsPanel()
@@ -186,10 +194,7 @@ local function RegisterSettingsPanel()
         return Exporter.registry:Get(id) ~= nil
     end
     local controls = Exporter.Settings.Controls(Exporter.index, Exporter.overrides, isAvailable, {
-        save = function()
-            Exporter.Save({})
-        end,
-        reload = Exporter.Reload,
+        saveAndReload = Exporter.SaveAndReload,
         clear = Exporter.Clear,
     }, Exporter.settings)
     LibAddonMenu2:RegisterOptionControls(panelName, controls)
@@ -204,6 +209,10 @@ local function OnPlayerActivated()
     if removed > 0 then
         Print(Exporter.Commands.ClearedLine(removed))
     end
+    for _, line in ipairs(Exporter.settings.reloadNote or {}) do
+        Print(line)
+    end
+    Exporter.settings.reloadNote = nil
     if Exporter.settings.reminder then
         local line = Exporter.Cleanup.Reminder(Exporter.Cleanup.Summary(ESOExporterData), now)
         if line then

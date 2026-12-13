@@ -19,8 +19,8 @@ Settings.NOTE = "Choose what to export; your choices apply to all your character
 
 --- The LibAddonMenu control list for the tree.
 -- `overrides` is read and written in place by the checkboxes. `isAvailable(id)` says whether a
--- topic can be exported. `actions`, if given, has the functions behind the buttons: `save`,
--- `reload` and `clear`. `saved`, if given, is the saved settings table with the `reminder` and
+-- topic can be exported. `actions`, if given, has the functions behind the buttons:
+-- `saveAndReload` and `clear`. `saved`, if given, is the saved settings table with the `reminder` and
 -- `autoClearDays` settings.
 function Settings.Controls(index, overrides, isAvailable, actions, saved)
     local TopicTree = ESOExporter.TopicTree
@@ -86,14 +86,12 @@ function Settings.Controls(index, overrides, isAvailable, actions, saved)
     values[#values + 1] = Presets.CUSTOM
 
     local controls = { { type = "description", text = Settings.NOTE } }
-    if actions and actions.save then
-        controls[#controls + 1] = { type = "button", name = "Save now", func = actions.save, width = "half" }
+    if actions and actions.saveAndReload then
         controls[#controls + 1] = {
             type = "button",
-            name = "Reload UI",
-            tooltip = "Writes the saved export to disk.",
-            func = actions.reload,
-            width = "half",
+            name = "Save and reload",
+            tooltip = "Saves what is switched on, then reloads the UI so the export file is written.",
+            func = actions.saveAndReload,
         }
     end
     controls[#controls + 1] = {

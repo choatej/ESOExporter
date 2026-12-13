@@ -31,7 +31,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 - Presets in the settings screen: Default, Everything and ESO-Hub build. Picking one sets the
   checkboxes, which can then be changed; the list shows "Custom" when they match no preset.
 - The settings screen's choices are saved, account-wide, in `ESOExporter`'s own SavedVariables, and
-  the screen has "Save now" and "Reload UI" buttons, so an export needs no typing.
+  the screen has a "Save and reload" button, so an export needs no typing. After the reload, chat
+  says what was written.
 - Settings screen (`Settings.lua`), drawn by LibAddonMenu-2.0 (a new optional dependency), with a
   checkbox for every group and topic of the topic tree; `/esoexport save` exports what is switched on.
   Topics without an extractor are greyed out.
