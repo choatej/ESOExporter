@@ -143,7 +143,6 @@ and a post-processor mapping for each entry.
 
 Fewer steps between playing and reading the export. Not a release gate.
 
-- A "Save and reload" button that says after the reload that the export was written.
 - An opt-in save of the light topics at logout (`EVENT_PLAYER_DEACTIVATED`), so an export does not
   have to be remembered. *(Verify that a save made there reaches the file.)*
 - A launcher, shipped with the GitHub release, that finds the SavedVariables file and opens the
@@ -158,7 +157,7 @@ Fewer steps between playing and reading the export. Not a release gate.
 M7 to M9 take ideas from reading
 [Fury's Character Tracker](https://github.com/AlbertHoffpauir/FurysCharacterTracker) (2026-12-13):
 the launcher and its data slot, the download link, saving without being asked, one button to save
-and reload, the API documentation check, and history over time. Its license (PolyForm
+and reload (done ahead of M9), the API documentation check, and history over time. Its license (PolyForm
 Noncommercial) does not allow using its code here. Not taken: a board inside the game or formatting
 there, which are non-goals, and running the SavedVariables file as Lua (ours is parsed).
 
@@ -244,7 +243,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
-| planned | "Save and reload" button and opt-in save at logout (`feat/save-flow`) | M9 | planned |
+| planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
 
 **Housekeeping.** Tooling, docs and handoff changes that belong to no milestone and
@@ -408,6 +407,11 @@ M6 with the identical-output check. Today `npm run build` writes `dist/esoexport
 file), and confirm the chat line and that only the second server's data is left. It is also not
 confirmed whether NA, EU and PTS share a folder or use `live`, `liveeu` and `pts`; `task deploy`
 only knows `live`.
+
+**Also check in game:** "Save and reload" in the settings screen, with and without LibAsync. The
+reload must happen by itself when the save ends (`ReloadUI` called from a background step), and chat
+must then say what was written. It replaces the separate "Save now" and "Reload UI" buttons chosen
+for M4 (decided 2026-12-13).
 
 ### Confirm before release
 

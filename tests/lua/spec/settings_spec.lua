@@ -110,22 +110,19 @@ describe("Settings.Controls", function()
         eq(boxes.Offense.tooltip, nil)
     end)
 
-    it("puts the buttons under the note when it is given their actions", function()
-        local pressed = {}
+    it("puts one save and reload button under the note when it is given the action", function()
+        local pressed = 0
         local controls = Settings.Controls(index, {}, function()
             return true
         end, {
-            save = function()
-                pressed[#pressed + 1] = "save"
-            end,
-            reload = function()
-                pressed[#pressed + 1] = "reload"
+            saveAndReload = function()
+                pressed = pressed + 1
             end,
         })
-        eq({ controls[2].name, controls[3].name }, { "Save now", "Reload UI" })
+        eq(controls[2].name, "Save and reload")
+        eq(controls[3].type, "dropdown")
         controls[2].func()
-        controls[3].func()
-        eq(pressed, { "save", "reload" })
+        eq(pressed, 1)
     end)
 
     it("offers the presets in a dropdown that shows what the checkboxes amount to", function()
