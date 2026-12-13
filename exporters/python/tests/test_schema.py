@@ -201,3 +201,15 @@ def test_broken_copies_are_rejected(change: Change) -> None:
     document = copy.deepcopy(FIXTURE)
     change(document)
     assert errors(document) != []
+
+
+def test_every_topic_of_the_tree_has_a_schema() -> None:
+    tree = json.loads((ROOT / "schema/v1/tree.json").read_text(encoding="utf-8"))
+
+    def topics(node: dict[str, Any]) -> list[str]:
+        if node["type"] == "topic":
+            return [node["id"]]
+        return [topic for child in node["children"] for topic in topics(child)]
+
+    wanted = {topic for root in tree["nodes"] for topic in topics(root)}
+    assert wanted == set(SCHEMA["$defs"]["topics"]["properties"])

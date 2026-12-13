@@ -9,6 +9,9 @@ add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083
 - Craft bag: 0 materials
 - Achievements: 1 of 2 completed
 - Collectibles: 1 of 2 unlocked
+- Guilds: 1 guild
+- Houses: 1 of 2 unlocked
+- Companions: 1 of 2 unlocked
 
 ## Character 1
 
@@ -114,6 +117,8 @@ Unspent points: 0
 - Progression: 100 of 1000 experience
 - Quest journal: 1 quest
 - Completed quests: 2 quests
+- Alliance War: rank 10
+- Summoned companion: id 1, level 12, 1 item
 
 ## Character 2
 

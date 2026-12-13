@@ -213,6 +213,25 @@ def _progression(data: Mapping[str, Any]) -> str:
     return f"{_text(data['xp'])} of {_text(data['xpMax'])} experience"
 
 
+def _pvp(data: Mapping[str, Any]) -> str:
+    return f"rank {_text(data['rank'])}"
+
+
+def _companion(data: Mapping[str, Any]) -> str:
+    if not data["active"]:
+        return "none summoned"
+    items = _number(len(data["gear"]), "item")
+    return f"id {_text(data['companionId'])}, level {_text(data['level'])}, {items}"
+
+
+def _owned(key: str) -> Callable[[Mapping[str, Any]], str]:
+    def describe(data: Mapping[str, Any]) -> str:
+        unlocked = sum(1 for each in data[key] if each["unlocked"])
+        return f"{unlocked} of {len(data[key])} unlocked"
+
+    return describe
+
+
 # The topics that get one line: id -> (label, what to say about its data).
 _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "character.skills.lines": ("Skill lines", _skill_lines),
@@ -239,6 +258,11 @@ _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "character.progression": ("Progression", _progression),
     "character.quests.journal": ("Quest journal", _listed("quests", "quest")),
     "character.quests.completed": ("Completed quests", _listed("quests", "quest")),
+    "account.guilds": ("Guilds", _listed("guilds", "guild")),
+    "account.housing": ("Houses", _owned("houses")),
+    "account.companions": ("Companions", _owned("companions")),
+    "character.pvp": ("Alliance War", _pvp),
+    "character.companion": ("Summoned companion", _companion),
 }
 _SECTIONS = (_identity, _stats, _gear, _bars)
 

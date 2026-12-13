@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/account.housing.schema.json",
+  "title": "account.housing",
+  "description": "The data of a account.housing entry: every house, owned or not. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "houses"
+  ],
+  "properties": {
+    "houses": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "collectibleId",
+              "houseId",
+              "unlocked"
+            ],
+            "properties": {
+              "collectibleId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "houseId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unlocked": {
+                "type": "boolean"
+              },
+              "nickname": {
+                "type": "string",
+                "description": "Given by the player; absent otherwise."
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    },
+    "primaryHouseId": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

@@ -63,6 +63,9 @@ local function readBag(bag)
     return { size = size, used = GetNumBagUsedSlots(bag), items = items }
 end
 
+-- For the companion's worn bag (Social.lua).
+ESOExporter.ReadBag = readBag
+
 local function bagConstant(name)
     local bag = _G[name]
     if bag == nil then

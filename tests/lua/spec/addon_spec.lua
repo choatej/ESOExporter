@@ -119,6 +119,13 @@ describe("ESOExporter add-on", function()
         truthy(game.printed[1]:find("saved 1 topic", 1, true), game.printed[1])
     end)
 
+    it("has an extractor for every topic of the tree", function()
+        loadAll()
+        for _, id in ipairs(ESOExporter.index.topics) do
+            truthy(ESOExporter.registry:Get(id), id)
+        end
+    end)
+
     it("a plain save stores the default character and account topics", function()
         local game = loadAll()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")

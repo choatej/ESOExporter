@@ -676,6 +676,17 @@ function Stubs.Game(values)
     _G.IsValidQuestIndex = function()
         return false
     end
+    _G.GetNumGuilds = zero
+    _G.COLLECTIBLE_CATEGORY_TYPE_HOUSE, _G.COLLECTIBLE_CATEGORY_TYPE_COMPANION = 1, 2
+    _G.GetTotalCollectiblesByCategoryType = zero
+    _G.GetHousingPrimaryHouse, _G.GetAssignedCampaignId = zero, zero
+    _G.GetUnitAvARankPoints = zero
+    _G.GetUnitAvARank = function()
+        return 0, 0
+    end
+    _G.HasActiveCompanion = function()
+        return false
+    end
     _G.GetDisplayName = function()
         return values.account or "@Test"
     end

@@ -73,3 +73,15 @@ def test_link_from_the_real_exports_together() -> None:
 )
 def test_numbers_are_written_as_javascript_writes_them(value: float, text: str) -> None:
     assert value_text(value) == text
+
+
+def test_redaction_removes_guild_names_and_nicknames() -> None:
+    export = load_export(HAND_BUILT).export
+    redacted = redact(export)
+    topics: Any = redacted.get("account", {}).get("topics", {})
+    guild = topics["account.guilds"]["data"]["guilds"][0]
+    assert (guild["id"], guild["name"]) == (1, "Guild 1")
+    text = str(redacted)
+    assert "Test Guild One" not in text
+    assert "nickname" not in text
+    assert "Test Guild One" in str(export)

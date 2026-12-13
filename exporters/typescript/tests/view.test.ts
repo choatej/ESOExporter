@@ -73,3 +73,11 @@ describe("character views", () => {
     expect(views[0]!.markdown).toContain("## Account");
   });
 });
+
+test("redaction removes guild names and nicknames", () => {
+  const [view] = characterViews(handBuilt(), { redact: true, lang: "en" });
+  const json = view!.json();
+  expect(json).toContain('"Guild 1"');
+  expect(json).not.toContain("Test Guild One");
+  expect(json).not.toContain("nickname");
+});

@@ -204,7 +204,7 @@ see "Order and dependencies" above.
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45), [#64](https://github.com/choatej/ESOExporter/pull/64) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
-| M7 | Remaining extractors | M3 | in progress | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72) |
+| M7 | Remaining extractors | M3 | code complete, in-game check pending | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73) |
 | M8 | First release | M4, M6, enough of M7 | not started | |
 | M9 | Ease of use | M6 | not started | |
 
@@ -258,8 +258,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#69](https://github.com/choatej/ESOExporter/pull/69) | Check the add-on's game names against the API documentation (`test/api-names`) | M7 | merged |
 | [#70](https://github.com/choatej/ESOExporter/pull/70) | Currencies, backpack, bank and craft bag (`feat/topic-inventory`) | M7 | merged |
 | [#71](https://github.com/choatej/ESOExporter/pull/71) | Achievements, collectibles, titles and antiquities (`feat/topic-collections`) | M7 | merged |
-| [#72](https://github.com/choatej/ESOExporter/pull/72) | Crafting knowledge, progression and quests (`feat/topic-knowledge`) | M7 | open |
-| planned | Remaining extractors, one pull request per area (`feat/topic-<area>`) | M7 | planned |
+| [#72](https://github.com/choatej/ESOExporter/pull/72) | Crafting knowledge, progression and quests (`feat/topic-knowledge`) | M7 | merged |
+| [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | merged |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -397,20 +397,35 @@ not tried with a real export from the game, or in Firefox or Safari.
 **For the maintainer:** the CI `typescript` job, which now runs the browser test, is not a required
 check until it is added to the "main checks" ruleset.
 
-**M7 is in progress.** Decided with the maintainer (2026-12-13):
+**M7 is code complete** (2026-12-13): every topic in the tree has an extractor, a schema, specs, a
+hand-built fixture entry and a Markdown line in both post-processors. Decided for M7:
 
-- Scope is the areas the milestone names: the five tree topics without an extractor, then
-  collectibles, crafting knowledge, antiquities, progression, quests, housing, guilds, PvP,
-  companions and titles. The extras in CharacterMarkdown's catalog (riding, armory builds, outfit
-  styles, DLC access, world progress, location) wait.
-- One pull request per area, not per topic, squash-merged by the agent once CI is green.
-- Two in-game passes: after currency and inventory, and after the last area.
-- Guilds export the character's own membership only (guild id and name, rank, member count), no
-  rosters and no mail; redaction replaces guild names.
+- Scope is the areas the milestone names. The extras in CharacterMarkdown's catalog (riding, armory
+  builds, outfit styles, DLC access, world progress, location) and item set collections wait.
+- One pull request per area, squash-merged by the agent once CI is green.
+- Guilds export the account's own membership only, no rosters or mail; redaction numbers guilds.
 - Crafting knowledge comes from the game API only, not LibCharacterKnowledge.
-- Large catalogs export every entry with its state, locked ones included, as compact id records.
+- Large catalogs export every entry with its state, as compact id records, and are off by default.
 - The Markdown view gets one line of counts per new topic.
 - A change of game account is handled like a change of server (open decision 11).
+
+**Next: finish M7 in game.** Ask the maintainer to run the two passes below, then fix what they
+find, add scrubbed real fixtures (`tools/scripts/scrub_export.py`; check nicknames, guild and title
+names before committing) and close M7. Pass 1 (#70) was deployed but had not been reported when the
+code was finished.
+
+1. `/reloadui`, switch to the Everything preset (or `/eox save account character`), save, and
+   `/reloadui` again. No topic may fail; note how long the save takes and whether the game hitches
+   (achievements, collectibles, recipes and the lore library run in one frame each).
+2. Run it once inside an owned house (house storage), once with a companion summoned, and once on a
+   character with research in progress and a campaign assigned.
+
+To confirm in game, all *(verify)*: whether antiquities are per character; that walking the
+achievement lines reaches every achievement; that the lore library holds the motif books; that
+`GetCollectibleReferenceId` of a house collectible is its house id; that the house storage chests
+read correctly; and that the bank reads away from a banker.
+
+After M7, M8 (first release) is next; its open CI and release decisions are asked then.
 
 **Checked in game** (API 101051, 12.1.7, 2026-12-13):
 

@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.companion.schema.json",
+  "title": "character.companion",
+  "description": "The data of a character.companion entry: the summoned companion; only `active` when none is. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "active"
+  ],
+  "properties": {
+    "active": {
+      "type": "boolean"
+    },
+    "companionId": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "collectibleId": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "experience": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rapport": {
+      "type": "integer"
+    },
+    "rapportLevel": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gear": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "link",
+              "count"
+            ],
+            "properties": {
+              "slot": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "link": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "setId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "trait": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "condition": {
+                "type": "number"
+              },
+              "charges": {
+                "type": "number"
+              },
+              "maxCharges": {
+                "type": "number"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "junk": {
+                "type": "boolean"
+              },
+              "stolen": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    },
+    "skillLines": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "id",
+              "rank",
+              "isActive",
+              "isDiscovered",
+              "lastRankXP",
+              "nextRankXP",
+              "currentXP",
+              "abilities"
+            ],
+            "properties": {
+              "type": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "isActive": {
+                "type": "boolean"
+              },
+              "isDiscovered": {
+                "type": "boolean"
+              },
+              "lastRankXP": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "nextRankXP": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "currentXP": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "abilities": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "abilityId",
+                        "unlocked",
+                        "rankRequired"
+                      ],
+                      "properties": {
+                        "abilityId": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "unlocked": {
+                          "type": "boolean"
+                        },
+                        "rankRequired": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "maxProperties": 0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    },
+    "bar": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "id"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}
