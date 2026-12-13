@@ -15,8 +15,10 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# On a pull request the lua, python and typescript jobs, and the Markdown lint, do their work only when files
-# they depend on changed.
+# On a pull request the lua, python, typescript and Markdown jobs do their work only when files they
+# depend on changed, and the linters that judge one file at a time (StyLua, Luacheck, Black, Ruff,
+# markdownlint) read only the changed files, or everything if their config or a workflow changed.
+# Tests, type checks and the bundle always cover everything, since one file can break another.
 # Every other event (push to main, workflow_dispatch and any added later) runs everything. The
 # skip is per step, not per job: the ruleset requires each check by name, and a matrix job skipped
 # as a whole never reports its names, which would leave the pull request waiting on them.
@@ -74,6 +76,12 @@ jobs:
       lua: ${{ github.event_name != 'pull_request' || steps.filter.outputs.lua_any_modified }}
       python: ${{ github.event_name != 'pull_request' || steps.filter.outputs.python_any_modified }}
       markdown: ${{ github.event_name != 'pull_request' || steps.filter.outputs.markdown_any_modified }}
+      # What each per-file linter reads, one path a line: everything, the files the pull request
+      # added or changed, or "none". Its job uses everything if this job leaves the output empty.
+      markdown_globs: ${{ (github.event_name != 'pull_request' || steps.filter.outputs.markdown_config_any_modified != 'false') && '**/*.md' || steps.filter.outputs.markdown_files_all_changed_files || 'none' }}
+      lua_targets: ${{ (github.event_name != 'pull_request' || steps.filter.outputs.lua_config_any_modified != 'false') && '.' || steps.filter.outputs.lua_files_all_changed_files || 'none' }}
+      python_app_targets: ${{ (github.event_name != 'pull_request' || steps.filter.outputs.python_config_any_modified != 'false') && '.' || steps.filter.outputs.python_app_files_all_changed_files || 'none' }}
+      python_tools_targets: ${{ (github.event_name != 'pull_request' || steps.filter.outputs.python_config_any_modified != 'false') && '.' || steps.filter.outputs.python_tools_files_all_changed_files || 'none' }}
       typescript: ${{ github.event_name != 'pull_request' || steps.filter.outputs.typescript_any_modified }}
     steps:
       # No checkout: on a pull request the action lists the files through the GitHub API.
@@ -83,12 +91,42 @@ jobs:
         with:
           # So that moving a file out of a group counts as a change to the group.
           output_renamed_files_as_deleted_and_added: true
+          # For the file lists: one file a line, and names as they are. They reach the linters
+          # only through `env` and `with`, never written into a script.
+          separator: "\n"
+          safe_output: false
           # Each group lists what its job reads, not only its own language. A new dependency
           # between a job and a folder belongs here.
           files_yaml: |
             markdown:
               - '**/*.md'
               - '**/.markdownlint-cli2.jsonc'
+              - '.github/workflows/**'
+            markdown_files:
+              - '**/*.md'
+            markdown_config:
+              - '**/.markdownlint-cli2.jsonc'
+              - '.github/workflows/**'
+            lua_files:
+              - '**/*.lua'
+            lua_config:
+              - '**/.luacheckrc'
+              - '**/stylua.toml'
+              - '**/.stylua.toml'
+              - '**/.styluaignore'
+              - '**/.editorconfig'
+              - '.github/workflows/**'
+            python_app_files:
+              - 'exporters/python/**/*.py'
+            python_tools_files:
+              - 'tools/**/*.py'
+            python_config:
+              - '**/pyproject.toml'
+              - '**/ruff.toml'
+              - '**/.ruff.toml'
+              - 'uv.lock'
+              - '.python-version'
+              - '.gitattributes'
               - '.github/workflows/**'
             lua:
               - '**/*.lua'
@@ -137,13 +175,27 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: v0.20.0
-          args: --check .
+          # Installs StyLua; the step below runs it, so that file names are not split on spaces.
+          args: --version
+      - if: needs.changes.outputs.lua != 'false'
+        name: StyLua
+        env:
+          FILES: ${{ needs.changes.outputs.lua_targets || '.' }}
+        run: |
+          if [ "$FILES" = none ]; then echo "No Lua files to check."; exit 0; fi
+          mapfile -t targets <<< "$FILES"
+          stylua --check --respect-ignores -- "${targets[@]}"
       - if: needs.changes.outputs.lua != 'false'
         name: Install LuaJIT, Lua 5.1 and Luacheck
         run: sudo apt-get update && sudo apt-get install -y luajit lua5.1 lua-check
       - if: needs.changes.outputs.lua != 'false'
         name: Luacheck
-        run: luacheck .
+        env:
+          FILES: ${{ needs.changes.outputs.lua_targets || '.' }}
+        run: |
+          if [ "$FILES" = none ]; then echo "No Lua files to check."; exit 0; fi
+          mapfile -t targets <<< "$FILES"
+          luacheck "${targets[@]}"
       # Both interpreters: they differ, and the game runs stock Lua 5.1.
       - if: needs.changes.outputs.lua != 'false'
         name: Offline specs (LuaJIT)
@@ -186,10 +238,16 @@ jobs:
         run: uv run python scripts/gen_models.py
         working-directory: exporters/python
       - if: needs.changes.outputs.python != 'false'
-        run: uv run black --check .
-        working-directory: exporters/python
-      - if: needs.changes.outputs.python != 'false'
-        run: uv run ruff check
+        name: Black and Ruff (exporters/python)
+        shell: bash
+        env:
+          FILES: ${{ needs.changes.outputs.python_app_targets || '.' }}
+        run: |
+          if [ "$FILES" = none ]; then echo "No files to check."; exit 0; fi
+          targets=()
+          while IFS= read -r file; do targets+=("${file#exporters/python/}"); done <<< "$FILES"
+          uv run black --check --force-exclude -- "${targets[@]}"
+          uv run ruff check --force-exclude -- "${targets[@]}"
         working-directory: exporters/python
       - if: needs.changes.outputs.python != 'false'
         run: uv run pyrefly check
@@ -198,10 +256,16 @@ jobs:
         run: uv run pytest --cov=esoexporter --cov-report=term-missing
         working-directory: exporters/python
       - if: needs.changes.outputs.python != 'false'
-        run: uv run black --check .
-        working-directory: tools
-      - if: needs.changes.outputs.python != 'false'
-        run: uv run ruff check
+        name: Black and Ruff (tools)
+        shell: bash
+        env:
+          FILES: ${{ needs.changes.outputs.python_tools_targets || '.' }}
+        run: |
+          if [ "$FILES" = none ]; then echo "No files to check."; exit 0; fi
+          targets=()
+          while IFS= read -r file; do targets+=("${file#tools/}"); done <<< "$FILES"
+          uv run black --check --force-exclude -- "${targets[@]}"
+          uv run ruff check --force-exclude -- "${targets[@]}"
         working-directory: tools
       - if: needs.changes.outputs.python != 'false'
         run: uv run pyrefly check
@@ -254,8 +318,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: needs.changes.outputs.markdown != 'false'
+      # "none" means the pull request only deleted Markdown.
+      - if: needs.changes.outputs.markdown != 'false' && needs.changes.outputs.markdown_globs != 'none'
         uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          # Empty if change detection failed, and then everything is read.
+          globs: ${{ needs.changes.outputs.markdown_globs || '**/*.md' }}
       # Not filtered: moving or deleting any file, not only Markdown, can break a link to it.
       # Options are in lychee.toml.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0

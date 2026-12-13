@@ -50,8 +50,12 @@ replacement for it.
 touched, and the `lua` and `python` jobs do their work only when something they depend on is in
 it. The path lists are in `ci.yml` and follow what each job reads rather than its language: the
 Python tests read `schema/` and `src/`, so those trigger them too, and any workflow change
-triggers both. The Markdown lint runs when Markdown, its config or a workflow changed. `pr-title`,
-`repo-hygiene` and the link check always run.
+triggers both. `pr-title`, `repo-hygiene` and the link check always run.
+
+The linters that judge one file at a time (StyLua, Luacheck, Black, Ruff and `markdownlint`) read
+only the files the pull request added or changed, and every file when their config or a workflow
+changed. Tests, type checks and the TypeScript bundle always cover everything, since a change to
+one file can break another. So do the link check and `repo-hygiene`, which compare files.
 
 - Every other event runs everything. A pre-release trigger, when it is added, does too.
 - A skipped job still passes under its own name, because its *steps* are skipped. The ruleset
