@@ -126,7 +126,7 @@ Hotfixes are the same flow: a `fix:` commit, then the release PR.
 
 | Artifact | What | Why |
 |---|---|---|
-| `ESOExporter-X.Y.Z.zip` | The add-on package: top-level folders `ESOExporter/`, `ESOExporterData/` and `LibExportStore/`, each with its manifest, plus `LICENSE` and the changelog *(verify ESOUI accepts these: its wiki allows only lua, xml and dds, apart from the manifests the game needs)*. No post-processor | This is what players unzip into `Documents/Elder Scrolls Online/live/AddOns`, and what ESOUI hosts. Folder names equal manifest names. No `.git`, tests, docs or tooling |
+| `ESOExporter-X.Y.Z.zip` | The add-on package: top-level folders `ESOExporter/`, `ESOExporterData/` and `LibExportStore/`, each with its manifest, plus `LICENSE` and the changelog (ESOUI's rules name only lua, xml and dds, but license files are common in published add-ons; fall back to a comment-only `license.lua` if rejected). No post-processor | This is what players unzip into `Documents/Elder Scrolls Online/live/AddOns`, and what ESOUI hosts. Folder names equal manifest names. No `.git`, tests, docs or tooling |
 | `esoexporter-X.Y.Z-py3-none-any.whl` and `esoexporter-X.Y.Z.tar.gz` | The Python post-processor | Same files that go to PyPI |
 | `esoexporter-viewer-X.Y.Z.html` | The default post-processor as one self-contained file | Open it in a browser, offline, nothing to install |
 | `SHA256SUMS` | Checksums of all of the above | Verification |
