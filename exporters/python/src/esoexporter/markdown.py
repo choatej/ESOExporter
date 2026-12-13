@@ -12,6 +12,8 @@ import re
 from collections.abc import Callable, Iterable, Mapping
 from typing import TYPE_CHECKING, Any
 
+from esoexporter.text import value_text
+
 if TYPE_CHECKING:
     from esoexporter.models.export_schema import Export
 
@@ -35,7 +37,7 @@ _Topics = Mapping[str, Any]
 
 def _text(value: object) -> str:
     """`value` as inline Markdown text that cannot add formatting of its own."""
-    return _SPECIAL.sub(r"\\\1", " ".join(str(value).split()))
+    return _SPECIAL.sub(r"\\\1", " ".join(value_text(value).split()))
 
 
 def _code(value: str) -> str:
@@ -77,9 +79,12 @@ def _stats(topics: _Topics) -> list[str]:
     lines: list[str] = []
     resources = topics.get("character.stats.resources")
     if resources is not None:
-        lines += ["### Attributes", "", f"Unspent points: {resources['unspentPoints']}"]
+        lines += ["### Attributes", "", f"Unspent points: {_text(resources['unspentPoints'])}"]
         for resource in resources["resources"]:
-            heading = f"#### Attribute id {resource['attribute']}: {resource['points']} points"
+            heading = (
+                f"#### Attribute id {_text(resource['attribute'])}: "
+                f"{_text(resource['points'])} points"
+            )
             lines += ["", heading, "", *_stat_table(resource["stats"])]
         if resources["otherStats"]:
             lines += ["", "#### Other resource stats", "", *_stat_table(resources["otherStats"])]
@@ -110,7 +115,7 @@ def _gear(topics: _Topics) -> list[str]:
         ("charges", "charges"),
     )
     items = [
-        f"- Slot {item['slot']}: {_code(item['link'])} ({_fields(item, labels)})"
+        f"- Slot {_text(item['slot'])}: {_code(item['link'])} ({_fields(item, labels)})"
         for item in data["items"]
     ]
     return ["### Gear", "", *(items or ["None."])]
@@ -123,17 +128,17 @@ def _bars(topics: _Topics) -> list[str]:
     lines = ["### Skill bars"]
     labels = (("abilityId", "ability"), ("craftedAbilityId", "crafted ability"))
     for bar in data["bars"]:
-        lines += ["", f"#### Bar category {bar['category']}", ""]
+        lines += ["", f"#### Bar category {_text(bar['category'])}", ""]
         for slot in bar["slots"]:
             details = _fields(slot, labels) or _fields(slot, (("id", "id"), ("type", "type")))
             if "scriptIds" in slot:
-                details += ", scripts " + " ".join(str(script) for script in slot["scriptIds"])
-            lines.append(f"- Slot {slot['index']}: {details}")
+                details += ", scripts " + " ".join(_text(script) for script in slot["scriptIds"])
+            lines.append(f"- Slot {_text(slot['index'])}: {details}")
     return lines if data["bars"] else [*lines, "", "None."]
 
 
 def _number(count: int, noun: str) -> str:
-    return f"{count} {noun}" if count == 1 else f"{count} {noun}s"
+    return f"{_text(count)} {noun}" if count == 1 else f"{_text(count)} {noun}s"
 
 
 def _skill_lines(data: Mapping[str, Any]) -> str:
@@ -149,7 +154,7 @@ def _champion_points(data: Mapping[str, Any]) -> str:
     stars = sum(1 for d in disciplines for star in d["stars"] if star["points"] > 0)
     spent = sum(d["spentPoints"] for d in disciplines)
     return (
-        f"{data['pointsEarned']} earned, {spent} spent on {_number(stars, 'star')} "
+        f"{_text(data['pointsEarned'])} earned, {_text(spent)} spent on {_number(stars, 'star')} "
         f"in {_number(len(disciplines), 'discipline')}"
     )
 

@@ -11,6 +11,8 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from esoexporter.text import value_text
+
 LANGUAGES = ("en", "de", "fr", "ru", "es")
 _BASE_URL = "https://eso-hub.com/{lang}/build-editor?addondata="
 
@@ -55,7 +57,7 @@ class Link:
 
 
 def _join(values: Iterable[object], separator: str = ",") -> str:
-    return separator.join(str(value) for value in values)
+    return separator.join(value_text(value) for value in values)
 
 
 def _attributes(data: _Data) -> str:
@@ -107,7 +109,7 @@ def _skill(slot: _Data | None) -> str:
     ability_id = slot.get("abilityId", 0)
     if slot["type"] == _CRAFTED_ABILITY and ability_id and "scriptIds" in slot:
         return _join((ability_id, *slot["scriptIds"]), ":")
-    return str(ability_id)
+    return value_text(ability_id)
 
 
 def _bar(data: _Data, category: int) -> str:
@@ -186,11 +188,11 @@ def esohub_link(topics: Mapping[str, Any], lang: str = "en") -> Link | None:
     slotted_ids = {slot["id"] for slot in slotted["slots"]} if slotted else set()
 
     fields = [
-        str(identity["classId"]),
-        str(identity["raceId"]),
-        str(identity.get("lfgRole") or ""),  # 0 is "no role chosen"
+        value_text(identity["classId"]),
+        value_text(identity["raceId"]),
+        value_text(identity.get("lfgRole") or ""),  # 0 is "no role chosen"
         _attributes(data[_RESOURCES]) if _RESOURCES in data else "",
-        str(_curse(effects)),
+        value_text(_curse(effects)),
         _mundus(effects),
         _skill_lines(data[_LINES]) if _LINES in data else "",
         *(_bar(data[_BARS_TOPIC], bar) if _BARS_TOPIC in data else "" for bar in _BARS),

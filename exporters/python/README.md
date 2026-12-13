@@ -50,7 +50,9 @@ print(result.skipped_topics)  # topics this version has no schema for
 ```
 
 After a deliberate change to the model or a fixture, rewrite the expected output with
-`UPDATE_EXPECTED=1 uv run pytest tests/test_model.py` and review the diff.
+`UPDATE_EXPECTED=1 uv run pytest tests/test_model.py` (JSON), `tests/test_outputs.py` (Markdown and
+links) or `tests/test_cli.py` (`esohub.txt`) and review the diff. The TypeScript tests read the
+same files.
 
 The `TypedDict` models in `src/esoexporter/models/` are generated from `../../schema`, are
 git-ignored and are never edited. A content hash makes the generator do nothing when they are
