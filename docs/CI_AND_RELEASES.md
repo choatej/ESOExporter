@@ -126,7 +126,7 @@ Hotfixes are the same flow: a `fix:` commit, then the release PR.
 
 | Artifact | What | Why |
 |---|---|---|
-| `ESOExporter-X.Y.Z.zip` | The add-on package: top-level folders `ESOExporter/`, `ESOExporterData/` and `LibExportStore/`, each with its manifest, plus `LICENSE`, the changelog and, if ESOUI allows it *(verify)*, the viewer HTML inside the main folder | This is what players unzip into `Documents/Elder Scrolls Online/live/AddOns`, and what ESOUI hosts. Folder names equal manifest names. No `.git`, tests, docs or tooling |
+| `ESOExporter-X.Y.Z.zip` | The add-on package: top-level folders `ESOExporter/`, `ESOExporterData/` and `LibExportStore/`, each with its manifest, plus `LICENSE` and the changelog (ESOUI's rules name only lua, xml and dds, but license files are common in published add-ons; fall back to a comment-only `license.lua` if rejected). No post-processor | This is what players unzip into `Documents/Elder Scrolls Online/live/AddOns`, and what ESOUI hosts. Folder names equal manifest names. No `.git`, tests, docs or tooling |
 | `esoexporter-X.Y.Z-py3-none-any.whl` and `esoexporter-X.Y.Z.tar.gz` | The Python post-processor | Same files that go to PyPI |
 | `esoexporter-viewer-X.Y.Z.html` | The default post-processor as one self-contained file | Open it in a browser, offline, nothing to install |
 | `SHA256SUMS` | Checksums of all of the above | Verification |
@@ -147,7 +147,7 @@ listing.
 | GitHub Releases | Everything above | Automatic, from the release workflow |
 | ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
 | PyPI | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
-| GitHub Pages | A hosted copy of the web tool, `index.html` | Convenience only; the file still works offline and never sends data anywhere. Optional |
+| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Convenience only; the file still works offline and never sends data anywhere. Optional |
 
 ## Post-processor packaging
 
@@ -197,7 +197,8 @@ from the add-on they were released with.
 4. **Python matrix.** Which versions and operating systems to support. Recommendation
    as in the table.
 5. **ESOUI automation.** Manual uploads first; revisit when the API is checked.
-6. **GitHub Pages copy** of the web tool: wanted or not.
+6. **GitHub Pages copy** of the web tool: wanted or not. Recommendation: yes, and link it from the
+   ESOUI listing *(verify external links are allowed)*, since the add-on's ZIP cannot include it.
 7. **Release candidates** for beta testers: wanted or not.
 
 ## Pull requests

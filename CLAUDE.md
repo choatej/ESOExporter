@@ -56,8 +56,9 @@ Decisions made with the maintainer:
 - A switched-off topic is removed from the saved data by a save with no topic names.
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
 - Not confirmed in game: which effect ids are the food and the vampire stage (see the plan).
-- The default post-processor is TypeScript in one HTML file, shipped with the add-on if ESOUI
-  allows. Generated data models are never committed; each language generates its own.
+- The default post-processor is TypeScript in one HTML file. It ships on the GitHub release, not in
+  the add-on's download: ESOUI's rules name only lua, xml and dds files there, and we are not asking
+  for an exception for now. Generated data models are never committed; each language generates its own.
 - Build-site formats: ESO-Hub link first (M5, M6) with a matching preset (M4); no UESP format
   until UESP is asked.
 

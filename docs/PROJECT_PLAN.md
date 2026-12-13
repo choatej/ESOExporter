@@ -116,7 +116,10 @@ and a post-processor mapping for each entry.
 ### M8: First release
 
 - Packaging, versioning and changelog (see [CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
-- ESOUI listing and a CI release workflow.
+- ESOUI listing and a CI release workflow. The ZIP ships `LICENSE`, as many
+  published add-ons do; if the upload is rejected for it, use a comment-only `license.lua` that no
+  manifest lists. Describe any other non-code file (changelog, `LibExportStore/README.md`) in the
+  listing, and check that the listing may link to the web tool.
 - User documentation: install, configure, export, post-process, clear.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
@@ -236,7 +239,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#54](https://github.com/choatej/ESOExporter/pull/54) | Markdown lint config and fixes (`docs/markdown-lint`) | merged |
 | [#50](https://github.com/choatej/ESOExporter/pull/50) | Bump `black` to 26.12.0 | merged |
 | [#51](https://github.com/choatej/ESOExporter/pull/51) | Update the `uv-build` requirement | merged |
-| [#59](https://github.com/choatej/ESOExporter/pull/59) | The linters read only the changed files on a pull request (`ci/markdownlint-changed`) | open |
+| [#59](https://github.com/choatej/ESOExporter/pull/59) | The linters read only the changed files on a pull request (`ci/markdownlint-changed`) | merged |
+| [#60](https://github.com/choatej/ESOExporter/pull/60) | Keep the post-processor out of the add-on download (ESOUI file rules) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -420,8 +424,11 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 2. ~~Whether export data lives in a separate small add-on to get its own file.~~
    Decided in [#7](https://github.com/choatej/ESOExporter/pull/7): separate.
 3. ~~Technology and distribution of the default post-processor.~~ Decided 2026-12-12:
-   TypeScript, one self-contained HTML file. Ship it in the add-on's download if ESOUI allows
-   it (check before M8), and on the GitHub release.
+   TypeScript, one self-contained HTML file, on the GitHub release. It stays out of the add-on's
+   download (2026-12-13): ESOUI's rules name only lua, xml and dds files there. Its staff can make
+   exceptions (the [developer FAQ](https://www.esoui.com/forums/faq.php?faq=managing) does for some
+   executables, with source code), so bundling can be reopened by asking them. Whether to also host
+   a copy (GitHub Pages) is part of item 8.
 4. ~~Schema language details and validation.~~ Decided in [#7](https://github.com/choatej/ESOExporter/pull/7): JSON Schema draft
    2020-12, validated with Python `jsonschema` in `task test:python`.
 5. ~~Slash command names.~~ Decided in the add-on skeleton pull request: `/esoexport` with
