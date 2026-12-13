@@ -175,8 +175,14 @@ steps as the Python code, and its tests compare against the same expected output
 API, and CI bundles it for the browser to keep it so. One difference: a JavaScript number cannot
 hold every integer beyond 2^53, so such a literal is refused rather than rounded.
 
-The page will take the file from a file picker or drag and drop and upload nothing. It, the other
-output formats and the single-file build are not written yet.
+The output formats follow the Python modules of the same names (`markdown.ts`, `esohub.ts`,
+`redact.ts`), and both must write the same text. Every fixture has an expected Markdown file in
+`schema/fixtures/expected/`, beside the expected links; the Python tests write them. Where the
+languages differ (how a float prints, what counts as whitespace, string order), both follow one
+rule: JavaScript's number text (`esoexporter.text`), and Python's whitespace and code point order.
+
+The page will take the file from a file picker or drag and drop and upload nothing. It and the
+single-file build are not written yet.
 
 #### Generated shared models
 

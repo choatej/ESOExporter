@@ -193,7 +193,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#48](https://github.com/choatej/ESOExporter/pull/48) | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | merged |
 | [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | merged |
 | [#55](https://github.com/choatej/ESOExporter/pull/55) | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | merged |
-| [#56](https://github.com/choatej/ESOExporter/pull/56) | TypeScript data layer: model generator, SavedVariables parser, normalization (`feat/web-viewer`) | M6 | open |
+| [#56](https://github.com/choatej/ESOExporter/pull/56) | TypeScript data layer: model generator, SavedVariables parser, normalization (`feat/web-viewer`) | M6 | merged |
 | planned | Outputs in TypeScript: Markdown view, ESO-Hub link, redaction (`feat/web-formats`) | M6 | planned |
 | planned | Default post-processor: browser viewer page (`feat/web-page`) | M6 | planned |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
@@ -334,16 +334,20 @@ from a picker or drag and drop and uploads nothing.
 **For the maintainer:** CI has a new `typescript` job. It is not a required check until it is
 added to the "main checks" ruleset.
 
-**Next: the other output formats in TypeScript** (`feat/web-formats`), then the page
-(`feat/web-page`). Ask the maintainer:
+**The TypeScript output formats are in** (`feat/web-formats`): the Markdown view, ESO-Hub link
+and redaction, matching the Python tool on the expected files. Decided (2026-12-12): outputs and
+page are separate pull requests; all the Python tool's outputs; a plain page with no UI framework.
 
-1. Should the outputs and the page be separate pull requests? Recommendation: yes, outputs first,
-   checked against the Python tool on the shared fixtures.
-2. Which outputs? Recommendation: all the Python tool has (JSON, lean Markdown, ESO-Hub link,
-   redaction). Add an expected Markdown file to the shared fixtures, as `esohub.txt` already is.
-3. What should the page show? Recommendation: a plain page with no UI framework, listing the
-   characters in the file, each with its Markdown view, "Open in ESO-Hub", JSON and Markdown
-   downloads and a redact switch.
+**Next: the browser page** (`feat/web-page`). Already decided: it takes the file from a picker or
+drag and drop, uploads nothing, lists the characters in the file, and gives each its Markdown view,
+"Open in ESO-Hub", JSON and Markdown downloads and a redact switch. Ask the maintainer:
+
+1. How should the Markdown view appear? Recommendation: as preformatted text, which needs no
+   Markdown renderer and cannot turn a stranger's file into markup.
+2. Should the single-file build (`feat/web-packaging`) stay a separate pull request?
+   Recommendation: yes, with the headless browser test there.
+3. Should the page offer the ESO-Hub language? Recommendation: yes, a list defaulting to English,
+   matching `--lang`.
 
 ### Confirm before release
 

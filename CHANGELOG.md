@@ -8,6 +8,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- The default post-processor writes the same Markdown view, ESO-Hub links and redacted exports as
+  the Python tool. There is still no page.
 - The default post-processor's data layer, in TypeScript (`exporters/typescript`): it reads a
   SavedVariables file and produces the same normalized model as the Python tool. There is no page yet.
 - `esoexport --format esohub` writes one ESO-Hub Build Editor link per character, `--lang` picks the

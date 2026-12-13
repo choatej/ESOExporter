@@ -10,5 +10,6 @@
   },
   "globs": ["**/*.md"],
   "gitignore": true,
-  "ignores": [".claude/worktrees/**", ".local/**", ".venv/**", "node_modules/**"]
+  // The expected outputs are generated, and compared byte for byte.
+  "ignores": ["schema/fixtures/expected/**", ".claude/worktrees/**", ".local/**", ".venv/**", "node_modules/**"]
 }
