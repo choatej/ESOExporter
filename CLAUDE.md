@@ -41,8 +41,8 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is deferred until a
 device (or another handheld as a stand-in) is available. M5 is done: the Python command line writes JSON,
 Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
-M6, the browser post-processor, is in progress: the data layer, output formats and page are
-done, next is the single-file build with a headless browser test. Merged work is in `git log` and the plan.
+M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. Next is M7,
+the remaining extractors. Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:

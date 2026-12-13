@@ -10,14 +10,19 @@ Needs Node 22.12 or later.
 
 ```sh
 npm ci
-npm run check    # generate the models, type check, test, bundle for the browser
+npx playwright install chromium   # once, for the browser test
+npm run check    # generate the models, type check, test, build the page, test it in a browser
 ```
 
 `task ts:check` at the repository root does the same.
 
-After a build, open `dist/esoexporter.html` in a browser and choose or drop your
-`ESOExporterData.lua`. The file is read in the page and not uploaded. The page needs the
-`esoexporter.js` beside it; one self-contained file is not built yet.
+`npm run build` writes one self-contained file, `dist/esoexporter.html`. Open it in a browser and
+choose or drop your `ESOExporterData.lua`. The file is read in the page and not uploaded: the page's
+Content-Security-Policy stops it from fetching, posting or loading anything.
+
+The page has an empty `<script type="text/plain" id="preloaded"></script>`. A tool that writes the
+base64 of a SavedVariables file into it gets a page that opens with that data shown. Such a page
+holds the user's data.
 
 ## Sample outputs
 

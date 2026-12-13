@@ -51,6 +51,7 @@ their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 | [StyLua](https://github.com/JohnnyMorganz/StyLua) | `task format`, `task format:check` | **0.20.0, the version CI pins**; other versions format differently | `--install` | `--install` |
 | [uv](https://docs.astral.sh/uv/) | the Python projects in `exporters/python` and `tools` (it fetches Python and the dev tools itself) | 0.13.7 (`--install`) | `--install` | `--install` |
 | [Node.js](https://nodejs.org) (`node`, `npm`, `npx`) | the TypeScript post-processor in `exporters/typescript` (`task ts:check`, part of `task check`), and `task markdown:check` | 22.12 or later; CI uses 22 | [packages](https://nodejs.org/en/download) | `brew install node` |
+| Chromium for [Playwright](https://playwright.dev) | the browser test of the built post-processor (`task ts:check`) | the one the locked `@playwright/test` expects | in `exporters/typescript`: `npm ci && npx playwright install chromium`; if system libraries are missing, `sudo npx playwright install-deps chromium` | the same, without `install-deps` |
 | [lychee](https://github.com/lycheeverse/lychee) | `task markdown:check`, the link check; only for Markdown changes | 0.24.2, the version CI uses | `--install` (asks first) | `--install` (asks first) |
 | [gh](https://cli.github.com) | pull requests, `task hygiene:prs` | any | [packages](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) | `brew install gh` |
 

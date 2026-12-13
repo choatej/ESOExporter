@@ -1,7 +1,8 @@
 /** Schema v1 with its topic schemas: the validator, and `$ref` lookup for normalization. */
 
-import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
+import type { ValidateFunction } from "ajv/dist/2020.js";
 import { envelopeSchema, topicSchemas } from "./generated/schemas.ts";
+import validate from "./generated/validator.cjs";
 
 /** The parts of a schema node that normalization reads. */
 export interface SchemaNode {
@@ -49,15 +50,7 @@ export function resolveRef(ref: string, base: string): Schema {
   return { node: node as SchemaNode, base: url.href };
 }
 
-let validator: ValidateFunction | undefined;
-
 /** A validator for the export envelope that also resolves each topic's own schema. */
 export function exportValidator(): ValidateFunction {
-  if (!validator) {
-    // Strict mode rejects valid draft 2020-12, such as a `$ref` beside `properties`.
-    const ajv = new Ajv2020({ strict: false });
-    for (const document of documents.slice(1)) ajv.addSchema(document);
-    validator = ajv.compile(envelope);
-  }
-  return validator;
+  return validate;
 }

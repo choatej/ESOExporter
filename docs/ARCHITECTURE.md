@@ -171,7 +171,7 @@ which the default post-processor must match too.
 #### The default post-processor
 
 `exporters/typescript/src` holds the SavedVariables parser (`luadata.ts`), the schema validator
-(`schema.ts`, with Ajv, bundled into the page) and the normalization (`model.ts`). It does the same
+(`schema.ts`, an Ajv validator compiled at build time) and the normalization (`model.ts`). It does the same
 steps as the Python code, and its tests compare against the same expected output. It uses no Node
 API, and CI bundles it for the browser to keep it so. One difference: a JavaScript number cannot
 hold every integer beyond 2^53, so such a literal is refused rather than rounded.
@@ -190,9 +190,20 @@ it; `page.ts` puts strings from the file into the page only as text. Redaction a
 whole file before it is split by character, so two characters never both become "Character 1"
 (`esoexport --character NAME --redact`, which filters first, does number its one character 1).
 
-`npm run build` writes `dist/esoexporter.html` and `dist/esoexporter.js`. The script is a classic
-one, not a module, because browsers do not load modules for a page opened from disk. Building a
-single self-contained file is not done yet.
+`npm run build` (`scripts/build-page.mjs`) writes one self-contained file, `dist/esoexporter.html`:
+the bundled script and the style are inline. The script is a classic one, not a module, because
+browsers do not load modules for a page opened from disk. A Content-Security-Policy
+(`default-src 'none'`, with the hashes of that script and style) stops the page from fetching,
+posting or loading anything, and from running any other script. It does not stop navigation, such as
+following the ESO-Hub link, which sends the build's ids to ESO-Hub. The policy also forbids `eval`,
+so the schema validator is compiled by the model generator and not in the browser.
+
+The page has an empty `<script type="text/plain" id="preloaded"></script>` for a launcher (M9): a
+SavedVariables file written there as base64 is read when the page opens.
+
+`browser/page.pw.ts` (Playwright, Chromium) opens the built file from disk and compares its
+downloads and links with the shared expected output, and checks that the policy blocks requests.
+Firefox is checked by hand before a release.
 
 #### Generated shared models
 

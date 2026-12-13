@@ -87,7 +87,7 @@ tasks:
       - npm run models
 
   ts:check:
-    desc: TypeScript models, type check, tests and browser bundle (needs Node 22.12+)
+    desc: TypeScript models, type check, tests, single-file build and browser test (needs Node 22.12+)
     dir: exporters/typescript
     deps: [ts:install]
     cmds:

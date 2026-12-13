@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- content-security-policy -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ESOExporter</title>
     <style>
@@ -55,6 +56,8 @@
     <p id="status" role="status"></p>
     <noscript><p class="error">This page needs JavaScript.</p></noscript>
     <main id="characters"></main>
-    <script src="esoexporter.js"></script>
+    <!-- A launcher may put a SavedVariables file here, as base64, to open the page loaded. -->
+    <script type="text/plain" id="preloaded"></script>
+    <script></script>
   </body>
 </html>

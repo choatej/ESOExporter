@@ -1,5 +1,6 @@
 /**
  * The browser page (page.html). It reads one SavedVariables file and sends nothing anywhere.
+ * The build (scripts/build-page.mjs) inlines this and the page's style into one HTML file.
  *
  * Strings from the file may be another person's, so they only ever reach the page as text:
  * nothing here parses HTML.
@@ -92,21 +93,21 @@ function render(): void {
   if (!views.length) characters.append(element("p", "No characters in this export."));
 }
 
-async function open(file: File): Promise<void> {
+async function open(name: string, read: () => Promise<Uint8Array>): Promise<void> {
   const chosen = ++latest;
   loaded = undefined;
   render();
   status.className = "";
-  status.textContent = `Reading ${file.name}…`;
+  status.textContent = `Reading ${name}…`;
   try {
-    const result = loadExport(new Uint8Array(await file.arrayBuffer()));
+    const result = loadExport(await read());
     if (chosen !== latest) return;
     loaded = result;
     render();
     const skipped = result.skippedTopics.join(", ");
     status.textContent = skipped
-      ? `Read ${file.name}. Left out unknown topics: ${skipped}.`
-      : `Read ${file.name}.`;
+      ? `Read ${name}. Left out unknown topics: ${skipped}.`
+      : `Read ${name}.`;
   } catch (error) {
     if (chosen !== latest) return;
     loaded = undefined;
@@ -114,16 +115,20 @@ async function open(file: File): Promise<void> {
     status.className = "error";
     status.textContent =
       error instanceof ExportError
-        ? `Could not read ${file.name}: ${error.message}`
-        : `Could not read ${file.name}. ${String(error)}`;
+        ? `Could not read ${name}: ${error.message}`
+        : `Could not read ${name}. ${String(error)}`;
   }
+}
+
+function openFile(file: File): void {
+  void open(file.name, async () => new Uint8Array(await file.arrayBuffer()));
 }
 
 languageList.append(...LANGUAGES.map((lang) => new Option(lang, lang)));
 
 picker.addEventListener("change", () => {
   const file = picker.files?.[0];
-  if (file) void open(file);
+  if (file) openFile(file);
   // So that choosing the same file again, after a new save, reads it again.
   picker.value = "";
 });
@@ -135,5 +140,13 @@ document.addEventListener("dragover", (event) => event.preventDefault());
 document.addEventListener("drop", (event) => {
   event.preventDefault();
   const file = event.dataTransfer?.files[0];
-  if (file) void open(file);
+  if (file) openFile(file);
 });
+
+// The slot a launcher fills. It is base64 so that no text in the file can end the element.
+const preloaded = byId("preloaded").textContent?.trim();
+if (preloaded) {
+  void open("the export stored in this page", async () =>
+    Uint8Array.from(atob(preloaded), (char) => char.charCodeAt(0)),
+  );
+}

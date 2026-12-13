@@ -8,9 +8,11 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- The default post-processor is one self-contained HTML file whose Content-Security-Policy blocks
+  network requests. A headless Chromium test in CI checks it against the Python tool's output.
 - A browser page for the default post-processor: choose or drop a SavedVariables file to see each
   character's Markdown view, open it in ESO-Hub and download it as JSON or Markdown, optionally
-  redacted. The file is not uploaded. It is not yet a single self-contained file.
+  redacted. The file is not uploaded.
 - The default post-processor writes the same Markdown view, ESO-Hub links and redacted exports as
   the Python tool.
 - The default post-processor's data layer, in TypeScript (`exporters/typescript`): it reads a
