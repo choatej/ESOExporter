@@ -134,6 +134,14 @@ and a post-processor mapping for each entry.
     - how to use the hosted viewer;
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
+- Platform support, also before the first release (decided 2026-12-13). Done last, just before
+  the release:
+  - In-game checks on Steam Deck, Linux and macOS, including the deferred gamepad-mode check of the
+    settings screen.
+  - A repository that is friendly to developers on macOS and Windows: find and remove the Linux
+    assumptions. Known places to start: the setup and deploy tools are bash scripts, Windows is
+    supported only through WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an
+    `ESO_LIVE_DIR` that has no `AddOns` folder. To decide then: whether Windows means without WSL.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
 
@@ -244,6 +252,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
+| planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | "Save and reload" button and opt-in save at logout (`feat/save-flow`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
 
