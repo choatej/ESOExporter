@@ -322,6 +322,11 @@ jobs:
       # Bundling for the browser fails if the code reaches for a Node module.
       - if: needs.changes.outputs.typescript != 'false'
         run: npm run build
+      # The browser version the locked @playwright/test expects, and the system libraries it needs.
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npx playwright install --with-deps chromium
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm run test:browser
 
   markdown:
     name: markdown

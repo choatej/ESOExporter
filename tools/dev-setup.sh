@@ -342,6 +342,20 @@ for tool in git python3 task luajit lua5.1 luacheck stylua uv node npm; do
     fi
 done
 
+# The browser the TypeScript browser test drives. Only its presence is checked; after a Playwright
+# update, the test itself says if another version is needed.
+if [ "$OS" = Darwin ]; then
+    browsers="$HOME/Library/Caches/ms-playwright"
+else
+    browsers="${XDG_CACHE_HOME:-$HOME/.cache}/ms-playwright"
+fi
+browsers="${PLAYWRIGHT_BROWSERS_PATH:-$browsers}"
+if compgen -G "$browsers/chromium_headless_shell-*" >/dev/null; then
+    ok "Playwright Chromium"
+else
+    missing "Playwright Chromium: run 'npm ci && npx playwright install chromium' in exporters/typescript"
+fi
+
 section "Pull requests and Claude Code"
 if have gh; then
     if gh auth status >/dev/null 2>&1; then

@@ -203,7 +203,7 @@ see "Order and dependencies" above.
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45), [#64](https://github.com/choatej/ESOExporter/pull/64) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
-| M6 | Default post-processor | M5 | in progress | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58) |
+| M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58) |
 | M7 | Remaining extractors | M3 | not started | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
 | M9 | Ease of use | M6 | not started | |
@@ -305,7 +305,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#62](https://github.com/choatej/ESOExporter/pull/62) | Security scans and documentation gate a release (`docs/release-scan-gate`) | merged |
 | [#63](https://github.com/choatej/ESOExporter/pull/63) | Do not mix exports from different servers (`fix/server-mixing`); add M9 and ideas from Fury's Character Tracker | merged |
 | [#65](https://github.com/choatej/ESOExporter/pull/65) | Stop assuming where the repository is cloned (`docs/generalize-local-paths`) | merged |
-| [#66](https://github.com/choatej/ESOExporter/pull/66) | Record the in-game server and "Save and reload" checks (`docs/server-check`) | open |
+| [#66](https://github.com/choatej/ESOExporter/pull/66) | Record the in-game server and "Save and reload" checks (`docs/server-check`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -382,48 +382,28 @@ off by default; a clear removes every export and keeps the settings.
 
 **M4 is done** apart from those checks, which do not block M5.
 
-**The Python model is in** (`esoexporter.model`, ARCHITECTURE.md 3.4). Decided for M5
-(2026-12-12): the normalized model keeps raw ids, with name resolution and its reference data in
-a later pull request; `--redact` is a command-line option, off by default; `tools/cmdata` from
-CharacterMarkdown gives ideas only, no ported code. The model also normalized a real export
-(API 101051, 16 topics, none skipped).
+**M5 and M6 are done** (ARCHITECTURE.md 3.4). Both post-processors write the normalized model,
+the Markdown view, ESO-Hub links and redacted exports, and match on every shared fixture. Decided:
+the normalized model keeps raw ids, with name resolution and its reference data in a later pull
+request; redaction is off by default; `tools/cmdata` from CharacterMarkdown gives ideas only. The
+web page is one HTML file whose Content-Security-Policy blocks network requests, tested with
+Playwright in Chromium only; Firefox is checked by hand before release (2026-12-13). The page was
+not tried with a real export from the game, or in Firefox or Safari.
 
-**The command line is in** (`esoexport`, ARCHITECTURE.md 3.4). Decided (2026-12-12): JSON to
-standard output by default, `-o` for a file, `--format markdown` for the view; `--redact` replaces
-character names and ids and drops the server; the Markdown view is a build summary with raw ids.
+**For the maintainer:** the CI `typescript` job, which now runs the browser test, is not a required
+check until it is added to the "main checks" ruleset.
 
-**The ESO-Hub link is in** (`esoexport --format esohub`), which finishes M5. Decided (2026-12-12):
-one URL per character, `--character NAME` to pick one, `en` unless `--lang` says otherwise, and best
-guesses for the unconfirmed values, to be confirmed before release (below).
+**Next: M7, the remaining extractors.** The tree already lists five topics without an extractor:
+`account.currency`, `character.inventory.backpack`, `account.inventory.bank`,
+`account.inventory.craft_bag` and `account.achievements`. Ask the maintainer:
 
-**The TypeScript data layer is in** (`exporters/typescript`, ARCHITECTURE.md 3.4): model
-generator, SavedVariables parser and normalization, matching the shared fixtures. Decided for M6
-(2026-12-12): npm, `tsc` strict, Vitest and esbuild; the data layer first; the page takes the file
-from a picker or drag and drop and uploads nothing.
-
-**For the maintainer:** CI has a new `typescript` job. It is not a required check until it is
-added to the "main checks" ruleset.
-
-**The TypeScript output formats are in** (`feat/web-formats`): the Markdown view, ESO-Hub link
-and redaction, matching the Python tool on the expected files. Decided (2026-12-12): outputs and
-page are separate pull requests; all the Python tool's outputs; a plain page with no UI framework.
-
-**The browser page is in** (`feat/web-page`). Decided (2026-12-13): the Markdown view is shown as
-preformatted text, the page offers the ESO-Hub language (English by default), and the single-file
-build is its own pull request. It was run in headless Chrome on Windows with the hand-built
-fixture (pick, drop, downloads, redact, language, a bad file, a hostile name). Not tried: Firefox,
-Safari, or a real export from the game.
-
-**Next: the single-file build and headless browser test** (`feat/web-packaging`), which finishes
-M6 with the identical-output check. Today `npm run build` writes `dist/esoexporter.html` and
-`dist/esoexporter.js`. Ask the maintainer:
-
-1. Should the single file carry a Content-Security-Policy that blocks all network requests?
-   Recommendation: yes, so "not uploaded" is enforced by the browser. Ajv compiles the validator
-   at run time, which needs `unsafe-eval`; try precompiling it at build time to avoid that.
-2. Which tool runs the headless browser test? Recommendation: Playwright with Chromium only, as a
-   development dependency, run in the `typescript` CI job.
-3. Should Firefox be tested too? Recommendation: by hand once before release, not in CI.
+1. Which topics must be in v0.1.0? Recommendation: those five; collectibles, crafting knowledge,
+   antiquities, quests, housing, guilds, PvP, companions, titles and progression come after the
+   release.
+2. In what order? Recommendation: the API name check (`test/api-names`) first, then currency (the
+   first account topic), backpack, bank, craft bag, and achievements last, one pull request each.
+3. What should the Markdown view show for the new topics? Recommendation: keep one line of counts
+   each until names are resolved, since item and achievement ids alone tell a reader little.
 
 **Checked in game** (API 101051, 12.1.7, 2026-12-13):
 
@@ -452,6 +432,11 @@ compare the build with the character:
 - [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
 - [ ] Gear: a shield and a backup-bar poison import correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
+
+Also before M8:
+
+- [ ] Open the built viewer in Firefox with a real export: it loads, both downloads work, and the
+  ESO-Hub link opens.
 
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
