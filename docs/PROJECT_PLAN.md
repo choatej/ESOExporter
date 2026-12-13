@@ -517,10 +517,9 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
    `uespCharData` Lua file, but its format is uespLog's internal one, mixes in display text,
    and is UESP's own upload endpoint. Proposed: not before the first release, and only after
    asking UESP. See [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
-11. Two game accounts on one PC share the export file: characters from both are kept, and account
-    topics belong to whichever saved last. The export holds no account name, so the file cannot
-    tell. Proposed: remember which account wrote it outside the export and drop it on a change, as
-    for another server.
+11. ~~Two game accounts on one PC share the export file.~~ Decided 2026-12-13: the account that
+    wrote the export is remembered in the settings file, and a save by another account starts an
+    empty export, as for another server.
 
 ## Assumptions to verify in game
 

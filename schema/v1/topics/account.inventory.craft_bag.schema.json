@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/account.inventory.craft_bag.schema.json",
+  "title": "account.inventory.craft_bag",
+  "description": "The data of a account.inventory.craft_bag entry: the materials in the craft bag. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "hasAccess",
+    "items"
+  ],
+  "properties": {
+    "hasAccess": {
+      "type": "boolean",
+      "description": "HasCraftBagAccess."
+    },
+    "items": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "link",
+              "count"
+            ],
+            "properties": {
+              "slot": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Virtual slot id."
+              },
+              "link": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

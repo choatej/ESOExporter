@@ -1,4 +1,5 @@
-"""A lean Markdown view of a normalized export: one build summary per character.
+"""A lean Markdown view of a normalized export: one build summary per character,
+after a few lines about the account.
 
 Identity, attributes and stats, worn gear and skill bars are written out; every other topic gets
 one line of counts. Names of races, sets, abilities and so on are not resolved yet, so the game's
@@ -163,6 +164,16 @@ def _slots(data: Mapping[str, Any]) -> str:
     return _number(len(data["slots"]), "filled slot")
 
 
+def _listed(key: str, noun: str) -> Callable[[Mapping[str, Any]], str]:
+    """A count of the records in `data[key]`."""
+    return lambda data: _number(len(data[key]), noun)
+
+
+def _bank(data: Mapping[str, Any]) -> str:
+    items = sum(len(bag["items"]) for bag in data["bags"])
+    return f"{_number(items, 'item')} in {_number(len(data['bags']), 'bag')}"
+
+
 # The topics that get one line: id -> (label, what to say about its data).
 _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "character.skills.lines": ("Skill lines", _skill_lines),
@@ -174,17 +185,32 @@ _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "character.wheels.memento": ("Memento wheel", _slots),
     "character.wheels.emote": ("Emote wheel", _slots),
     "character.wheels.tool": ("Tool wheel", _slots),
+    "character.currency": ("Carried currencies", _listed("currencies", "amount")),
+    "character.inventory.backpack": ("Backpack", _listed("items", "item")),
+    "account.currency": ("Currencies", _listed("currencies", "amount")),
+    "account.inventory.bank": ("Bank", _bank),
+    "account.inventory.craft_bag": ("Craft bag", _listed("items", "material")),
 }
 _SECTIONS = (_identity, _stats, _gear, _bars)
 
 
-def _counts(topics: _Topics) -> list[str]:
-    lines = [
+def _count_lines(topics: _Topics) -> list[str]:
+    return [
         f"- {label}: {describe(topics[topic_id])}"
         for topic_id, (label, describe) in _COUNTED.items()
         if topic_id in topics
     ]
+
+
+def _counts(topics: _Topics) -> list[str]:
+    lines = _count_lines(topics)
     return ["### Other topics", "", *lines] if lines else []
+
+
+def _account(export: Export) -> list[str]:
+    entries = export.get("account", {}).get("topics", {})
+    lines = _count_lines({key: entry["data"] for key, entry in entries.items()})
+    return ["## Account", "", *lines] if lines else []
 
 
 def to_markdown(export: Export) -> str:
@@ -198,6 +224,10 @@ def to_markdown(export: Export) -> str:
         ("server", "server"),
     )
     lines.append(_fields(meta, labels))
+
+    account = _account(export)
+    if account:
+        lines += ["", *account]
 
     characters = export.get("characters", {})
     for character_id in sorted(characters, key=lambda c: (characters[c]["name"], c)):

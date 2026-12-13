@@ -20,13 +20,16 @@
 -- is listed in result.missing. A topic that runs replaces its earlier entry; topics that do not run
 -- keep theirs unless they are in `remove` (for a character topic, only this character's entry
 -- goes). A stored export from another server (meta.server: NA, EU or the test server) is dropped
--- whole, so one file never mixes them; result.discarded then names that server. Run is
+-- whole, so one file never mixes them; result.discarded then names that server. An export written
+-- by another game account (job.previousAccount differs from job.account) is dropped the same way,
+-- and result.otherAccount is true. Run is
 -- synchronous; RunAsync does the same work one topic per scheduled step (see below), which the
 -- game glue backs with LibAsync when it is installed.
 --
 -- result = { stored = { ids }, removed = { ids }, missing = { ids }, failed = { { id = ..., message = ... } },
 --            nodes = n, stringBytes = n, dropped = n,    -- these three summed over stored entries
---            discarded = "EU Megaserver" }               -- only when another server's export was dropped
+--            discarded = "EU Megaserver",                -- only when another server's export was dropped
+--            otherAccount = true }                       -- only when another account's export was dropped
 
 local Runner = {}
 
@@ -47,6 +50,13 @@ local function otherServer(container, meta)
     return nil
 end
 
+-- Whether the stored export was written by another game account. The account is not in the export
+-- (see ARCHITECTURE.md 4.1); the caller remembers it. Unknown (nil) counts as the same.
+local function fromOtherAccount(container, job)
+    local previous = job.previousAccount
+    return previous ~= nil and previous ~= job.account and (container.account or container.characters) ~= nil
+end
+
 -- Check the job and make the state one run works on.
 local function begin(job)
     local index, registry, store = job.index, job.registry, job.store or LibExportStore
@@ -63,6 +73,9 @@ local function begin(job)
     local result = { stored = {}, removed = {}, missing = {}, failed = {}, nodes = 0, stringBytes = 0, dropped = 0 }
     result.discarded = otherServer(container, job.meta)
     if result.discarded then
+        container = {}
+    elseif fromOtherAccount(container, job) then
+        result.otherAccount = true
         container = {}
     end
     container.meta = job.meta

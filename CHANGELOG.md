@@ -8,6 +8,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- Exports of currencies (account and carried), the backpack, the bank and the craft bag.
+- A save by another game account on the same PC starts an empty export and says so, so one file
+  never mixes two accounts' data.
 - The default post-processor is one self-contained HTML file whose Content-Security-Policy blocks
   network requests. A headless Chromium test in CI checks it against the Python tool's output.
 - A browser page for the default post-processor: choose or drop a SavedVariables file to see each

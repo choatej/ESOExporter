@@ -68,8 +68,11 @@ local function AsyncScheduler()
     end, task
 end
 
+-- The account that wrote the export is remembered in the settings file, outside the export. It is a
+-- key of its own because ZO_SavedVars keeps what it manages per account.
 local function Finish(container, result)
     ESOExporterData = container
+    ESOExporterSettings.exportAccount = GetDisplayName()
     Exporter.saving = false
     for _, line in ipairs(Exporter.Commands.Summary(result)) do
         Print(line)
@@ -97,6 +100,8 @@ function Exporter.Save(ids, onDone)
         remove = Exporter.Commands.SwitchedOff(index, effective, ids),
         container = ESOExporterData,
         meta = Meta(),
+        account = GetDisplayName(),
+        previousAccount = ESOExporterSettings.exportAccount,
         character = { id = GetCurrentCharacterId(), name = GetUnitName("player") },
         timestamp = GetTimeStamp(),
     }

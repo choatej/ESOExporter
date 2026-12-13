@@ -14,7 +14,7 @@ files["src/LibExportStore/"] = {
 -- The add-on publishes one global namespace, as ESO add-ons do, and writes the export global
 -- (owned by the ESOExporterData add-on) and its slash commands. The rest are game globals it reads.
 files["src/ESOExporter/"] = {
-    globals = { "ESOExporter", "ESOExporterData", "SLASH_COMMANDS" },
+    globals = { "ESOExporter", "ESOExporterData", "ESOExporterSettings", "SLASH_COMMANDS" },
     read_globals = {
         "LibExportStore",
         "LibAsync",
@@ -125,6 +125,17 @@ files["src/ESOExporter/"] = {
         "GetUnitBuffInfo",
         "GetUnitActiveMundusStoneBuffIndices",
         "GetGameTimeSeconds",
+        "CanCurrencyBeStoredInLocation",
+        "GetCurrencyAmount",
+        "GetBagSize",
+        "GetNumBagUsedSlots",
+        "GetNextVirtualBagSlotId",
+        "HasCraftBagAccess",
+        "IsOwnerOfCurrentHouse",
+        "IsItemPlayerLocked",
+        "IsItemJunk",
+        "IsItemStolen",
+        "GetDisplayName",
     },
 }
 

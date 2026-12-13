@@ -29,7 +29,7 @@ def test_the_default_is_json_on_standard_output(capsys: pytest.CaptureFixture[st
     assert main([str(HAND_BUILT)]) == 0
     captured = capsys.readouterr()
     assert captured.out == to_json(hand_built())
-    assert "left out unknown topics: account.currency" in captured.err
+    assert "left out unknown topics: fixture.dropped, fixture.long_text" in captured.err
 
 
 @pytest.mark.parametrize("option", ["-o", "--output"])

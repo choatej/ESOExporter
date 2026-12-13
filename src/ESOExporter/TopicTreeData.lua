@@ -231,6 +231,14 @@ ESOExporter.TopicTreeData = {
                     },
                 },
                 {
+                    id = "character.currency",
+                    type = "topic",
+                    label = "Carried currencies",
+                    default = true,
+                    scope = "character",
+                    cost = "light",
+                },
+                {
                     id = "character.inventory",
                     type = "group",
                     label = "Character inventory",

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.inventory.backpack.schema.json",
+  "title": "character.inventory.backpack",
+  "description": "The data of a character.inventory.backpack entry: the filled slots of the backpack. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "size",
+    "used",
+    "items"
+  ],
+  "properties": {
+    "size": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "GetBagSize."
+    },
+    "used": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "GetNumBagUsedSlots."
+    },
+    "items": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "link",
+              "count"
+            ],
+            "properties": {
+              "slot": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Slot index in the bag."
+              },
+              "link": {
+                "type": "string",
+                "description": "Raw item link."
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Stack size."
+              },
+              "setId": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Item set id; absent for an item of no set."
+              },
+              "trait": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "ItemTraitType; absent for an item with none."
+              },
+              "condition": {
+                "type": "number",
+                "description": "Only for an item with durability."
+              },
+              "charges": {
+                "type": "number",
+                "description": "Only for a chargeable item."
+              },
+              "maxCharges": {
+                "type": "number",
+                "description": "Only for a chargeable item."
+              },
+              "locked": {
+                "type": "boolean",
+                "description": "Present when true."
+              },
+              "junk": {
+                "type": "boolean",
+                "description": "Present when true."
+              },
+              "stolen": {
+                "type": "boolean",
+                "description": "Present when true."
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

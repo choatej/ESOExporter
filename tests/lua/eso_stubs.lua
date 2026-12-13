@@ -647,6 +647,14 @@ function Stubs.Game(values)
         end
         return unpack(indices)
     end
+    -- Currencies: nothing can be stored anywhere unless a spec says otherwise.
+    _G.CURRENCY_LOCATION_CHARACTER, _G.CURRENCY_LOCATION_BANK, _G.CURRENCY_LOCATION_ACCOUNT = 0, 1, 3
+    _G.CanCurrencyBeStoredInLocation = function()
+        return false
+    end
+    _G.GetDisplayName = function()
+        return values.account or "@Test"
+    end
     return game
 end
 

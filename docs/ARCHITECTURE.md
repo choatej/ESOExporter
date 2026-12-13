@@ -153,8 +153,8 @@ the data:
 
 `esoexport FILE` writes the normalized model as JSON to standard output; `-o` writes a file and
 never the input file. `--format markdown` writes a lean view instead (`esoexporter.markdown`):
-per character, identity, attributes and stats, worn gear and skill bars as ids and item links,
-and one line of counts for each other topic. Strings from the file are escaped, since it may be
+a few lines of counts for the account topics, then per character identity, attributes and stats,
+worn gear and skill bars as ids and item links, and one line of counts for each other topic. Strings from the file are escaped, since it may be
 another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
 character names become "Character N", character ids "N" (digits, so the result still validates)
 and `meta.server` is dropped. `--character NAME` limits any format to one character. Nothing else in an export identifies the player: there is no
@@ -281,8 +281,10 @@ fields inside `meta` is not a breaking change. Adding a top-level key is.
 A file holds one server's data. `meta` and `account.topics` exist once each, so a save onto an
 export whose `meta.server` differs (NA, EU or the test server `PTS`) starts an empty one and says
 so in chat, instead of relabelling and mixing what was there. Keying the file by server was not
-chosen: it needs a new schema, and exports are meant to be short-lived. The same is not done for
-two game accounts on one PC, which the file cannot tell apart (see the open decisions in the plan).
+chosen: it needs a new schema, and exports are meant to be short-lived. Two game accounts on one PC
+are handled the same way: the export holds no account name, so the add-on remembers who wrote it in
+its own settings file (`ESOExporterSettings.exportAccount`) and starts an empty export when another
+account saves.
 
 ### 4.2 Raw data
 
