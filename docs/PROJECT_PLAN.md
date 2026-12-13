@@ -238,7 +238,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#54](https://github.com/choatej/ESOExporter/pull/54) | Markdown lint config and fixes (`docs/markdown-lint`) | merged |
 | [#50](https://github.com/choatej/ESOExporter/pull/50) | Bump `black` to 26.12.0 | merged |
 | [#51](https://github.com/choatej/ESOExporter/pull/51) | Update the `uv-build` requirement | merged |
-| [#59](https://github.com/choatej/ESOExporter/pull/59) | The linters read only the changed files on a pull request (`ci/markdownlint-changed`) | open |
+| [#59](https://github.com/choatej/ESOExporter/pull/59) | The linters read only the changed files on a pull request (`ci/markdownlint-changed`) | merged |
+| [#60](https://github.com/choatej/ESOExporter/pull/60) | Record that ESOUI does not allow the post-processor in the add-on | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
