@@ -65,6 +65,20 @@ jobs:
             deps-dev
           requireScope: false
 
+  dependency-review:
+    name: dependency-review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # Fails a pull request that adds or updates to a dependency with a known vulnerability.
+      # Those already on main are Dependabot alerts' job.
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          # The default is runtime only, and most dependencies here are development ones.
+          fail-on-scopes: runtime, development, unknown
+          # Vulnerabilities only.
+          license-check: false
+
   changes:
     name: changes
     runs-on: ubuntu-latest
