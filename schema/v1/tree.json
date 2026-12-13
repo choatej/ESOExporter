@@ -100,6 +100,7 @@
             { "id": "character.champion_points.slotted", "type": "topic", "label": "Slotted stars", "default": true, "scope": "character", "cost": "light" }
           ]
         },
+        { "id": "character.currency", "type": "topic", "label": "Carried currencies", "default": true, "scope": "character", "cost": "light" },
         {
           "id": "character.inventory",
           "type": "group",

@@ -36,7 +36,7 @@ function fileName(name: string): string {
  */
 export function characterViews(data: Export, options: Options): CharacterView[] {
   const shown = options.redact ? redact(data) : data;
-  return Object.entries(shown.characters ?? {})
+  const views = Object.entries(shown.characters ?? {})
     .sort(([idA, a], [idB, b]) => compareText(a.name, b.name) || compareText(idA, idB))
     .map(([id, character]) => {
       const only: Export = { ...shown, characters: { [id]: character } };
@@ -48,4 +48,15 @@ export function characterViews(data: Export, options: Options): CharacterView[] 
         json: () => toJson(only),
       };
     });
+  // A save of account topics only still has something to show and download.
+  if (!views.length && Object.keys(shown.account?.topics ?? {}).length) {
+    views.push({
+      name: "Account",
+      fileName: "account",
+      markdown: toMarkdown(shown),
+      link: undefined,
+      json: () => toJson(shown),
+    });
+  }
+  return views;
 }

@@ -87,8 +87,8 @@ def test_long_strings_are_joined() -> None:
 def test_unknown_topics_are_left_out_and_reported() -> None:
     export = hand_built()
     normalized = normalize(export)
-    assert normalized.skipped_topics == ["account.currency", "fixture.dropped", "fixture.long_text"]
-    assert normalized.export.get("account") == {"topics": {}}
+    assert normalized.skipped_topics == ["fixture.dropped", "fixture.long_text"]
+    assert "account.currency" in normalized.export.get("account", {}).get("topics", {})
 
 
 def test_the_input_is_not_changed() -> None:

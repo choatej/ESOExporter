@@ -73,11 +73,10 @@ test("long strings are joined", () => {
 test("unknown topics are left out and reported", () => {
   const normalized = normalize(handBuilt());
   expect(normalized.skippedTopics).toEqual([
-    "account.currency",
     "fixture.dropped",
     "fixture.long_text",
   ]);
-  expect(normalized.export.account).toStrictEqual({ topics: {} });
+  expect(Object.keys(normalized.export.account?.topics ?? {})).toContain("account.currency");
 });
 
 test("the input is not changed", () => {

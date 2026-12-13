@@ -1,6 +1,90 @@
 {
   "account": {
-    "topics": {}
+    "topics": {
+      "account.currency": {
+        "data": {
+          "currencies": [
+            {
+              "amount": 12345,
+              "location": 1,
+              "type": 1
+            },
+            {
+              "amount": 0,
+              "location": 3,
+              "type": 8
+            }
+          ]
+        },
+        "kind": "data",
+        "report": {
+          "booleans": 0,
+          "dropped": 0,
+          "droppedList": [],
+          "longStrings": 0,
+          "nodes": 10,
+          "numbers": 6,
+          "stringBytes": 46,
+          "strings": 0,
+          "tables": 4,
+          "truncated": false
+        },
+        "timestamp": 1795000000
+      },
+      "account.inventory.bank": {
+        "data": {
+          "bags": [
+            {
+              "bag": 2,
+              "items": [
+                {
+                  "count": 200,
+                  "link": "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+                  "slot": 1
+                }
+              ],
+              "size": 480,
+              "used": 1
+            }
+          ],
+          "inOwnHouse": false
+        },
+        "kind": "data",
+        "report": {
+          "booleans": 1,
+          "dropped": 0,
+          "droppedList": [],
+          "longStrings": 0,
+          "nodes": 12,
+          "numbers": 5,
+          "stringBytes": 101,
+          "strings": 1,
+          "tables": 5,
+          "truncated": false
+        },
+        "timestamp": 1795000000
+      },
+      "account.inventory.craft_bag": {
+        "data": {
+          "hasAccess": true,
+          "items": []
+        },
+        "kind": "data",
+        "report": {
+          "booleans": 1,
+          "dropped": 0,
+          "droppedList": [],
+          "longStrings": 0,
+          "nodes": 3,
+          "numbers": 0,
+          "stringBytes": 14,
+          "strings": 0,
+          "tables": 2,
+          "truncated": false
+        },
+        "timestamp": 1795000000
+      }
+    }
   },
   "characters": {
     "4500000000000001": {
@@ -96,6 +180,31 @@
             "stringBytes": 31,
             "strings": 0,
             "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.currency": {
+          "data": {
+            "currencies": [
+              {
+                "amount": 678,
+                "location": 0,
+                "type": 1
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 6,
+            "numbers": 3,
+            "stringBytes": 28,
+            "strings": 0,
+            "tables": 3,
             "truncated": false
           },
           "timestamp": 1795000000
@@ -233,6 +342,43 @@
             "stringBytes": 53,
             "strings": 0,
             "tables": 1,
+            "truncated": false
+          },
+          "timestamp": 1795000000
+        },
+        "character.inventory.backpack": {
+          "data": {
+            "items": [
+              {
+                "count": 5,
+                "junk": true,
+                "link": "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+                "slot": 0
+              },
+              {
+                "condition": 90,
+                "count": 1,
+                "link": "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+                "locked": true,
+                "setId": 40,
+                "slot": 3,
+                "trait": 7
+              }
+            ],
+            "size": 60,
+            "used": 2
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 2,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 17,
+            "numbers": 9,
+            "stringBytes": 184,
+            "strings": 2,
+            "tables": 4,
             "truncated": false
           },
           "timestamp": 1795000000

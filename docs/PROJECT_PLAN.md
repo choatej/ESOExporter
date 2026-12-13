@@ -204,7 +204,7 @@ see "Order and dependencies" above.
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45), [#64](https://github.com/choatej/ESOExporter/pull/64) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
-| M7 | Remaining extractors | M3 | in progress | [#69](https://github.com/choatej/ESOExporter/pull/69) |
+| M7 | Remaining extractors | M3 | in progress | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70) |
 | M8 | First release | M4, M6, enough of M7 | not started | |
 | M9 | Ease of use | M6 | not started | |
 
@@ -255,7 +255,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#57](https://github.com/choatej/ESOExporter/pull/57) | Outputs in TypeScript: Markdown view, ESO-Hub link, redaction (`feat/web-formats`) | M6 | merged |
 | [#58](https://github.com/choatej/ESOExporter/pull/58) | Default post-processor: browser viewer page (`feat/web-page`) | M6 | merged |
 | [#67](https://github.com/choatej/ESOExporter/pull/67) | Single-file build and headless browser test (`feat/web-packaging`) | M6 | merged |
-| [#69](https://github.com/choatej/ESOExporter/pull/69) | Check the add-on's game names against the API documentation (`test/api-names`) | M7 | open |
+| [#69](https://github.com/choatej/ESOExporter/pull/69) | Check the add-on's game names against the API documentation (`test/api-names`) | M7 | merged |
+| [#70](https://github.com/choatej/ESOExporter/pull/70) | Currencies, backpack, bank and craft bag (`feat/topic-inventory`) | M7 | open |
 | planned | Remaining extractors, one pull request per area (`feat/topic-<area>`) | M7 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
@@ -517,10 +518,9 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
    `uespCharData` Lua file, but its format is uespLog's internal one, mixes in display text,
    and is UESP's own upload endpoint. Proposed: not before the first release, and only after
    asking UESP. See [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
-11. Two game accounts on one PC share the export file: characters from both are kept, and account
-    topics belong to whichever saved last. The export holds no account name, so the file cannot
-    tell. Proposed: remember which account wrote it outside the export and drop it on a change, as
-    for another server.
+11. ~~Two game accounts on one PC share the export file.~~ Decided 2026-12-13: the account that
+    wrote the export is remembered in the settings file, and a save by another account starts an
+    empty export, as for another server.
 
 ## Assumptions to verify in game
 

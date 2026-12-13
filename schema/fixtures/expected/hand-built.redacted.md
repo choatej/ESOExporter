@@ -2,6 +2,12 @@
 
 add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083
 
+## Account
+
+- Currencies: 2 amounts
+- Bank: 1 item in 1 bag
+- Craft bag: 0 materials
+
 ## Character 1
 
 ### Identity
@@ -96,6 +102,8 @@ Unspent points: 0
 - Memento wheel: 1 filled slot
 - Emote wheel: 1 filled slot
 - Tool wheel: 0 filled slots
+- Carried currencies: 1 amount
+- Backpack: 2 items
 
 ## Character 2
 

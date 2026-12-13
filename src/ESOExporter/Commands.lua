@@ -107,6 +107,13 @@ function Commands.Summary(result, written)
             "ESOExporter: dropped the stored export from " .. result.discarded .. "; a file holds one server's data."
         )
     end
+    if result.otherAccount then
+        table.insert(
+            lines,
+            1,
+            "ESOExporter: dropped the stored export from another game account; a file holds one account's data."
+        )
+    end
     for _, failure in ipairs(result.failed) do
         lines[#lines + 1] = "ESOExporter: " .. failure.id .. " failed: " .. failure.message
     end

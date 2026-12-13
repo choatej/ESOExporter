@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.currency.schema.json",
+  "title": "character.currency",
+  "description": "The data of a character.currency entry: what the character carries of every currency, zeros included. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "currencies"
+  ],
+  "properties": {
+    "currencies": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "location",
+              "amount"
+            ],
+            "properties": {
+              "type": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "CurrencyType enum value."
+              },
+              "location": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "CurrencyLocation enum value."
+              },
+              "amount": {
+                "type": "integer",
+                "description": "GetCurrencyAmount."
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

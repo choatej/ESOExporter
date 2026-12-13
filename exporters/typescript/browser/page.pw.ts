@@ -94,7 +94,9 @@ test("ESO-Hub links and redaction match the Python tool", async ({ page }) => {
   // Each download is one character; each must be a part of the whole redacted view.
   const whole = expected("hand-built.redacted.md");
   for (const text of redacted) {
-    expect(whole).toContain(text.slice(text.indexOf("## ")).trim());
+    // The account section comes with every download; the character is the last section.
+    expect(whole).toContain("## Account");
+    expect(whole).toContain(text.slice(text.lastIndexOf("\n## ")).trim());
   }
   expect(problems).toEqual([]);
 });

@@ -20,7 +20,7 @@ describe("character views", () => {
       const only = JSON.parse(view.json()) as Export;
       const names = Object.values(only.characters!).map((character) => character.name);
       expect(names).toEqual([view.name]);
-      expect(view.markdown.match(/^## /gm)).toHaveLength(1);
+      expect(view.markdown.match(/^## .*$/gm)).toEqual(["## Account", `## ${view.name}`]);
       expect(only.meta).toEqual(data.meta);
     }
   });
@@ -63,5 +63,13 @@ describe("character views", () => {
 
   test("an export with no characters", () => {
     expect(characterViews({ meta: handBuilt().meta }, PLAIN)).toEqual([]);
+  });
+
+  test("an export with only account topics is shown as the account", () => {
+    const data = handBuilt();
+    delete data.characters;
+    const views = characterViews(data, PLAIN);
+    expect(views.map((view) => view.name)).toEqual(["Account"]);
+    expect(views[0]!.markdown).toContain("## Account");
   });
 });

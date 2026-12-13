@@ -15,34 +15,92 @@ ESOExporterData =
 	},
 	["account"] = {
 		["topics"] = {
-			["account.currency"] = {
-				["kind"] = "data",
-				["timestamp"] = 1795000000,
+			["account.inventory.craft_bag"] = {
 				["data"] = {
-					["balances"] = {
-						{
-							["currency"] = 1,
-							["amount"] = 12345,
-						},
-						{
-							["currency"] = 2,
-							["amount"] = 678,
-						},
+					["hasAccess"] = true,
+					["items"] = {
 					},
 				},
+				["kind"] = "data",
 				["report"] = {
-					["tables"] = 4,
-					["strings"] = 0,
-					["longStrings"] = 0,
-					["numbers"] = 4,
-					["booleans"] = 0,
-					["nodes"] = 8,
-					["stringBytes"] = 36,
+					["booleans"] = 1,
 					["dropped"] = 0,
 					["droppedList"] = {
 					},
+					["longStrings"] = 0,
+					["nodes"] = 3,
+					["numbers"] = 0,
+					["stringBytes"] = 14,
+					["strings"] = 0,
+					["tables"] = 2,
 					["truncated"] = false,
 				},
+				["timestamp"] = 1795000000,
+			},
+			["account.inventory.bank"] = {
+				["data"] = {
+					["bags"] = {
+						[1] = {
+							["bag"] = 2,
+							["items"] = {
+								[1] = {
+									["count"] = 200,
+									["link"] = "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+									["slot"] = 1,
+								},
+							},
+							["size"] = 480,
+							["used"] = 1,
+						},
+					},
+					["inOwnHouse"] = false,
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 1,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 12,
+					["numbers"] = 5,
+					["stringBytes"] = 101,
+					["strings"] = 1,
+					["tables"] = 5,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
+			["account.currency"] = {
+				["data"] = {
+					["currencies"] = {
+						[1] = {
+							["amount"] = 12345,
+							["location"] = 1,
+							["type"] = 1,
+						},
+						[2] = {
+							["amount"] = 0,
+							["location"] = 3,
+							["type"] = 8,
+						},
+					},
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 0,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 10,
+					["numbers"] = 6,
+					["stringBytes"] = 46,
+					["strings"] = 0,
+					["tables"] = 4,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
 			},
 		},
 	},
@@ -50,6 +108,70 @@ ESOExporterData =
 		["4500000000000001"] = {
 			["name"] = "Test Character One",
 			["topics"] = {
+				["character.inventory.backpack"] = {
+					["data"] = {
+						["items"] = {
+							[1] = {
+								["count"] = 5,
+								["junk"] = true,
+								["link"] = "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+								["slot"] = 0,
+							},
+							[2] = {
+								["condition"] = 90,
+								["count"] = 1,
+								["link"] = "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+								["locked"] = true,
+								["setId"] = 40,
+								["slot"] = 3,
+								["trait"] = 7,
+							},
+						},
+						["size"] = 60,
+						["used"] = 2,
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 2,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 17,
+						["numbers"] = 9,
+						["stringBytes"] = 184,
+						["strings"] = 2,
+						["tables"] = 4,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.currency"] = {
+					["data"] = {
+						["currencies"] = {
+							[1] = {
+								["amount"] = 678,
+								["location"] = 0,
+								["type"] = 1,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 6,
+						["numbers"] = 3,
+						["stringBytes"] = 28,
+						["strings"] = 0,
+						["tables"] = 3,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.identity"] = {
 					["kind"] = "data",
 					["timestamp"] = 1795000000,

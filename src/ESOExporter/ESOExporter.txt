@@ -27,3 +27,5 @@ Extractors/Skills.lua
 Extractors/ChampionPoints.lua
 Extractors/Wheels.lua
 Extractors/Effects.lua
+Extractors/Currency.lua
+Extractors/Inventory.lua

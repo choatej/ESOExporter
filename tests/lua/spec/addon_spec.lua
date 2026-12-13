@@ -68,12 +68,9 @@ describe("ESOExporter add-on", function()
 
     it("saves meta from the game, and an extractor's entry under the current character", function()
         local game = loadAll({ characterId = "4500000000000007", characterName = "Test Character Seven" })
-        ESOExporter.Register("character.inventory.backpack", function()
-            return { level = 50 }
-        end)
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
 
-        SLASH_COMMANDS["/eox"]("save character.inventory.backpack")
+        SLASH_COMMANDS["/eox"]("save character.identity")
 
         eq(ESOExporterData.meta, {
             schema = 1,
@@ -85,17 +82,17 @@ describe("ESOExporter add-on", function()
         })
         local character = ESOExporterData.characters["4500000000000007"]
         eq(character.name, "Test Character Seven")
-        eq(character.topics["character.inventory.backpack"].data, { level = 50 })
-        eq(character.topics["character.inventory.backpack"].timestamp, 1795000000)
+        eq(character.topics["character.identity"].data.level, 50)
+        eq(character.topics["character.identity"].timestamp, 1795000000)
         truthy(game.printed[1]:find("saved 1 topic", 1, true), game.printed[1])
     end)
 
     it("keeps what is already saved", function()
         local game = loadAll()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
-        ESOExporterData = { account = { topics = { ["account.currency"] = { kind = "data" } } } }
+        ESOExporterData = { account = { topics = { ["account.later_topic"] = { kind = "data" } } } }
         SLASH_COMMANDS["/esoexport"]("save")
-        eq(ESOExporterData.account.topics["account.currency"], { kind = "data" })
+        eq(ESOExporterData.account.topics["account.later_topic"], { kind = "data" })
         eq(ESOExporterData.meta.schema, 1)
     end)
 
@@ -122,13 +119,43 @@ describe("ESOExporter add-on", function()
         truthy(game.printed[1]:find("saved 1 topic", 1, true), game.printed[1])
     end)
 
-    it("a plain save stores the identity and says the other topics have no extractor yet", function()
+    it("a plain save stores the default character and account topics", function()
         local game = loadAll()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
         SLASH_COMMANDS["/esoexport"]("save")
         truthy(ESOExporterData.characters["4500000000000001"].topics["character.identity"])
-        eq(ESOExporterData.account, nil, "no account topic has an extractor")
-        truthy(game.printed[1]:find("no extractor yet", 1, true), game.printed[1])
+        truthy(ESOExporterData.account.topics["account.currency"])
+        falsy(game.printed[1]:find("failed", 1, true), game.printed[1])
+    end)
+
+    it("drops the stored export of another game account, and remembers this one", function()
+        local game = loadAll({ account = "@TestTwo" })
+        ESOExporterSettings = { exportAccount = "@TestOne" }
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        ESOExporterData = {
+            meta = { schema = 1, server = "NA Megaserver" },
+            characters = { a = { name = "Test Character One", topics = {} } },
+        }
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        eq(ESOExporterData.characters.a, nil)
+        eq(ESOExporterSettings.exportAccount, "@TestTwo")
+        truthy(game.printed[1]:find("another game account", 1, true), game.printed[1])
+        falsy(game.printed[1]:find("@Test", 1, true), "no account name in chat")
+
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        eq(#game.printed, 3, "said once")
+    end)
+
+    it("keeps an export saved before the account was remembered", function()
+        local game = loadAll()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        ESOExporterData = {
+            meta = { schema = 1, server = "NA Megaserver" },
+            characters = { a = { name = "Test Character One", topics = {} } },
+        }
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        truthy(ESOExporterData.characters.a)
+        eq(ESOExporterSettings.exportAccount, "@Test")
     end)
 
     it("prints usage for an unknown or missing subcommand, and a problem for an unknown id", function()

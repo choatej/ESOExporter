@@ -1,5 +1,6 @@
 /**
- * A lean Markdown view of a normalized export: one build summary per character. It follows
+ * A lean Markdown view of a normalized export: one build summary per character,
+ * after a few lines about the account. It follows
  * exporters/python's `markdown.py`, and both must write the same text for the same export.
  *
  * Identity, attributes and stats, worn gear and skill bars are written out; every other topic gets
@@ -163,8 +164,36 @@ const sum = (values: number[]) => values.reduce((total, value) => total + value,
 const filledSlots = (data: { slots: unknown[] | Record<string, unknown> }) =>
   count(list(data.slots).length, "filled slot");
 
+// Topics whose line is a count of one list in their data: id, label, key, noun. In this order.
+const LISTED = [
+  ["character.currency", "Carried currencies", "currencies", "amount"],
+  ["character.inventory.backpack", "Backpack", "items", "item"],
+  ["account.currency", "Currencies", "currencies", "amount"],
+  ["account.inventory.bank", "Bank", "bags", "bag"],
+  ["account.inventory.craft_bag", "Craft bag", "items", "material"],
+] as const;
+
+type Listed = Partial<Record<string, { data: Record<string, unknown> }>>;
+type Records = unknown[] | Record<string, unknown>;
+
+function listed(topics: Topics): string[] {
+  const lines: string[] = [];
+  for (const [id, label, key, noun] of LISTED) {
+    const data = (topics as Listed)[id]?.data;
+    if (!data) continue;
+    const found = list(data[key] as Records) as { items?: Records }[];
+    let value = count(found.length, noun);
+    if (id === "account.inventory.bank") {
+      const items = sum(found.map((bag) => list(bag.items ?? []).length));
+      value = `${count(items, "item")} in ${value}`;
+    }
+    lines.push(`- ${label}: ${value}`);
+  }
+  return lines;
+}
+
 /** One line for each topic that is not written out, in this order. */
-function counts(topics: Topics): string[] {
+function countLines(topics: Topics): string[] {
   const lines: string[] = [];
   const add = (label: string, value: string) => lines.push(`- ${label}: ${value}`);
 
@@ -203,6 +232,11 @@ function counts(topics: Topics): string[] {
     const data = topics[id]?.data;
     if (data) add(label, filledSlots(data));
   }
+  return [...lines, ...listed(topics)];
+}
+
+function counts(topics: Topics): string[] {
+  const lines = countLines(topics);
   return lines.length ? ["### Other topics", "", ...lines] : [];
 }
 
@@ -218,6 +252,8 @@ export function toMarkdown(data: Export): string {
       ["server", "server"],
     ]),
   ];
+  const account = countLines((data.account?.topics ?? {}) as Topics);
+  if (account.length) lines.push("", "## Account", "", ...account);
   const characters = Object.entries(data.characters ?? {}).sort(
     ([idA, a], [idB, b]) => compareText(a.name, b.name) || compareText(idA, idB),
   );

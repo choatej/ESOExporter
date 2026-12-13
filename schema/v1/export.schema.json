@@ -52,6 +52,31 @@
       "type": "object",
       "propertyNames": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$" },
       "properties": {
+        "character.currency": {
+          "title": "character.currency entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.currency.schema.json" } }
+        },
+        "account.currency": {
+          "title": "account.currency entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.currency.schema.json" } }
+        },
+        "character.inventory.backpack": {
+          "title": "character.inventory.backpack entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.inventory.backpack.schema.json" } }
+        },
+        "account.inventory.bank": {
+          "title": "account.inventory.bank entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.inventory.bank.schema.json" } }
+        },
+        "account.inventory.craft_bag": {
+          "title": "account.inventory.craft_bag entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.inventory.craft_bag.schema.json" } }
+        },
         "character.identity": {
           "title": "character.identity entry",
           "$ref": "#/$defs/entry",
