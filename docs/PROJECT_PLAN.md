@@ -284,7 +284,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#60](https://github.com/choatej/ESOExporter/pull/60) | Keep the post-processor out of the add-on download (ESOUI file rules) | merged |
 | [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | merged |
 | [#62](https://github.com/choatej/ESOExporter/pull/62) | Security scans and documentation gate a release (`docs/release-scan-gate`) | merged |
-| [#63](https://github.com/choatej/ESOExporter/pull/63) | Do not mix exports from different servers (`fix/server-mixing`); add M9 and ideas from Fury's Character Tracker | open |
+| [#63](https://github.com/choatej/ESOExporter/pull/63) | Do not mix exports from different servers (`fix/server-mixing`); add M9 and ideas from Fury's Character Tracker | merged |
+| [#65](https://github.com/choatej/ESOExporter/pull/65) | Stop assuming where the repository is cloned (`docs/generalize-local-paths`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
