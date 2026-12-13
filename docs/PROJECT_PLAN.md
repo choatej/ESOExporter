@@ -204,7 +204,7 @@ see "Order and dependencies" above.
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45), [#64](https://github.com/choatej/ESOExporter/pull/64) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
-| M7 | Remaining extractors | M3 | in progress | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71) |
+| M7 | Remaining extractors | M3 | in progress | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72) |
 | M8 | First release | M4, M6, enough of M7 | not started | |
 | M9 | Ease of use | M6 | not started | |
 
@@ -257,7 +257,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#67](https://github.com/choatej/ESOExporter/pull/67) | Single-file build and headless browser test (`feat/web-packaging`) | M6 | merged |
 | [#69](https://github.com/choatej/ESOExporter/pull/69) | Check the add-on's game names against the API documentation (`test/api-names`) | M7 | merged |
 | [#70](https://github.com/choatej/ESOExporter/pull/70) | Currencies, backpack, bank and craft bag (`feat/topic-inventory`) | M7 | merged |
-| [#71](https://github.com/choatej/ESOExporter/pull/71) | Achievements, collectibles, titles and antiquities (`feat/topic-collections`) | M7 | open |
+| [#71](https://github.com/choatej/ESOExporter/pull/71) | Achievements, collectibles, titles and antiquities (`feat/topic-collections`) | M7 | merged |
+| [#72](https://github.com/choatej/ESOExporter/pull/72) | Crafting knowledge, progression and quests (`feat/topic-knowledge`) | M7 | open |
 | planned | Remaining extractors, one pull request per area (`feat/topic-<area>`) | M7 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
