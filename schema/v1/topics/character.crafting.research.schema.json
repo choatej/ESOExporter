@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.crafting.research.schema.json",
+  "title": "character.crafting.research",
+  "description": "The data of a character.crafting.research entry: trait research for the four smithing crafts. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "crafts"
+  ],
+  "properties": {
+    "crafts": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "craftingType",
+              "maxResearch",
+              "lines"
+            ],
+            "properties": {
+              "craftingType": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "TradeskillType."
+              },
+              "maxResearch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lines": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "index",
+                        "traits"
+                      ],
+                      "properties": {
+                        "index": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "traits": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "trait",
+                                  "known"
+                                ],
+                                "properties": {
+                                  "trait": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "description": "ItemTraitType."
+                                  },
+                                  "known": {
+                                    "type": "boolean"
+                                  },
+                                  "duration": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "remaining": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "description": "Seconds left; only while being researched."
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "maxProperties": 0
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "maxProperties": 0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

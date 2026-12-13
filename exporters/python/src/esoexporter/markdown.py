@@ -190,6 +190,29 @@ def _recovered(data: Mapping[str, Any]) -> str:
     return f"{found} of {len(data['antiquities'])} recovered, {_number(leads, 'lead')}"
 
 
+def _known(entries: list[Mapping[str, Any]]) -> str:
+    return f"{sum(1 for each in entries if each['known'])} of {len(entries)} known"
+
+
+def _recipes(data: Mapping[str, Any]) -> str:
+    return _known(data["recipes"])
+
+
+def _research(data: Mapping[str, Any]) -> str:
+    lines = [line for craft in data["crafts"] for line in craft["lines"]]
+    traits = [trait for line in lines for trait in line["traits"]]
+    active = sum(1 for trait in traits if "remaining" in trait)
+    return f"{_known(traits)}, {active} in progress"
+
+
+def _books(data: Mapping[str, Any]) -> str:
+    return _known([book for collection in data["collections"] for book in collection["books"]])
+
+
+def _progression(data: Mapping[str, Any]) -> str:
+    return f"{_text(data['xp'])} of {_text(data['xpMax'])} experience"
+
+
 # The topics that get one line: id -> (label, what to say about its data).
 _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "character.skills.lines": ("Skill lines", _skill_lines),
@@ -210,6 +233,12 @@ _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "account.collectibles": ("Collectibles", _unlocked),
     "character.titles": ("Titles", _listed("titles", "title")),
     "character.antiquities": ("Antiquities", _recovered),
+    "character.crafting.recipes": ("Recipes", _recipes),
+    "character.crafting.research": ("Trait research", _research),
+    "character.crafting.motifs": ("Lore library", _books),
+    "character.progression": ("Progression", _progression),
+    "character.quests.journal": ("Quest journal", _listed("quests", "quest")),
+    "character.quests.completed": ("Completed quests", _listed("quests", "quest")),
 }
 _SECTIONS = (_identity, _stats, _gear, _bars)
 

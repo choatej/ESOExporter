@@ -97,6 +97,36 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.antiquities.schema.json" } }
         },
+        "character.crafting.recipes": {
+          "title": "character.crafting.recipes entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.crafting.recipes.schema.json" } }
+        },
+        "character.crafting.research": {
+          "title": "character.crafting.research entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.crafting.research.schema.json" } }
+        },
+        "character.crafting.motifs": {
+          "title": "character.crafting.motifs entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.crafting.motifs.schema.json" } }
+        },
+        "character.progression": {
+          "title": "character.progression entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.progression.schema.json" } }
+        },
+        "character.quests.journal": {
+          "title": "character.quests.journal entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.quests.journal.schema.json" } }
+        },
+        "character.quests.completed": {
+          "title": "character.quests.completed entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.quests.completed.schema.json" } }
+        },
         "character.identity": {
           "title": "character.identity entry",
           "$ref": "#/$defs/entry",

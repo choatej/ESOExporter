@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.crafting.recipes.schema.json",
+  "title": "character.crafting.recipes",
+  "description": "The data of a character.crafting.recipes entry: every recipe, known or not. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "recipes"
+  ],
+  "properties": {
+    "recipes": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "list",
+              "index",
+              "known",
+              "itemId"
+            ],
+            "properties": {
+              "list": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "known": {
+                "type": "boolean"
+              },
+              "itemId": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "What the recipe makes."
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

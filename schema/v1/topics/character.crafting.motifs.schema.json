@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.crafting.motifs.schema.json",
+  "title": "character.crafting.motifs",
+  "description": "The data of a character.crafting.motifs entry: the lore library, motif books included. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "collections"
+  ],
+  "properties": {
+    "collections": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "categoryId",
+              "collectionId",
+              "books"
+            ],
+            "properties": {
+              "categoryId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "collectionId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "books": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "bookId",
+                        "known"
+                      ],
+                      "properties": {
+                        "bookId": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "known": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "maxProperties": 0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}
