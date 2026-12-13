@@ -434,7 +434,7 @@ schema and the fixture together.
 
 **Tooling gap.** The ESO API documentation files (git-ignored, `docs/ESOUIDocumentationP51.txt`
 and `docs/ESOUIDocumentationP50_2.txt`) live in the primary checkout and are not in a worktree;
-read them by absolute path from `~/src/ESOExporter/docs/`, and say if they are missing before
+read them by absolute path from the primary checkout's `docs/`, and say if they are missing before
 relying on any game function. They download from
 <https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
 `tools/dev-setup.sh --install`.)
