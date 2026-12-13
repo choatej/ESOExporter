@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.antiquities.schema.json",
+  "title": "character.antiquities",
+  "description": "The data of a character.antiquities entry: every antiquity, with leads and recoveries. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "antiquities"
+  ],
+  "properties": {
+    "antiquities": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "recovered",
+              "loreEntries",
+              "loreAcquired"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recovered": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "loreEntries": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "loreAcquired": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hasLead": {
+                "type": "boolean"
+              },
+              "leadSeconds": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Time the lead has left."
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

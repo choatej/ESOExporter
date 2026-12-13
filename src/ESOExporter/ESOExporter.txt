@@ -29,3 +29,4 @@ Extractors/Wheels.lua
 Extractors/Effects.lua
 Extractors/Currency.lua
 Extractors/Inventory.lua
+Extractors/Collections.lua

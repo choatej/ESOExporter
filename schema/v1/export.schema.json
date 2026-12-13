@@ -77,6 +77,26 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/account.inventory.craft_bag.schema.json" } }
         },
+        "account.achievements": {
+          "title": "account.achievements entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.achievements.schema.json" } }
+        },
+        "account.collectibles": {
+          "title": "account.collectibles entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.collectibles.schema.json" } }
+        },
+        "character.titles": {
+          "title": "character.titles entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.titles.schema.json" } }
+        },
+        "character.antiquities": {
+          "title": "character.antiquities entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.antiquities.schema.json" } }
+        },
         "character.identity": {
           "title": "character.identity entry",
           "$ref": "#/$defs/entry",

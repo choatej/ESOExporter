@@ -192,6 +192,45 @@ function listed(topics: Topics): string[] {
   return lines;
 }
 
+type Each = Record<string, unknown>;
+
+// Topics with their own wording, after the listed ones: id, label, what to say. In this order.
+const WORDED: readonly (readonly [string, string, (data: Each) => string])[] = [
+  [
+    "account.achievements",
+    "Achievements",
+    (data) => tally(data.achievements, (each) => each.completed === true, "completed"),
+  ],
+  [
+    "account.collectibles",
+    "Collectibles",
+    (data) => tally(data.collectibles, (each) => each.unlocked === true, "unlocked"),
+  ],
+  ["character.titles", "Titles", (data) => count(list(data.titles as Records).length, "title")],
+  [
+    "character.antiquities",
+    "Antiquities",
+    (data) => {
+      const found = tally(data.antiquities, (each) => Number(each.recovered) > 0, "recovered");
+      const leads = (list(data.antiquities as Records) as Each[]).filter((each) => each.hasLead);
+      return `${found}, ${count(leads.length, "lead")}`;
+    },
+  ],
+];
+
+/** "N of M <what>": how many records of `records` pass `test`. */
+function tally(records: unknown, test: (each: Each) => boolean, what: string): string {
+  const all = list(records as Records) as Each[];
+  return `${all.filter(test).length} of ${all.length} ${what}`;
+}
+
+function worded(topics: Topics): string[] {
+  return WORDED.flatMap(([id, label, describe]) => {
+    const data = (topics as Listed)[id]?.data;
+    return data ? [`- ${label}: ${describe(data)}`] : [];
+  });
+}
+
 /** One line for each topic that is not written out, in this order. */
 function countLines(topics: Topics): string[] {
   const lines: string[] = [];
@@ -232,7 +271,7 @@ function countLines(topics: Topics): string[] {
     const data = topics[id]?.data;
     if (data) add(label, filledSlots(data));
   }
-  return [...lines, ...listed(topics)];
+  return [...lines, ...listed(topics), ...worded(topics)];
 }
 
 function counts(topics: Topics): string[] {

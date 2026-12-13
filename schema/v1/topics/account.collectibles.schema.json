@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/account.collectibles.schema.json",
+  "title": "account.collectibles",
+  "description": "The data of a account.collectibles entry: every collectible, locked ones included. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "collectibles"
+  ],
+  "properties": {
+    "collectibles": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "categoryType",
+              "unlocked"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "categoryType": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "CollectibleCategoryType."
+              },
+              "unlocked": {
+                "type": "boolean"
+              },
+              "nickname": {
+                "type": "string",
+                "description": "Given by the player; absent otherwise."
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

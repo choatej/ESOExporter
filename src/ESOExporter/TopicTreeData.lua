@@ -52,6 +52,14 @@ ESOExporter.TopicTreeData = {
                     scope = "account",
                     cost = "heavy",
                 },
+                {
+                    id = "account.collectibles",
+                    type = "topic",
+                    label = "Collectibles",
+                    default = false,
+                    scope = "account",
+                    cost = "heavy",
+                },
             },
         },
         {
@@ -237,6 +245,22 @@ ESOExporter.TopicTreeData = {
                     default = true,
                     scope = "character",
                     cost = "light",
+                },
+                {
+                    id = "character.titles",
+                    type = "topic",
+                    label = "Titles",
+                    default = true,
+                    scope = "character",
+                    cost = "light",
+                },
+                {
+                    id = "character.antiquities",
+                    type = "topic",
+                    label = "Antiquities",
+                    default = false,
+                    scope = "character",
+                    cost = "heavy",
                 },
                 {
                     id = "character.inventory",

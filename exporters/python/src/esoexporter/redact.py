@@ -1,8 +1,9 @@
 """Remove what identifies the player from a normalized export.
 
-An export holds character names, character ids and the server name; no account name, and item
+An export holds character names, character ids, the server name and the nicknames the player gave
+collectibles; no account name, and item
 links carry no maker's name. Names become "Character 1", "Character 2" and so on, ids become
-"1", "2" (digits, so the result still validates) and `meta.server` is left out.
+"1", "2" (digits, so the result still validates); `meta.server` and the nicknames are left out.
 """
 
 from __future__ import annotations
@@ -18,6 +19,10 @@ def redact(export: Export) -> Export:
     """A redacted copy of `export`. Characters are numbered in the order of their real ids."""
     result = cast("dict[str, Any]", copy.deepcopy(export))
     result["meta"].pop("server", None)
+    for entry in result.get("account", {}).get("topics", {}).values():
+        for collectible in entry["data"].get("collectibles", []):
+            if isinstance(collectible, dict):
+                collectible.pop("nickname", None)
     if "characters" in result:
         characters = result["characters"]
         numbered: dict[str, Any] = {}

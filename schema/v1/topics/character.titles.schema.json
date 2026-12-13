@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.titles.schema.json",
+  "title": "character.titles",
+  "description": "The data of a character.titles entry: the titles the character can wear. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "titles"
+  ],
+  "properties": {
+    "titles": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    },
+    "current": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Position in titles of the one worn; absent when none."
+    }
+  }
+}

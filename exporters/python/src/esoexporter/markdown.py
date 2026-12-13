@@ -174,6 +174,22 @@ def _bank(data: Mapping[str, Any]) -> str:
     return f"{_number(items, 'item')} in {_number(len(data['bags']), 'bag')}"
 
 
+def _completed(data: Mapping[str, Any]) -> str:
+    done = sum(1 for each in data["achievements"] if each["completed"])
+    return f"{done} of {len(data['achievements'])} completed"
+
+
+def _unlocked(data: Mapping[str, Any]) -> str:
+    unlocked = sum(1 for each in data["collectibles"] if each["unlocked"])
+    return f"{unlocked} of {len(data['collectibles'])} unlocked"
+
+
+def _recovered(data: Mapping[str, Any]) -> str:
+    found = sum(1 for each in data["antiquities"] if each["recovered"] > 0)
+    leads = sum(1 for each in data["antiquities"] if each.get("hasLead"))
+    return f"{found} of {len(data['antiquities'])} recovered, {_number(leads, 'lead')}"
+
+
 # The topics that get one line: id -> (label, what to say about its data).
 _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "character.skills.lines": ("Skill lines", _skill_lines),
@@ -190,6 +206,10 @@ _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "account.currency": ("Currencies", _listed("currencies", "amount")),
     "account.inventory.bank": ("Bank", _bank),
     "account.inventory.craft_bag": ("Craft bag", _listed("items", "material")),
+    "account.achievements": ("Achievements", _completed),
+    "account.collectibles": ("Collectibles", _unlocked),
+    "character.titles": ("Titles", _listed("titles", "title")),
+    "character.antiquities": ("Antiquities", _recovered),
 }
 _SECTIONS = (_identity, _stats, _gear, _bars)
 

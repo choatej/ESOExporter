@@ -7,6 +7,8 @@ add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083
 - Currencies: 2 amounts
 - Bank: 1 item in 1 bag
 - Craft bag: 0 materials
+- Achievements: 1 of 2 completed
+- Collectibles: 1 of 2 unlocked
 
 ## Character 1
 
@@ -104,6 +106,8 @@ Unspent points: 0
 - Tool wheel: 0 filled slots
 - Carried currencies: 1 amount
 - Backpack: 2 items
+- Titles: 2 titles
+- Antiquities: 1 of 2 recovered, 1 lead
 
 ## Character 2
 

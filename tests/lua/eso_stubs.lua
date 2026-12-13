@@ -652,6 +652,10 @@ function Stubs.Game(values)
     _G.CanCurrencyBeStoredInLocation = function()
         return false
     end
+    _G.GetNumTitles = function()
+        return 0
+    end
+    _G.GetCurrentTitleIndex = function() end
     _G.GetDisplayName = function()
         return values.account or "@Test"
     end
