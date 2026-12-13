@@ -105,6 +105,28 @@
         { "id": "character.titles", "type": "topic", "label": "Titles", "default": true, "scope": "character", "cost": "light" },
         { "id": "character.antiquities", "type": "topic", "label": "Antiquities", "default": false, "scope": "character", "cost": "heavy" },
         {
+          "id": "character.crafting",
+          "type": "group",
+          "label": "Crafting knowledge",
+          "default": true,
+          "children": [
+            { "id": "character.crafting.recipes", "type": "topic", "label": "Recipes", "default": false, "scope": "character", "cost": "heavy" },
+            { "id": "character.crafting.research", "type": "topic", "label": "Trait research", "default": true, "scope": "character", "cost": "light" },
+            { "id": "character.crafting.motifs", "type": "topic", "label": "Motifs and lore library", "default": false, "scope": "character", "cost": "heavy" }
+          ]
+        },
+        { "id": "character.progression", "type": "topic", "label": "Experience and enlightenment", "default": true, "scope": "character", "cost": "light" },
+        {
+          "id": "character.quests",
+          "type": "group",
+          "label": "Quests",
+          "default": true,
+          "children": [
+            { "id": "character.quests.journal", "type": "topic", "label": "Quest journal", "default": true, "scope": "character", "cost": "light" },
+            { "id": "character.quests.completed", "type": "topic", "label": "Completed quests", "default": false, "scope": "character", "cost": "heavy" }
+          ]
+        },
+        {
           "id": "character.inventory",
           "type": "group",
           "label": "Character inventory",

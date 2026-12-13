@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.progression.schema.json",
+  "title": "character.progression",
+  "description": "The data of a character.progression entry: experience and enlightenment. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "xp",
+    "xpMax",
+    "championXP",
+    "enlightenedPool",
+    "enlightenedAvailable"
+  ],
+  "properties": {
+    "xp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "xpMax": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "championXP": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "enlightenedPool": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "enlightenedAvailable": {
+      "type": "boolean"
+    }
+  }
+}

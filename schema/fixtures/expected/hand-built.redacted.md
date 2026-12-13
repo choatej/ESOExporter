@@ -108,6 +108,12 @@ Unspent points: 0
 - Backpack: 2 items
 - Titles: 2 titles
 - Antiquities: 1 of 2 recovered, 1 lead
+- Recipes: 1 of 2 known
+- Trait research: 1 of 2 known, 1 in progress
+- Lore library: 1 of 2 known
+- Progression: 100 of 1000 experience
+- Quest journal: 1 quest
+- Completed quests: 2 quests
 
 ## Character 2
 

@@ -416,7 +416,7 @@ stay and load again (found in game).
 |---|---|
 | LibAsync | Optional (`## OptionalDependsOn`): spread extraction across frames; a save runs in one go without it |
 | LibAddonMenu-2.0 | Optional (`## OptionalDependsOn`): the settings screen; without it, the slash commands only |
-| LibCharacterKnowledge | Use at export time only, for crafting knowledge |
+| LibCharacterKnowledge | Not used: crafting knowledge comes from the game API, for the logged-in character (decided 2026-12-13) |
 | LibItemSets | Optional, only if set data is needed in game |
 | LibDebugLogger, LibChatMessage | Optional |
 

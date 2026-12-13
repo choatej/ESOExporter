@@ -216,7 +216,40 @@ const WORDED: readonly (readonly [string, string, (data: Each) => string])[] = [
       return `${found}, ${count(leads.length, "lead")}`;
     },
   ],
+  ["character.crafting.recipes", "Recipes", (data) => known(records(data.recipes))],
+  [
+    "character.crafting.research",
+    "Trait research",
+    (data) => {
+      const lines = records(data.crafts).flatMap((craft) => records(craft.lines));
+      const traits = lines.flatMap((line) => records(line.traits));
+      const active = traits.filter((trait) => Object.hasOwn(trait, "remaining")).length;
+      return `${known(traits)}, ${active} in progress`;
+    },
+  ],
+  [
+    "character.crafting.motifs",
+    "Lore library",
+    (data) => known(records(data.collections).flatMap((each) => records(each.books))),
+  ],
+  [
+    "character.progression",
+    "Progression",
+    (data) => `${text(data.xp)} of ${text(data.xpMax)} experience`,
+  ],
+  ["character.quests.journal", "Quest journal", (data) => count(records(data.quests).length, "quest")],
+  [
+    "character.quests.completed",
+    "Completed quests",
+    (data) => count(records(data.quests).length, "quest"),
+  ],
 ];
+
+const records = (value: unknown) => list(value as Records) as Each[];
+
+function known(entries: Each[]): string {
+  return `${entries.filter((each) => each.known === true).length} of ${entries.length} known`;
+}
 
 /** "N of M <what>": how many records of `records` pass `test`. */
 function tally(records: unknown, test: (each: Each) => boolean, what: string): string {

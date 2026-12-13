@@ -656,6 +656,26 @@ function Stubs.Game(values)
         return 0
     end
     _G.GetCurrentTitleIndex = function() end
+    for i, name in ipairs({ "BLACKSMITHING", "CLOTHIER", "WOODWORKING", "JEWELRYCRAFTING" }) do
+        _G["CRAFTING_TYPE_" .. name] = i
+    end
+    _G.GetNumSmithingResearchLines = function()
+        return 0
+    end
+    _G.GetMaxSimultaneousSmithingResearch = function()
+        return 0
+    end
+    local function zero()
+        return 0
+    end
+    _G.GetUnitXP, _G.GetUnitXPMax, _G.GetEnlightenedPool = zero, zero, zero
+    _G.IsEnlightenedAvailableForAccount = function()
+        return false
+    end
+    _G.MAX_JOURNAL_QUESTS = 25
+    _G.IsValidQuestIndex = function()
+        return false
+    end
     _G.GetDisplayName = function()
         return values.account or "@Test"
     end

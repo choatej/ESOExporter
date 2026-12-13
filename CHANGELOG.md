@@ -8,6 +8,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- Exports of recipes, trait research, motifs and the lore library, experience, the quest journal and completed quests.
 - Exports of achievements, collectibles, titles and antiquities. Redaction drops collectible nicknames.
 - Exports of currencies (account and carried), the backpack, the bank and the craft bag.
 - A save by another game account on the same PC starts an empty export and says so, so one file

@@ -177,6 +177,200 @@ ESOExporterData =
 		["4500000000000001"] = {
 			["name"] = "Test Character One",
 			["topics"] = {
+				["character.quests.completed"] = {
+					["data"] = {
+						["quests"] = {
+							[1] = {
+								["id"] = 800,
+								["type"] = 1,
+							},
+							[2] = {
+								["id"] = 801,
+								["type"] = 2,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 8,
+						["numbers"] = 4,
+						["stringBytes"] = 18,
+						["strings"] = 0,
+						["tables"] = 4,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.quests.journal"] = {
+					["data"] = {
+						["quests"] = {
+							[1] = {
+								["completed"] = false,
+								["id"] = 900,
+								["index"] = 1,
+								["level"] = 50,
+								["repeatType"] = 0,
+								["stepType"] = 1,
+								["tracked"] = true,
+								["type"] = 0,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 2,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 11,
+						["numbers"] = 6,
+						["stringBytes"] = 56,
+						["strings"] = 0,
+						["tables"] = 3,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.progression"] = {
+					["data"] = {
+						["championXP"] = 2000,
+						["enlightenedAvailable"] = true,
+						["enlightenedPool"] = 0,
+						["xp"] = 100,
+						["xpMax"] = 1000,
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 1,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 6,
+						["numbers"] = 4,
+						["stringBytes"] = 52,
+						["strings"] = 0,
+						["tables"] = 1,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.crafting.motifs"] = {
+					["data"] = {
+						["collections"] = {
+							[1] = {
+								["books"] = {
+									[1] = {
+										["bookId"] = 700,
+										["known"] = true,
+									},
+									[2] = {
+										["bookId"] = 701,
+										["known"] = false,
+									},
+								},
+								["categoryId"] = 7,
+								["collectionId"] = 70,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 2,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 12,
+						["numbers"] = 4,
+						["stringBytes"] = 60,
+						["strings"] = 0,
+						["tables"] = 6,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.crafting.research"] = {
+					["data"] = {
+						["crafts"] = {
+							[1] = {
+								["craftingType"] = 1,
+								["lines"] = {
+									[1] = {
+										["index"] = 1,
+										["traits"] = {
+											[1] = {
+												["known"] = true,
+												["trait"] = 1,
+											},
+											[2] = {
+												["duration"] = 600,
+												["known"] = false,
+												["remaining"] = 300,
+												["trait"] = 2,
+											},
+										},
+									},
+								},
+								["maxResearch"] = 3,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 2,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 17,
+						["numbers"] = 7,
+						["stringBytes"] = 82,
+						["strings"] = 0,
+						["tables"] = 8,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.crafting.recipes"] = {
+					["data"] = {
+						["recipes"] = {
+							[1] = {
+								["index"] = 1,
+								["itemId"] = 101,
+								["known"] = true,
+								["list"] = 1,
+							},
+							[2] = {
+								["index"] = 2,
+								["itemId"] = 102,
+								["known"] = false,
+								["list"] = 1,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 2,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 12,
+						["numbers"] = 6,
+						["stringBytes"] = 47,
+						["strings"] = 0,
+						["tables"] = 4,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.antiquities"] = {
 					["data"] = {
 						["antiquities"] = {
