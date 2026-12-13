@@ -194,7 +194,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | merged |
 | [#55](https://github.com/choatej/ESOExporter/pull/55) | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | merged |
 | [#56](https://github.com/choatej/ESOExporter/pull/56) | TypeScript data layer: model generator, SavedVariables parser, normalization (`feat/web-viewer`) | M6 | merged |
-| [#57](https://github.com/choatej/ESOExporter/pull/57) | Outputs in TypeScript: Markdown view, ESO-Hub link, redaction (`feat/web-formats`) | M6 | open |
+| [#57](https://github.com/choatej/ESOExporter/pull/57) | Outputs in TypeScript: Markdown view, ESO-Hub link, redaction (`feat/web-formats`) | M6 | merged |
 | planned | Default post-processor: browser viewer page (`feat/web-page`) | M6 | planned |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
@@ -236,6 +236,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#54](https://github.com/choatej/ESOExporter/pull/54) | Markdown lint config and fixes (`docs/markdown-lint`) | merged |
 | [#50](https://github.com/choatej/ESOExporter/pull/50) | Bump `black` to 26.12.0 | merged |
 | [#51](https://github.com/choatej/ESOExporter/pull/51) | Update the `uv-build` requirement | merged |
+| [#59](https://github.com/choatej/ESOExporter/pull/59) | `markdownlint` reads only the changed Markdown files on a pull request (`ci/markdownlint-changed`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
