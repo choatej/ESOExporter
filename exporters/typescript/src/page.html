@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ESOExporter</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      body {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      .drop {
+        border: 2px dashed;
+        border-radius: 0.5rem;
+        padding: 1rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+      }
+      .error {
+        font-weight: bold;
+        color: light-dark(#a40000, #ff8a80);
+      }
+      pre {
+        border: 1px solid;
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        max-height: 30rem;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ESOExporter</h1>
+    <p>
+      Choose or drop your <code>ESOExporterData.lua</code> SavedVariables file. It is read on this
+      computer and is not uploaded.
+    </p>
+    <p class="drop"><label>SavedVariables file <input type="file" id="file" accept=".lua" /></label></p>
+    <p class="actions">
+      <label><input type="checkbox" id="redact" /> Redact names, ids and server</label>
+      <label>ESO-Hub language <select id="lang"></select></label>
+    </p>
+    <p id="status" role="status"></p>
+    <noscript><p class="error">This page needs JavaScript.</p></noscript>
+    <main id="characters"></main>
+    <script src="esoexporter.js"></script>
+  </body>
+</html>
