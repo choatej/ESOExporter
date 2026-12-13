@@ -260,7 +260,6 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#71](https://github.com/choatej/ESOExporter/pull/71) | Achievements, collectibles, titles and antiquities (`feat/topic-collections`) | M7 | merged |
 | [#72](https://github.com/choatej/ESOExporter/pull/72) | Crafting knowledge, progression and quests (`feat/topic-knowledge`) | M7 | merged |
 | [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | open |
-| planned | Remaining extractors, one pull request per area (`feat/topic-<area>`) | M7 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
