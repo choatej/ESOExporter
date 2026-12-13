@@ -1,4 +1,4 @@
-/** The data layer and output formats of the default post-processor. The page comes later. */
+/** The data layer and output formats of the default post-processor. The page is page.ts. */
 
 export { esohubLink, LANGUAGES, TOPICS } from "./esohub.ts";
 export type { Language, Link } from "./esohub.ts";

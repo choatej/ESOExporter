@@ -167,7 +167,7 @@ selects exactly its topics. `esoexport --format esohub` (`esoexporter.esohub`) w
 character; its expected output for the hand-built fixture is `schema/fixtures/expected/esohub.txt`,
 which the default post-processor must match too.
 
-#### The default post-processor's data layer
+#### The default post-processor
 
 `exporters/typescript/src` holds the SavedVariables parser (`luadata.ts`), the schema validator
 (`schema.ts`, with Ajv, bundled into the page) and the normalization (`model.ts`). It does the same
@@ -181,8 +181,17 @@ The output formats follow the Python modules of the same names (`markdown.ts`, `
 languages differ (how a float prints, what counts as whitespace, string order), both follow one
 rule: JavaScript's number text (`esoexporter.text`), and Python's whitespace and code point order.
 
-The page will take the file from a file picker or drag and drop and upload nothing. It and the
-single-file build are not written yet.
+The page (`page.html` and `page.ts`) takes the file from a file picker or drag and drop and
+uploads nothing. For each character it shows the Markdown view as preformatted text, an "Open in
+ESO-Hub" link, and JSON and Markdown downloads of that character alone, with a redact switch and
+an ESO-Hub language list. `view.ts` decides what is shown and has no DOM code, so the tests cover
+it; `page.ts` puts strings from the file into the page only as text. Redaction applies to the
+whole file before it is split by character, so two characters never both become "Character 1"
+(`esoexport --character NAME --redact`, which filters first, does number its one character 1).
+
+`npm run build` writes `dist/esoexporter.html` and `dist/esoexporter.js`. The script is a classic
+one, not a module, because browsers do not load modules for a page opened from disk. Building a
+single self-contained file is not done yet.
 
 #### Generated shared models
 
