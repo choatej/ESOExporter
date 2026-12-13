@@ -164,6 +164,8 @@ Fewer steps between playing and reading the export. Not a release gate.
   viewer with it loaded. Windows first. The page it writes holds the user's data, so it must say so
   and offer redaction. It must not run at sign-in or in the background.
 - To consider: compare several exports over time, or several characters, in the post-processor.
+- To consider: make a warning such as "dropped the stored export" harder to miss. Login messages can
+  push it out of view.
 
 *Exit:* a user goes from the game to the viewer without looking for a file.
 
@@ -422,15 +424,19 @@ M6 with the identical-output check. Today `npm run build` writes `dist/esoexport
    development dependency, run in the `typescript` CI job.
 3. Should Firefox be tested too? Recommendation: by hand once before release, not in CI.
 
-**Check in game:** save on one server, then on another (EU or PTS with the same SavedVariables
-file), and confirm the chat line and that only the second server's data is left. It is also not
-confirmed whether NA, EU and PTS share a folder or use `live`, `liveeu` and `pts`; `task deploy`
-only knows `live`.
+**Checked in game** (API 101051, 12.1.7, 2026-12-13, LibAsync installed):
 
-**Also check in game:** "Save and reload" in the settings screen, with and without LibAsync. The
-reload must happen by itself when the save ends (`ReloadUI` called from a background step), and chat
-must then say what was written. It replaces the separate "Save now" and "Reload UI" buttons chosen
-for M4 (decided 2026-12-13).
+- Before the fix, a save on EU over an NA export left the NA character labelled `EU Megaserver`.
+- With it, a save on NA dropped the EU export and said so, and a save on EU dropped the NA one: the
+  file then held only the EU character, and it validated. The line was missed once on EU and seen on
+  a retest; it had most likely scrolled out of view.
+- "Save and reload" works: it replaces the separate "Save now" and "Reload UI" buttons chosen for M4
+  (decided 2026-12-13).
+- NA and EU share one `live` folder and SavedVariables file, and `GetWorldName` on EU returns
+  `EU Megaserver`.
+
+**Not yet checked:** "Save and reload" without LibAsync, and which folder and server name the public
+test server uses (`task deploy` only knows `live`).
 
 ### Confirm before release
 
@@ -531,8 +537,7 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
   named after the add-on.
 - `EVENT_PLAYER_ACTIVATED` fires at a point where the login reminder is visible in chat.
 - Character ids are stable and unique per account and server.
-- Which SavedVariables folder each server uses, and what `GetWorldName` returns on the EU and test
-  servers.
+- Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there.
 - The settings panel (LibAddonMenu-2.0) is reachable and usable in gamepad mode on Steam Deck.
 
 ## Appendix: library survey (2026-11-21)
