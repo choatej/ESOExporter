@@ -121,9 +121,9 @@ Both read a SavedVariables file, validate it against the schema, rejoin
 
 - **Default:** written in TypeScript and built into one self-contained HTML file that runs
   locally in a browser, nothing to install. It parses the Lua table text in the page; the file
-  never leaves the machine. The intent is to ship that file inside the add-on's download (the
-  game loads only the files a manifest lists, so it is inert there) as well as on the GitHub
-  release. *(verify ESOUI's upload rules allow it)*
+  never leaves the machine. It is distributed on the GitHub release, not in the add-on's
+  download: the ESOUI wiki says not to "include any external files in the addons that are not lua,
+  xml or dds (texture files)".
 - **Python:** a command-line tool for scripting, `esoexport`.
 
 The two must produce the same normalized model from the same fixture. Output

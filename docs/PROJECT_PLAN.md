@@ -116,7 +116,9 @@ and a post-processor mapping for each entry.
 ### M8: First release
 
 - Packaging, versioning and changelog (see [CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
-- ESOUI listing and a CI release workflow.
+- ESOUI listing and a CI release workflow. Before the first upload, check which non-code files the
+  ZIP may hold (ESOUI names lua, xml and dds; `LICENSE`, the changelog and
+  `LibExportStore/README.md` are none of these) and that the listing may link to the web tool.
 - User documentation: install, configure, export, post-process, clear.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
@@ -420,8 +422,9 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 2. ~~Whether export data lives in a separate small add-on to get its own file.~~
    Decided in [#7](https://github.com/choatej/ESOExporter/pull/7): separate.
 3. ~~Technology and distribution of the default post-processor.~~ Decided 2026-12-12:
-   TypeScript, one self-contained HTML file. Ship it in the add-on's download if ESOUI allows
-   it (check before M8), and on the GitHub release.
+   TypeScript, one self-contained HTML file, on the GitHub release. It cannot ship in the add-on's
+   download: ESOUI allows only lua, xml and dds files there (found 2026-12-13). Whether to also
+   host a copy (GitHub Pages) is part of item 8.
 4. ~~Schema language details and validation.~~ Decided in [#7](https://github.com/choatej/ESOExporter/pull/7): JSON Schema draft
    2020-12, validated with Python `jsonschema` in `task test:python`.
 5. ~~Slash command names.~~ Decided in the add-on skeleton pull request: `/esoexport` with
