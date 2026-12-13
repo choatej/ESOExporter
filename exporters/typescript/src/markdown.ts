@@ -243,7 +243,23 @@ const WORDED: readonly (readonly [string, string, (data: Each) => string])[] = [
     "Completed quests",
     (data) => count(records(data.quests).length, "quest"),
   ],
+  ["account.guilds", "Guilds", (data) => count(records(data.guilds).length, "guild")],
+  ["account.housing", "Houses", (data) => unlocked(data.houses)],
+  ["account.companions", "Companions", (data) => unlocked(data.companions)],
+  ["character.pvp", "Alliance War", (data) => `rank ${text(data.rank)}`],
+  [
+    "character.companion",
+    "Summoned companion",
+    (data) => {
+      if (data.active !== true) return "none summoned";
+      const items = count(records(data.gear).length, "item");
+      return `id ${text(data.companionId)}, level ${text(data.level)}, ${items}`;
+    },
+  ],
 ];
+
+const unlocked = (value: unknown) =>
+  tally(value, (each) => each.unlocked === true, "unlocked");
 
 const records = (value: unknown) => list(value as Records) as Each[];
 

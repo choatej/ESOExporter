@@ -156,9 +156,10 @@ never the input file. `--format markdown` writes a lean view instead (`esoexport
 a few lines of counts for the account topics, then per character identity, attributes and stats,
 worn gear and skill bars as ids and item links, and one line of counts for each other topic. Strings from the file are escaped, since it may be
 another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
-character names become "Character N", character ids "N" (digits, so the result still validates)
-and `meta.server` is dropped. `--character NAME` limits any format to one character. Nothing else in an export identifies the player: there is no
-account name, and item links carry no maker's name.
+character names become "Character N", character ids "N" (digits, so the result still validates),
+guild names and ids are numbered the same way, and `meta.server` and the nicknames given to
+collectibles, houses and companions are dropped. `--character NAME` limits any format to one character. There is no account name in an export, and item links carry no maker's
+name. Titles and the collection, quest and achievement records are kept.
 
 Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
 of raw ids, so its encoder only rearranges exported data and needs no name resolution; the

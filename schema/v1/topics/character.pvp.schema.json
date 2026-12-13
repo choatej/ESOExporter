@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.pvp.schema.json",
+  "title": "character.pvp",
+  "description": "The data of a character.pvp entry: Alliance War rank and campaign. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "rank",
+    "subRank",
+    "rankPoints"
+  ],
+  "properties": {
+    "rank": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "subRank": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rankPoints": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "campaignId": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rewardTier": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tierProgress": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tierTotal": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

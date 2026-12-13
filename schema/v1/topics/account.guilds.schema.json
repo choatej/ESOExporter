@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/account.guilds.schema.json",
+  "title": "account.guilds",
+  "description": "The data of a account.guilds entry: the account's own guild memberships. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "guilds"
+  ],
+  "properties": {
+    "guilds": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "alliance",
+              "rankIndex",
+              "rankId",
+              "memberCount"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string"
+              },
+              "alliance": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rankIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rankId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "memberCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}

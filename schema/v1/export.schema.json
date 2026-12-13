@@ -127,6 +127,31 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/character.quests.completed.schema.json" } }
         },
+        "account.guilds": {
+          "title": "account.guilds entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.guilds.schema.json" } }
+        },
+        "account.housing": {
+          "title": "account.housing entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.housing.schema.json" } }
+        },
+        "account.companions": {
+          "title": "account.companions entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.companions.schema.json" } }
+        },
+        "character.pvp": {
+          "title": "character.pvp entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.pvp.schema.json" } }
+        },
+        "character.companion": {
+          "title": "character.companion entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/character.companion.schema.json" } }
+        },
         "character.identity": {
           "title": "character.identity entry",
           "$ref": "#/$defs/entry",

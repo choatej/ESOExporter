@@ -6,7 +6,7 @@
 ## DependsOn: LibExportStore>=1 ESOExporterData>=1
 ## OptionalDependsOn: LibAsync LibAddonMenu-2.0
 ## SavedVariables: ESOExporterSettings
-## Description: Exports character and account data through SavedVariables. Work in progress: /esoexport save runs; identity, stats, equipment, wheels, skills, champion point and active effect topics have extractors so far.
+## Description: Exports character and account data through SavedVariables. Choose topics in the settings screen, then /esoexport save.
 
 ## This Add-On is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates. The Elder Scrolls® and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries. All rights reserved.
 
@@ -31,3 +31,4 @@ Extractors/Currency.lua
 Extractors/Inventory.lua
 Extractors/Collections.lua
 Extractors/Knowledge.lua
+Extractors/Social.lua

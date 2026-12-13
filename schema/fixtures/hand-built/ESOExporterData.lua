@@ -15,6 +15,97 @@ ESOExporterData =
 	},
 	["account"] = {
 		["topics"] = {
+			["account.companions"] = {
+				["data"] = {
+					["companions"] = {
+						[1] = {
+							["collectibleId"] = 71,
+							["unlocked"] = true,
+						},
+						[2] = {
+							["collectibleId"] = 72,
+							["unlocked"] = false,
+						},
+					},
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 2,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 8,
+					["numbers"] = 2,
+					["stringBytes"] = 52,
+					["strings"] = 0,
+					["tables"] = 4,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
+			["account.housing"] = {
+				["data"] = {
+					["houses"] = {
+						[1] = {
+							["collectibleId"] = 61,
+							["houseId"] = 4,
+							["nickname"] = "Test Character Two",
+							["unlocked"] = true,
+						},
+						[2] = {
+							["collectibleId"] = 62,
+							["houseId"] = 5,
+							["unlocked"] = false,
+						},
+					},
+					["primaryHouseId"] = 4,
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 2,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 12,
+					["numbers"] = 5,
+					["stringBytes"] = 102,
+					["strings"] = 1,
+					["tables"] = 4,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
+			["account.guilds"] = {
+				["data"] = {
+					["guilds"] = {
+						[1] = {
+							["alliance"] = 1,
+							["id"] = 555,
+							["memberCount"] = 120,
+							["name"] = "Test Guild One",
+							["rankId"] = 2,
+							["rankIndex"] = 3,
+						},
+					},
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 0,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 9,
+					["numbers"] = 5,
+					["stringBytes"] = 60,
+					["strings"] = 1,
+					["tables"] = 3,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
 			["account.collectibles"] = {
 				["data"] = {
 					["collectibles"] = {
@@ -177,6 +268,73 @@ ESOExporterData =
 		["4500000000000001"] = {
 			["name"] = "Test Character One",
 			["topics"] = {
+				["character.companion"] = {
+					["data"] = {
+						["active"] = true,
+						["bar"] = {
+							[1] = {
+								["id"] = 9001,
+								["index"] = 3,
+							},
+						},
+						["collectibleId"] = 71,
+						["companionId"] = 1,
+						["experience"] = 300,
+						["gear"] = {
+							[1] = {
+								["count"] = 1,
+								["link"] = "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+								["slot"] = 0,
+							},
+						},
+						["level"] = 12,
+						["rapport"] = -5,
+						["rapportLevel"] = 2,
+						["skillLines"] = {
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 1,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 18,
+						["numbers"] = 10,
+						["stringBytes"] = 159,
+						["strings"] = 1,
+						["tables"] = 6,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.pvp"] = {
+					["data"] = {
+						["campaignId"] = 95,
+						["rank"] = 10,
+						["rankPoints"] = 5000,
+						["rewardTier"] = 1,
+						["subRank"] = 1,
+						["tierProgress"] = 10,
+						["tierTotal"] = 100,
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 8,
+						["numbers"] = 7,
+						["stringBytes"] = 62,
+						["strings"] = 0,
+						["tables"] = 1,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.quests.completed"] = {
 					["data"] = {
 						["quests"] = {
