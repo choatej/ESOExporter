@@ -138,10 +138,11 @@ and a post-processor mapping for each entry.
   the release:
   - In-game checks on Steam Deck, Linux and macOS, including the deferred gamepad-mode check of the
     settings screen.
-  - A repository that is friendly to developers on macOS and Windows: find and remove the Linux
-    assumptions. Known places to start: the setup and deploy tools are bash scripts, Windows is
+  - A repository that is friendly to developers on macOS and Windows, both native Windows and
+    WSL 2 (the maintainer has a Mac to test on): find and remove the Linux assumptions. Known places to start: the setup and deploy tools are bash scripts, Windows is
     supported only through WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an
-    `ESO_LIVE_DIR` that has no `AddOns` folder. To decide then: whether Windows means without WSL.
+    `ESO_LIVE_DIR` that has no `AddOns` folder. Proposed: port the scripts to Python rather than
+    keep PowerShell copies, and try the Lua tools on native Windows first.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
 
