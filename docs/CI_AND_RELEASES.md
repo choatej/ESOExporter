@@ -148,7 +148,7 @@ listing.
 | GitHub Releases | Everything above | Automatic, from the release workflow |
 | ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
 | PyPI | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
-| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Convenience only; the file still works offline and never sends data anywhere. Optional |
+| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players, and the user guide describes it. The file still works offline and never sends data anywhere |
 
 ## Post-processor packaging
 
@@ -189,6 +189,9 @@ from the add-on they were released with.
   Dependabot alerts stand in for it. A dismissed alert does not block; dismiss with a reason.
   The workflow token may not be able to read all three kinds of alert, which would need a
   separate token *(verify when building `ci/release-artifacts`)*.
+- **Documentation gates a release** (decided 2026-12-13): the user guide in the M8 milestone of
+  [PROJECT_PLAN.md](PROJECT_PLAN.md) is written and matches the version being released. A job
+  cannot judge that, so the maintainer confirms it when approving the release.
 - The release job builds from the tagged commit in a clean runner. Attestations and
   `SHA256SUMS` let anyone check a download.
 - Release-please opens its pull requests with the default token, and pull requests
@@ -208,8 +211,8 @@ from the add-on they were released with.
 4. **Python matrix.** Which versions and operating systems to support. Recommendation
    as in the table.
 5. **ESOUI automation.** Manual uploads first; revisit when the API is checked.
-6. **GitHub Pages copy** of the web tool: wanted or not. Recommendation: yes, and link it from the
-   ESOUI listing *(verify external links are allowed)*, since the add-on's ZIP cannot include it.
+6. ~~**GitHub Pages copy** of the web tool.~~ Wanted (2026-12-13). Still to do: publish it from the
+   release, and link it from the ESOUI listing *(verify external links are allowed)*.
 7. **Release candidates** for beta testers: wanted or not.
 
 ## Pull requests
