@@ -2,8 +2,9 @@
 
 from pathlib import Path
 
-import check_api_names
 import pytest
+
+import check_api_names
 
 LUACHECKRC = """files["src/ESOExporter/"] = {
     globals = { "ESOExporter" },
