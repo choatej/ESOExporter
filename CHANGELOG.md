@@ -182,6 +182,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Fixed
 
+- A save no longer mixes servers: an export stored from another one (NA, EU or the test server)
+  is dropped, with a chat line saying so.
 - `/esoexport clear` and auto-clear did not clear the file: the game does not write a SavedVariables
   file whose global is nil, so the old data loaded again. They now leave an empty export (`meta` only).
 - Settings were lost on a UI reload: the settings panel had the same global name as the saved

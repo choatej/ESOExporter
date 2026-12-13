@@ -53,6 +53,10 @@ by solaegis and its contributors, the add-on that showed how useful a character
 export can be. ESOExporter is an independent project with its own architecture
 and shares no code with it.
 
+Some ideas in the plan come from reading
+[Fury's Character Tracker](https://github.com/AlbertHoffpauir/FurysCharacterTracker) by
+AlbertHoffpauir, an in-game character board with an offline viewer. No code from it is used.
+
 ## Disclaimer
 
 This add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc.
