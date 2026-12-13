@@ -174,6 +174,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Changed
 
+- The docs and `tools/dev-setup.sh` no longer assume where the repository is cloned: reference
+  checkouts are looked for beside the primary checkout.
 - The topic tree drops `character.stats.attributes`: attribute points are part of
   `character.stats.resources`, grouped with the stats of their resource.
 - The ESO API reference is now `docs/ESOUIDocumentationP51.txt` (API 101051, the live version) and

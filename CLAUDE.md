@@ -80,8 +80,8 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
   `.local/`, which is git-ignored. It may not exist; do not treat that as a problem.
   Ignored files are per checkout, so a session in a git worktree does not have its
   own copy and loses anything it writes there when the worktree is removed. Use the
-  **primary checkout's** directory by absolute path, `~/src/ESOExporter/.local/`,
-  and read whatever is there. A background (worktree-isolated) session can read that
+  **primary checkout's** directory by absolute path, `<primary>/.local/` (see
+  "Source material outside this repo" for `<primary>`), and read whatever is there. A background (worktree-isolated) session can read that
   directory but the harness refuses its writes there, so it puts anything the
   maintainer should keep in its final report.
 
@@ -151,9 +151,12 @@ Run both LuaJIT and stock `lua5.1` before calling Lua work done: they differ
 
 ## Source material outside this repo
 
-All read-only references. Nothing here is a dependency.
+All read-only references. Nothing here is a dependency, and any of them may be missing on a
+machine. `<primary>` is the primary checkout of this repository, wherever it was cloned (from a
+worktree, the parent of `git rev-parse --path-format=absolute --git-common-dir`). The other
+checkouts and folders sit beside it.
 
-- `~/src/CharacterMarkdown`: the maintainer's fork of upstream CharacterMarkdown
+- `<primary>/../CharacterMarkdown`: the maintainer's fork of upstream CharacterMarkdown
   (MIT; authors solaegis and Lewis Vavasour). Branches holding the maintainer's
   **own** earlier work, to port into this repo through PRs:
   - `feat/cmdata-model`: `tools/cmdata/` Python model of a structured export; the
@@ -162,11 +165,11 @@ All read-only references. Nothing here is a dependency.
     with gate semantics, documented in `data/config/README.md`), and the Lua test framework.
   - `feat/structured-data-export`, `feat/sv-export-converter`: `ExportStore`,
     `/cm save`, and `tools/sv_export.py`.
-  Read a file with `git --git-dir=$HOME/src/CharacterMarkdown/.git show <branch>:<path>`.
+  Read a file with `git -C <primary>/../CharacterMarkdown show <branch>:<path>`.
   Port only code authored by the maintainer (check `git log`), and review it for
   lines derived from upstream. That code encodes upstream's data shapes, so
   redesign them per "Raw data" in ARCHITECTURE.md instead of copying them.
-- `~/src/cm-dump-2026-11-14/`: real exports from the maintainer's character,
+- `<primary>/../cm-dump-2026-11-14/`: real exports from the maintainer's character,
   including a real `SavedVariables` file. Use them to design fixtures. They
   contain real character and account names, so scrub anything derived from them.
 - ESO API reference (git-ignored, in the primary checkout's `docs/`): `docs/ESOUIDocumentationP51.txt`

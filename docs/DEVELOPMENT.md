@@ -7,8 +7,8 @@ explains what it checks and covers what it cannot do for you.
 ## Quick start
 
 ```sh
-git clone https://github.com/choatej/ESOExporter.git ~/src/ESOExporter
-cd ~/src/ESOExporter
+git clone https://github.com/choatej/ESOExporter.git   # in any directory you like
+cd ESOExporter
 tools/dev-setup.sh                 # check only; lists what is missing
 sudo apt-get install -y luajit lua5.1 lua-check   # Debian, Ubuntu, WSL (see below for macOS)
 tools/dev-setup.sh --install       # StyLua, Task and uv into ~/.local/bin; uv sync; commit email;
@@ -36,7 +36,7 @@ their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 | System | How |
 |---|---|
 | Linux | Directly. CI's `lua` and `repo-hygiene` jobs run on Ubuntu. |
-| Windows | WSL 2 with Ubuntu. Work in the Linux file system (`~/src`), not under `/mnt/c`, for speed. The game's folder is reachable at `/mnt/c/Users/<you>/Documents/Elder Scrolls Online/live`. |
+| Windows | WSL 2 with Ubuntu. Clone into the Linux file system (such as your home directory), not under `/mnt/c`, for speed. The game's folder is reachable at `/mnt/c/Users/<you>/Documents/Elder Scrolls Online/live`. |
 | macOS | Homebrew for LuaJIT and Luacheck; Lua 5.1 needs building (below). The script's macOS paths are untested *(verify)*. |
 
 ## Tools
@@ -97,16 +97,16 @@ Install [Claude Code](https://claude.com/claude-code) and start sessions from th
 checkout with the prompt in "Starting a session" in `CLAUDE.md`. Everything a session needs
 from the repository is tracked (`CLAUDE.md`, the docs, the `open-pr` skill under
 `.claude/skills/`). These are per machine and do **not** move with the repository, so copy or
-recreate them on a new machine:
+recreate them on a new machine (`<primary>` is wherever you cloned the repository):
 
 | Item | Where | Notes |
 |---|---|---|
 | Tools above | `PATH` | A session runs `tools/dev-setup.sh` and reports gaps; it should not install tools unasked. |
 | `deploy-eso-addon` skill | `~/.claude/skills/deploy-eso-addon/` | Personal, global skill (used in other add-on repositories too) that deploys any add-on after backing up what it replaces to `~/eso-addon-backups/`. Its source is tracked in `tools/claude-skills/deploy-eso-addon/`; `tools/dev-setup.sh --install` asks whether to install it, or to update a copy that differs (the old copy goes to `~/.claude/skill-backups/`). Saying no is fine: in this repository `task deploy` does the job without it. Edit the tracked copy, then rerun `--install` on each machine. |
 | `gh` login and credential helper | `~/.config/gh`, git config | See "Git and GitHub". |
-| Claude Code memory for this project | `~/.claude/projects/<path-of-checkout>/memory/` | Keyed by the checkout's path, so keep the same path (`~/src/ESOExporter`) or copy it. |
-| Private notes | `~/src/ESOExporter/.local/` | Git-ignored, primary checkout only. |
-| Reference checkouts | `~/src/CharacterMarkdown`, `~/src/cm-dump-<date>/` | Read-only sources listed in `CLAUDE.md`. The dump holds real character data: copy it privately, never commit it. |
+| Claude Code memory for this project | `~/.claude/projects/<path-of-checkout>/memory/` | Keyed by the checkout's absolute path: if that differs on the new machine, copy the files into the folder for the new path. |
+| Private notes | `<primary>/.local/` | Git-ignored, primary checkout only. |
+| Reference checkouts | `<primary>/../CharacterMarkdown`, `<primary>/../cm-dump-<date>/` | Read-only sources listed in `CLAUDE.md`. The dump holds real character data: copy it privately, never commit it. |
 | ESO API documentation | `docs/ESOUIDocumentationP<nn>.txt` | See "The game". |
 
 Background sessions work in `.claude/worktrees/<name>/` (git-ignored) on their own branch and

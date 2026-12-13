@@ -139,6 +139,16 @@ and a post-processor mapping for each entry.
   character's export only; no per-server scope, since a file holds one server's data. Make the
   button, the login reminder and the chat reply say what is removed and that settings and
   downloaded files are kept.
+- Platform support, also before the first release (decided 2026-12-13). Done last, just before
+  the release:
+  - In-game checks on Steam Deck, Linux and macOS, including the deferred gamepad-mode check of the
+    settings screen.
+  - A repository that is friendly to developers on macOS and Windows, both native Windows and
+    WSL 2 (the maintainer has a Mac to test on): find and remove the Linux assumptions.
+    Known places to start: the setup and deploy tools are bash scripts, Windows is supported only
+    through WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an `ESO_LIVE_DIR`
+    that has no `AddOns` folder. Proposed: port the scripts to Python rather than keep PowerShell
+    copies, and try the Lua tools on native Windows first.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
 
@@ -234,7 +244,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | merged |
 | [#43](https://github.com/choatej/ESOExporter/pull/43) | Fix settings lost on a UI reload (`fix/settings-global-name`) | M4 | merged |
 | [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
-| [#64](https://github.com/choatej/ESOExporter/pull/64) | One "Save and reload" button in place of "Save now" and "Reload UI" (`feat/save-and-reload`) | M4 | open |
+| [#64](https://github.com/choatej/ESOExporter/pull/64) | One "Save and reload" button in place of "Save now" and "Reload UI" (`feat/save-and-reload`) | M4 | merged |
 | [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | merged |
 | [#48](https://github.com/choatej/ESOExporter/pull/48) | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | merged |
 | [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | merged |
@@ -250,6 +260,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
+| planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
 
@@ -291,6 +302,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | merged |
 | [#62](https://github.com/choatej/ESOExporter/pull/62) | Security scans and documentation gate a release (`docs/release-scan-gate`) | merged |
 | [#63](https://github.com/choatej/ESOExporter/pull/63) | Do not mix exports from different servers (`fix/server-mixing`); add M9 and ideas from Fury's Character Tracker | merged |
+| [#65](https://github.com/choatej/ESOExporter/pull/65) | Stop assuming where the repository is cloned (`docs/generalize-local-paths`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -445,7 +457,7 @@ schema and the fixture together.
 
 **Tooling gap.** The ESO API documentation files (git-ignored, `docs/ESOUIDocumentationP51.txt`
 and `docs/ESOUIDocumentationP50_2.txt`) live in the primary checkout and are not in a worktree;
-read them by absolute path from `~/src/ESOExporter/docs/`, and say if they are missing before
+read them by absolute path from the primary checkout's `docs/`, and say if they are missing before
 relying on any game function. They download from
 <https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
 `tools/dev-setup.sh --install`.)
