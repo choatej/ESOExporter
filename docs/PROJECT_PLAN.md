@@ -116,11 +116,19 @@ and a post-processor mapping for each entry.
 ### M8: First release
 
 - Packaging, versioning and changelog (see [CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
+- The security scans gate the release (see "Security and supply chain" there).
 - ESOUI listing and a CI release workflow. The ZIP ships `LICENSE`, as many
   published add-ons do; if the upload is rejected for it, use a comment-only `license.lua` that no
   manifest lists. Describe any other non-code file (changelog, `LibExportStore/README.md`) in the
   listing, and check that the listing may link to the web tool.
-- User documentation: install, configure, export, post-process, clear.
+- User documentation, which also gates the release (decided 2026-12-13): no release until the
+  guide is written and matches what is being released.
+  - Usage: install, configure, export, post-process, clear.
+  - What to do with the data:
+    - where to upload it (ESO-Hub; other sites only once supported);
+    - how to use the hosted viewer;
+    - tips on sharing an export with an AI agent, and how to ask the agent about it;
+    - what an export says about you, and redacting it before sharing.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
 
@@ -204,7 +212,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
-| planned | User documentation (`docs/user-guide`) | M8 | planned |
+| planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
 
 **Housekeeping.** Tooling, docs and handoff changes that belong to no milestone and
 gate none. They happen whenever they are needed, which is why they are numbered between
@@ -241,7 +249,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#51](https://github.com/choatej/ESOExporter/pull/51) | Update the `uv-build` requirement | merged |
 | [#59](https://github.com/choatej/ESOExporter/pull/59) | The linters read only the changed files on a pull request (`ci/markdownlint-changed`) | merged |
 | [#60](https://github.com/choatej/ESOExporter/pull/60) | Keep the post-processor out of the add-on download (ESOUI file rules) | merged |
-| [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | open |
+| [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | merged |
+| [#62](https://github.com/choatej/ESOExporter/pull/62) | Security scans and documentation gate a release (`docs/release-scan-gate`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -428,8 +437,8 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
    TypeScript, one self-contained HTML file, on the GitHub release. It stays out of the add-on's
    download (2026-12-13): ESOUI's rules name only lua, xml and dds files there. Its staff can make
    exceptions (the [developer FAQ](https://www.esoui.com/forums/faq.php?faq=managing) does for some
-   executables, with source code), so bundling can be reopened by asking them. Whether to also host
-   a copy (GitHub Pages) is part of item 8.
+   executables, with source code), so bundling can be reopened by asking them. A hosted copy
+   on GitHub Pages is wanted too (2026-12-13).
 4. ~~Schema language details and validation.~~ Decided in [#7](https://github.com/choatej/ESOExporter/pull/7): JSON Schema draft
    2020-12, validated with Python `jsonschema` in `task test:python`.
 5. ~~Slash command names.~~ Decided in the add-on skeleton pull request: `/esoexport` with
@@ -440,7 +449,7 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 7. ~~Name of the data add-on that owns `ESOExporterData`.~~ Decided in the add-on skeleton
    pull request: `ESOExporterData` (folder, manifest and SavedVariables global).
 8. CI and release choices: generated changelog, one repository version, the token for
-   release pull requests, ESOUI upload automation, a Pages copy of the web tool, release
+   release pull requests, ESOUI upload automation, release
    candidates. See "Open decisions" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md); they are
    needed before the M8 release rows, not before.
 9. ~~Presets (M4).~~ Decided 2026-12-10: built into the add-on (Default, Everything, ESO-Hub
