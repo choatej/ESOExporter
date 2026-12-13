@@ -134,6 +134,11 @@ and a post-processor mapping for each entry.
     - how to use the hosted viewer;
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
+- Clearer clearing. Today a clear removes everything in the export file (every character and the
+  account data), and `/eox clear` does so without asking. Add `/eox clear character` for this
+  character's export only; no per-server scope, since a file holds one server's data. Make the
+  button, the login reminder and the chat reply say what is removed and that settings and
+  downloaded files are kept.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
 
@@ -240,6 +245,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
 | planned | Check the declared game names against the API documentation (`test/api-names`) | M7 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
+| planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
