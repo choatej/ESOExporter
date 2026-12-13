@@ -183,6 +183,12 @@ from the add-on they were released with.
   alerts and security updates for known vulnerabilities in dependencies, secret scanning with
   push protection, and CodeQL default setup for the TypeScript, Python and workflow code.
   CodeQL does not analyze Lua, so the add-on itself is not scanned.
+- **The scans gate a release** (decided 2026-12-13). The release job publishes nothing while
+  there is an open Dependabot, CodeQL or secret scanning alert, or unless CI and CodeQL passed
+  on the tagged commit. Dependency review runs only on pull requests, so for a release the
+  Dependabot alerts stand in for it. A dismissed alert does not block; dismiss with a reason.
+  The workflow token may not be able to read all three kinds of alert, which would need a
+  separate token *(verify when building `ci/release-artifacts`)*.
 - The release job builds from the tagged commit in a clean runner. Attestations and
   `SHA256SUMS` let anyone check a download.
 - Release-please opens its pull requests with the default token, and pull requests

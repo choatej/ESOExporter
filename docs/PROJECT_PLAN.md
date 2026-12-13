@@ -116,6 +116,7 @@ and a post-processor mapping for each entry.
 ### M8: First release
 
 - Packaging, versioning and changelog (see [CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
+- The security scans gate the release (see "Security and supply chain" there).
 - ESOUI listing and a CI release workflow. The ZIP ships `LICENSE`, as many
   published add-ons do; if the upload is rejected for it, use a comment-only `license.lua` that no
   manifest lists. Describe any other non-code file (changelog, `LibExportStore/README.md`) in the
@@ -241,7 +242,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#51](https://github.com/choatej/ESOExporter/pull/51) | Update the `uv-build` requirement | merged |
 | [#59](https://github.com/choatej/ESOExporter/pull/59) | The linters read only the changed files on a pull request (`ci/markdownlint-changed`) | merged |
 | [#60](https://github.com/choatej/ESOExporter/pull/60) | Keep the post-processor out of the add-on download (ESOUI file rules) | merged |
-| [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | open |
+| [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
