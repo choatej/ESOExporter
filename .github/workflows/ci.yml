@@ -74,6 +74,9 @@ jobs:
       lua: ${{ github.event_name != 'pull_request' || steps.filter.outputs.lua_any_modified }}
       python: ${{ github.event_name != 'pull_request' || steps.filter.outputs.python_any_modified }}
       markdown: ${{ github.event_name != 'pull_request' || steps.filter.outputs.markdown_any_modified }}
+      # What markdownlint reads, one glob a line, or "none": on a pull request the Markdown files it added or
+      # changed, unless the config or a workflow changed, which can alter the result for any file.
+      markdown_globs: ${{ (github.event_name != 'pull_request' || steps.filter.outputs.markdown_config_any_modified != 'false') && '**/*.md' || steps.filter.outputs.markdown_files_all_changed_files || 'none' }}
       typescript: ${{ github.event_name != 'pull_request' || steps.filter.outputs.typescript_any_modified }}
     steps:
       # No checkout: on a pull request the action lists the files through the GitHub API.
@@ -83,11 +86,18 @@ jobs:
         with:
           # So that moving a file out of a group counts as a change to the group.
           output_renamed_files_as_deleted_and_added: true
+          # For the file list: markdownlint takes one file a line.
+          separator: "\n"
           # Each group lists what its job reads, not only its own language. A new dependency
           # between a job and a folder belongs here.
           files_yaml: |
             markdown:
               - '**/*.md'
+              - '**/.markdownlint-cli2.jsonc'
+              - '.github/workflows/**'
+            markdown_files:
+              - '**/*.md'
+            markdown_config:
               - '**/.markdownlint-cli2.jsonc'
               - '.github/workflows/**'
             lua:
@@ -254,8 +264,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: needs.changes.outputs.markdown != 'false'
+      # "none" means the pull request only deleted Markdown.
+      - if: needs.changes.outputs.markdown != 'false' && needs.changes.outputs.markdown_globs != 'none'
         uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          # Empty if change detection failed, and then everything is read.
+          globs: ${{ needs.changes.outputs.markdown_globs || '**/*.md' }}
       # Not filtered: moving or deleting any file, not only Markdown, can break a link to it.
       # Options are in lychee.toml.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0

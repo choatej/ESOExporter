@@ -106,7 +106,7 @@ tasks:
     desc: Lint Markdown and check links between files (needs Node and lychee)
     cmds:
       # The version the CI action bundles.
-      - npx --yes markdownlint-cli2@0.24.2
+      - npx --yes markdownlint-cli2@0.24.2 '**/*.md'
       - lychee --no-progress '**/*.md'
 
   hygiene:
