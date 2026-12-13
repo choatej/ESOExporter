@@ -27,6 +27,7 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | Job | Runs | Notes |
 |---|---|---|
 | `pr-title` | Conventional Commits check on the PR title | Allowed types: `feat fix perf revert docs chore test refactor build ci style`. Scopes: `addon lib schema python web tools ci docs release plan deps deps-dev` |
+| `dependency-review` | On pull requests, fails one that adds or updates to a dependency with a known vulnerability, development dependencies included | Not yet a required check in the ruleset |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
 | `package` (not yet) | Build the add-on zip and the Python wheel and sdist, and check them | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Added with the packaging pull request |
@@ -178,6 +179,10 @@ from the add-on they were released with.
   for Pages).
 - Third-party actions are pinned to full commit SHAs. `uv.lock` is committed and CI
   uses `--locked`.
+- Vulnerability scanning. In the repository settings (turned on 2026-12-13): Dependabot
+  alerts and security updates for known vulnerabilities in dependencies, secret scanning with
+  push protection, and CodeQL default setup for the TypeScript, Python and workflow code.
+  CodeQL does not analyze Lua, so the add-on itself is not scanned.
 - The release job builds from the tagged commit in a clean runner. Attestations and
   `SHA256SUMS` let anyone check a download.
 - Release-please opens its pull requests with the default token, and pull requests
