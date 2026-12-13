@@ -77,6 +77,19 @@ describe("Commands.Summary", function()
         eq(lines[2], "ESOExporter: a.d failed: boom")
     end)
 
+    it("words the note for after a reload as written, and keeps each line saveable", function()
+        local lines = Commands.ReloadNote({
+            stored = { "a.b" },
+            removed = {},
+            missing = {},
+            failed = { { id = "a.d", message = string.rep("x", 3000) } },
+            dropped = 0,
+        })
+        truthy(lines[1]:find("The export file is written", 1, true), lines[1])
+        falsy(lines[1]:find("/reloadui", 1, true))
+        eq(#lines[2], 500)
+    end)
+
     it("says when a stored export from another server was dropped", function()
         local result = { stored = { "a.b" }, removed = {}, missing = {}, failed = {}, dropped = 0 }
         result.discarded = "EU Megaserver"

@@ -134,15 +134,21 @@ and a post-processor mapping for each entry.
     - how to use the hosted viewer;
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
+- Clearer clearing. Today a clear removes everything in the export file (every character and the
+  account data), and `/eox clear` does so without asking. Add `/eox clear character` for this
+  character's export only; no per-server scope, since a file holds one server's data. Make the
+  button, the login reminder and the chat reply say what is removed and that settings and
+  downloaded files are kept.
 - Platform support, also before the first release (decided 2026-12-13). Done last, just before
   the release:
   - In-game checks on Steam Deck, Linux and macOS, including the deferred gamepad-mode check of the
     settings screen.
   - A repository that is friendly to developers on macOS and Windows, both native Windows and
-    WSL 2 (the maintainer has a Mac to test on): find and remove the Linux assumptions. Known places to start: the setup and deploy tools are bash scripts, Windows is
-    supported only through WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an
-    `ESO_LIVE_DIR` that has no `AddOns` folder. Proposed: port the scripts to Python rather than
-    keep PowerShell copies, and try the Lua tools on native Windows first.
+    WSL 2 (the maintainer has a Mac to test on): find and remove the Linux assumptions.
+    Known places to start: the setup and deploy tools are bash scripts, Windows is supported only
+    through WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an `ESO_LIVE_DIR`
+    that has no `AddOns` folder. Proposed: port the scripts to Python rather than keep PowerShell
+    copies, and try the Lua tools on native Windows first.
 - ESOUI topic and badges added to the repository once the listing exists.
 - Publish `LibExportStore` once a second consumer exists or the API is stable.
 
@@ -152,7 +158,6 @@ and a post-processor mapping for each entry.
 
 Fewer steps between playing and reading the export. Not a release gate.
 
-- A "Save and reload" button that says after the reload that the export was written.
 - An opt-in save of the light topics at logout (`EVENT_PLAYER_DEACTIVATED`), so an export does not
   have to be remembered. *(Verify that a save made there reaches the file.)*
 - A launcher, shipped with the GitHub release, that finds the SavedVariables file and opens the
@@ -167,7 +172,7 @@ Fewer steps between playing and reading the export. Not a release gate.
 M7 to M9 take ideas from reading
 [Fury's Character Tracker](https://github.com/AlbertHoffpauir/FurysCharacterTracker) (2026-12-13):
 the launcher and its data slot, the download link, saving without being asked, one button to save
-and reload, the API documentation check, and history over time. Its license (PolyForm
+and reload (done ahead of M9), the API documentation check, and history over time. Its license (PolyForm
 Noncommercial) does not allow using its code here. Not taken: a board inside the game or formatting
 there, which are non-goals, and running the SavedVariables file as Lua (ours is parsed).
 
@@ -194,7 +199,7 @@ see "Order and dependencies" above.
 | M1 | Export library and schema v1 | M0 | done | [#4](https://github.com/choatej/ESOExporter/pull/4), [#7](https://github.com/choatej/ESOExporter/pull/7), [#14](https://github.com/choatej/ESOExporter/pull/14) |
 | M2 | Add-on skeleton | M1 | done | [#15](https://github.com/choatej/ESOExporter/pull/15), [#18](https://github.com/choatej/ESOExporter/pull/18) |
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
-| M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
+| M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45), [#64](https://github.com/choatej/ESOExporter/pull/64) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | in progress | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58) |
 | M7 | Remaining extractors | M3 | not started | |
@@ -239,6 +244,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#42](https://github.com/choatej/ESOExporter/pull/42) | Login reminder and clear (`feat/login-reminder`) | M4 | merged |
 | [#43](https://github.com/choatej/ESOExporter/pull/43) | Fix settings lost on a UI reload (`fix/settings-global-name`) | M4 | merged |
 | [#45](https://github.com/choatej/ESOExporter/pull/45) | Fix clear not clearing: leave an empty export, not nil (`fix/clear-empty-export`) | M4 | merged |
+| [#64](https://github.com/choatej/ESOExporter/pull/64) | One "Save and reload" button in place of "Save now" and "Reload UI" (`feat/save-and-reload`) | M4 | merged |
 | [#47](https://github.com/choatej/ESOExporter/pull/47) | Python model generator: `TypedDict`s from the schema, generated on demand (`feat/model-codegen`) | M5 | merged |
 | [#48](https://github.com/choatej/ESOExporter/pull/48) | Python post-processor on the generated model; normalized JSON output (`feat/python-model`) | M5 | merged |
 | [#53](https://github.com/choatej/ESOExporter/pull/53) | `esoexport` command, lean Markdown view and redaction (`feat/python-cli`) | M5 | merged |
@@ -249,12 +255,13 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
 | planned | Check the declared game names against the API documentation (`test/api-names`) | M7 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
+| planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
-| planned | "Save and reload" button and opt-in save at logout (`feat/save-flow`) | M9 | planned |
+| planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
 
 **Housekeeping.** Tooling, docs and handoff changes that belong to no milestone and
@@ -295,7 +302,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | merged |
 | [#62](https://github.com/choatej/ESOExporter/pull/62) | Security scans and documentation gate a release (`docs/release-scan-gate`) | merged |
 | [#63](https://github.com/choatej/ESOExporter/pull/63) | Do not mix exports from different servers (`fix/server-mixing`); add M9 and ideas from Fury's Character Tracker | merged |
-| [#65](https://github.com/choatej/ESOExporter/pull/65) | Stop assuming where the repository is cloned (`docs/generalize-local-paths`) | open |
+| [#65](https://github.com/choatej/ESOExporter/pull/65) | Stop assuming where the repository is cloned (`docs/generalize-local-paths`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -419,6 +426,11 @@ M6 with the identical-output check. Today `npm run build` writes `dist/esoexport
 file), and confirm the chat line and that only the second server's data is left. It is also not
 confirmed whether NA, EU and PTS share a folder or use `live`, `liveeu` and `pts`; `task deploy`
 only knows `live`.
+
+**Also check in game:** "Save and reload" in the settings screen, with and without LibAsync. The
+reload must happen by itself when the save ends (`ReloadUI` called from a background step), and chat
+must then say what was written. It replaces the separate "Save now" and "Reload UI" buttons chosen
+for M4 (decided 2026-12-13).
 
 ### Confirm before release
 

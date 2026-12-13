@@ -208,15 +208,25 @@ describe("ESOExporter add-on", function()
         eq(topics["character.identity"], nil)
     end)
 
-    it("reloads the UI on request, but not while a save is running", function()
+    it("saves, reloads, and says after the reload what was written, once", function()
         local game = loadAll()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
-        ESOExporter.saving = true
-        ESOExporter.Reload()
-        eq(game.reloads, 0)
-        ESOExporter.saving = false
-        ESOExporter.Reload()
+        ESOExporter.SaveAndReload()
         eq(game.reloads, 1)
+        truthy(ESOExporterData.characters, "saved before the reload")
+
+        -- The reload: the add-ons load again, with the saved globals the game wrote.
+        local data, settings = ESOExporterData, ESOExporterSettings
+        ESOExporter = nil
+        local after = loadAll()
+        ESOExporterData, ESOExporterSettings = data, settings
+        ESOExporterSettings.reminder = false
+        after.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        after.fire(EVENT_PLAYER_ACTIVATED)
+        eq(#after.printed, 1)
+        truthy(after.printed[1]:find("saved 1 topic", 1, true) or after.printed[1]:find("saved %d+ topics"))
+        truthy(after.printed[1]:find("The export file is written", 1, true), after.printed[1])
+        eq(ESOExporterSettings.reloadNote, nil, "said once")
     end)
 
     local function storeOne(daysAgo)
@@ -334,6 +344,40 @@ describe("ESOExporter add-on", function()
         truthy(ESOExporterData.characters["4500000000000001"].topics["character.identity"])
         eq(#game.printed, 2)
         truthy(game.printed[2]:find("saved 1 topic", 1, true), game.printed[2])
+    end)
+
+    it("with LibAsync, reloads only when the save has finished", function()
+        local game = loadAll()
+        local queue = installLibAsync()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+
+        ESOExporter.SaveAndReload()
+        ESOExporter.SaveAndReload()
+        eq(game.printed[2], "ESOExporter: a save is already running.")
+        while #queue > 0 do
+            eq(game.reloads, 0, "not while steps remain")
+            queue.runNext()
+        end
+        eq(game.reloads, 1)
+        truthy(ESOExporterSettings.reloadNote)
+    end)
+
+    it("with LibAsync, does not reload when the save stops with an error", function()
+        local game = loadAll()
+        local queue = installLibAsync()
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        local store = _G.LibExportStore -- reloaded by loadAll, so this does not leak into other specs
+        store.Put = function()
+            error("store broke", 0)
+        end
+
+        ESOExporter.SaveAndReload()
+        while #queue > 0 do
+            queue.runNext()
+        end
+        eq(game.printed[#game.printed], "ESOExporter: the save stopped: store broke")
+        eq(game.reloads, 0)
+        eq(ESOExporterSettings.reloadNote, nil)
     end)
 
     it("with LibAsync, refuses a second save while one is running, then allows one", function()
