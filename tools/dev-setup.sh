@@ -11,6 +11,9 @@
 # runs `uv sync` for the uv workspace. It never uses sudo: system packages (LuaJIT, Lua 5.1, Luacheck)
 # are printed as a command for you to run. Linux (including WSL) and macOS are supported.
 #
+# --install also asks (y/N) whether to install lychee, which only `task markdown:check` needs, into
+# the bin directory. It is optional, like the skill below: without it the check still passes.
+#
 # --install also asks (y/N) whether to install or update the personal Claude Code skill
 # deploy-eso-addon in ~/.claude/skills from tools/claude-skills/. Answering no, or running without
 # a terminal, skips it with a note; it never makes the script fail.
@@ -21,10 +24,11 @@
 set -euo pipefail
 
 # Pinned versions. StyLua must match the version CI uses (.github/workflows/ci.yml), because
-# formatting differs between StyLua releases.
+# formatting differs between StyLua releases. lychee matches the one CI's lychee-action runs.
 STYLUA_VERSION="0.20.0"
 TASK_VERSION="3.54.0"
 UV_VERSION="0.13.7"
+LYCHEE_VERSION="0.24.2"
 NOREPLY_EMAIL="401076+choatej@users.noreply.github.com"
 
 # StyLua publishes no checksums; these were computed from the v0.20.0 release assets.
@@ -34,6 +38,17 @@ stylua_sha256() {
         linux-aarch64) echo "376b675766bc0b9261b2b82c8d0f624c7e5f78e83bd8490330e0bf3d8f770ad7" ;;
         macos-x86_64) echo "858a3f6b69aaf4a1f94809f0371edb4b27fa8d1db230b55780c4b51194bc7125" ;;
         macos-aarch64) echo "f1b1cf758fd4346248c78640c9b62610b811b87190942ea828a8228dd8292ee6" ;;
+        *) return 1 ;;
+    esac
+}
+
+# The digests GitHub lists for the lychee-v0.24.2 release assets.
+lychee_sha256() {
+    case "$1" in
+        x86_64-unknown-linux-gnu) echo "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a" ;;
+        aarch64-unknown-linux-gnu) echo "91a7bd65685da41b90ccb9bc867a3d649a7818042dae04ff405e55a25bddee4c" ;;
+        x86_64-apple-darwin) echo "887503a9cff667d322b8d0892b40bf49976eb9507af8483220a3706cdad55978" ;;
+        aarch64-apple-darwin) echo "c9d3740ea2d891854d37116c9fba840f37b6e7c89d330e7db84ac333631c4977" ;;
         *) return 1 ;;
     esac
 }
@@ -48,7 +63,7 @@ while [ $# -gt 0 ]; do
             shift
             ;;
         -h | --help)
-            sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+            sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
             exit 0
             ;;
         *)
@@ -264,6 +279,49 @@ install_uv() {
     install -m 0755 "$WORK/uv-${target}/uvx" "$BIN_DIR/uvx"
 }
 
+install_lychee() {
+    local target
+    target="${ARCH}-$([ "$OS" = Darwin ] && echo apple-darwin || echo unknown-linux-gnu)"
+    local url="https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-${target}.tar.gz"
+    download "$url" "$WORK/lychee.tar.gz" "$(lychee_sha256 "$target")"
+    mkdir -p "$WORK/lychee" &&
+        tar -xzf "$WORK/lychee.tar.gz" -C "$WORK/lychee" &&
+        install -m 0755 "$(find "$WORK/lychee" -type f -name lychee)" "$BIN_DIR/lychee"
+}
+
+lychee_state() { # -> installed | differs | absent
+    if ! have lychee; then
+        echo absent
+    elif [ "$(lychee --version 2>/dev/null)" = "lychee ${LYCHEE_VERSION}" ]; then
+        echo installed
+    else
+        echo differs
+    fi
+}
+
+LYCHEE_OUTCOME="" # what --install did with lychee, for the report
+
+offer_lychee() {
+    local question
+    case "$(lychee_state)" in
+        installed) return 0 ;;
+        absent) question="Install lychee ${LYCHEE_VERSION} into $BIN_DIR (only for task markdown:check)?" ;;
+        differs) question="Your lychee is not ${LYCHEE_VERSION}, the version CI uses. Install that into $BIN_DIR?" ;;
+    esac
+    if [ ! -t 0 ]; then
+        LYCHEE_OUTCOME="skipped: no terminal to ask (rerun --install in a terminal)"
+    elif ask "$question"; then
+        if install_lychee; then
+            echo "  installed lychee ${LYCHEE_VERSION}"
+            LYCHEE_OUTCOME="installed by this run"
+        else
+            LYCHEE_OUTCOME="install failed; see docs/DEVELOPMENT.md to install it by hand"
+        fi
+    else
+        LYCHEE_OUTCOME="declined; left as it was"
+    fi
+}
+
 if [ "$INSTALL" = 1 ]; then
     INSTALL_STEP=1
     if ! have curl || ! have python3; then
@@ -289,6 +347,7 @@ if [ "$INSTALL" = 1 ]; then
     if have uv; then
         (cd "$ROOT" && uv sync --locked --all-packages --quiet) && echo "  synced the Python projects"
     fi
+    offer_lychee
     offer_skills
     INSTALL_STEP=0
 fi
@@ -369,9 +428,9 @@ if have claude; then
 else
     note "claude (Claude Code) not on PATH; only needed for agent sessions"
 fi
-# A skill counts toward offering --install unless this run already asked about it and was told no
-# (or had no terminal to ask): declining is a choice, not a failure.
-skill_fixable() {
+# An optional item (lychee, a skill) counts toward offering --install unless this run already asked
+# about it and was told no (or had no terminal to ask): declining is a choice, not a failure.
+optional_fixable() {
     case "$1" in
         "" | "install failed"*) FIXABLE=1 ;;
     esac
@@ -382,13 +441,24 @@ for name in "${SKILLS[@]}"; do
     case "$state" in
         installed) ok "skill $name in $CLAUDE_DIR/skills${outcome:+ ($outcome)}" ;;
         absent)
-            skill_fixable "$outcome"
+            optional_fixable "$outcome"
             note "skill $name not installed (optional; ${outcome:-tools/dev-setup.sh --install offers it})" ;;
         differs)
-            skill_fixable "$outcome"
+            optional_fixable "$outcome"
             note "skill $name differs from tools/claude-skills/$name (${outcome:-tools/dev-setup.sh --install offers to update it})" ;;
     esac
 done
+
+section "Markdown link check (optional)"
+case "$(lychee_state)" in
+    installed) ok "lychee ${LYCHEE_VERSION}${LYCHEE_OUTCOME:+ ($LYCHEE_OUTCOME)}" ;;
+    absent)
+        optional_fixable "$LYCHEE_OUTCOME"
+        note "lychee not installed (optional, for task markdown:check; ${LYCHEE_OUTCOME:-tools/dev-setup.sh --install offers it})" ;;
+    differs)
+        optional_fixable "$LYCHEE_OUTCOME"
+        note "lychee is not ${LYCHEE_VERSION}, the version CI uses (${LYCHEE_OUTCOME:-tools/dev-setup.sh --install offers it})" ;;
+esac
 
 section "Game and reference material (optional; see docs/DEVELOPMENT.md)"
 live=""
@@ -477,7 +547,7 @@ if [ "$FIXABLE" = 1 ]; then
     echo
     if [ "$INSTALL" = 1 ]; then
         printf '%s--install did not fix everything above.%s Fix the cause, then run tools/dev-setup.sh --install again.\n' "$C_NOTE" "$C_OFF"
-    elif [ -t 0 ] && [ -t 1 ] && ask "Run tools/dev-setup.sh --install now to fix what it can (user-local tools, commit email, skills; it asks before each skill)?"; then
+    elif [ -t 0 ] && [ -t 1 ] && ask "Run tools/dev-setup.sh --install now to fix what it can (user-local tools, commit email, lychee, skills; it asks before lychee and each skill)?"; then
         echo
         exec "$0" --install --bin-dir "$BIN_DIR"
     else
