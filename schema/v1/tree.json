@@ -19,7 +19,8 @@
             { "id": "account.inventory.craft_bag", "type": "topic", "label": "Craft bag", "default": false, "scope": "account", "cost": "heavy" }
           ]
         },
-        { "id": "account.achievements", "type": "topic", "label": "Achievements", "default": false, "scope": "account", "cost": "heavy" }
+        { "id": "account.achievements", "type": "topic", "label": "Achievements", "default": false, "scope": "account", "cost": "heavy" },
+        { "id": "account.collectibles", "type": "topic", "label": "Collectibles", "default": false, "scope": "account", "cost": "heavy" }
       ]
     },
     {
@@ -101,6 +102,8 @@
           ]
         },
         { "id": "character.currency", "type": "topic", "label": "Carried currencies", "default": true, "scope": "character", "cost": "light" },
+        { "id": "character.titles", "type": "topic", "label": "Titles", "default": true, "scope": "character", "cost": "light" },
+        { "id": "character.antiquities", "type": "topic", "label": "Antiquities", "default": false, "scope": "character", "cost": "heavy" },
         {
           "id": "character.inventory",
           "type": "group",

@@ -15,6 +15,75 @@ ESOExporterData =
 	},
 	["account"] = {
 		["topics"] = {
+			["account.collectibles"] = {
+				["data"] = {
+					["collectibles"] = {
+						[1] = {
+							["categoryType"] = 2,
+							["id"] = 21,
+							["nickname"] = "Test Character Two",
+							["unlocked"] = true,
+						},
+						[2] = {
+							["categoryType"] = 2,
+							["id"] = 22,
+							["unlocked"] = false,
+						},
+					},
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 2,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 11,
+					["numbers"] = 4,
+					["stringBytes"] = 82,
+					["strings"] = 1,
+					["tables"] = 4,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
+			["account.achievements"] = {
+				["data"] = {
+					["achievements"] = {
+						[1] = {
+							["completed"] = true,
+							["id"] = 11,
+							["timestamp"] = 1790000000,
+						},
+						[2] = {
+							["completed"] = false,
+							["criteria"] = {
+								[1] = {
+									[1] = 3,
+									[2] = 10,
+								},
+							},
+							["id"] = 12,
+						},
+					},
+					["earnedPoints"] = 10,
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 2,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 14,
+					["numbers"] = 6,
+					["stringBytes"] = 63,
+					["strings"] = 0,
+					["tables"] = 6,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
 			["account.inventory.craft_bag"] = {
 				["data"] = {
 					["hasAccess"] = true,
@@ -108,6 +177,65 @@ ESOExporterData =
 		["4500000000000001"] = {
 			["name"] = "Test Character One",
 			["topics"] = {
+				["character.antiquities"] = {
+					["data"] = {
+						["antiquities"] = {
+							[1] = {
+								["id"] = 31,
+								["loreAcquired"] = 1,
+								["loreEntries"] = 3,
+								["recovered"] = 1,
+							},
+							[2] = {
+								["hasLead"] = true,
+								["id"] = 32,
+								["leadSeconds"] = 3600,
+								["loreAcquired"] = 0,
+								["loreEntries"] = 0,
+								["recovered"] = 0,
+							},
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 1,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 14,
+						["numbers"] = 9,
+						["stringBytes"] = 97,
+						["strings"] = 0,
+						["tables"] = 4,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
+				["character.titles"] = {
+					["data"] = {
+						["current"] = 1,
+						["titles"] = {
+							[1] = "Test Title",
+							[2] = "Other Title",
+						},
+					},
+					["kind"] = "data",
+					["report"] = {
+						["booleans"] = 0,
+						["dropped"] = 0,
+						["droppedList"] = {
+						},
+						["longStrings"] = 0,
+						["nodes"] = 5,
+						["numbers"] = 1,
+						["stringBytes"] = 34,
+						["strings"] = 2,
+						["tables"] = 2,
+						["truncated"] = false,
+					},
+					["timestamp"] = 1795000000,
+				},
 				["character.inventory.backpack"] = {
 					["data"] = {
 						["items"] = {

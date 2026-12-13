@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/account.achievements.schema.json",
+  "title": "account.achievements",
+  "description": "The data of a account.achievements entry: every achievement of every line, earned or not. Fields may be added without a schema bump, so extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "earnedPoints",
+    "achievements"
+  ],
+  "properties": {
+    "earnedPoints": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "achievements": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "completed"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "timestamp": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "When it was earned; only for a completed one."
+              },
+              "criteria": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "numCompleted, numRequired."
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "maxProperties": 0
+                  }
+                ],
+                "description": "Only for one not completed."
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "maxProperties": 0
+        }
+      ]
+    }
+  }
+}
