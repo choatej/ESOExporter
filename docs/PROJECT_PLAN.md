@@ -147,7 +147,7 @@ see "Order and dependencies" above.
 | M3 | First extractors | M2 | done | [#20](https://github.com/choatej/ESOExporter/pull/20), [#23](https://github.com/choatej/ESOExporter/pull/23), [#24](https://github.com/choatej/ESOExporter/pull/24), [#27](https://github.com/choatej/ESOExporter/pull/27), [#28](https://github.com/choatej/ESOExporter/pull/28), [#29](https://github.com/choatej/ESOExporter/pull/29), [#31](https://github.com/choatej/ESOExporter/pull/31), [#32](https://github.com/choatej/ESOExporter/pull/32), [#33](https://github.com/choatej/ESOExporter/pull/33), [#36](https://github.com/choatej/ESOExporter/pull/36) |
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
-| M6 | Default post-processor | M5 | in progress | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57) |
+| M6 | Default post-processor | M5 | in progress | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58) |
 | M7 | Remaining extractors | M3 | not started | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
 
@@ -195,7 +195,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#55](https://github.com/choatej/ESOExporter/pull/55) | ESO-Hub Build Editor import link (`feat/format-esohub`) | M5 | merged |
 | [#56](https://github.com/choatej/ESOExporter/pull/56) | TypeScript data layer: model generator, SavedVariables parser, normalization (`feat/web-viewer`) | M6 | merged |
 | [#57](https://github.com/choatej/ESOExporter/pull/57) | Outputs in TypeScript: Markdown view, ESO-Hub link, redaction (`feat/web-formats`) | M6 | merged |
-| planned | Default post-processor: browser viewer page (`feat/web-page`) | M6 | planned |
+| [#58](https://github.com/choatej/ESOExporter/pull/58) | Default post-processor: browser viewer page (`feat/web-page`) | M6 | merged |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
@@ -339,16 +339,22 @@ added to the "main checks" ruleset.
 and redaction, matching the Python tool on the expected files. Decided (2026-12-12): outputs and
 page are separate pull requests; all the Python tool's outputs; a plain page with no UI framework.
 
-**Next: the browser page** (`feat/web-page`). Already decided: it takes the file from a picker or
-drag and drop, uploads nothing, lists the characters in the file, and gives each its Markdown view,
-"Open in ESO-Hub", JSON and Markdown downloads and a redact switch. Ask the maintainer:
+**The browser page is in** (`feat/web-page`). Decided (2026-12-13): the Markdown view is shown as
+preformatted text, the page offers the ESO-Hub language (English by default), and the single-file
+build is its own pull request. It was run in headless Chrome on Windows with the hand-built
+fixture (pick, drop, downloads, redact, language, a bad file, a hostile name). Not tried: Firefox,
+Safari, or a real export from the game.
 
-1. How should the Markdown view appear? Recommendation: as preformatted text, which needs no
-   Markdown renderer and cannot turn a stranger's file into markup.
-2. Should the single-file build (`feat/web-packaging`) stay a separate pull request?
-   Recommendation: yes, with the headless browser test there.
-3. Should the page offer the ESO-Hub language? Recommendation: yes, a list defaulting to English,
-   matching `--lang`.
+**Next: the single-file build and headless browser test** (`feat/web-packaging`), which finishes
+M6 with the identical-output check. Today `npm run build` writes `dist/esoexporter.html` and
+`dist/esoexporter.js`. Ask the maintainer:
+
+1. Should the single file carry a Content-Security-Policy that blocks all network requests?
+   Recommendation: yes, so "not uploaded" is enforced by the browser. Ajv compiles the validator
+   at run time, which needs `unsafe-eval`; try precompiling it at build time to avoid that.
+2. Which tool runs the headless browser test? Recommendation: Playwright with Chromium only, as a
+   development dependency, run in the `typescript` CI job.
+3. Should Firefox be tested too? Recommendation: by hand once before release, not in CI.
 
 ### Confirm before release
 

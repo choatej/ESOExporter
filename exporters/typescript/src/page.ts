@@ -1,0 +1,139 @@
+/**
+ * The browser page (page.html). It reads one SavedVariables file and sends nothing anywhere.
+ *
+ * Strings from the file may be another person's, so they only ever reach the page as text:
+ * nothing here parses HTML.
+ */
+
+import { LANGUAGES, type Language } from "./esohub.ts";
+import { ExportError, loadExport, type Normalized } from "./model.ts";
+import { characterViews, type CharacterView } from "./view.ts";
+
+function byId<T extends HTMLElement>(id: string): T {
+  const found = document.getElementById(id);
+  if (!found) throw new Error(`page.html has no element #${id}`);
+  return found as T;
+}
+
+const picker = byId<HTMLInputElement>("file");
+const redactSwitch = byId<HTMLInputElement>("redact");
+const languageList = byId<HTMLSelectElement>("lang");
+const status = byId("status");
+const characters = byId("characters");
+
+let loaded: Normalized | undefined;
+/** Counts the files chosen, so that a slow read cannot replace a newer one. */
+let latest = 0;
+
+function element<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  text?: string,
+): HTMLElementTagNameMap[K] {
+  const made = document.createElement(tag);
+  if (text !== undefined) made.textContent = text;
+  return made;
+}
+
+function download(name: string, type: string, content: string): void {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const anchor = element("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.click();
+  // Not at once: some browsers read the blob only after the click has returned.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+function button(label: string, act: () => void): HTMLButtonElement {
+  const made = element("button", label);
+  made.type = "button";
+  made.addEventListener("click", act);
+  return made;
+}
+
+function section(view: CharacterView): HTMLElement {
+  const made = element("section");
+  const actions = element("p");
+  actions.className = "actions";
+  if (view.link) {
+    const anchor = element("a", "Open in ESO-Hub");
+    anchor.href = view.link.url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    actions.append(anchor);
+  }
+  actions.append(
+    button("Download JSON", () =>
+      download(`${view.fileName}.json`, "application/json", view.json()),
+    ),
+    button("Download Markdown", () =>
+      download(`${view.fileName}.md`, "text/markdown", view.markdown),
+    ),
+  );
+  made.append(element("h2", view.name), actions);
+  if (!view.link) {
+    made.append(element("p", "No ESO-Hub link: the export has no character identity."));
+  } else if (view.link.missingTopics.length) {
+    const missing = view.link.missingTopics.join(", ");
+    made.append(element("p", `Parts of the ESO-Hub link are empty. Not exported: ${missing}.`));
+  }
+  made.append(element("pre", view.markdown));
+  return made;
+}
+
+function render(): void {
+  characters.replaceChildren();
+  if (!loaded) return;
+  const views = characterViews(loaded.export, {
+    redact: redactSwitch.checked,
+    lang: languageList.value as Language,
+  });
+  characters.append(...views.map(section));
+  if (!views.length) characters.append(element("p", "No characters in this export."));
+}
+
+async function open(file: File): Promise<void> {
+  const chosen = ++latest;
+  loaded = undefined;
+  render();
+  status.className = "";
+  status.textContent = `Reading ${file.name}…`;
+  try {
+    const result = loadExport(new Uint8Array(await file.arrayBuffer()));
+    if (chosen !== latest) return;
+    loaded = result;
+    render();
+    const skipped = result.skippedTopics.join(", ");
+    status.textContent = skipped
+      ? `Read ${file.name}. Left out unknown topics: ${skipped}.`
+      : `Read ${file.name}.`;
+  } catch (error) {
+    if (chosen !== latest) return;
+    loaded = undefined;
+    characters.replaceChildren();
+    status.className = "error";
+    status.textContent =
+      error instanceof ExportError
+        ? `Could not read ${file.name}: ${error.message}`
+        : `Could not read ${file.name}. ${String(error)}`;
+  }
+}
+
+languageList.append(...LANGUAGES.map((lang) => new Option(lang, lang)));
+
+picker.addEventListener("change", () => {
+  const file = picker.files?.[0];
+  if (file) void open(file);
+  // So that choosing the same file again, after a new save, reads it again.
+  picker.value = "";
+});
+redactSwitch.addEventListener("change", render);
+languageList.addEventListener("change", render);
+
+// The whole page takes a drop; without this the browser would open the dropped file instead.
+document.addEventListener("dragover", (event) => event.preventDefault());
+document.addEventListener("drop", (event) => {
+  event.preventDefault();
+  const file = event.dataTransfer?.files[0];
+  if (file) void open(file);
+});

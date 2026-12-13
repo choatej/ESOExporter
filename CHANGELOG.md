@@ -8,10 +8,13 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- A browser page for the default post-processor: choose or drop a SavedVariables file to see each
+  character's Markdown view, open it in ESO-Hub and download it as JSON or Markdown, optionally
+  redacted. The file is not uploaded. It is not yet a single self-contained file.
 - The default post-processor writes the same Markdown view, ESO-Hub links and redacted exports as
-  the Python tool. There is still no page.
+  the Python tool.
 - The default post-processor's data layer, in TypeScript (`exporters/typescript`): it reads a
-  SavedVariables file and produces the same normalized model as the Python tool. There is no page yet.
+  SavedVariables file and produces the same normalized model as the Python tool.
 - `esoexport --format esohub` writes one ESO-Hub Build Editor link per character, `--lang` picks the
   page's language, and `--character` limits any format to one character. Some values in the link are
   not yet confirmed against the site.

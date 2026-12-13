@@ -12,7 +12,7 @@
     "models": "node scripts/gen-models.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "esbuild src/index.ts --bundle --platform=browser --format=esm --target=es2022 --outfile=dist/esoexporter.js",
+    "build": "esbuild src/page.ts --bundle --platform=browser --format=iife --target=es2022 --outfile=dist/esoexporter.js && node -e \"fs.copyFileSync('src/page.html', 'dist/esoexporter.html')\"",
     "check": "npm run models && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

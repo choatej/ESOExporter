@@ -1,0 +1,51 @@
+/** What the page shows for an export: one entry per character. No DOM here, so tests can run it. */
+
+import { esohubLink, type Language, type Link } from "./esohub.ts";
+import type { Export } from "./generated/models.ts";
+import { compareText } from "./lists.ts";
+import { toMarkdown } from "./markdown.ts";
+import { toJson } from "./model.ts";
+import { redact } from "./redact.ts";
+
+export interface Options {
+  redact: boolean;
+  lang: Language;
+}
+
+export interface CharacterView {
+  name: string;
+  /** A file name for this character's downloads, without the extension. */
+  fileName: string;
+  markdown: string;
+  /** Undefined when the export lacks the identity topic for this character. */
+  link: Link | undefined;
+  /** The JSON download, made only when asked for because it can be large. */
+  json: () => string;
+}
+
+/** `name` with everything but letters, digits, `-` and `_` replaced, so any system accepts it. */
+function fileName(name: string): string {
+  const safe = name.replace(/[^\p{L}\p{M}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "");
+  return Array.from(safe).slice(0, 64).join("") || "character";
+}
+
+/**
+ * The characters of `data`, ordered as in the Markdown view. Each one's outputs are those of an
+ * export holding only that character. Redaction is applied to the whole export first, so the
+ * characters of one file keep different numbers.
+ */
+export function characterViews(data: Export, options: Options): CharacterView[] {
+  const shown = options.redact ? redact(data) : data;
+  return Object.entries(shown.characters ?? {})
+    .sort(([idA, a], [idB, b]) => compareText(a.name, b.name) || compareText(idA, idB))
+    .map(([id, character]) => {
+      const only: Export = { ...shown, characters: { [id]: character } };
+      return {
+        name: character.name,
+        fileName: fileName(character.name),
+        markdown: toMarkdown(only),
+        link: esohubLink(character.topics, options.lang),
+        json: () => toJson(only),
+      };
+    });
+}
