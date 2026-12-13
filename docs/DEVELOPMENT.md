@@ -13,7 +13,8 @@ tools/dev-setup.sh                 # check only; lists what is missing
 sudo apt-get install -y luajit lua5.1 lua-check   # Debian, Ubuntu, WSL (see below for macOS)
 tools/dev-setup.sh --install       # StyLua, Task and uv into ~/.local/bin; uv sync; commit email;
                                    # asks before installing lychee and the deploy-eso-addon skill
-task check                         # everything CI runs
+task check                         # everything CI runs, and the API name check
+task api:check                     # game names against the API documentation (skips without it)
 lua5.1 tests/lua/run.lua           # the specs under stock Lua 5.1 too
 ```
 

@@ -204,7 +204,7 @@ see "Order and dependencies" above.
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45), [#64](https://github.com/choatej/ESOExporter/pull/64) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
-| M7 | Remaining extractors | M3 | not started | |
+| M7 | Remaining extractors | M3 | in progress | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
 | M9 | Ease of use | M6 | not started | |
 
@@ -254,7 +254,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#56](https://github.com/choatej/ESOExporter/pull/56) | TypeScript data layer: model generator, SavedVariables parser, normalization (`feat/web-viewer`) | M6 | merged |
 | [#57](https://github.com/choatej/ESOExporter/pull/57) | Outputs in TypeScript: Markdown view, ESO-Hub link, redaction (`feat/web-formats`) | M6 | merged |
 | [#58](https://github.com/choatej/ESOExporter/pull/58) | Default post-processor: browser viewer page (`feat/web-page`) | M6 | merged |
-| [#67](https://github.com/choatej/ESOExporter/pull/67) | Single-file build and headless browser test (`feat/web-packaging`) | M6 | open |
+| [#67](https://github.com/choatej/ESOExporter/pull/67) | Single-file build and headless browser test (`feat/web-packaging`) | M6 | merged |
 | planned | Check the declared game names against the API documentation (`test/api-names`) | M7 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
@@ -394,17 +394,20 @@ not tried with a real export from the game, or in Firefox or Safari.
 **For the maintainer:** the CI `typescript` job, which now runs the browser test, is not a required
 check until it is added to the "main checks" ruleset.
 
-**Next: M7, the remaining extractors.** The tree already lists five topics without an extractor:
-`account.currency`, `character.inventory.backpack`, `account.inventory.bank`,
-`account.inventory.craft_bag` and `account.achievements`. Ask the maintainer:
+**M7 is in progress.** Decided with the maintainer (2026-12-13):
 
-1. Which topics must be in v0.1.0? Recommendation: those five; collectibles, crafting knowledge,
-   antiquities, quests, housing, guilds, PvP, companions, titles and progression come after the
-   release.
-2. In what order? Recommendation: the API name check (`test/api-names`) first, then currency (the
-   first account topic), backpack, bank, craft bag, and achievements last, one pull request each.
-3. What should the Markdown view show for the new topics? Recommendation: keep one line of counts
-   each until names are resolved, since item and achievement ids alone tell a reader little.
+- Scope is the areas the milestone names: the five tree topics without an extractor, then
+  collectibles, crafting knowledge, antiquities, progression, quests, housing, guilds, PvP,
+  companions and titles. The extras in CharacterMarkdown's catalog (riding, armory builds, outfit
+  styles, DLC access, world progress, location) wait.
+- One pull request per area, not per topic, squash-merged by the agent once CI is green.
+- Two in-game passes: after currency and inventory, and after the last area.
+- Guilds export the character's own membership only (guild id and name, rank, member count), no
+  rosters and no mail; redaction replaces guild names.
+- Crafting knowledge comes from the game API only, not LibCharacterKnowledge.
+- Large catalogs export every entry with its state, locked ones included, as compact id records.
+- The Markdown view gets one line of counts per new topic.
+- A change of game account is handled like a change of server (open decision 11).
 
 **Checked in game** (API 101051, 12.1.7, 2026-12-13):
 
