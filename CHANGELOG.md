@@ -174,6 +174,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Changed
 
+- `tools/dev-setup.sh` checks for lychee, which `task markdown:check` needs, and `--install` asks
+  whether to install the version CI uses. It is optional.
 - The docs and `tools/dev-setup.sh` no longer assume where the repository is cloned: reference
   checkouts are looked for beside the primary checkout.
 - The topic tree drops `character.stats.attributes`: attribute points are part of
