@@ -12,7 +12,7 @@ cd ESOExporter
 tools/dev-setup.sh                 # check only; lists what is missing
 sudo apt-get install -y luajit lua5.1 lua-check   # Debian, Ubuntu, WSL (see below for macOS)
 tools/dev-setup.sh --install       # StyLua, Task and uv into ~/.local/bin; uv sync; commit email;
-                                   # asks before installing the deploy-eso-addon Claude Code skill
+                                   # asks before installing lychee and the deploy-eso-addon skill
 task check                         # everything CI runs
 lua5.1 tests/lua/run.lua           # the specs under stock Lua 5.1 too
 ```
@@ -52,11 +52,13 @@ their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 | [uv](https://docs.astral.sh/uv/) | the Python projects in `exporters/python` and `tools` (it fetches Python and the dev tools itself) | 0.13.7 (`--install`) | `--install` | `--install` |
 | [Node.js](https://nodejs.org) (`node`, `npm`, `npx`) | the TypeScript post-processor in `exporters/typescript` (`task ts:check`, part of `task check`), and `task markdown:check` | 22.12 or later; CI uses 22 | [packages](https://nodejs.org/en/download) | `brew install node` |
 | Chromium for [Playwright](https://playwright.dev) | the browser test of the built post-processor (`task ts:check`) | the one the locked `@playwright/test` expects | in `exporters/typescript`: `npm ci && npx playwright install chromium`; if system libraries are missing, `sudo npx playwright install-deps chromium` | the same, without `install-deps` |
-| [lychee](https://github.com/lycheeverse/lychee) | `task markdown:check`, the link check; only for Markdown changes | 0.24.2, the version CI uses | [releases](https://github.com/lycheeverse/lychee/releases) | `brew install lychee` |
+| [lychee](https://github.com/lycheeverse/lychee) | `task markdown:check`, the link check; only for Markdown changes | 0.24.2, the version CI uses | `--install` (asks first) | `--install` (asks first) |
 | [gh](https://cli.github.com) | pull requests, `task hygiene:prs` | any | [packages](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) | `brew install gh` |
 
 The versions pinned in `tools/dev-setup.sh` are bumped by hand. StyLua must stay equal to the
-version in `.github/workflows/ci.yml`. `tools/dev-setup.sh` does not check lychee.
+version in `.github/workflows/ci.yml`. lychee is optional: the script only notes a missing or
+different version, and `--install` asks before installing it. Keep its pin equal to the version
+the CI job's `lychee-action` runs.
 
 ## Git and GitHub
 
