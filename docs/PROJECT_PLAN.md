@@ -425,19 +425,20 @@ M6 with the identical-output check. Today `npm run build` writes `dist/esoexport
    development dependency, run in the `typescript` CI job.
 3. Should Firefox be tested too? Recommendation: by hand once before release, not in CI.
 
-**Checked in game** (API 101051, 12.1.7, 2026-12-13, LibAsync installed):
+**Checked in game** (API 101051, 12.1.7, 2026-12-13):
 
 - Before the fix, a save on EU over an NA export left the NA character labelled `EU Megaserver`.
 - With it, a save on NA dropped the EU export and said so, and a save on EU dropped the NA one: the
   file then held only the EU character, and it validated. The line was missed once on EU and seen on
   a retest; it had most likely scrolled out of view.
 - "Save and reload" works: it replaces the separate "Save now" and "Reload UI" buttons chosen for M4
-  (decided 2026-12-13).
+  (decided 2026-12-13). It works with and without LibAsync; without it the save is noticeably
+  slower but usable.
 - NA and EU share one `live` folder and SavedVariables file, and `GetWorldName` on EU returns
   `EU Megaserver`.
 
-**Not yet checked:** "Save and reload" without LibAsync, and which folder and server name the public
-test server uses (`task deploy` only knows `live`).
+**Not yet checked:** which folder and server name the public test server uses (`task deploy` only
+knows `live`).
 
 ### Confirm before release
 
