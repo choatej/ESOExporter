@@ -119,6 +119,11 @@ tasks:
     cmds:
       - python3 tools/scripts/check_hygiene.py --prs
 
+  api:check:
+    desc: Check the add-on's game names against the API documentation (skips when it is not there)
+    cmds:
+      - python3 tools/scripts/check_api_names.py
+
   check:
     desc: Everything CI will run later - formatting, lint and tests
     cmds:
@@ -128,3 +133,4 @@ tasks:
       - task: python:check
       - task: ts:check
       - task: hygiene
+      - task: api:check
