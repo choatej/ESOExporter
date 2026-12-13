@@ -98,7 +98,8 @@ TypeScript, built into one self-contained HTML file: browser-based, local, no in
 Same fixtures and the same normalized model as the Python tool. Its data models come from its
 own generator over the same schema, so only the parser, name resolution and
 interface are written by hand. It offers the same build-site formats as the Python tool, for
-example an "Open in ESO-Hub" button.
+example an "Open in ESO-Hub" button. The single file keeps a slot where a launcher can put the
+SavedVariables text in (M9), so the viewer can open with the data already loaded.
 
 *Exit:* both post-processors produce identical normalized output for every
 fixture.
@@ -108,7 +109,9 @@ fixture.
 Inventory, achievements, collectibles, crafting knowledge, antiquities,
 progression, currency, quests, housing, guilds, PvP, companions, titles, and
 others as the tree grows. Heavy topics stay opt-in. Topics are added one pull
-request at a time.
+request at a time. Because every extractor calls new game functions, a local check comes early in
+the milestone: each game name declared in `.luacheckrc` must appear in the API documentation (which
+is git-ignored, so the check cannot run in CI).
 
 *Exit:* the topic catalog in `tree.json` has an extractor, a schema, a fixture
 and a post-processor mapping for each entry.
@@ -121,6 +124,8 @@ and a post-processor mapping for each entry.
   published add-ons do; if the upload is rejected for it, use a comment-only `license.lua` that no
   manifest lists. Describe any other non-code file (changelog, `LibExportStore/README.md`) in the
   listing, and check that the listing may link to the web tool.
+- If it may, link to the download from the listing's description and from the settings screen, so a
+  user can find the post-processor without knowing about GitHub.
 - User documentation, which also gates the release (decided 2026-12-13): no release until the
   guide is written and matches what is being released.
   - Usage: install, configure, export, post-process, clear.
@@ -134,6 +139,29 @@ and a post-processor mapping for each entry.
 
 *Exit:* v0.1.0 installable from ESOUI.
 
+### M9: Ease of use
+
+Fewer steps between playing and reading the export. Not a release gate.
+
+- A "Save and reload" button that says after the reload that the export was written.
+- An opt-in save of the light topics at logout (`EVENT_PLAYER_DEACTIVATED`), so an export does not
+  have to be remembered. *(Verify that a save made there reaches the file.)*
+- A launcher, shipped with the GitHub release, that finds the SavedVariables file and opens the
+  viewer with it loaded. Windows first. The page it writes holds the user's data, so it must say so
+  and offer redaction. It must not run at sign-in or in the background.
+- To consider: compare several exports over time, or several characters, in the post-processor.
+
+*Exit:* a user goes from the game to the viewer without looking for a file.
+
+### Ideas from Fury's Character Tracker
+
+M7 to M9 take ideas from reading
+[Fury's Character Tracker](https://github.com/AlbertHoffpauir/FurysCharacterTracker) (2026-12-13):
+the launcher and its data slot, the download link, saving without being asked, one button to save
+and reload, the API documentation check, and history over time. Its license (PolyForm
+Noncommercial) does not allow using its code here. Not taken: a board inside the game or formatting
+there, which are non-goals, and running the SavedVariables file as Lua (ours is parsed).
+
 ## Order and dependencies
 
 - M0, M1, M2, M3 run in that order. Housekeeping pull requests (CI, docs, handoff)
@@ -142,6 +170,7 @@ and a post-processor mapping for each entry.
   M3 is done. M5 only needs real output from M2 or M3.
 - M6 (default post-processor) follows M5, because it reuses its fixtures and model.
 - M8 (release) needs M4, M6 and enough of M7 to be useful.
+- M9 (ease of use) needs M6. Its parts are independent and do not hold up M8.
 
 ## Pull request roadmap
 
@@ -161,6 +190,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | in progress | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58) |
 | M7 | Remaining extractors | M3 | not started | |
 | M8 | First release | M4, M6, enough of M7 | not started | |
+| M9 | Ease of use | M6 | not started | |
 
 M4, M5 and M7 are independent of each other, so their rows below are in milestone
 order, not delivery order.
@@ -208,11 +238,14 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#57](https://github.com/choatej/ESOExporter/pull/57) | Outputs in TypeScript: Markdown view, ESO-Hub link, redaction (`feat/web-formats`) | M6 | merged |
 | [#58](https://github.com/choatej/ESOExporter/pull/58) | Default post-processor: browser viewer page (`feat/web-page`) | M6 | merged |
 | planned | Single-file build and headless browser test (`feat/web-packaging`) | M6 | planned |
+| planned | Check the declared game names against the API documentation (`test/api-names`) | M7 | planned |
 | planned | Remaining extractors, one pull request per topic (`feat/topic-<id>`) | M7 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
+| planned | "Save and reload" button and opt-in save at logout (`feat/save-flow`) | M9 | planned |
+| planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
 
 **Housekeeping.** Tooling, docs and handoff changes that belong to no milestone and
 gate none. They happen whenever they are needed, which is why they are numbered between
@@ -250,7 +283,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#59](https://github.com/choatej/ESOExporter/pull/59) | The linters read only the changed files on a pull request (`ci/markdownlint-changed`) | merged |
 | [#60](https://github.com/choatej/ESOExporter/pull/60) | Keep the post-processor out of the add-on download (ESOUI file rules) | merged |
 | [#61](https://github.com/choatej/ESOExporter/pull/61) | Dependency review in CI, and the repository's vulnerability scanning written down (`ci/dependency-review`) | merged |
-| [#62](https://github.com/choatej/ESOExporter/pull/62) | Security scans and documentation gate a release (`docs/release-scan-gate`) | open |
+| [#62](https://github.com/choatej/ESOExporter/pull/62) | Security scans and documentation gate a release (`docs/release-scan-gate`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -370,6 +403,11 @@ M6 with the identical-output check. Today `npm run build` writes `dist/esoexport
    development dependency, run in the `typescript` CI job.
 3. Should Firefox be tested too? Recommendation: by hand once before release, not in CI.
 
+**Check in game:** save on one server, then on another (EU or PTS with the same SavedVariables
+file), and confirm the chat line and that only the second server's data is left. It is also not
+confirmed whether NA, EU and PTS share a folder or use `live`, `liveeu` and `pts`; `task deploy`
+only knows `live`.
+
 ### Confirm before release
 
 The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, open the link and
@@ -458,6 +496,10 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
    `uespCharData` Lua file, but its format is uespLog's internal one, mixes in display text,
    and is UESP's own upload endpoint. Proposed: not before the first release, and only after
    asking UESP. See [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md).
+11. Two game accounts on one PC share the export file: characters from both are kept, and account
+    topics belong to whichever saved last. The export holds no account name, so the file cannot
+    tell. Proposed: remember which account wrote it outside the export and drop it on a change, as
+    for another server.
 
 ## Assumptions to verify in game
 
@@ -465,6 +507,8 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
   named after the add-on.
 - `EVENT_PLAYER_ACTIVATED` fires at a point where the login reminder is visible in chat.
 - Character ids are stable and unique per account and server.
+- Which SavedVariables folder each server uses, and what `GetWorldName` returns on the EU and test
+  servers.
 - The settings panel (LibAddonMenu-2.0) is reachable and usable in gamepad mode on Steam Deck.
 
 ## Appendix: library survey (2026-11-21)

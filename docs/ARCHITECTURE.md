@@ -267,6 +267,12 @@ with no separator). Empty tables arrive as `{}` whether they were lists or objec
 because Lua cannot tell them apart; readers must allow for that. Adding optional
 fields inside `meta` is not a breaking change. Adding a top-level key is.
 
+A file holds one server's data. `meta` and `account.topics` exist once each, so a save onto an
+export whose `meta.server` differs (NA, EU or the test server `PTS`) starts an empty one and says
+so in chat, instead of relabelling and mixing what was there. Keying the file by server was not
+chosen: it needs a new schema, and exports are meant to be short-lived. The same is not done for
+two game accounts on one PC, which the file cannot tell apart (see the open decisions in the plan).
+
 ### 4.2 Raw data
 
 - Store IDs and enums as numbers, item links as the original string, and names

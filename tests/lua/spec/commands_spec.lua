@@ -76,4 +76,13 @@ describe("Commands.Summary", function()
         truthy(lines[1]:find(expected, 1, true), lines[1])
         eq(lines[2], "ESOExporter: a.d failed: boom")
     end)
+
+    it("says when a stored export from another server was dropped", function()
+        local result = { stored = { "a.b" }, removed = {}, missing = {}, failed = {}, dropped = 0 }
+        result.discarded = "EU Megaserver"
+        local lines = Commands.Summary(result)
+        eq(#lines, 2)
+        truthy(lines[1]:find("dropped the stored export from EU Megaserver", 1, true), lines[1])
+        truthy(lines[2]:find("saved 1 topic", 1, true), lines[2])
+    end)
 end)

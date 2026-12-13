@@ -98,6 +98,13 @@ function Commands.Summary(result)
         table.concat(parts, "; ")
             .. ". The file is written on /reloadui, logout or quit (SavedVariables/ESOExporterData.lua).",
     }
+    if result.discarded then
+        table.insert(
+            lines,
+            1,
+            "ESOExporter: dropped the stored export from " .. result.discarded .. "; a file holds one server's data."
+        )
+    end
     for _, failure in ipairs(result.failed) do
         lines[#lines + 1] = "ESOExporter: " .. failure.id .. " failed: " .. failure.message
     end

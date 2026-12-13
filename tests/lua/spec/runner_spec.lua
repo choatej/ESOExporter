@@ -175,6 +175,51 @@ describe("Runner.Run", function()
     end)
 end)
 
+describe("Runner and a stored export from another server", function()
+    local function stored(server)
+        return {
+            meta = { schema = 1, addon = "ESOExporter", server = server },
+            account = { topics = { ["account.currency"] = { kind = "data" } } },
+            characters = { ["1"] = { name = "Old", topics = {} } },
+        }
+    end
+
+    local function saveOn(server, container)
+        local index = newIndex()
+        local registry = Registry.New(index)
+        registry:Register("character.identity", function()
+            return { level = 50 }
+        end)
+        local request = job(index, registry, { "character.identity" }, container)
+        request.meta = { schema = 1, addon = "ESOExporter", server = server }
+        return Runner.Run(request)
+    end
+
+    for _, case in ipairs({
+        { "NA Megaserver", "EU Megaserver" },
+        { "EU Megaserver", "NA Megaserver" },
+        { "NA Megaserver", "PTS" },
+    }) do
+        it("drops an export from " .. case[1] .. " when saving on " .. case[2], function()
+            local container, result = saveOn(case[2], stored(case[1]))
+            eq(container.meta.server, case[2])
+            eq(container.account, nil)
+            eq(container.characters["1"], nil)
+            eq(container.characters[CHARACTER.id].topics["character.identity"].data, { level = 50 })
+            eq(result.discarded, case[1])
+        end)
+    end
+
+    it("keeps an export from the same server, or one that does not say", function()
+        for _, server in ipairs({ "NA Megaserver", false }) do
+            local container, result = saveOn("NA Megaserver", stored(server or nil))
+            truthy(container.characters["1"])
+            truthy(container.account)
+            eq(result.discarded, nil)
+        end
+    end)
+end)
+
 describe("Runner.RunAsync", function()
     local function setup()
         local index = newIndex()

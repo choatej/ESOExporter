@@ -19,11 +19,14 @@
 -- listed in result.failed and stores nothing; it never stops the others. A topic with no extractor
 -- is listed in result.missing. A topic that runs replaces its earlier entry; topics that do not run
 -- keep theirs unless they are in `remove` (for a character topic, only this character's entry
--- goes). Run is synchronous; RunAsync does the same work one topic per scheduled step (see
--- below), which the game glue backs with LibAsync when it is installed.
+-- goes). A stored export from another server (meta.server: NA, EU or the test server) is dropped
+-- whole, so one file never mixes them; result.discarded then names that server. Run is
+-- synchronous; RunAsync does the same work one topic per scheduled step (see below), which the
+-- game glue backs with LibAsync when it is installed.
 --
 -- result = { stored = { ids }, removed = { ids }, missing = { ids }, failed = { { id = ..., message = ... } },
---            nodes = n, stringBytes = n, dropped = n }   -- the last three summed over stored entries
+--            nodes = n, stringBytes = n, dropped = n,    -- these three summed over stored entries
+--            discarded = "EU Megaserver" }               -- only when another server's export was dropped
 
 local Runner = {}
 
@@ -32,6 +35,16 @@ local function storePath(node, id, character)
         return { "account", "topics", id }
     end
     return { "characters", character.id, "topics", id }
+end
+
+-- The server the stored export came from, when it is not the one being saved. Account topics and
+-- meta are one per file, so keeping it would relabel and mix its data.
+local function otherServer(container, meta)
+    local stored = type(container.meta) == "table" and container.meta.server
+    if stored and stored ~= meta.server then
+        return stored
+    end
+    return nil
 end
 
 -- Check the job and make the state one run works on.
@@ -47,8 +60,12 @@ local function begin(job)
         error("Runner: LibExportStore is not loaded", 3)
     end
     local container = type(job.container) == "table" and job.container or {}
-    container.meta = job.meta
     local result = { stored = {}, removed = {}, missing = {}, failed = {}, nodes = 0, stringBytes = 0, dropped = 0 }
+    result.discarded = otherServer(container, job.meta)
+    if result.discarded then
+        container = {}
+    end
+    container.meta = job.meta
     for _, id in ipairs(job.remove or {}) do
         local node = index.nodes[id]
         local character = job.character
