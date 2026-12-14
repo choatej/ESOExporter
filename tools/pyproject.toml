@@ -13,7 +13,7 @@ dev = [
     "black>=26.12.0",
     "pyrefly>=0.40",
     "pytest>=8.3",
-    "ruff>=0.8",
+    "ruff>=0.17.7",
     "types-jsonschema>=4.26.0.20261006",
 ]
 

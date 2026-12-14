@@ -19,7 +19,7 @@ dev = [
     "pyrefly>=0.40",
     "pytest>=8.3",
     "pytest-cov>=6.0",
-    "ruff>=0.8",
+    "ruff>=0.17.7",
     "types-jsonschema>=4.26.0.20261006",
     "typing-extensions>=4.13",
 ]
