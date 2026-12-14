@@ -5,3 +5,4 @@ Test Character One
 Test Character Two
 # Invented guild names.
 Test Guild One
+Test Guild Two

@@ -35,6 +35,14 @@ ESOExporter.TopicTreeData = {
                             cost = "heavy",
                         },
                         {
+                            id = "account.inventory.house_storage",
+                            type = "topic",
+                            label = "House storage",
+                            default = false,
+                            scope = "account",
+                            cost = "heavy",
+                        },
+                        {
                             id = "account.inventory.craft_bag",
                             type = "topic",
                             label = "Craft bag",

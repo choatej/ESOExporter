@@ -86,6 +86,9 @@ function Commands.Summary(result, written)
     if #result.removed > 0 then
         parts[#parts + 1] = "removed " .. plural(#result.removed, "switched-off topic", "switched-off topics")
     end
+    if result.kept and #result.kept > 0 then
+        parts[#parts + 1] = plural(#result.kept, "topic", "topics") .. " not readable now, any earlier data kept"
+    end
     if #result.missing > 0 then
         parts[#parts + 1] = plural(#result.missing, "topic has", "topics have") .. " no extractor yet"
     end

@@ -72,6 +72,11 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/account.inventory.bank.schema.json" } }
         },
+        "account.inventory.house_storage": {
+          "title": "account.inventory.house_storage entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.inventory.house_storage.schema.json" } }
+        },
         "account.inventory.craft_bag": {
           "title": "account.inventory.craft_bag entry",
           "$ref": "#/$defs/entry",

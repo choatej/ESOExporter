@@ -226,7 +226,7 @@ is where their numbers and links go once they are opened.
 | `feat/packaging` | Add-on packaging and manifest check scripts, with tests | M8 | planned |
 | `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch | M8 | planned |
 | `ci/release-artifacts` | Release job: build, checksums, attestations, upload; PyPI trusted publishing | M8 | planned |
-| `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | open |
+| `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | merged |
 
 The CI workflow is independent of the product work and worth doing before more code
 lands, so every later pull request is checked. The packaging and release rows can follow

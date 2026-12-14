@@ -170,6 +170,7 @@ const LISTED = [
   ["character.inventory.backpack", "Backpack", "items", "item"],
   ["account.currency", "Currencies", "currencies", "amount"],
   ["account.inventory.bank", "Bank", "bags", "bag"],
+  ["account.inventory.house_storage", "House storage", "bags", "bag"],
   ["account.inventory.craft_bag", "Craft bag", "items", "material"],
 ] as const;
 
@@ -183,7 +184,7 @@ function listed(topics: Topics): string[] {
     if (!data) continue;
     const found = list(data[key] as Records) as { items?: Records }[];
     let value = count(found.length, noun);
-    if (id === "account.inventory.bank") {
+    if (key === "bags") {
       const items = sum(found.map((bag) => list(bag.items ?? []).length));
       value = `${count(items, "item")} in ${value}`;
     }
@@ -235,7 +236,10 @@ const WORDED: readonly (readonly [string, string, (data: Each) => string])[] = [
   [
     "character.progression",
     "Progression",
-    (data) => `${text(data.xp)} of ${text(data.xpMax)} experience`,
+    (data) =>
+      data.xpMax
+        ? `${text(data.xp)} of ${text(data.xpMax)} experience`
+        : `${text(data.xp)} experience`,
   ],
   ["character.quests.journal", "Quest journal", (data) => count(records(data.quests).length, "quest")],
   [
@@ -249,9 +253,8 @@ const WORDED: readonly (readonly [string, string, (data: Each) => string])[] = [
   ["character.pvp", "Alliance War", (data) => `rank ${text(data.rank)}`],
   [
     "character.companion",
-    "Summoned companion",
+    "Companion",
     (data) => {
-      if (data.active !== true) return "none summoned";
       const items = count(records(data.gear).length, "item");
       return `id ${text(data.companionId)}, level ${text(data.level)}, ${items}`;
     },

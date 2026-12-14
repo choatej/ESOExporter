@@ -210,6 +210,9 @@ def _books(data: Mapping[str, Any]) -> str:
 
 
 def _progression(data: Mapping[str, Any]) -> str:
+    # The game answers 0 for the next level at the level cap.
+    if not data["xpMax"]:
+        return f"{_text(data['xp'])} experience"
     return f"{_text(data['xp'])} of {_text(data['xpMax'])} experience"
 
 
@@ -218,8 +221,6 @@ def _pvp(data: Mapping[str, Any]) -> str:
 
 
 def _companion(data: Mapping[str, Any]) -> str:
-    if not data["active"]:
-        return "none summoned"
     items = _number(len(data["gear"]), "item")
     return f"id {_text(data['companionId'])}, level {_text(data['level'])}, {items}"
 
@@ -247,6 +248,7 @@ _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "character.inventory.backpack": ("Backpack", _listed("items", "item")),
     "account.currency": ("Currencies", _listed("currencies", "amount")),
     "account.inventory.bank": ("Bank", _bank),
+    "account.inventory.house_storage": ("House storage", _bank),
     "account.inventory.craft_bag": ("Craft bag", _listed("items", "material")),
     "account.achievements": ("Achievements", _completed),
     "account.collectibles": ("Collectibles", _unlocked),
@@ -262,7 +264,7 @@ _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
     "account.housing": ("Houses", _owned("houses")),
     "account.companions": ("Companions", _owned("companions")),
     "character.pvp": ("Alliance War", _pvp),
-    "character.companion": ("Summoned companion", _companion),
+    "character.companion": ("Companion", _companion),
 }
 _SECTIONS = (_identity, _stats, _gear, _bars)
 

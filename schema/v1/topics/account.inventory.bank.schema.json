@@ -2,17 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/account.inventory.bank.schema.json",
   "title": "account.inventory.bank",
-  "description": "The data of a account.inventory.bank entry: the bank, ESO Plus bank and furnishing vault, and house storage when saved in an owned house. Fields may be added without a schema bump, so extra keys are allowed.",
+  "description": "The data of a account.inventory.bank entry: the bank, ESO Plus bank and furnishing vault. Fields may be added without a schema bump, so extra keys are allowed.",
   "type": "object",
   "required": [
-    "inOwnHouse",
     "bags"
   ],
   "properties": {
-    "inOwnHouse": {
-      "type": "boolean",
-      "description": "Whether house storage chests were read."
-    },
     "bags": {
       "anyOf": [
         {

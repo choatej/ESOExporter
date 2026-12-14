@@ -207,3 +207,15 @@ Unspent points: 0
 - Memento wheel: 8 filled slots
 - Emote wheel: 8 filled slots
 - Tool wheel: 4 filled slots
+- Carried currencies: 2 amounts
+- Backpack: 5 items
+- Titles: 2 titles
+- Antiquities: 2 of 4 recovered, 2 leads
+- Recipes: 2 of 4 known
+- Trait research: 8 of 8 known, 0 in progress
+- Lore library: 4 of 4 known
+- Progression: 75066882 experience
+- Quest journal: 3 quests
+- Completed quests: 2 quests
+- Alliance War: rank 6
+- Companion: id 8, level 20, 2 items

@@ -3,6 +3,54 @@
     "4500000000000001": {
       "name": "Test Character One",
       "topics": {
+        "character.antiquities": {
+          "data": {
+            "antiquities": [
+              {
+                "id": 18,
+                "loreAcquired": 1,
+                "loreEntries": 1,
+                "recovered": 1
+              },
+              {
+                "id": 19,
+                "loreAcquired": 1,
+                "loreEntries": 1,
+                "recovered": 1
+              },
+              {
+                "hasLead": true,
+                "id": 20,
+                "leadSeconds": 4337758,
+                "loreAcquired": 0,
+                "loreEntries": 1,
+                "recovered": 0
+              },
+              {
+                "hasLead": true,
+                "id": 21,
+                "leadSeconds": 7448158,
+                "loreAcquired": 0,
+                "loreEntries": 1,
+                "recovered": 0
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 2,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 26,
+            "numbers": 18,
+            "stringBytes": 183,
+            "strings": 0,
+            "tables": 6,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
         "character.champion_points.assigned": {
           "data": {
             "disciplines": [
@@ -1077,6 +1125,350 @@
           },
           "timestamp": 1796574758
         },
+        "character.companion": {
+          "data": {
+            "bar": [
+              {
+                "id": 186486,
+                "index": 3
+              },
+              {
+                "id": 157131,
+                "index": 4
+              }
+            ],
+            "collectibleId": 11113,
+            "companionId": 8,
+            "experience": 0,
+            "gear": [
+              {
+                "count": 1,
+                "link": "|H0:item:175841:430:1:0:0:0:0:0:0:0:0:0:0:0:257:0:0:1:0:0:0|h|h",
+                "slot": 0,
+                "trait": 43
+              },
+              {
+                "count": 1,
+                "link": "|H0:item:175863:430:1:0:0:0:0:0:0:0:0:0:0:0:257:0:0:1:0:0:0|h|h",
+                "slot": 1,
+                "trait": 52
+              }
+            ],
+            "level": 20,
+            "rapport": 5500,
+            "rapportLevel": 7,
+            "skillLines": [
+              {
+                "abilities": [
+                  {
+                    "abilityId": 186488,
+                    "rankRequired": 20,
+                    "unlocked": true
+                  },
+                  {
+                    "abilityId": 186056,
+                    "rankRequired": 1,
+                    "unlocked": true
+                  }
+                ],
+                "currentXP": 1159510,
+                "id": 241,
+                "isActive": true,
+                "isDiscovered": true,
+                "lastRankXP": 1011010,
+                "nextRankXP": 1159510,
+                "rank": 20,
+                "type": 1
+              },
+              {
+                "abilities": [
+                  {
+                    "abilityId": 186598,
+                    "rankRequired": 1,
+                    "unlocked": true
+                  },
+                  {
+                    "abilityId": 186602,
+                    "rankRequired": 8,
+                    "unlocked": true
+                  }
+                ],
+                "currentXP": 1159510,
+                "id": 243,
+                "isActive": true,
+                "isDiscovered": true,
+                "lastRankXP": 1011010,
+                "nextRankXP": 1159510,
+                "rank": 20,
+                "type": 1
+              },
+              {
+                "abilities": [
+                  {
+                    "abilityId": 152433,
+                    "rankRequired": 1,
+                    "unlocked": false
+                  },
+                  {
+                    "abilityId": 152512,
+                    "rankRequired": 10,
+                    "unlocked": false
+                  }
+                ],
+                "currentXP": 0,
+                "id": 180,
+                "isActive": false,
+                "isDiscovered": false,
+                "lastRankXP": 0,
+                "nextRankXP": 250,
+                "rank": 1,
+                "type": 2
+              },
+              {
+                "abilities": [
+                  {
+                    "abilityId": 152625,
+                    "rankRequired": 1,
+                    "unlocked": false
+                  },
+                  {
+                    "abilityId": 155326,
+                    "rankRequired": 10,
+                    "unlocked": false
+                  }
+                ],
+                "currentXP": 0,
+                "id": 181,
+                "isActive": false,
+                "isDiscovered": false,
+                "lastRankXP": 0,
+                "nextRankXP": 250,
+                "rank": 1,
+                "type": 2
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 16,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 98,
+            "numbers": 56,
+            "stringBytes": 755,
+            "strings": 2,
+            "tables": 24,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.crafting.motifs": {
+          "data": {
+            "collections": [
+              {
+                "books": [
+                  {
+                    "bookId": 7,
+                    "known": true
+                  },
+                  {
+                    "bookId": 8,
+                    "known": true
+                  }
+                ],
+                "categoryId": 1,
+                "collectionId": 3
+              },
+              {
+                "books": [
+                  {
+                    "bookId": 22,
+                    "known": true
+                  },
+                  {
+                    "bookId": 23,
+                    "known": true
+                  }
+                ],
+                "categoryId": 1,
+                "collectionId": 5
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 4,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 22,
+            "numbers": 8,
+            "stringBytes": 109,
+            "strings": 0,
+            "tables": 10,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.crafting.recipes": {
+          "data": {
+            "recipes": [
+              {
+                "index": 1,
+                "itemId": 33526,
+                "known": true,
+                "list": 1
+              },
+              {
+                "index": 2,
+                "itemId": 28358,
+                "known": true,
+                "list": 1
+              },
+              {
+                "index": 19,
+                "itemId": 226962,
+                "known": false,
+                "list": 15
+              },
+              {
+                "index": 1,
+                "itemId": 64470,
+                "known": false,
+                "list": 16
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 4,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 22,
+            "numbers": 12,
+            "stringBytes": 87,
+            "strings": 0,
+            "tables": 6,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.crafting.research": {
+          "data": {
+            "crafts": [
+              {
+                "craftingType": 1,
+                "lines": [
+                  {
+                    "index": 1,
+                    "traits": [
+                      {
+                        "known": true,
+                        "trait": 1
+                      },
+                      {
+                        "known": true,
+                        "trait": 2
+                      }
+                    ]
+                  },
+                  {
+                    "index": 2,
+                    "traits": [
+                      {
+                        "known": true,
+                        "trait": 1
+                      },
+                      {
+                        "known": true,
+                        "trait": 2
+                      }
+                    ]
+                  }
+                ],
+                "maxResearch": 3
+              },
+              {
+                "craftingType": 2,
+                "lines": [
+                  {
+                    "index": 1,
+                    "traits": [
+                      {
+                        "known": true,
+                        "trait": 11
+                      },
+                      {
+                        "known": true,
+                        "trait": 12
+                      }
+                    ]
+                  },
+                  {
+                    "index": 2,
+                    "traits": [
+                      {
+                        "known": true,
+                        "trait": 11
+                      },
+                      {
+                        "known": true,
+                        "trait": 12
+                      }
+                    ]
+                  }
+                ],
+                "maxResearch": 3
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 8,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 46,
+            "numbers": 16,
+            "stringBytes": 186,
+            "strings": 0,
+            "tables": 22,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.currency": {
+          "data": {
+            "currencies": [
+              {
+                "amount": 102,
+                "location": 0,
+                "type": 2
+              },
+              {
+                "amount": 101,
+                "location": 0,
+                "type": 1
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 10,
+            "numbers": 6,
+            "stringBytes": 46,
+            "strings": 0,
+            "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
         "character.effects": {
           "data": {
             "effects": [
@@ -1421,6 +1813,181 @@
             "truncated": false
           },
           "timestamp": 1796692937
+        },
+        "character.inventory.backpack": {
+          "data": {
+            "items": [
+              {
+                "count": 27,
+                "link": "|H0:item:64710:123:1:0:0:0:0:0:0:0:0:0:0:0:129:36:0:1:0:0:0|h|h",
+                "slot": 0
+              },
+              {
+                "count": 8,
+                "link": "|H0:item:64711:123:1:0:0:0:0:0:0:0:0:0:0:0:65:0:0:1:0:0:0|h|h",
+                "slot": 1
+              },
+              {
+                "condition": 100,
+                "count": 1,
+                "link": "|H0:item:45314:365:50:0:0:0:0:0:0:0:0:0:0:0:0:7:0:0:0:10000:0|h|h",
+                "slot": 7,
+                "trait": 19
+              },
+              {
+                "count": 1,
+                "link": "|H0:item:167431:359:50:0:0:0:0:0:0:0:0:0:0:0:1:0:0:1:0:0:0|h|h",
+                "setId": 536,
+                "slot": 11,
+                "trait": 21
+              },
+              {
+                "condition": 100,
+                "count": 1,
+                "link": "|H0:item:45349:365:50:0:0:0:0:0:0:0:0:0:0:0:0:7:0:0:0:10000:0|h|h",
+                "slot": 19,
+                "trait": 20
+              }
+            ],
+            "size": 145,
+            "used": 23
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 30,
+            "numbers": 18,
+            "stringBytes": 432,
+            "strings": 5,
+            "tables": 7,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.progression": {
+          "data": {
+            "championXP": 157273,
+            "enlightenedAvailable": true,
+            "enlightenedPool": 394868,
+            "xp": 75066882,
+            "xpMax": 0
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 1,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 6,
+            "numbers": 4,
+            "stringBytes": 52,
+            "strings": 0,
+            "tables": 1,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.pvp": {
+          "data": {
+            "rank": 6,
+            "rankPoints": 90000,
+            "subRank": 1
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 4,
+            "numbers": 3,
+            "stringBytes": 21,
+            "strings": 0,
+            "tables": 1,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.quests.completed": {
+          "data": {
+            "quests": [
+              {
+                "id": 465,
+                "type": 0
+              },
+              {
+                "id": 467,
+                "type": 0
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 8,
+            "numbers": 4,
+            "stringBytes": 18,
+            "strings": 0,
+            "tables": 4,
+            "truncated": false
+          },
+          "timestamp": 1797210240
+        },
+        "character.quests.journal": {
+          "data": {
+            "quests": [
+              {
+                "completed": false,
+                "id": 5448,
+                "index": 1,
+                "level": 50,
+                "repeatType": 1,
+                "stepType": 1,
+                "tracked": false,
+                "type": 5
+              },
+              {
+                "completed": false,
+                "id": 6242,
+                "index": 2,
+                "level": 50,
+                "repeatType": 0,
+                "stepType": 1,
+                "tracked": false,
+                "type": 14
+              },
+              {
+                "completed": false,
+                "id": 6308,
+                "index": 3,
+                "level": 50,
+                "repeatType": 0,
+                "stepType": 1,
+                "tracked": true,
+                "type": 0
+              }
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 6,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 29,
+            "numbers": 18,
+            "stringBytes": 156,
+            "strings": 0,
+            "tables": 5,
+            "truncated": false
+          },
+          "timestamp": 1797210240
         },
         "character.skills.bars": {
           "data": {
@@ -10850,6 +11417,28 @@
             "truncated": false
           },
           "timestamp": 1795977800
+        },
+        "character.titles": {
+          "data": {
+            "titles": [
+              "Monster Hunter",
+              "Covenant Hero"
+            ]
+          },
+          "kind": "data",
+          "report": {
+            "booleans": 0,
+            "dropped": 0,
+            "droppedList": [],
+            "longStrings": 0,
+            "nodes": 4,
+            "numbers": 0,
+            "stringBytes": 33,
+            "strings": 2,
+            "tables": 2,
+            "truncated": false
+          },
+          "timestamp": 1797210240
         },
         "character.wheels.ally": {
           "data": {

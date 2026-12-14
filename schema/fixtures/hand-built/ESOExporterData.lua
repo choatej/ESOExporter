@@ -15,6 +15,39 @@ ESOExporterData =
 	},
 	["account"] = {
 		["topics"] = {
+			["account.inventory.house_storage"] = {
+				["data"] = {
+					["bags"] = {
+						[1] = {
+							["bag"] = 7,
+							["items"] = {
+								[1] = {
+									["count"] = 1,
+									["link"] = "|H1:item:45000:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+									["slot"] = 0,
+								},
+							},
+							["size"] = 30,
+							["used"] = 1,
+						},
+					},
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 0,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 11,
+					["numbers"] = 5,
+					["stringBytes"] = 91,
+					["strings"] = 1,
+					["tables"] = 5,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
 			["account.companions"] = {
 				["data"] = {
 					["companions"] = {
@@ -213,18 +246,17 @@ ESOExporterData =
 							["used"] = 1,
 						},
 					},
-					["inOwnHouse"] = false,
 				},
 				["kind"] = "data",
 				["report"] = {
-					["booleans"] = 1,
+					["booleans"] = 0,
 					["dropped"] = 0,
 					["droppedList"] = {
 					},
 					["longStrings"] = 0,
-					["nodes"] = 12,
+					["nodes"] = 11,
 					["numbers"] = 5,
-					["stringBytes"] = 101,
+					["stringBytes"] = 91,
 					["strings"] = 1,
 					["tables"] = 5,
 					["truncated"] = false,
@@ -270,7 +302,6 @@ ESOExporterData =
 			["topics"] = {
 				["character.companion"] = {
 					["data"] = {
-						["active"] = true,
 						["bar"] = {
 							[1] = {
 								["id"] = 9001,
@@ -295,14 +326,14 @@ ESOExporterData =
 					},
 					["kind"] = "data",
 					["report"] = {
-						["booleans"] = 1,
+						["booleans"] = 0,
 						["dropped"] = 0,
 						["droppedList"] = {
 						},
 						["longStrings"] = 0,
-						["nodes"] = 18,
+						["nodes"] = 17,
 						["numbers"] = 10,
-						["stringBytes"] = 159,
+						["stringBytes"] = 153,
 						["strings"] = 1,
 						["tables"] = 6,
 						["truncated"] = false,

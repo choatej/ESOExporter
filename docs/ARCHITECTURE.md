@@ -158,7 +158,8 @@ worn gear and skill bars as ids and item links, and one line of counts for each 
 another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
 character names become "Character N", character ids "N" (digits, so the result still validates),
 guild names and ids are numbered the same way, and `meta.server` and the nicknames given to
-collectibles, houses and companions are dropped. `--character NAME` limits any format to one character. There is no account name in an export, and item links carry no maker's
+collectibles, houses and companions are dropped. The add-on records only nicknames the player
+gave, not the game's default ones. `--character NAME` limits any format to one character. There is no account name in an export, and item links carry no maker's
 name. Titles and the collection, quest and achievement records are kept.
 
 Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
@@ -318,6 +319,9 @@ account saves.
    (inventory, achievements) are opt-in.
 3. Run each extractor under `pcall`. A failing extractor is recorded in the run
    report and never aborts the others.
+   An extractor that cannot be answered right now (house storage outside an owned house, a
+   companion not summoned) returns `Runner.KEEP`: nothing is stored, so the earlier entry stays,
+   and the summary says so. It is not a failure.
 4. Spread work across frames with LibAsync so the client never stalls. LibAsync is optional:
    `RunAsync` takes a scheduler function, the game glue passes a LibAsync task's `Call`, and
    without LibAsync the save runs in one go through `Run`. One chat line says a background save

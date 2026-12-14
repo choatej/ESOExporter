@@ -25,13 +25,20 @@
 -- and result.otherAccount is true. Run is
 -- synchronous; RunAsync does the same work one topic per scheduled step (see below), which the
 -- game glue backs with LibAsync when it is installed.
+-- An extractor that returns Runner.KEEP stores nothing and is listed in result.kept.
 --
--- result = { stored = { ids }, removed = { ids }, missing = { ids }, failed = { { id = ..., message = ... } },
+-- result = { stored = { ids }, removed = { ids }, kept = { ids }, missing = { ids },
+--            failed = { { id = ..., message = ... } },
 --            nodes = n, stringBytes = n, dropped = n,    -- these three summed over stored entries
 --            discarded = "EU Megaserver",                -- only when another server's export was dropped
 --            otherAccount = true }                       -- only when another account's export was dropped
 
 local Runner = {}
+
+--- What an extractor returns when the game cannot answer for its topic right now (house storage
+-- away from home, a companion not summoned). Nothing is stored, so an earlier entry stays; the
+-- topic is listed in result.kept. It is not a failure.
+Runner.KEEP = {}
 
 local function storePath(node, id, character)
     if node.scope == "account" then
@@ -70,7 +77,8 @@ local function begin(job)
         error("Runner: LibExportStore is not loaded", 3)
     end
     local container = type(job.container) == "table" and job.container or {}
-    local result = { stored = {}, removed = {}, missing = {}, failed = {}, nodes = 0, stringBytes = 0, dropped = 0 }
+    local result =
+        { stored = {}, removed = {}, kept = {}, missing = {}, failed = {}, nodes = 0, stringBytes = 0, dropped = 0 }
     result.discarded = otherServer(container, job.meta)
     if result.discarded then
         container = {}
@@ -109,6 +117,8 @@ local function runTopic(state, id)
         local ok, data = pcall(extractor, id, job.task)
         if not ok then
             fail(tostring(data))
+        elseif data == Runner.KEEP then
+            result.kept[#result.kept + 1] = id
         elseif type(data) ~= "table" then
             fail("the extractor returned a " .. type(data) .. ", not a table")
         else
