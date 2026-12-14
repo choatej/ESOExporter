@@ -136,6 +136,7 @@ files["src/ESOExporter/"] = {
         "IsItemJunk",
         "IsItemStolen",
         "GetDisplayName",
+        "GetCollectibleDefaultNickname",
         "GetNumGuilds",
         "GetGuildId",
         "GetGuildName",

@@ -38,7 +38,10 @@ local function stub(values)
         return collectibles[category][index]
     end
     GetCollectibleNickname = function(id)
-        return id == 61 and "Home" or ""
+        return id == 61 and "Home" or id == 62 and "Default Name" or ""
+    end
+    GetCollectibleDefaultNickname = function(id)
+        return id == 62 and "Default Name" or ""
     end
     IsCollectibleUnlocked = function(id)
         return id ~= 62
@@ -164,8 +167,8 @@ describe("world and social extractors", function()
         eq(save("character.pvp", { campaign = 95 }).campaignId, 95)
     end)
 
-    it("says when no companion is summoned", function()
-        eq(save("character.companion"), { active = false })
+    it("stores nothing when no companion is summoned", function()
+        falsy(save("character.companion"))
     end)
 
     it("records the summoned companion", function()

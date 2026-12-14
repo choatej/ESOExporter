@@ -31,6 +31,16 @@ local function eachListed(numCategories, info, subInfo, idAt, visit)
     end
 end
 
+--- The nickname the player gave a collectible, or nil. The game answers with a default one (a
+-- house's own name, say) when none was given.
+function ESOExporter.Nickname(id)
+    local nickname = GetCollectibleNickname(id)
+    if nickname == "" or nickname == GetCollectibleDefaultNickname(id) then
+        return nil
+    end
+    return nickname
+end
+
 local function achievementRecord(id)
     local _, _, _, _, completed = GetAchievementInfo(id)
     local record = { id = id, completed = completed }
@@ -87,12 +97,11 @@ ESOExporter.Register("account.collectibles", function()
                 return
             end
             seen[id] = true
-            local nickname = GetCollectibleNickname(id)
             collectibles[#collectibles + 1] = {
                 id = id,
                 categoryType = GetCollectibleCategoryType(id),
                 unlocked = IsCollectibleUnlocked(id),
-                nickname = nickname ~= "" and nickname or nil,
+                nickname = ESOExporter.Nickname(id),
             }
         end
     )

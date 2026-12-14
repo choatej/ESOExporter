@@ -1,4 +1,4 @@
--- character.inventory.backpack, account.inventory.bank and account.inventory.craft_bag: what is
+-- character.inventory.backpack and account.inventory.bank, .house_storage and .craft_bag: what is
 -- held, as item links.
 --
 -- One item record:
@@ -8,9 +8,10 @@
 -- flags unless true. Empty slots have no record. Names are not stored.
 --
 -- backpack: { size, used, items }.
--- bank: { inOwnHouse, bags = { { bag, size, used, items }, ... } }, for the bank, the ESO Plus
--- bank, the furnishing vault and, only while in a house the player owns, the house storage chests
--- (the game cannot be expected to answer for them elsewhere). A bag of size 0 is left out.
+-- bank: { bags = { { bag, size, used, items }, ... } }, for the bank, the ESO Plus bank and the
+-- furnishing vault. A bag of size 0 is left out.
+-- house_storage: the same shape for the house storage chests, which are read only in a house the
+-- player owns; elsewhere the earlier entry is kept.
 -- craft_bag: { hasAccess, items }, where an item is { slot, link, count }.
 --
 -- The functions and constants are from the API 101051 documentation.
@@ -78,24 +79,28 @@ ESOExporter.Register("character.inventory.backpack", function()
     return readBag(bagConstant("BAG_BACKPACK"))
 end)
 
-ESOExporter.Register("account.inventory.bank", function()
-    local inOwnHouse = IsOwnerOfCurrentHouse()
+local function readBags(names)
     local bags = {}
-    local function add(names)
-        for _, name in ipairs(names) do
-            local bag = bagConstant(name)
-            if GetBagSize(bag) > 0 then
-                local record = readBag(bag)
-                record.bag = bag
-                bags[#bags + 1] = record
-            end
+    for _, name in ipairs(names) do
+        local bag = bagConstant(name)
+        if GetBagSize(bag) > 0 then
+            local record = readBag(bag)
+            record.bag = bag
+            bags[#bags + 1] = record
         end
     end
-    add(BANK_BAGS)
-    if inOwnHouse then
-        add(HOUSE_BAGS)
+    return { bags = bags }
+end
+
+ESOExporter.Register("account.inventory.bank", function()
+    return readBags(BANK_BAGS)
+end)
+
+ESOExporter.Register("account.inventory.house_storage", function()
+    if not IsOwnerOfCurrentHouse() then
+        return ESOExporter.Runner.KEEP
     end
-    return { inOwnHouse = inOwnHouse, bags = bags }
+    return readBags(HOUSE_BAGS)
 end)
 
 -- The craft bag has no fixed size; its slots are walked from the game's own cursor.

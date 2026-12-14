@@ -56,6 +56,9 @@ local function stub()
     GetCollectibleNickname = function(id)
         return id == 7 and "Biscuit" or ""
     end
+    GetCollectibleDefaultNickname = function()
+        return ""
+    end
     GetCollectibleCategoryType = function()
         return 2
     end

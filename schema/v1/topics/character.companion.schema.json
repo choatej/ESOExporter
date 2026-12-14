@@ -2,15 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/choatej/ESOExporter/schema/v1/topics/character.companion.schema.json",
   "title": "character.companion",
-  "description": "The data of a character.companion entry: the summoned companion; only `active` when none is. Fields may be added without a schema bump, so extra keys are allowed.",
+  "description": "The data of a character.companion entry: the companion last saved while summoned. Fields may be added without a schema bump, so extra keys are allowed.",
   "type": "object",
-  "required": [
-    "active"
-  ],
   "properties": {
-    "active": {
-      "type": "boolean"
-    },
     "companionId": {
       "type": "integer",
       "minimum": 0

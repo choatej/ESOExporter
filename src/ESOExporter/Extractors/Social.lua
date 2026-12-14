@@ -7,9 +7,10 @@
 -- companions: { companions = { { collectibleId, unlocked, nickname } } }, every companion.
 -- pvp: { rank, subRank, rankPoints, campaignId, rewardTier, tierProgress, tierTotal }; the last
 -- four only with a campaign assigned.
--- companion: the summoned companion, as the game only answers for that one: { active,
--- companionId, collectibleId, level, experience, rapport, rapportLevel, gear, skillLines, bar }.
--- Only `active` (false) when none is summoned. gear is the companion's worn bag (see
+-- companion: the summoned companion, as the game only answers for that one: { companionId,
+-- collectibleId, level, experience, rapport, rapportLevel, gear, skillLines, bar }. With none
+-- summoned the earlier entry is kept, so it describes the companion last saved.
+-- gear is the companion's worn bag (see
 -- Inventory.lua); skillLines = { { type, id, rank, isActive, isDiscovered, lastRankXP,
 -- nextRankXP, currentXP, abilities = { { abilityId, unlocked, rankRequired } } } }; bar = { { index, id } }.
 --
@@ -41,11 +42,11 @@ local function collectiblesOf(categoryName, visit)
     local records = {}
     for index = 1, GetTotalCollectiblesByCategoryType(category) do
         local id = GetCollectibleIdFromType(category, index)
-        local nickname = GetCollectibleNickname(id)
+        local nickname = ESOExporter.Nickname(id)
         local record = {
             collectibleId = id,
             unlocked = IsCollectibleUnlocked(id),
-            nickname = nickname ~= "" and nickname or nil,
+            nickname = nickname,
         }
         if visit then
             visit(record)
@@ -128,12 +129,11 @@ end
 
 ESOExporter.Register("character.companion", function()
     if not HasActiveCompanion() then
-        return { active = false }
+        return ESOExporter.Runner.KEEP
     end
     local id = GetActiveCompanionDefId()
     local level, experience = GetActiveCompanionLevelInfo()
     return {
-        active = true,
         companionId = id,
         collectibleId = GetCompanionCollectibleId(id),
         level = level,

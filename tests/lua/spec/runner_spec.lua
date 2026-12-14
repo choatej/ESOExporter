@@ -48,6 +48,23 @@ local function job(index, registry, ids, container)
 end
 
 describe("Runner.Run", function()
+    it("keeps the earlier entry of a topic that cannot be read now, without calling it a failure", function()
+        local index = newIndex()
+        local registry = Registry.New(index)
+        registry:Register("account.currency", function()
+            return Runner.KEEP
+        end)
+        local earlier = { kind = "data", timestamp = 1, data = { gold = 1 } }
+        local stored = { meta = META, account = { topics = { ["account.currency"] = earlier } } }
+
+        local container, result = Runner.Run(job(index, registry, { "account.currency" }, stored))
+
+        eq(container.account.topics["account.currency"], earlier)
+        eq(result.kept, { "account.currency" })
+        eq(#result.stored, 0)
+        eq(#result.failed, 0)
+    end)
+
     it("stores account and character entries at their schema paths", function()
         local index = newIndex()
         local registry = Registry.New(index)

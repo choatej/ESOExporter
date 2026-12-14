@@ -204,7 +204,7 @@ see "Order and dependencies" above.
 | M4 | Settings and reminders | M3 | done | [#38](https://github.com/choatej/ESOExporter/pull/38), [#40](https://github.com/choatej/ESOExporter/pull/40), [#41](https://github.com/choatej/ESOExporter/pull/41), [#42](https://github.com/choatej/ESOExporter/pull/42), [#43](https://github.com/choatej/ESOExporter/pull/43), [#45](https://github.com/choatej/ESOExporter/pull/45), [#64](https://github.com/choatej/ESOExporter/pull/64) |
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
-| M7 | Remaining extractors | M3 | code complete, in-game check pending | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73) |
+| M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74) |
 | M8 | First release | M4, M6, enough of M7 | not started | |
 | M9 | Ease of use | M6 | not started | |
 
@@ -260,6 +260,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#71](https://github.com/choatej/ESOExporter/pull/71) | Achievements, collectibles, titles and antiquities (`feat/topic-collections`) | M7 | merged |
 | [#72](https://github.com/choatej/ESOExporter/pull/72) | Crafting knowledge, progression and quests (`feat/topic-knowledge`) | M7 | merged |
 | [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | merged |
+| [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -409,23 +410,35 @@ hand-built fixture entry and a Markdown line in both post-processors. Decided fo
 - The Markdown view gets one line of counts per new topic.
 - A change of game account is handled like a change of server (open decision 11).
 
-**Next: finish M7 in game.** Ask the maintainer to run the two passes below, then fix what they
-find, add scrubbed real fixtures (`tools/scripts/scrub_export.py`; check nicknames, guild and title
-names before committing) and close M7. Pass 1 (#70) was deployed but had not been reported when the
-code was finished.
+**M7 ran in game** (API 101051, 12.1.7, 2026-12-13): a full save plus a bank save in an owned house
+wrote all 36 topics, none failed, nothing dropped, and the file validates. It held 3913
+achievements, 13211 collectibles, 4095 recipes, 6958 lore books and 772 antiquities, and was
+**10.5 MB** (about 650 KB before M7), nearly all of it from the opt-in catalogs. Two bugs were found
+and fixed afterwards: the game answers a default nickname for a collectible nobody named (now
+compared with the default and left out), and the Markdown view read "of 0 experience" at the level
+cap. House storage also became its own topic, so that a save elsewhere does not lose it. The
+scrubbed, trimmed real fixtures are `schema/fixtures/real/{inventory,collections,knowledge,social}.lua`.
 
-1. `/reloadui`, switch to the Everything preset (or `/eox save account character`), save, and
-   `/reloadui` again. No topic may fail; note how long the save takes and whether the game hitches
-   (achievements, collectibles, recipes and the lore library run in one frame each).
-2. Run it once inside an owned house (house storage), once with a companion summoned, and once on a
-   character with research in progress and a campaign assigned.
+**Not yet checked** (none blocks M8's start):
 
-To confirm in game, all *(verify)*: whether antiquities are per character; that walking the
-achievement lines reaches every achievement; that the lore library holds the motif books; that
-`GetCollectibleReferenceId` of a house collectible is its house id; that the house storage chests
-read correctly; and that the bank reads away from a banker.
+- The fixes above, in game: nicknames, a save outside a house keeping the house storage, and a save
+  with no companion keeping the last one.
+- How long an Everything save takes and whether the game hitches, and what a 10 MB file does to
+  load time.
+- Against the game's own screens: achievement points (the save said 19365), which lore category is
+  the crafting motifs, the number of antiquity leads (209) and whether antiquities are per
+  character, house ids beyond the primary house, and the bank read away from a banker.
+- Trait research in progress (the character had researched everything), and a worn title (none was).
 
-After M7, M8 (first release) is next; its open CI and release decisions are asked then.
+**Next: M8, the first release** (no release until the guide and the security scans are done, see the
+milestone). Ask the maintainer:
+
+1. Which row first? Recommendation: `feat/clear-scope`, then `feat/packaging`, the user guide, the
+   release CI rows, and platform support last (decided 2026-12-13).
+2. The open decisions 1 to 4 and 7 in [CI_AND_RELEASES.md](CI_AND_RELEASES.md), needed before
+   release-please. Recommendation: the ones written there, and no release candidates.
+3. Should the login reminder or the settings screen warn about the size of the large catalogs?
+   Recommendation: yes, a note on each heavy topic in the settings screen.
 
 **Checked in game** (API 101051, 12.1.7, 2026-12-13):
 

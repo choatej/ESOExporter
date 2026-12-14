@@ -8,6 +8,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- House storage is its own topic and keeps its last saved contents when you save elsewhere; the
+  summoned companion does the same when none is out.
 - Exports of guild memberships, houses, companions and Alliance War rank. Redaction numbers guild names and drops nicknames.
 - Exports of recipes, trait research, motifs and the lore library, experience, the quest journal and completed quests.
 - Exports of achievements, collectibles, titles and antiquities. Redaction drops collectible nicknames.

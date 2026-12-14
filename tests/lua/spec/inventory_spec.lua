@@ -191,15 +191,14 @@ describe("inventory extractors", function()
 
     it("reads the bank's bags, leaving out those the account does not have", function()
         local data = save("account.inventory.bank", bankValues)
-        falsy(data.inOwnHouse)
         eq(#data.bags, 1)
         eq(data.bags[1].items, { { slot = 1, link = "|H1:item:3|h|h", count = 1 } })
     end)
 
     it("reads house storage only in the player's own house", function()
-        local data = save("account.inventory.bank", { bags = bankValues.bags, inOwnHouse = true })
-        truthy(data.inOwnHouse)
-        eq(#data.bags, 2)
+        falsy(save("account.inventory.house_storage", bankValues))
+        local data = save("account.inventory.house_storage", { bags = bankValues.bags, inOwnHouse = true })
+        eq(data.bags[1].items, { { slot = 0, link = "|H1:item:4|h|h", count = 1 } })
     end)
 
     it("walks the craft bag's slots", function()
