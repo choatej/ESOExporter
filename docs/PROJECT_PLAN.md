@@ -230,7 +230,14 @@ Fewer steps between playing and reading the export. Not a release gate.
 - The release workflow attaches the launcher, CI tests it on Windows, and the user guide covers it
   and the logout save.
 
-*Exit:* a user goes from the game to the viewer without looking for a file.
+- Rich output, as an option: links for items, sets, skills and the like, emojis and a richer layout,
+  in both post-processors, whose output stays identical. The lean view stays, since emojis and URLs
+  are noise when an export is pasted into an AI agent. Needs the names from M7.5. Choose the sites
+  the links go to when the work starts. CharacterMarkdown's link builders are a reference; port only
+  what `git log` shows is the maintainer's own.
+
+*Exit:* a user goes from the game to the viewer without looking for a file, and can choose the rich
+view.
 
 ### M10: Internationalization and localization
 
@@ -278,7 +285,8 @@ there, which are non-goals, and running the SavedVariables file as Lua (ours is 
 - M6 (default post-processor) follows M5, because it reuses its fixtures and model.
 - M7.5 (close-out) follows M7.
 - M8 (release) needs M4, M6, M7 and M7.5.
-- M9 (ease of use) needs M6. Its parts are independent and do not hold up M8.
+- M9 (ease of use) needs M6, and its rich output needs the names from M7.5. Its parts are
+  independent and do not hold up M8.
 - M10 (i18n and l10n) follows M8.
 
 ## Pull request roadmap
@@ -300,7 +308,7 @@ see "Order and dependencies" above.
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | not started | |
 | M8 | First release | M4, M6, M7.5 | not started | |
-| M9 | Ease of use | M6 | not started | |
+| M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
 M4, M5 and M7 are independent of each other, so their rows below are in milestone
@@ -373,6 +381,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
+| planned | Optional rich output: links, emojis and layout (`feat/rich-output`) | M9 | planned |
 | planned | String tables in the add-on and post-processors (`feat/i18n`) | M10 | planned |
 | planned | Translations and translated names (`feat/l10n`) | M10 | planned |
 
