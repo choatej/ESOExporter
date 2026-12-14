@@ -322,6 +322,11 @@ account saves.
    An extractor that cannot be answered right now (house storage outside an owned house, a
    companion not summoned) returns `Runner.KEEP`: nothing is stored, so the earlier entry stays,
    and the summary says so. It is not a failure.
+   House storage can only be read in an owned house, so while its topic is switched on the add-on
+   also saves it there by itself: two seconds after arriving or after an item moves in a chest
+   (`ESOExporter.lua`). That save never drops another server's or account's export. The topic is
+   account-wide, so any character's visit updates it. Checked in game (API 101051): the save ran on
+   arriving in an owned house and recorded a change made to a chest.
 4. Spread work across frames with LibAsync so the client never stalls. LibAsync is optional:
    `RunAsync` takes a scheduler function, the game glue passes a LibAsync task's `Call`, and
    without LibAsync the save runs in one go through `Run`. One chat line says a background save

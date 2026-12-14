@@ -8,6 +8,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- With House storage switched on, it is saved by itself when you are in a house you own.
 - House storage is its own topic and keeps its last saved contents when you save elsewhere; the
   summoned companion does the same when none is out.
 - Exports of guild memberships, houses, companions and Alliance War rank. Redaction numbers guild names and drops nicknames.

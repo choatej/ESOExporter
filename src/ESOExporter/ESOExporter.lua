@@ -205,9 +205,72 @@ local function RegisterSettingsPanel()
     LibAddonMenu2:RegisterOptionControls(panelName, controls)
 end
 
+-- House storage can only be read in a house the player owns, so while its topic is switched on it
+-- is saved by itself there: on arriving, and after items move in or out of a chest.
+local HOUSE_TOPIC = "account.inventory.house_storage"
+local HOUSE_TIMER = ADDON_NAME .. "HouseStorage"
+local HOUSE_WAIT_MS = 2000 -- the last of a burst of item moves is the one that saves
+local announceHouseSave = false
+
+-- Whether the stored export, if any, is this server's and account's. An automatic save must not
+-- drop one, as a save the player asks for would.
+local function StoredExportIsOurs()
+    local stored = ESOExporterData
+    if type(stored) ~= "table" or not (stored.account or stored.characters) then
+        return true
+    end
+    local server = type(stored.meta) == "table" and stored.meta.server
+    local account = ESOExporterSettings.exportAccount
+    return (not server or server == GetWorldName()) and (account == nil or account == GetDisplayName())
+end
+
+local function SaveHouseStorage()
+    local effective = Exporter.TopicTree.Resolve(Exporter.index, Exporter.overrides)
+    if not effective[HOUSE_TOPIC] or not IsOwnerOfCurrentHouse() or not StoredExportIsOurs() then
+        return
+    end
+    local container, result = Exporter.Runner.Run({
+        index = Exporter.index,
+        registry = Exporter.registry,
+        ids = { HOUSE_TOPIC },
+        container = ESOExporterData,
+        meta = Meta(),
+        timestamp = GetTimeStamp(),
+    })
+    if #result.failed > 0 then
+        Print("ESOExporter: could not save the house storage: " .. result.failed[1].message)
+    elseif #result.stored > 0 then
+        ESOExporterData = container
+        ESOExporterSettings.exportAccount = GetDisplayName()
+        if announceHouseSave then
+            announceHouseSave = false
+            Print("ESOExporter: saved the house storage. The file is written on /reloadui, logout or quit.")
+        end
+    end
+end
+
+local function OnHouseTimer()
+    -- A save that is running would overwrite this one; the timer fires again after it.
+    if Exporter.saving then
+        return
+    end
+    EVENT_MANAGER:UnregisterForUpdate(HOUSE_TIMER)
+    SaveHouseStorage()
+end
+
+local function ScheduleHouseSave()
+    EVENT_MANAGER:UnregisterForUpdate(HOUSE_TIMER)
+    EVENT_MANAGER:RegisterForUpdate(HOUSE_TIMER, HOUSE_WAIT_MS, OnHouseTimer)
+end
+
+local function OnSlotUpdate(_, bag)
+    if IsHouseBankBag(bag) and IsOwnerOfCurrentHouse() then
+        ScheduleHouseSave()
+    end
+end
+
 -- Once per UI load, when chat can be seen: clear what is old, if asked to, then say what is left.
-local function OnPlayerActivated()
-    EVENT_MANAGER:UnregisterForEvent(ADDON_NAME, EVENT_PLAYER_ACTIVATED)
+local function Greet()
     local now = GetTimeStamp()
     local removed
     ESOExporterData, removed = Exporter.Cleanup.RemoveOlderThan(ESOExporterData, Exporter.settings.autoClearDays, now)
@@ -226,6 +289,20 @@ local function OnPlayerActivated()
     end
 end
 
+local greeted = false
+
+-- After every loading screen, which is also how the player arrives in a house.
+local function OnPlayerActivated()
+    if not greeted then
+        greeted = true
+        Greet()
+    end
+    if IsOwnerOfCurrentHouse() then
+        announceHouseSave = true
+        ScheduleHouseSave()
+    end
+end
+
 local function OnAddOnLoaded(_, name)
     if name ~= ADDON_NAME then
         return
@@ -236,6 +313,7 @@ local function OnAddOnLoaded(_, name)
     SLASH_COMMANDS["/eox"] = Exporter.HandleCommand
     RegisterSettingsPanel()
     EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
+    EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnSlotUpdate)
 end
 
 EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED, OnAddOnLoaded)

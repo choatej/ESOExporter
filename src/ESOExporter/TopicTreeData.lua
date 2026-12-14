@@ -38,6 +38,7 @@ ESOExporter.TopicTreeData = {
                             id = "account.inventory.house_storage",
                             type = "topic",
                             label = "House storage",
+                            description = "Saved by itself when you are in a house you own.",
                             default = false,
                             scope = "account",
                             cost = "heavy",
