@@ -417,6 +417,9 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#65](https://github.com/choatej/ESOExporter/pull/65) | Stop assuming where the repository is cloned (`docs/generalize-local-paths`) | merged |
 | [#66](https://github.com/choatej/ESOExporter/pull/66) | Record the in-game server and "Save and reload" checks (`docs/server-check`) | merged |
 | [#68](https://github.com/choatej/ESOExporter/pull/68) | `tools/dev-setup.sh` checks for lychee and offers to install it (`chore/dev-setup-lychee`) | merged |
+| [#75](https://github.com/choatej/ESOExporter/pull/75) | Bump `ruff` to 0.17.7 | merged |
+| [#76](https://github.com/choatej/ESOExporter/pull/76) | Update the `uv-build` requirement | merged |
+| [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
