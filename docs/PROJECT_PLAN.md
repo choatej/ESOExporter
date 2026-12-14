@@ -116,6 +116,49 @@ is git-ignored, so the check cannot run in CI).
 *Exit:* the topic catalog in `tree.json` has an extractor, a schema, a fixture
 and a post-processor mapping for each entry.
 
+### M7.5: Close-out before release
+
+What the extractors and tooling still owe, found by a review of the whole project (2026-12-13),
+that is neither release work (M8) nor ease of use (M9).
+
+- **Names for ids.** The outputs show raw ids ("Race id: 3", tables of bare stat ids), which makes
+  the Markdown view hard to read and leaves an AI agent to guess. M5 put this off and no row held
+  it. Decide the approach first (open decision 12), then do it in both post-processors. The user
+  guide (M8) depends on the result.
+- **In-game checks.** Close every item in the list below, or record why it cannot be checked (no
+  such character, for example). Fix what they find.
+- **Settings notes.** Without LibAddonMenu there is no settings screen and nothing says why (open
+  decision 13). Say on the heavy topics that they make the file large.
+- **TypeScript lint and format.** It has type checking and tests, but nothing like StyLua and
+  Luacheck or Black and Ruff. Add them to `task check` and CI.
+- **Required checks.** `typescript`, `markdown` and `dependency-review` are not in the "main checks"
+  ruleset. Adding them is the maintainer's action (open decision 14).
+
+In-game checks to close (gathered from the check record below; ESO-Hub, browser and platform checks
+are in "Confirm before release"):
+
+- [ ] The M7 fixes: default nicknames are left out, a save outside a house keeps the house storage,
+  and a save with no companion keeps the last one.
+- [ ] A wayshrine loading screen writes the export file without `/reloadui`.
+- [ ] The furnishing vault reads outside a house, and the bank reads away from a banker.
+- [ ] An Everything save: how long it takes, whether the game hitches (LibAsync over many frames),
+  and what a 10 MB file does to load time. A second save is refused while one runs.
+- [ ] Against the game's own screens: achievement points, which lore category is the crafting
+  motifs, the number of antiquity leads and whether antiquities are per character, house ids beyond
+  the primary house.
+- [ ] Trait research in progress, a worn title, and a group role of none.
+- [ ] A character with the champion system locked, and one with an empty champion bar.
+- [ ] The overload and werewolf skill bars, and the werewolf effect.
+- [ ] Which collectible `categoryType` 8 is (most likely assistants).
+- [ ] The food and vampire stage effect ids, confirmed by name.
+- [ ] Auto-clear removes exports older than its limit (needs a week).
+- [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
+  add-on's one file.
+- [ ] Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there.
+
+*Exit:* the outputs name what they show (or the maintainer has chosen to ship ids and the outputs
+and guide say so), every check above is ticked or explained, and TypeScript is linted in CI.
+
 ### M8: First release
 
 - Packaging, versioning and changelog (see [CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
@@ -150,7 +193,23 @@ and a post-processor mapping for each entry.
     that has no `AddOns` folder. Proposed: port the scripts to Python rather than keep PowerShell
     copies, and try the Lua tools on native Windows first.
 - ESOUI topic and badges added to the repository once the listing exists.
-- Publish `LibExportStore` once a second consumer exists or the API is stable.
+- A Python package that works once installed. Today the wheel does not hold the schema, and
+  `esoexport` fails on its first run looking for it (`schema.py` reads the repository). The package
+  job installs the built wheel and converts a fixture, generates the models before building, and
+  the package's README and metadata (the PyPI page) no longer assume a checkout.
+- The manifest checks still missing from [CI_AND_RELEASES.md](CI_AND_RELEASES.md): an
+  `## APIVersion` floor, `## AddOnVersion` matching `## Version`, known `## DependsOn` names.
+- Both post-processors report their version (`esoexport --version`, a line on the page), which the
+  bug template already asks for.
+- Publish the viewer to GitHub Pages from the release.
+- Bring the existing docs up to date for release: `CHANGELOG.md` (statements that are no longer
+  true, and what the 0.1.0 notes say), `README.md`, `CONTRIBUTING.md` ("planned" layout,
+  "pre-alpha"), `SECURITY.md` (supported versions), `ARCHITECTURE.md` (status, answered open
+  questions, *(verify)* marks settled by M7.5).
+- The listing and the user guide say that the add-on is English only for now (M10), and that
+  LibAddonMenu and LibAsync are optional downloads.
+- One-time setup, the maintainer's to do: the PyPI trusted publisher and its `pypi` environment,
+  GitHub Pages, the release pull request token, and the first ESOUI listing.
 
 *Exit:* v0.1.0 installable from ESOUI.
 
@@ -166,8 +225,40 @@ Fewer steps between playing and reading the export. Not a release gate.
 - To consider: compare several exports over time, or several characters, in the post-processor.
 - To consider: make a warning such as "dropped the stored export" harder to miss. Login messages can
   push it out of view.
+- The logout save follows the rule of the house storage save: it never drops another server's or
+  account's export.
+- The release workflow attaches the launcher, CI tests it on Windows, and the user guide covers it
+  and the logout save.
 
 *Exit:* a user goes from the game to the viewer without looking for a file.
+
+### M10: Internationalization and localization
+
+Added 2026-12-13. After the first release; until then everything is English.
+
+- Internationalization: move the add-on's user-facing text (settings screen, topic labels, presets,
+  chat lines) and the post-processors' (page, Markdown view, messages) into string tables.
+- Localization: translations for the languages chosen at the start of the milestone, including
+  names for ids (M7.5) in the reader's language, and decide whether `meta` should record the game
+  client's language.
+- Decide what of the user guide and the ESOUI listing is translated, and who reviews translations.
+
+*Exit:* a user of a chosen language sees the add-on and the viewer in it.
+
+### Not scheduled
+
+Accounted for, with no milestone. Move one into a milestone when it is wanted.
+
+- Extractors for riding, armory builds, outfit styles, DLC access, world progress, location and item
+  set collections (put off at M7).
+- Build-site formats beyond ESO-Hub (open decision 10).
+- Publishing `LibExportStore` on its own (once a second consumer exists or the API is stable) and
+  its final name (open decision 1).
+- ESOUI upload automation and release candidates, if wanted
+  ([CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
+- A scheduled job that opens an issue when the live API version moves past the manifests' (same).
+- A launcher for macOS and Linux (M9 does Windows first).
+- Asking ESOUI for an exception to ship the viewer in the add-on's download (open decision 3).
 
 ### Ideas from Fury's Character Tracker
 
@@ -185,8 +276,10 @@ there, which are non-goals, and running the SavedVariables file as Lua (ours is 
 - M4 (settings), M5 (Python), and M7 (remaining extractors) can all start once
   M3 is done. M5 only needs real output from M2 or M3.
 - M6 (default post-processor) follows M5, because it reuses its fixtures and model.
-- M8 (release) needs M4, M6 and enough of M7 to be useful.
+- M7.5 (close-out) follows M7.
+- M8 (release) needs M4, M6, M7 and M7.5.
 - M9 (ease of use) needs M6. Its parts are independent and do not hold up M8.
+- M10 (i18n and l10n) follows M8.
 
 ## Pull request roadmap
 
@@ -205,8 +298,10 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M8 | First release | M4, M6, enough of M7 | not started | |
+| M7.5 | Close-out before release | M7 | not started | |
+| M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6 | not started | |
+| M10 | Internationalization and localization | M8 | not started | |
 
 M4, M5 and M7 are independent of each other, so their rows below are in milestone
 order, not delivery order.
@@ -215,7 +310,7 @@ order, not delivery order.
 
 Every pull request is a row, with a link once it exists. Planned work has no number
 until its pull request is opened; the pull request that opens it fills the number in.
-Rows for M3 to M8 are an outline and are split or merged when the milestone starts.
+Rows for M3 to M10 are an outline and are split or merged when the milestone starts.
 A branch name is shown for planned work so it can be found; merged branches are deleted.
 
 **Milestone work**, in milestone order. Rows within a milestone are in delivery order.
@@ -262,14 +357,24 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | merged |
 | [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
+| planned | Names for ids in the outputs (`feat/names`) | M7.5 | planned |
+| planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
+| planned | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | planned |
+| planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
-| planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
+| planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
+| planned | Version reporting in both post-processors (`feat/version-reporting`) | M8 | planned |
+| planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
+| planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
+| planned | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | planned |
 | planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
+| planned | String tables in the add-on and post-processors (`feat/i18n`) | M10 | planned |
+| planned | Translations and translated names (`feat/l10n`) | M10 | planned |
 
 **Housekeeping.** Tooling, docs and handoff changes that belong to no milestone and
 gate none. They happen whenever they are needed, which is why they are numbered between
@@ -320,6 +425,69 @@ M8 come from it.
 
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
+
+**Next: M7.5, close-out before release.** Ask the maintainer:
+
+1. How should ids get names (open decision 12)? Recommendation: the add-on also exports an
+   id-to-name table for the ids in the export.
+2. Which row first? Recommendation: `feat/names`, then `feat/settings-notes` and
+   `ci/typescript-lint`, with the in-game checks as the maintainer has time to play.
+3. Without LibAddonMenu, print a hint or require it (open decision 13)? Recommendation: a hint.
+4. Make `typescript`, `markdown` and `dependency-review` required checks (open decision 14)?
+   Recommendation: yes; the maintainer changes the ruleset.
+
+The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
+starts, before release-please.
+
+**The tree's topics all have extractors.** Later topics are under "Not scheduled". The tree's
+ids and groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes `tree.json`, the
+schema and the fixture together.
+
+**Tooling gap.** The ESO API documentation files (git-ignored, `docs/ESOUIDocumentationP51.txt`
+and `docs/ESOUIDocumentationP50_2.txt`) live in the primary checkout and are not in a worktree;
+read them by absolute path from the primary checkout's `docs/`, and say if they are missing before
+relying on any game function. They download from
+<https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
+`tools/dev-setup.sh --install`.)
+
+**Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,
+`ci/release-please` and `ci/release-artifacts` do not depend on the product work
+([CI_AND_RELEASES.md](CI_AND_RELEASES.md)) and can be done earlier if the maintainer
+wants; ask before starting one, because release-please needs those open decisions
+answered first.
+
+#### Prompt for the next session
+
+The standing instructions are in "Starting a session" in `CLAUDE.md`, so the prompt is:
+
+```text
+Read CLAUDE.md, ask the kickoff questions, then do the next step.
+```
+
+### Confirm before release
+
+The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, open the link and
+compare the build with the character:
+
+- [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
+- [ ] Curse: `1` shows a vampire and `2` a werewolf, and the stage buff ids (135397, 135399, 135400,
+  135402) and lycanthropy (35658) are what the game reports. Exporting `GetPlayerCurseType` from the
+  add-on would replace the effect ids with the game's own answer.
+- [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
+- [ ] Gear: a shield and a backup-bar poison import correctly.
+- [ ] Skills, scribed skills, passives, champion points and mundus match.
+
+Also before M8:
+
+- [ ] Open the built viewer in Firefox with a real export: it loads, both downloads work, and the
+  ESO-Hub link opens. Try Safari too, on the Mac.
+- [ ] The platform checks in M8: Steam Deck (with the settings screen in gamepad mode), Linux and
+  macOS, including the macOS and Steam paths marked *(verify)* in `DEVELOPMENT.md`.
+
+### In-game check record
+
+What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
+checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
 
 **Champion points ran in game** (API 101051, 12.1.7): both topics saved and validate; 3 disciplines,
 118 stars, 852 nodes, nothing dropped, and each discipline's spent points equal the sum of its stars'
@@ -438,16 +606,6 @@ one. The furnishing vault is part of the bank topic, so this save does not updat
   character, house ids beyond the primary house, and the bank read away from a banker.
 - Trait research in progress (the character had researched everything), and a worn title (none was).
 
-**Next: M8, the first release** (no release until the guide and the security scans are done, see the
-milestone). Ask the maintainer:
-
-1. Which row first? Recommendation: `feat/clear-scope`, then `feat/packaging`, the user guide, the
-   release CI rows, and platform support last (decided 2026-12-13).
-2. The open decisions 1 to 4 and 7 in [CI_AND_RELEASES.md](CI_AND_RELEASES.md), needed before
-   release-please. Recommendation: the ones written there, and no release candidates.
-3. Should the login reminder or the settings screen warn about the size of the large catalogs?
-   Recommendation: yes, a note on each heavy topic in the settings screen.
-
 **Checked in game** (API 101051, 12.1.7, 2026-12-13):
 
 - Before the fix, a save on EU over an NA export left the NA character labelled `EU Megaserver`.
@@ -463,54 +621,11 @@ milestone). Ask the maintainer:
 **Not yet checked:** which folder and server name the public test server uses (`task deploy` only
 knows `live`).
 
-### Confirm before release
-
-The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, open the link and
-compare the build with the character:
-
-- [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
-- [ ] Curse: `1` shows a vampire and `2` a werewolf, and the stage buff ids (135397, 135399, 135400,
-  135402) and lycanthropy (35658) are what the game reports. Exporting `GetPlayerCurseType` from the
-  add-on would replace the effect ids with the game's own answer.
-- [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
-- [ ] Gear: a shield and a backup-bar poison import correctly.
-- [ ] Skills, scribed skills, passives, champion points and mundus match.
-
-Also before M8:
-
-- [ ] Open the built viewer in Firefox with a real export: it loads, both downloads work, and the
-  ESO-Hub link opens.
-
 **Skills ran in game** (API 101051, 12.1.7): both topics saved and validate; 105 lines, 756 abilities,
 7612 nodes, nothing dropped. Not seen: the overload and werewolf bars (the character was in
 neither form), the time the save takes (not measured), and the refusal of a second save while one
 runs (covered offline only). Skills is large (the real fixture is 235 KB); raise its `cost` in the
 tree if the save is felt.
-
-**The tree's topics all have extractors.** Later topics are M7. The tree's ids and groups are a
-starting catalog: an extractor PR may split, merge or rename nodes, and changes `tree.json`, the
-schema and the fixture together.
-
-**Tooling gap.** The ESO API documentation files (git-ignored, `docs/ESOUIDocumentationP51.txt`
-and `docs/ESOUIDocumentationP50_2.txt`) live in the primary checkout and are not in a worktree;
-read them by absolute path from the primary checkout's `docs/`, and say if they are missing before
-relying on any game function. They download from
-<https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
-`tools/dev-setup.sh --install`.)
-
-**Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,
-`ci/release-please` and `ci/release-artifacts` do not depend on the product work
-([CI_AND_RELEASES.md](CI_AND_RELEASES.md)) and can be done earlier if the maintainer
-wants; ask before starting one, because release-please needs the open decisions above
-answered first.
-
-#### Prompt for the next session
-
-The standing instructions are in "Starting a session" in `CLAUDE.md`, so the prompt is:
-
-```text
-Read CLAUDE.md, ask the kickoff questions, then do the next step.
-```
 
 ## Risks and mitigations
 
@@ -559,6 +674,15 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 11. ~~Two game accounts on one PC share the export file.~~ Decided 2026-12-13: the account that
     wrote the export is remembered in the settings file, and a save by another account starts an
     empty export, as for another server.
+12. Names for ids (M7.5). (a) Reference data in the post-processors, which needs a source and an
+    update for each game patch; (b) the add-on also exports an id-to-name table for the ids in the
+    export, in the client's language; (c) ship ids and say so. Proposed: (b). It keeps records raw
+    and needs no outside data, but relaxes "names are resolved outside the game"
+    (ARCHITECTURE.md 4.2).
+13. Without LibAddonMenu-2.0 (M7.5): print a hint, or make it a required dependency. Proposed: a
+    hint.
+14. Whether `typescript`, `markdown` and `dependency-review` become required checks (M7.5).
+    Proposed: yes.
 
 ## Assumptions to verify in game
 

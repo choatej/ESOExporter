@@ -223,9 +223,10 @@ is where their numbers and links go once they are opened.
 | Branch | Title | Milestone | State |
 |---|---|---|---|
 | `ci/workflow` | CI workflow, PR title check, Dependabot, README badge ([#10](https://github.com/choatej/ESOExporter/pull/10)); the checks are required by the ruleset | housekeeping | merged |
-| `feat/packaging` | Add-on packaging and manifest check scripts, with tests | M8 | planned |
+| `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests | M8 | planned |
 | `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch | M8 | planned |
 | `ci/release-artifacts` | Release job: build, checksums, attestations, upload; PyPI trusted publishing | M8 | planned |
+| `ci/pages` | Publish the viewer to GitHub Pages from the release | M8 | planned |
 | `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | merged |
 
 The CI workflow is independent of the product work and worth doing before more code
