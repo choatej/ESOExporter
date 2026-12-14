@@ -140,6 +140,88 @@ describe("currency extractors", function()
     end)
 end)
 
+describe("house storage saved by itself", function()
+    local TOPIC = "account.inventory.house_storage"
+    local chest = { BAG_HOUSE_BANK_ONE = { size = 1, [0] = { link = "|H1:item:4|h|h" } } }
+
+    local function arrive(values, overrides)
+        ESOExporter, ESOExporterData, LibAsync = nil, nil, nil
+        ESOExporterSettings = { overrides = overrides or { [TOPIC] = true }, reminder = false }
+        local game = ESO.Game(values)
+        stub(values)
+        IsHouseBankBag = function(bag)
+            return bag == BAG_HOUSE_BANK_ONE
+        end
+        ESO.LoadAddOn("src/LibExportStore")
+        ESO.LoadAddOn("src/ESOExporterData")
+        ESO.LoadAddOn("src/ESOExporter")
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        return game
+    end
+
+    local function stored()
+        local account = (ESOExporterData or {}).account
+        return account and account.topics[TOPIC]
+    end
+
+    it("saves on arriving in an owned house, and says so once", function()
+        local game = arrive({ bags = chest, inOwnHouse = true })
+        game.fire(EVENT_PLAYER_ACTIVATED)
+        game.tick()
+        eq(#stored().data.bags, 1)
+        eq(#game.printed, 1)
+        truthy(game.printed[1]:find("saved the house storage", 1, true), game.printed[1])
+
+        game.fire(EVENT_INVENTORY_SINGLE_SLOT_UPDATE, BAG_HOUSE_BANK_ONE, 0)
+        game.tick()
+        eq(#game.printed, 1, "a change is saved quietly")
+    end)
+
+    it("saves again after items move in a chest, not for other bags", function()
+        local values = { bags = chest, inOwnHouse = true }
+        local game = arrive(values)
+        game.fire(EVENT_INVENTORY_SINGLE_SLOT_UPDATE, BAG_BACKPACK, 0)
+        game.tick()
+        falsy(stored())
+        game.fire(EVENT_INVENTORY_SINGLE_SLOT_UPDATE, BAG_HOUSE_BANK_ONE, 0)
+        game.tick()
+        truthy(stored())
+    end)
+
+    it("does nothing away from home, or with the topic switched off", function()
+        for _, case in ipairs({
+            { values = { bags = chest } },
+            { values = { bags = chest, inOwnHouse = true }, overrides = {} },
+        }) do
+            local game = arrive(case.values, case.overrides)
+            game.fire(EVENT_PLAYER_ACTIVATED)
+            game.tick()
+            falsy(stored())
+            eq(#game.printed, 0)
+        end
+    end)
+
+    it("keeps what is stored when no chest can be read", function()
+        local game = arrive({ inOwnHouse = true })
+        game.fire(EVENT_PLAYER_ACTIVATED)
+        game.tick()
+        eq(ESOExporterData, nil)
+    end)
+
+    it("never drops another server's or account's export", function()
+        for _, stale in ipairs({ { server = "EU Megaserver" }, { account = "@Other" } }) do
+            local game = arrive({ bags = chest, inOwnHouse = true })
+            ESOExporterSettings.exportAccount = stale.account
+            local export = { meta = { schema = 1, server = stale.server or "NA Megaserver" }, characters = {} }
+            ESOExporterData = export
+            game.fire(EVENT_PLAYER_ACTIVATED)
+            game.tick()
+            eq(ESOExporterData, export)
+            falsy(stored())
+        end
+    end)
+end)
+
 describe("inventory extractors", function()
     before_each(function()
         LibAsync, ESOExporterSettings = nil, nil

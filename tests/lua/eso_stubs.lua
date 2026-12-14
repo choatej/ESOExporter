@@ -687,6 +687,23 @@ function Stubs.Game(values)
     _G.HasActiveCompanion = function()
         return false
     end
+    _G.EVENT_INVENTORY_SINGLE_SLOT_UPDATE = 131072
+    _G.IsOwnerOfCurrentHouse = function()
+        return values.inOwnHouse or false
+    end
+    -- Timers: `game.tick()` runs each one that is registered.
+    local timers = {}
+    _G.EVENT_MANAGER.RegisterForUpdate = function(_, name, _, fn)
+        timers[name] = fn
+    end
+    _G.EVENT_MANAGER.UnregisterForUpdate = function(_, name)
+        timers[name] = nil
+    end
+    function game.tick()
+        for _, fn in pairs(timers) do
+            fn()
+        end
+    end
     _G.GetDisplayName = function()
         return values.account or "@Test"
     end
