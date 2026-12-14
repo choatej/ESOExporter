@@ -261,7 +261,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#72](https://github.com/choatej/ESOExporter/pull/72) | Crafting knowledge, progression and quests (`feat/topic-knowledge`) | M7 | merged |
 | [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | merged |
 | [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
-| [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | open |
+| [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on packaging and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -420,7 +420,14 @@ compared with the default and left out), and the Markdown view read "of 0 experi
 cap. House storage also became its own topic, so that a save elsewhere does not lose it. The
 scrubbed, trimmed real fixtures are `schema/fixtures/real/{inventory,collections,knowledge,social}.lua`.
 
+**The automatic house storage save ran in game** (API 101051, 2026-12-13, #77): chat announced it on
+arrival, and the file, written after a `/reloadui`, held the eight chests with a change just made to
+one. The furnishing vault is part of the bank topic, so this save does not update it.
+
 **Not yet checked** (none blocks M8's start):
+
+- Whether a loading screen (wayshrine travel) writes the export file without a `/reloadui`, and that
+  the furnishing vault reads outside a house.
 
 - The fixes above, in game: nicknames, a save outside a house keeping the house storage, and a save
   with no companion keeping the last one.
