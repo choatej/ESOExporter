@@ -135,7 +135,7 @@ local function collectibles(add, list)
     end)
 end
 
--- Wheel and quickslot records: an emote's id is its index, a collectible's is its id.
+-- Wheel and quickslot records: a collectible's id, or an emote's.
 local function wheel(add, data)
     each(data.slots, function(slot)
         if slot.categoryType then
@@ -390,7 +390,8 @@ function Names.Plan(container, info, options)
 
     local pending, queued = {}, {}
     local function add(kind, id, argument)
-        if id == nil then
+        -- 0 is the game's "none", and asking for its name can answer junk. It is the head slot.
+        if id == nil or (id == 0 and kind ~= "equip_slots") then
             return
         end
         local key = tostring(id)

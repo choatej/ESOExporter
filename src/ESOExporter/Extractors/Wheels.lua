@@ -3,7 +3,7 @@
 -- Each topic is { slots = { { index, type, id, categoryType }, ... } }, one record per filled slot,
 -- read with the wheel's hotbar category (without it the game answers for the active skill bar, so a
 -- category the game does not define fails the topic). `type` is the ActionBarSlotType and `id` is
--- GetSlotBoundId: a collectible id for the ally, memento and tool wheels, an emote index for the
+-- GetSlotBoundId: a collectible id for the ally, memento and tool wheels, an emote id for the
 -- emote wheel. `categoryType` is GetCollectibleCategoryType and is only present for a collectible
 -- slot. Empty slots have no record. Names are not stored.
 --

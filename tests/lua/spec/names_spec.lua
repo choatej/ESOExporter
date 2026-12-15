@@ -54,6 +54,14 @@ describe("Names", function()
         eq(target.names.meta.language, "en")
     end)
 
+    it("does not name id 0, except as an equipment slot", function()
+        local target = container()
+        target.characters["1"].topics["character.equipment.worn"].data.items[1].weaponType = 0
+        fill(target, INFO)
+        eq(target.names.kinds.weapon_types, nil)
+        eq(target.names.kinds.equip_slots["0"], "equip_slots 0")
+    end)
+
     it("asks only for what is missing on a later save", function()
         local target = container()
         fill(target, INFO)
@@ -148,6 +156,21 @@ describe("ESOExporter names", function()
         SLASH_COMMANDS["/eox"]("save character.identity")
         eq(ESOExporterData.names.kinds.races["1"], "race 1")
         eq(ESOExporterData.names.meta.apiVersion, 101051)
+    end)
+
+    it("finds an emote's name by its place in the list, not its id", function()
+        start()
+        ESOExporterData = {
+            meta = {},
+            characters = {
+                ["1"] = {
+                    name = "One",
+                    topics = { ["character.wheels.emote"] = entry({ slots = { { index = 1, id = 7 } } }) },
+                },
+            },
+        }
+        SLASH_COMMANDS["/eox"]("names emotes")
+        eq(ESOExporterData.names.kinds.emotes["7"], "emote 1007")
     end)
 
     it("reads names again on request, all of them or one table", function()

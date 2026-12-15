@@ -273,6 +273,10 @@ function Stubs.Game(values)
     }) do
         _G[global] = named(what)
     end
+    -- An emote's place in the list is not its id.
+    _G.GetEmoteIndex = function(id)
+        return id + 1000
+    end
     _G.GetItemLinkEnchantInfo = function(link)
         return true, named("enchant")(link), ""
     end

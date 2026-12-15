@@ -83,7 +83,7 @@ function namedColumn(
 ): [string, unknown[]] {
   const found = keys.map((key) => name(kind, key));
   if (found.every((each) => each === undefined)) return [`${heading} id`, keys];
-  return [heading, keys.map((key, at) => found[at] ?? key)];
+  return [heading, keys.map((key, at) => found[at] ?? `id ${String(key)}`)];
 }
 
 function statTable(stats: Stat[], name: Name): string[] {

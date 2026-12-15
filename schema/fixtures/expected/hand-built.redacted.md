@@ -35,8 +35,8 @@ Unspent points: 0
 | Stat | Value | Base |
 | --- | --- | --- |
 | Test Stat | 21500 | 16800 |
-| 8 | 1100 | 900 |
-| 9 | 1650 | 1350 |
+| id 8 | 1100 | 900 |
+| id 9 | 1650 | 1350 |
 
 #### Attribute id 2: 44 points
 

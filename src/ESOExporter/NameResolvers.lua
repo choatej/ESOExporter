@@ -80,8 +80,11 @@ local resolvers = {
     currencies = function(id)
         return GetCurrencyName(id, false, false)
     end,
-    emotes = function(index)
-        return GetEmoteSlashNameByIndex(index)
+    emotes = function(id)
+        local index = GetEmoteIndex(id)
+        if index then
+            return GetEmoteSlashNameByIndex(index)
+        end
     end,
     enchants = function(_, link)
         local _, header = GetItemLinkEnchantInfo(link)

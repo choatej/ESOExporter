@@ -236,6 +236,7 @@ files["src/ESOExporter/"] = {
         "GetCraftedAbilityDisplayName",
         "GetCurrencyName",
         "GetEmoteSlashNameByIndex",
+        "GetEmoteIndex",
         "GetItemLinkEnchantInfo",
         "GetItemLinkName",
         "GetLoreBookIndicesFromBookId",

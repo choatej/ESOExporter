@@ -156,7 +156,11 @@ are in "Confirm before release"):
   `SI_ATTRIBUTES`, `SI_EQUIPSLOT`, `SI_ITEMTRAITTYPE`, `SI_GENDER`, `SI_LFGROLE` and the rest in
   `NameResolvers.lua`), enchants, lore books and another character's recipes. See which tables
   came out empty, how long the first save takes and how much it adds to the file, and try
-  `/eox names` and `/eox names sets`.
+  `/eox names` and `/eox names sets`. First run (2026-12-14, #79): 32852 names, the file grew
+  from 10.6 to 12.1 MB, "Save and reload" took about 23 seconds; the prefixes answered. Fixed
+  after it: emotes were looked up by id as a list position, and id 0 was named. Still to
+  confirm: the emote names, a second save's time, `/eox names`, and another character's recipes.
+  The 26 advanced stat types outside the game's panel have no name and show as ids.
 - [ ] Auto-clear removes exports older than its limit (needs a week).
 - [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
   add-on's one file.

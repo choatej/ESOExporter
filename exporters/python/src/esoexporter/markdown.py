@@ -79,7 +79,9 @@ def _named_column(
     found = [name(kind, key) for key in keys]
     if all(each is None for each in found):
         return f"{heading} id", keys
-    return heading, [key if each is None else each for key, each in zip(keys, found, strict=True)]
+    return heading, [
+        f"id {_text(key)}" if each is None else each for key, each in zip(keys, found, strict=True)
+    ]
 
 
 def _stat_table(stats: Iterable[Mapping[str, Any]], name: Name) -> list[str]:
