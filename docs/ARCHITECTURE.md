@@ -401,7 +401,9 @@ ESOExporterData.names = {
   only the highest nodes holding none of its topics, so switching a group back on gives its
   defaults. There is no CharacterMarkdown-style config layer and no user-made presets.
 - **Panel.** The settings screen uses LibAddonMenu-2.0, an optional dependency: without it there is
-  no screen and the commands work as before. `Settings.lua` (pure) turns the tree into the control
+  no screen and the commands work as before; the add-on says so once in chat (the hint is kept in
+  `Settings.lua`, and the saved settings remember it was said). Topics with `cost: heavy` say in their
+  tooltips that they can add megabytes to the file. `Settings.lua` (pure) turns the tree into the control
   list: each root is a header, each group below it a submenu (nested as the tree is), and every node
   a checkbox. A node under a switched-off ancestor is greyed out and keeps its value; a topic with
   no extractor is greyed out. The checkboxes edit the overrides table, saved

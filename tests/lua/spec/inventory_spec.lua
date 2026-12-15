@@ -146,7 +146,7 @@ describe("house storage saved by itself", function()
 
     local function arrive(values, overrides)
         ESOExporter, ESOExporterData, LibAsync = nil, nil, nil
-        ESOExporterSettings = { overrides = overrides or { [TOPIC] = true }, reminder = false }
+        ESOExporterSettings = { overrides = overrides or { [TOPIC] = true }, reminder = false, libraryHintShown = true }
         local game = ESO.Game(values)
         stub(values)
         IsHouseBankBag = function(bag)

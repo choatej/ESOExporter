@@ -442,7 +442,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#75](https://github.com/choatej/ESOExporter/pull/75) | Bump `ruff` to 0.17.7 | merged |
 | [#76](https://github.com/choatej/ESOExporter/pull/76) | Update the `uv-build` requirement | merged |
 | [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | merged |
-| [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | open |
+| [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -452,10 +452,10 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: the rest of M7.5.** `feat/names` is done; open decisions 12 to 14 are answered. Ask the
+**Next: the rest of M7.5.** `feat/names` and `feat/settings-notes` are done; open decisions 12 to 14 are answered. Ask the
 maintainer:
 
-1. Which row next? Recommendation: `feat/settings-notes`, then `ci/typescript-lint`.
+1. Which row next? Recommendation: `ci/typescript-lint` (`feat/settings-notes` is done).
 2. Is there time to play? The in-game checks, the name checks first, need the maintainer.
    Recommendation: yes, before the M8 user guide is written.
 3. Have `typescript`, `markdown` and `dependency-review` been added to the "main checks" ruleset?

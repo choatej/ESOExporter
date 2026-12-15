@@ -255,6 +255,7 @@ describe("ESOExporter add-on", function()
         local after = loadAll()
         ESOExporterData, ESOExporterSettings = data, settings
         ESOExporterSettings.reminder = false
+        ESOExporterSettings.libraryHintShown = true
         after.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
         after.fire(EVENT_PLAYER_ACTIVATED)
         eq(#after.printed, 1)
@@ -281,8 +282,30 @@ describe("ESOExporter add-on", function()
         }
     end
 
+    it("says once that there is no settings screen without LibAddonMenu, and not when it is there", function()
+        local game = loadAll()
+        ESOExporterSettings = { reminder = false }
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        game.fire(EVENT_PLAYER_ACTIVATED)
+        eq(game.printed, { ESOExporter.Settings.MISSING_LIBRARY_HINT })
+        eq(ESOExporterSettings.libraryHintShown, true)
+
+        local again = loadAll()
+        again.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        again.fire(EVENT_PLAYER_ACTIVATED)
+        eq(#again.printed, 0, "not said a second time")
+
+        local withLibrary = loadAll()
+        LibAddonMenu2 = { RegisterAddonPanel = function() end, RegisterOptionControls = function() end }
+        ESOExporterSettings = { reminder = false }
+        withLibrary.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        withLibrary.fire(EVENT_PLAYER_ACTIVATED)
+        eq(#withLibrary.printed, 0)
+    end)
+
     it("reminds once about stored exports, unless the reminder is off", function()
         local game = loadAll()
+        ESOExporterSettings = { libraryHintShown = true }
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
         storeOne(2)
         game.fire(EVENT_PLAYER_ACTIVATED)
@@ -291,7 +314,7 @@ describe("ESOExporter add-on", function()
         truthy(game.printed[1]:find("1 exported topic is stored", 1, true), game.printed[1])
 
         local quiet = loadAll()
-        ESOExporterSettings = { reminder = false }
+        ESOExporterSettings = { reminder = false, libraryHintShown = true }
         quiet.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
         storeOne(2)
         quiet.fire(EVENT_PLAYER_ACTIVATED)
@@ -300,7 +323,7 @@ describe("ESOExporter add-on", function()
 
     it("clears old exports at login when auto-clear is set", function()
         local game = loadAll()
-        ESOExporterSettings = { autoClearDays = 7 }
+        ESOExporterSettings = { autoClearDays = 7, libraryHintShown = true }
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
         storeOne(8)
         game.fire(EVENT_PLAYER_ACTIVATED)
