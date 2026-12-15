@@ -113,6 +113,6 @@ test.each([
 
 test("JSON output has sorted keys", () => {
   const text = toJson(normalize(handBuilt()).export);
-  expect(Object.keys(JSON.parse(text))).toEqual(["account", "characters", "meta"]);
+  expect(Object.keys(JSON.parse(text))).toEqual(["account", "characters", "meta", "names"]);
   expect(text.endsWith("}\n")).toBe(true);
 });

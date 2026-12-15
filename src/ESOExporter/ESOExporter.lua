@@ -2,7 +2,7 @@
 -- The game-facing core: builds the topic index and the registry when the file loads (so extractor
 -- files listed after this one in the manifest can register), registers the slash commands once
 -- the add-on has loaded, and gathers what the runner needs from the game. Everything that can be
--- pure lives in TopicTree, Registry, Runner, Commands, Presets, Cleanup and Settings.
+-- pure lives in TopicTree, Registry, Runner, Names, Commands, Presets, Cleanup and Settings.
 --
 -- Extractor files call ESOExporter.Register("character.identity", function(id) ... end).
 
@@ -68,6 +68,40 @@ local function AsyncScheduler()
     end, task
 end
 
+-- How many names are looked up in one step of a save that runs across frames.
+local NAMES_PER_STEP = 500
+
+-- Give the ids in `container` their names (Names.lua): only the missing ones, unless the game or
+-- its language changed or `options.rebuild` names tables to read again. With a `scheduler` the
+-- lookups run a batch per step. `onDone(stored)`, the number of names read, is called when they are done.
+local function UpdateNames(container, options, scheduler, onDone)
+    local info = { apiVersion = GetAPIVersion(), gameVersion = GetESOVersionString(), language = GetCVar("language.2") }
+    Exporter.ForgetNameCaches()
+    local pending = Exporter.Names.Plan(container, info, options)
+    local failed, stored, first = 0, 0, 1
+    local size = scheduler and NAMES_PER_STEP or math.max(#pending, 1)
+    local function step()
+        local raised, read = Exporter.Names.Resolve(container, pending, Exporter.NameResolvers, first, first + size - 1)
+        failed, stored = failed + raised, stored + read
+        first = first + size
+        if first <= #pending then
+            scheduler(step)
+            return
+        end
+        if failed > 0 then
+            Print(Exporter.Commands.NamesFailedLine(failed))
+        end
+        if onDone then
+            onDone(stored)
+        end
+    end
+    if scheduler then
+        scheduler(step)
+    else
+        step()
+    end
+end
+
 -- The account that wrote the export is remembered in the settings file, outside the export. It is a
 -- key of its own because ZO_SavedVars keeps what it manages per account.
 local function Finish(container, result)
@@ -113,13 +147,20 @@ function Exporter.Save(ids, onDone)
     end
     local scheduler, task = AsyncScheduler()
     if not scheduler then
-        finish(Exporter.Runner.Run(job))
+        local container, result = Exporter.Runner.Run(job)
+        UpdateNames(container, nil, nil, function()
+            finish(container, result)
+        end)
         return
     end
     job.task = task
     Exporter.saving = true
     Print(Exporter.Commands.StartLine(#selected))
-    local started, err = pcall(Exporter.Runner.RunAsync, job, scheduler, finish)
+    local started, err = pcall(Exporter.Runner.RunAsync, job, scheduler, function(container, result)
+        UpdateNames(container, nil, scheduler, function()
+            finish(container, result)
+        end)
+    end)
     if not started then
         Exporter.saving = false
         Print("ESOExporter: could not start the save: " .. tostring(err))
@@ -152,6 +193,33 @@ function Exporter.Clear()
     end
 end
 
+--- Read the names again for the stored export: every kind, or those in `words`.
+function Exporter.RebuildNames(words)
+    if Exporter.saving then
+        Print("ESOExporter: a save is still running; try again when it has finished.")
+        return
+    end
+    local kinds, unknown = Exporter.Names.ParseKinds(words)
+    if not kinds then
+        Print(Exporter.Commands.UnknownKindLine(unknown, Exporter.Names.KINDS))
+        return
+    end
+    if Exporter.Cleanup.Summary(ESOExporterData).entries == 0 then
+        Print("ESOExporter: nothing is stored, so there is nothing to name. Save first.")
+        return
+    end
+    if #kinds == 0 then
+        kinds = Exporter.Names.KINDS
+    end
+    local function done(stored)
+        Exporter.saving = false
+        Print(Exporter.Commands.NamesLine(stored))
+    end
+    local scheduler = AsyncScheduler()
+    Exporter.saving = scheduler ~= nil
+    UpdateNames(ESOExporterData, { rebuild = kinds }, scheduler, done)
+end
+
 function Exporter.HandleCommand(text)
     local words = Exporter.Commands.Parse(text)
     if words[1] == "save" then
@@ -160,6 +228,8 @@ function Exporter.HandleCommand(text)
             ids[#ids + 1] = words[i]
         end
         Exporter.Save(ids)
+    elseif words[1] == "names" then
+        Exporter.RebuildNames({ unpack(words, 2) })
     elseif words[1] == "clear" and #words == 1 then
         Exporter.Clear()
     else
@@ -242,6 +312,7 @@ local function SaveHouseStorage()
     elseif #result.stored > 0 then
         ESOExporterData = container
         ESOExporterSettings.exportAccount = GetDisplayName()
+        UpdateNames(container, { topic = HOUSE_TOPIC })
         if announceHouseSave then
             announceHouseSave = false
             Print("ESOExporter: saved the house storage. The file is written on /reloadui, logout or quit.")

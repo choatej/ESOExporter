@@ -20,8 +20,8 @@ add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083
 
 - Level: 50
 - Champion points: 810
-- Race id: 1
-- Class id: 2
+- Race: Test Race
+- Class: Test Class
 - Alliance id: 1
 - Gender id: 2
 - Group role id: 3
@@ -32,9 +32,9 @@ Unspent points: 0
 
 #### Attribute id 1: 10 points
 
-| Stat id | Value | Base |
+| Stat | Value | Base |
 | --- | --- | --- |
-| 7 | 21500 | 16800 |
+| Test Stat | 21500 | 16800 |
 | 8 | 1100 | 900 |
 | 9 | 1650 | 1350 |
 
@@ -87,14 +87,14 @@ Unspent points: 0
 
 ### Gear
 
-- Slot 0: `|H0:item:100001:364:50:0:0:0|h|h` (set 500, trait 18, enchant 200, count 1, condition 96)
+- Head: test item `|H0:item:100001:364:50:0:0:0|h|h` (set Test \| Set, trait Test Trait, enchant Test Enchant, count 1, condition 96)
 - Slot 4: `|H0:item:100002:364:50:0:0:0|h|h` (trait 7, enchant 210, count 1, charges 320)
 
 ### Skill bars
 
 #### Bar category 0
 
-- Slot 3: ability 700003, crafted ability 5, scripts 11 12 13
+- Slot 3: ability Test Ability, crafted ability 5, scripts 11 12 13
 - Slot 8: ability 700001
 
 ### Other topics
@@ -119,7 +119,7 @@ Unspent points: 0
 - Quest journal: 1 quest
 - Completed quests: 2 quests
 - Alliance War: rank 10
-- Companion: id 1, level 12, 1 item
+- Companion: Test Companion, level 12, 1 item
 
 ## Character 2
 

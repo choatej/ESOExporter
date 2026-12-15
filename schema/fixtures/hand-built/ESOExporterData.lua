@@ -1430,4 +1430,43 @@ ESOExporterData =
 			},
 		},
 	},
+	["names"] = {
+		["kinds"] = {
+			["abilities"] = {
+				["700003"] = "Test Ability",
+			},
+			["classes"] = {
+				["2"] = "Test Class",
+			},
+			["companions"] = {
+				["1"] = "Test Companion",
+			},
+			["enchants"] = {
+				["200"] = "Test Enchant",
+			},
+			["equip_slots"] = {
+				["0"] = "Head",
+			},
+			["items"] = {
+				["100001"] = "test item^p",
+			},
+			["races"] = {
+				["1"] = "Test Race^N",
+			},
+			["sets"] = {
+				["500"] = "Test | Set",
+			},
+			["stats"] = {
+				["7"] = "Test Stat",
+			},
+			["traits"] = {
+				["18"] = "Test Trait",
+			},
+		},
+		["meta"] = {
+			["apiVersion"] = 101051,
+			["gameVersion"] = "eso.live.12.1.7.3318083",
+			["language"] = "en",
+		},
+	},
 }

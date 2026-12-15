@@ -52,8 +52,13 @@ def declared_names(luacheckrc: str) -> set[str]:
 
 
 def constant_names(sources: list[str]) -> set[str]:
-    """The string literals that read as game constants, such as "EQUIP_SLOT_HEAD"."""
-    return {name for source in sources for name in _CONSTANT.findall(source)}
+    """The string literals that read as game constants, such as "EQUIP_SLOT_HEAD".
+
+    `SI_` literals are left out: they are prefixes of the game's string ids, given to GetString,
+    and the documentation does not list string ids.
+    """
+    found = {name for source in sources for name in _CONSTANT.findall(source)}
+    return {name for name in found if not name.startswith("SI_")}
 
 
 def missing_names(names: set[str], documentation: str) -> list[str]:

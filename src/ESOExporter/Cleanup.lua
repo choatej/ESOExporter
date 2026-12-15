@@ -15,9 +15,13 @@ local function plural(count, one, many)
     return count .. " " .. (count == 1 and one or many)
 end
 
---- What is stored: LibExportStore's summary.
+--- What is stored: LibExportStore's summary, with the name tables added to its size.
 function Cleanup.Summary(container)
-    return LibExportStore.Summarize(container)
+    local summary = LibExportStore.Summarize(container)
+    local count, bytes = ESOExporter.Names.Count(container)
+    summary.nodes = summary.nodes + count
+    summary.stringBytes = summary.stringBytes + bytes
+    return summary
 end
 
 --- The estimated size in the file, as "about 640 KB" or "about 1.2 MB".
@@ -98,6 +102,10 @@ function Cleanup.RemoveOlderThan(container, days, now)
     end
     if type(container.characters) == "table" and next(container.characters) == nil then
         container.characters = nil
+    end
+    -- With nothing left there is nothing for the names to name.
+    if removed > 0 and not (container.account or container.characters) then
+        container.names = nil
     end
     return container, removed
 end

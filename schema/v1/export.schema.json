@@ -22,7 +22,8 @@
       "type": "object",
       "propertyNames": { "pattern": "^[0-9]+$" },
       "additionalProperties": { "$ref": "#/$defs/character" }
-    }
+    },
+    "names": { "$ref": "#/$defs/names" }
   },
   "$defs": {
     "meta": {
@@ -36,6 +37,31 @@
         "apiVersion": { "type": "integer", "minimum": 1 },
         "gameVersion": { "type": "string" },
         "server": { "type": "string" }
+      }
+    },
+    "names": {
+      "description": "What the game calls the ids in this export, in the client's language. Absent from an export with nothing to name.",
+      "type": "object",
+      "required": ["meta", "kinds"],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "description": "What the names were read under. A change in any of these makes the add-on read them all again.",
+          "type": "object",
+          "properties": {
+            "apiVersion": { "type": "integer", "minimum": 1 },
+            "gameVersion": { "$ref": "#/$defs/text" },
+            "language": { "$ref": "#/$defs/text" }
+          }
+        },
+        "kinds": {
+          "description": "One table per kind of id (races, sets, abilities and so on), from the id as a string to the name as the game answers it, grammar suffix included.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/text" }
+          }
+        }
       }
     },
     "character": {

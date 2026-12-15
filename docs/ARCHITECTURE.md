@@ -117,7 +117,7 @@ The post-processors are a core part of the repository and live in `exporters/`, 
 language. `tools/` is only for what supports development.
 
 Both read a SavedVariables file, validate it against the schema, rejoin
-`$parts` strings, resolve names from reference data, and write output formats.
+`$parts` strings, show ids by the names in the export (4.4), and write output formats.
 
 - **Default:** written in TypeScript and built into one self-contained HTML file that runs
   locally in a browser, nothing to install. It parses the Lua table text in the page; the file
@@ -274,11 +274,12 @@ Account-level and character-level topics are separate scopes so the layout does 
 assume "character".
 
 Rules the schema enforces: `meta` is required and `meta.schema` is 1; the top level
-holds only `meta`, `account` and `characters`; no string reaches 2000 characters; the
+holds only `meta`, `account`, `characters` and `names` (4.4); no string reaches 2000 characters; the
 key `$parts` appears only in a long-string table (`{ ["$parts"] = { ... } }`, joined
 with no separator). Empty tables arrive as `{}` whether they were lists or objects,
 because Lua cannot tell them apart; readers must allow for that. Adding optional
-fields inside `meta` is not a breaking change. Adding a top-level key is.
+fields inside `meta` is not a breaking change. Adding a top-level key is (`names` was added
+without a new schema number, because nothing had been released).
 
 A file holds one server's data. `meta` and `account.topics` exist once each, so a save onto an
 export whose `meta.server` differs (NA, EU or the test server `PTS`) starts an empty one and says
@@ -291,7 +292,8 @@ account saves.
 ### 4.2 Raw data
 
 - Store IDs and enums as numbers, item links as the original string, and names
-  only where the game returns a name and no ID exists.
+  in a record only where the game returns a name and no ID exists. What the game calls
+  the ids goes beside the records, in `names` (4.4).
 - Resolve names, bonuses and links in post-processing. This keeps the add-on
   free of set-data library dependencies and keeps display decisions out of the game.
 - Use `nil` for absent values, not placeholder strings.
@@ -311,6 +313,31 @@ account saves.
 - Key counts are effectively unlimited since the 64-bit Lua VM. A modder reported
   about 130 MB as the practical ceiling before load times and crashes. The report
   includes an approximate byte count so size can be shown and capped.
+
+### 4.4 Names
+
+A post-processor has no game data, so the add-on also stores what the client calls each id in
+the export (decided 2026-12-14). Records keep raw ids; the post-processors do every lookup.
+
+```lua
+ESOExporterData.names = {
+  meta = { apiVersion = 101051, gameVersion = "eso.live.12.1.7.3318083", language = "en" },
+  kinds = { races = { ["7"] = "..." }, sets = { ["19"] = "..." }, ... },
+}
+```
+
+- One table per kind, shared by the account and every character. Keys are the ids as strings;
+  ids that are only unique together are joined, such as `"3:12"` for a recipe list and index.
+  Items are keyed by the item id in their link.
+- A save looks up only the ids that have no name yet. A change of API version, game version or
+  client language drops the tables and reads them again for everything stored.
+- `/esoexport names` reads them all again, and `/esoexport names sets` only one.
+- Names are stored as the game answers them. Post-processors strip the grammar suffix (`^F`)
+  and show the id when there is no name.
+- `Names.lua` (pure) walks the stored data, so every lookup works from stored values alone and
+  another character's ids can be named. `NameResolvers.lua` asks the game. With LibAsync the
+  lookups run in batches across frames.
+- Clearing removes the tables with the export.
 
 ## 5. Extraction pipeline
 

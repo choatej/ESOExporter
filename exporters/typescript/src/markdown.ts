@@ -4,27 +4,29 @@
  * exporters/python's `markdown.py`, and both must write the same text for the same export.
  *
  * Identity, attributes and stats, worn gear and skill bars are written out; every other topic gets
- * one line of counts. Names of races, sets, abilities and so on are not resolved yet, so the game's
- * ids and item links appear as they are. Strings come from a file that may be another person's, so
+ * one line of counts. An id is shown by the name in the export's `names` tables, and as the id when
+ * there is none; item links appear as they are. Strings come from a file that may be another person's, so
  * each is escaped or put in a code span.
  */
 
 import type { Export, Stat, Topics } from "./generated/models.ts";
 import { compareText, list } from "./lists.ts";
+import { namer, type Name } from "./names.ts";
 
 const SPECIAL = /[\\`*_[\]<>#|~&]/g;
 // What Python's str.split() and str.splitlines() break on; JavaScript's \s differs.
 const SPACES = /[\t-\r\x1c- \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/;
 const LINE_BREAK = /\r\n|[\n-\r\x1c-\x1e\x85\u2028\u2029]/;
 
+// Field, label, label when only the id is known, kind of name.
 const IDENTITY = [
-  ["level", "Level"],
-  ["championPoints", "Champion points"],
-  ["raceId", "Race id"],
-  ["classId", "Class id"],
-  ["alliance", "Alliance id"],
-  ["gender", "Gender id"],
-  ["lfgRole", "Group role id"],
+  ["level", "Level", "Level", ""],
+  ["championPoints", "Champion points", "Champion points", ""],
+  ["raceId", "Race", "Race id", "races"],
+  ["classId", "Class", "Class id", "classes"],
+  ["alliance", "Alliance", "Alliance id", "alliances"],
+  ["gender", "Gender", "Gender id", "genders"],
+  ["lfgRole", "Group role", "Group role id", "roles"],
 ] as const;
 const STAT_TOPICS = [
   ["character.stats.offense", "Offense"],
@@ -47,14 +49,20 @@ function code(value: string): string {
   return `${fence}${pad}${joined}${pad}${fence}`;
 }
 
-/** The labelled fields the record has, comma separated. */
+/** The labelled fields the record has, comma separated; a field in `kinds` by its name. */
 function fields(
   record: Record<string, unknown>,
   labels: readonly (readonly [string, string])[],
+  name?: Name,
+  kinds: Partial<Record<string, string>> = {},
 ): string {
   return labels
     .filter(([key]) => Object.hasOwn(record, key))
-    .map(([key, label]) => `${label} ${text(record[key])}`)
+    .map(([key, label]) => {
+      const kind = kinds[key];
+      const found = kind ? name?.(kind, record[key]) : undefined;
+      return `${label} ${text(found ?? record[key])}`;
+    })
     .join(", ");
 }
 
@@ -66,73 +74,106 @@ function table(headings: string[], rows: unknown[][]): string[] {
   ];
 }
 
-function statTable(stats: Stat[]): string[] {
-  const rows = stats.map((stat) => [stat.stat, stat.value, stat.base]);
-  return rows.length ? table(["Stat id", "Value", "Base"], rows) : ["None."];
+/** A table column of ids, by name where there is one; the heading says which. */
+function namedColumn(
+  keys: unknown[],
+  kind: string,
+  heading: string,
+  name: Name,
+): [string, unknown[]] {
+  const found = keys.map((key) => name(kind, key));
+  if (found.every((each) => each === undefined)) return [`${heading} id`, keys];
+  return [heading, keys.map((key, at) => found[at] ?? key)];
 }
 
-function identity(topics: Topics): string[] {
+function statTable(stats: Stat[], name: Name): string[] {
+  if (!stats.length) return ["None."];
+  const keys = stats.map((stat) => stat.stat);
+  const [heading, column] = namedColumn(keys, "stats", "Stat", name);
+  const rows = stats.map((stat, at) => [column[at], stat.value, stat.base]);
+  return table([heading, "Value", "Base"], rows);
+}
+
+function identity(topics: Topics, name: Name): string[] {
   const data = topics["character.identity"]?.data;
   if (!data) return [];
   return [
     "### Identity",
     "",
-    ...IDENTITY.filter(([key]) => Object.hasOwn(data, key)).map(
-      ([key, label]) => `- ${label}: ${text(data[key])}`,
-    ),
+    ...IDENTITY.filter(([key]) => Object.hasOwn(data, key)).map(([key, label, idLabel, kind]) => {
+      const found = kind ? name(kind, data[key]) : undefined;
+      return `- ${found === undefined ? idLabel : label}: ${text(found ?? data[key])}`;
+    }),
   ];
 }
 
-function stats(topics: Topics): string[] {
+function stats(topics: Topics, name: Name): string[] {
   const lines: string[] = [];
   const resources = topics["character.stats.resources"]?.data;
   if (resources) {
     lines.push("### Attributes", "", `Unspent points: ${text(resources.unspentPoints)}`);
     for (const resource of list(resources.resources)) {
-      const heading = `#### Attribute id ${text(resource.attribute)}: ${text(resource.points)} points`;
-      lines.push("", heading, "", ...statTable(list(resource.stats)));
+      const found = name("attributes", resource.attribute);
+      const title =
+        found === undefined ? `Attribute id ${text(resource.attribute)}` : text(found);
+      const heading = `#### ${title}: ${text(resource.points)} points`;
+      lines.push("", heading, "", ...statTable(list(resource.stats), name));
     }
     const other = list(resources.otherStats);
-    if (other.length) lines.push("", "#### Other resource stats", "", ...statTable(other));
+    if (other.length) lines.push("", "#### Other resource stats", "", ...statTable(other, name));
   }
   for (const [id, heading] of STAT_TOPICS) {
     const data = topics[id]?.data;
-    if (data) lines.push("", `### ${heading}`, "", ...statTable(list(data.stats)));
+    if (data) lines.push("", `### ${heading}`, "", ...statTable(list(data.stats), name));
   }
   const advanced = topics["character.stats.advanced"]?.data;
   if (advanced) {
-    const rows = list(advanced.stats).map((stat) => [
-      stat.type,
-      stat.format,
-      stat.flat ?? "",
-      stat.percent ?? "",
-    ]);
-    const body = rows.length
-      ? table(["Type id", "Format id", "Flat", "Percent"], rows)
-      : ["None."];
+    const found = list(advanced.stats);
+    let body = ["None."];
+    if (found.length) {
+      const keys = found.map((stat) => stat.type);
+      const [heading, column] = namedColumn(keys, "advanced_stats", "Type", name);
+      const rows = found.map((stat, at) => [
+        column[at],
+        stat.format,
+        stat.flat ?? "",
+        stat.percent ?? "",
+      ]);
+      body = table([heading, "Format id", "Flat", "Percent"], rows);
+    }
     lines.push("", "### Advanced stats", "", ...body);
   }
   return lines[0] === "" ? lines.slice(1) : lines;
 }
 
-function gear(topics: Topics): string[] {
+const GEAR_LABELS = [
+  ["setId", "set"],
+  ["trait", "trait"],
+  ["finalEnchantId", "enchant"],
+  ["count", "count"],
+  ["condition", "condition"],
+  ["charges", "charges"],
+] as const;
+const GEAR_KINDS = { setId: "sets", trait: "traits", finalEnchantId: "enchants" };
+const ITEM_ID = /\|H\d:item:(\d+)/;
+
+function gear(topics: Topics, name: Name): string[] {
   const data = topics["character.equipment.worn"]?.data;
   if (!data) return [];
-  const labels = [
-    ["setId", "set"],
-    ["trait", "trait"],
-    ["finalEnchantId", "enchant"],
-    ["count", "count"],
-    ["condition", "condition"],
-    ["charges", "charges"],
-  ] as const;
-  const items = list(data.items).map(
-    (item) => `- Slot ${text(item.slot)}: ${code(item.link)} (${fields(item, labels)})`,
-  );
+  const items = list(data.items).map((item) => {
+    const slot = name("equip_slots", item.slot);
+    const where = slot === undefined ? `Slot ${text(item.slot)}` : text(slot);
+    const id = ITEM_ID.exec(item.link)?.[1];
+    const title = id === undefined ? undefined : name("items", id);
+    const link = title === undefined ? code(item.link) : `${text(title)} ${code(item.link)}`;
+    return `- ${where}: ${link} (${fields(item, GEAR_LABELS, name, GEAR_KINDS)})`;
+  });
   return ["### Gear", "", ...(items.length ? items : ["None."])];
 }
 
-function bars(topics: Topics): string[] {
+const SLOT_KINDS = { abilityId: "abilities", craftedAbilityId: "crafted_abilities" };
+
+function bars(topics: Topics, name: Name): string[] {
   const data = topics["character.skills.bars"]?.data;
   if (!data) return [];
   const lines = ["### Skill bars"];
@@ -141,15 +182,25 @@ function bars(topics: Topics): string[] {
     lines.push("", `#### Bar category ${text(bar.category)}`, "");
     for (const slot of list(bar.slots)) {
       let details =
-        fields(slot, [
-          ["abilityId", "ability"],
-          ["craftedAbilityId", "crafted ability"],
-        ]) ||
+        fields(
+          slot,
+          [
+            ["abilityId", "ability"],
+            ["craftedAbilityId", "crafted ability"],
+          ],
+          name,
+          SLOT_KINDS,
+        ) ||
         fields(slot, [
           ["id", "id"],
           ["type", "type"],
         ]);
-      if (slot.scriptIds) details += `, scripts ${slot.scriptIds.map(text).join(" ")}`;
+      if (slot.scriptIds) {
+        const ids = list(slot.scriptIds);
+        const named = ids.map((id) => name("scripts", id));
+        const separator = named.every((each) => each === undefined) ? " " : ", ";
+        details += `, scripts ${ids.map((id, at) => text(named[at] ?? id)).join(separator)}`;
+      }
       lines.push(`- Slot ${text(slot.index)}: ${details}`);
     }
   }
@@ -196,7 +247,7 @@ function listed(topics: Topics): string[] {
 type Each = Record<string, unknown>;
 
 // Topics with their own wording, after the listed ones: id, label, what to say. In this order.
-const WORDED: readonly (readonly [string, string, (data: Each) => string])[] = [
+const WORDED: readonly (readonly [string, string, (data: Each, name: Name) => string])[] = [
   [
     "account.achievements",
     "Achievements",
@@ -254,9 +305,11 @@ const WORDED: readonly (readonly [string, string, (data: Each) => string])[] = [
   [
     "character.companion",
     "Companion",
-    (data) => {
+    (data, name) => {
       const items = count(records(data.gear).length, "item");
-      return `id ${text(data.companionId)}, level ${text(data.level)}, ${items}`;
+      const found = name("companions", data.companionId);
+      const who = found === undefined ? `id ${text(data.companionId)}` : text(found);
+      return `${who}, level ${text(data.level)}, ${items}`;
     },
   ],
 ];
@@ -276,15 +329,15 @@ function tally(records: unknown, test: (each: Each) => boolean, what: string): s
   return `${all.filter(test).length} of ${all.length} ${what}`;
 }
 
-function worded(topics: Topics): string[] {
+function worded(topics: Topics, name: Name): string[] {
   return WORDED.flatMap(([id, label, describe]) => {
     const data = (topics as Listed)[id]?.data;
-    return data ? [`- ${label}: ${describe(data)}`] : [];
+    return data ? [`- ${label}: ${describe(data, name)}`] : [];
   });
 }
 
 /** One line for each topic that is not written out, in this order. */
-function countLines(topics: Topics): string[] {
+function countLines(topics: Topics, name: Name): string[] {
   const lines: string[] = [];
   const add = (label: string, value: string) => lines.push(`- ${label}: ${value}`);
 
@@ -323,11 +376,11 @@ function countLines(topics: Topics): string[] {
     const data = topics[id]?.data;
     if (data) add(label, filledSlots(data));
   }
-  return [...lines, ...listed(topics), ...worded(topics)];
+  return [...lines, ...listed(topics), ...worded(topics, name)];
 }
 
-function counts(topics: Topics): string[] {
-  const lines = countLines(topics);
+function counts(topics: Topics, name: Name): string[] {
+  const lines = countLines(topics, name);
   return lines.length ? ["### Other topics", "", ...lines] : [];
 }
 
@@ -343,7 +396,8 @@ export function toMarkdown(data: Export): string {
       ["server", "server"],
     ]),
   ];
-  const account = countLines((data.account?.topics ?? {}) as Topics);
+  const name = namer(data);
+  const account = countLines((data.account?.topics ?? {}) as Topics, name);
   if (account.length) lines.push("", "## Account", "", ...account);
   const characters = Object.entries(data.characters ?? {}).sort(
     ([idA, a], [idB, b]) => compareText(a.name, b.name) || compareText(idA, idB),
@@ -351,7 +405,7 @@ export function toMarkdown(data: Export): string {
   for (const [, character] of characters) {
     lines.push("", `## ${text(character.name)}`);
     for (const section of [identity, stats, gear, bars, counts]) {
-      const body = section(character.topics);
+      const body = section(character.topics, name);
       if (body.length) lines.push("", ...body);
     }
   }

@@ -42,8 +42,9 @@ M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is d
 device (or another handheld as a stand-in) is available. M5 is done: the Python command line writes JSON,
 Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
 M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
-tree topic has an extractor, checked in game (see the plan for what is still unconfirmed). Next is
-M7.5 (close-out before release), then M8 (first release), M9 (ease of use) and M10 (i18n and l10n). Merged work is in `git log` and the plan.
+tree topic has an extractor, checked in game (see the plan for what is still unconfirmed). M7.5
+(close-out before release) is in progress: the export now carries names for its ids (not yet checked
+in game). Then M8 (first release), M9 (ease of use) and M10 (i18n and l10n). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -56,6 +57,8 @@ Decisions made with the maintainer:
 - Export everything the API answers, not only what the default UI shows, zeros included.
 - A switched-off topic is removed from the saved data by a save with no topic names.
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
+- Records keep raw ids; the add-on stores the game's names for them beside the records, and the
+  post-processors do the lookups (ARCHITECTURE.md 4.4).
 - Not confirmed in game: which effect ids are the food and the vampire stage (see the plan).
 - The default post-processor is TypeScript in one HTML file. It ships on the GitHub release, not in
   the add-on's download: ESOUI's rules name only lua, xml and dds files there, and we are not asking

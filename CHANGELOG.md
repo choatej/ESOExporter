@@ -8,6 +8,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- The export holds the game's names for its ids, and both post-processors show them in the
+  Markdown view. `/eox names` reads them again, all or one table.
 - With House storage switched on, it is saved by itself when you are in a house you own.
 - House storage is its own topic and keeps its last saved contents when you save elsewhere; the
   summoned companion does the same when none is out.

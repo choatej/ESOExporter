@@ -1,6 +1,7 @@
 -- Summaries, the reminder line, and removing old exports.
 
 ESO.Load("src/LibExportStore/LibExportStore.lua")
+ESO.Load("src/ESOExporter/Names.lua")
 ESO.Load("src/ESOExporter/Cleanup.lua")
 
 local Cleanup = ESOExporter.Cleanup

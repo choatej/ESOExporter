@@ -230,6 +230,58 @@ function Stubs.Game(values)
     _G.GetESOVersionString = function()
         return values.gameVersion or "eso.live.12.1.7.3318083"
     end
+    -- Names: every lookup answers "<what> <id>", unless values.names[what][id] says otherwise.
+    -- `game.lookups` counts them, to show which ids were asked for.
+    game.lookups = {}
+    _G.GetCVar = function()
+        return values.language or "en"
+    end
+    local function named(what)
+        return function(id)
+            game.lookups[what] = (game.lookups[what] or 0) + 1
+            local given = values.names and values.names[what]
+            return given and given[id] or (what .. " " .. tostring(id))
+        end
+    end
+    _G.GetString = function(prefix, id)
+        return named(prefix)(id)
+    end
+    _G.GetRaceName = function(_, id)
+        return named("race")(id)
+    end
+    _G.GetClassName = function(_, id)
+        return named("class")(id)
+    end
+    for global, what in pairs({
+        GetAbilityName = "ability",
+        GetAllianceName = "alliance",
+        GetAntiquityName = "antiquity",
+        GetCampaignName = "campaign",
+        GetChampionDisciplineName = "discipline",
+        GetChampionSkillName = "star",
+        GetCollectibleName = "collectible",
+        GetCompanionName = "companion",
+        GetCompanionSkillLineNameById = "companion line",
+        GetCraftedAbilityDisplayName = "crafted ability",
+        GetCraftedAbilityScriptDisplayName = "script",
+        GetCurrencyName = "currency",
+        GetEmoteSlashNameByIndex = "emote",
+        GetItemLinkName = "item",
+        GetItemSetName = "set",
+        GetQuestName = "quest",
+        GetSkillLineNameById = "skill line",
+    }) do
+        _G[global] = named(what)
+    end
+    _G.GetItemLinkEnchantInfo = function(link)
+        return true, named("enchant")(link), ""
+    end
+    _G.GetLoreBookIndicesFromBookId = function()
+        return nil
+    end
+    _G.GetLoreBookCollectionIndicesFromCollectionId = function()
+        return nil
+    end
     _G.GetWorldName = function()
         return values.server or "NA Megaserver"
     end

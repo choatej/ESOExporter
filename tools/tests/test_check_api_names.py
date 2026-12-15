@@ -35,6 +35,10 @@ def test_constant_names_are_the_upper_case_strings() -> None:
     assert check_api_names.constant_names([source]) == {"EQUIP_SLOT_HEAD", "BAG_BANK"}
 
 
+def test_string_id_prefixes_are_not_constants() -> None:
+    assert check_api_names.constant_names(['GetString("SI_ITEMTRAITTYPE", id)']) == set()
+
+
 def test_missing_names_ignore_libraries_and_need_whole_words() -> None:
     documentation = "* GetThingCount()\n* [BAG_BANK|#BAG_BANK]\n"
     names = {"GetThing", "GetThingCount", "BAG_BANK", "LibAsync"}
