@@ -2,9 +2,9 @@
 after a few lines about the account.
 
 Identity, attributes and stats, worn gear and skill bars are written out; every other topic gets
-one line of counts. Names of races, sets, abilities and so on are not resolved yet, so the game's
-ids and item links appear as they are. Strings come from a file that may be another person's, so
-each is escaped or put in a code span.
+one line of counts. An id is shown by the name in the export's `names` tables, and as the id when
+there is none; item links appear as they are. Strings come from a file that may be another
+person's, so each is escaped or put in a code span.
 """
 
 from __future__ import annotations
@@ -13,20 +13,22 @@ import re
 from collections.abc import Callable, Iterable, Mapping
 from typing import TYPE_CHECKING, Any
 
+from esoexporter.names import Name, namer
 from esoexporter.text import value_text
 
 if TYPE_CHECKING:
     from esoexporter.models.export_schema import Export
 
 _SPECIAL = re.compile(r"([\\`*_\[\]<>#|~&])")
+# Field, label, label when only the id is known, kind of name.
 _IDENTITY = (
-    ("level", "Level"),
-    ("championPoints", "Champion points"),
-    ("raceId", "Race id"),
-    ("classId", "Class id"),
-    ("alliance", "Alliance id"),
-    ("gender", "Gender id"),
-    ("lfgRole", "Group role id"),
+    ("level", "Level", "Level", None),
+    ("championPoints", "Champion points", "Champion points", None),
+    ("raceId", "Race", "Race id", "races"),
+    ("classId", "Class", "Class id", "classes"),
+    ("alliance", "Alliance", "Alliance id", "alliances"),
+    ("gender", "Gender", "Gender id", "genders"),
+    ("lfgRole", "Group role", "Group role id", "roles"),
 )
 _STAT_TOPICS = (
     ("character.stats.offense", "Offense"),
@@ -50,9 +52,19 @@ def _code(value: str) -> str:
     return f"{fence}{pad}{value}{pad}{fence}"
 
 
-def _fields(record: Mapping[str, Any], labels: Iterable[tuple[str, str]]) -> str:
-    """The labelled fields the record has, comma separated."""
-    return ", ".join(f"{label} {_text(record[key])}" for key, label in labels if key in record)
+def _fields(
+    record: Mapping[str, Any],
+    labels: Iterable[tuple[str, str]],
+    name: Name | None = None,
+    kinds: Mapping[str, str] | None = None,
+) -> str:
+    """The labelled fields the record has, comma separated; a field in `kinds` by its name."""
+
+    def shown(key: str) -> str:
+        found = name(kinds[key], record[key]) if name and kinds and key in kinds else None
+        return _text(record[key] if found is None else found)
+
+    return ", ".join(f"{label} {shown(key)}" for key, label in labels if key in record)
 
 
 def _table(headings: list[str], rows: Iterable[list[object]]) -> list[str]:
@@ -60,80 +72,125 @@ def _table(headings: list[str], rows: Iterable[list[object]]) -> list[str]:
     return lines + ["| " + " | ".join(_text(cell) for cell in row) + " |" for row in rows]
 
 
-def _stat_table(stats: Iterable[Mapping[str, Any]]) -> list[str]:
-    rows = [[stat["stat"], stat["value"], stat["base"]] for stat in stats]
-    return _table(["Stat id", "Value", "Base"], rows) if rows else ["None."]
-
-
-def _identity(topics: _Topics) -> list[str]:
-    data = topics.get("character.identity")
-    if data is None:
-        return []
-    return [
-        "### Identity",
-        "",
-        *(f"- {label}: {_text(data[k])}" for k, label in _IDENTITY if k in data),
+def _named_column(
+    keys: list[object], kind: str, heading: str, name: Name
+) -> tuple[str, list[object]]:
+    """A table column of ids, by name where there is one; the heading says which."""
+    found = [name(kind, key) for key in keys]
+    if all(each is None for each in found):
+        return f"{heading} id", keys
+    return heading, [
+        f"id {_text(key)}" if each is None else each for key, each in zip(keys, found, strict=True)
     ]
 
 
-def _stats(topics: _Topics) -> list[str]:
+def _stat_table(stats: Iterable[Mapping[str, Any]], name: Name) -> list[str]:
+    stats = list(stats)
+    if not stats:
+        return ["None."]
+    heading, column = _named_column([stat["stat"] for stat in stats], "stats", "Stat", name)
+    rows = [[cell, stat["value"], stat["base"]] for cell, stat in zip(column, stats, strict=True)]
+    return _table([heading, "Value", "Base"], rows)
+
+
+def _identity(topics: _Topics, name: Name) -> list[str]:
+    data = topics.get("character.identity")
+    if data is None:
+        return []
+    lines = ["### Identity", ""]
+    for key, label, id_label, kind in _IDENTITY:
+        if key in data:
+            found = name(kind, data[key]) if kind else None
+            shown = data[key] if found is None else found
+            lines.append(f"- {id_label if found is None else label}: {_text(shown)}")
+    return lines
+
+
+def _stats(topics: _Topics, name: Name) -> list[str]:
     lines: list[str] = []
     resources = topics.get("character.stats.resources")
     if resources is not None:
         lines += ["### Attributes", "", f"Unspent points: {_text(resources['unspentPoints'])}"]
         for resource in resources["resources"]:
-            heading = (
-                f"#### Attribute id {_text(resource['attribute'])}: "
-                f"{_text(resource['points'])} points"
+            found = name("attributes", resource["attribute"])
+            title = (
+                f"Attribute id {_text(resource['attribute'])}" if found is None else _text(found)
             )
-            lines += ["", heading, "", *_stat_table(resource["stats"])]
+            heading = f"#### {title}: {_text(resource['points'])} points"
+            lines += ["", heading, "", *_stat_table(resource["stats"], name)]
         if resources["otherStats"]:
-            lines += ["", "#### Other resource stats", "", *_stat_table(resources["otherStats"])]
+            table = _stat_table(resources["otherStats"], name)
+            lines += ["", "#### Other resource stats", "", *table]
     for topic_id, heading in _STAT_TOPICS:
         if topic_id in topics:
-            lines += ["", f"### {heading}", "", *_stat_table(topics[topic_id]["stats"])]
+            lines += ["", f"### {heading}", "", *_stat_table(topics[topic_id]["stats"], name)]
     advanced = topics.get("character.stats.advanced")
     if advanced is not None:
-        rows = [
-            [stat["type"], stat["format"], stat.get("flat", ""), stat.get("percent", "")]
-            for stat in advanced["stats"]
-        ]
-        table = _table(["Type id", "Format id", "Flat", "Percent"], rows) if rows else ["None."]
+        stats = list(advanced["stats"])
+        table = ["None."]
+        if stats:
+            keys = [stat["type"] for stat in stats]
+            heading, column = _named_column(keys, "advanced_stats", "Type", name)
+            rows = [
+                [cell, stat["format"], stat.get("flat", ""), stat.get("percent", "")]
+                for cell, stat in zip(column, stats, strict=True)
+            ]
+            table = _table([heading, "Format id", "Flat", "Percent"], rows)
         lines += ["", "### Advanced stats", "", *table]
     return lines[1:] if lines[:1] == [""] else lines
 
 
-def _gear(topics: _Topics) -> list[str]:
+_GEAR_LABELS = (
+    ("setId", "set"),
+    ("trait", "trait"),
+    ("finalEnchantId", "enchant"),
+    ("count", "count"),
+    ("condition", "condition"),
+    ("charges", "charges"),
+)
+_GEAR_KINDS = {"setId": "sets", "trait": "traits", "finalEnchantId": "enchants"}
+_ITEM_ID = re.compile(r"\|H\d:item:(\d+)")
+
+
+def _gear(topics: _Topics, name: Name) -> list[str]:
     data = topics.get("character.equipment.worn")
     if data is None:
         return []
-    labels = (
-        ("setId", "set"),
-        ("trait", "trait"),
-        ("finalEnchantId", "enchant"),
-        ("count", "count"),
-        ("condition", "condition"),
-        ("charges", "charges"),
-    )
-    items = [
-        f"- Slot {_text(item['slot'])}: {_code(item['link'])} ({_fields(item, labels)})"
-        for item in data["items"]
-    ]
+    items = []
+    for item in data["items"]:
+        slot = name("equip_slots", item["slot"])
+        where = f"Slot {_text(item['slot'])}" if slot is None else _text(slot)
+        found = _ITEM_ID.search(item["link"])
+        title = name("items", found[1]) if found else None
+        link = _code(item["link"]) if title is None else f"{_text(title)} {_code(item['link'])}"
+        details = _fields(item, _GEAR_LABELS, name, _GEAR_KINDS)
+        items.append(f"- {where}: {link} ({details})")
     return ["### Gear", "", *(items or ["None."])]
 
 
-def _bars(topics: _Topics) -> list[str]:
+_SLOT_LABELS = (("abilityId", "ability"), ("craftedAbilityId", "crafted ability"))
+_SLOT_KINDS = {"abilityId": "abilities", "craftedAbilityId": "crafted_abilities"}
+
+
+def _bars(topics: _Topics, name: Name) -> list[str]:
     data = topics.get("character.skills.bars")
     if data is None:
         return []
     lines = ["### Skill bars"]
-    labels = (("abilityId", "ability"), ("craftedAbilityId", "crafted ability"))
     for bar in data["bars"]:
         lines += ["", f"#### Bar category {_text(bar['category'])}", ""]
         for slot in bar["slots"]:
-            details = _fields(slot, labels) or _fields(slot, (("id", "id"), ("type", "type")))
+            details = _fields(slot, _SLOT_LABELS, name, _SLOT_KINDS) or _fields(
+                slot, (("id", "id"), ("type", "type"))
+            )
             if "scriptIds" in slot:
-                details += ", scripts " + " ".join(_text(script) for script in slot["scriptIds"])
+                found = [name("scripts", script) for script in slot["scriptIds"]]
+                shown = [
+                    _text(script if each is None else each)
+                    for script, each in zip(slot["scriptIds"], found, strict=True)
+                ]
+                separator = " " if all(each is None for each in found) else ", "
+                details += ", scripts " + separator.join(shown)
             lines.append(f"- Slot {_text(slot['index'])}: {details}")
     return lines if data["bars"] else [*lines, "", "None."]
 
@@ -220,9 +277,11 @@ def _pvp(data: Mapping[str, Any]) -> str:
     return f"rank {_text(data['rank'])}"
 
 
-def _companion(data: Mapping[str, Any]) -> str:
+def _companion(data: Mapping[str, Any], name: Name) -> str:
     items = _number(len(data["gear"]), "item")
-    return f"id {_text(data['companionId'])}, level {_text(data['level'])}, {items}"
+    found = name("companions", data["companionId"])
+    who = f"id {_text(data['companionId'])}" if found is None else _text(found)
+    return f"{who}, level {_text(data['level'])}, {items}"
 
 
 def _owned(key: str) -> Callable[[Mapping[str, Any]], str]:
@@ -233,8 +292,9 @@ def _owned(key: str) -> Callable[[Mapping[str, Any]], str]:
     return describe
 
 
-# The topics that get one line: id -> (label, what to say about its data).
-_COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
+# The topics that get one line: id -> (label, what to say about its data). The companion's also
+# takes the name lookup.
+_COUNTED: dict[str, tuple[str, Callable[..., str]]] = {
     "character.skills.lines": ("Skill lines", _skill_lines),
     "character.champion_points.assigned": ("Champion points", _champion_points),
     "character.champion_points.slotted": ("Champion bar", _slots),
@@ -269,22 +329,27 @@ _COUNTED: dict[str, tuple[str, Callable[[Mapping[str, Any]], str]]] = {
 _SECTIONS = (_identity, _stats, _gear, _bars)
 
 
-def _count_lines(topics: _Topics) -> list[str]:
+def _count_lines(topics: _Topics, name: Name) -> list[str]:
     return [
-        f"- {label}: {describe(topics[topic_id])}"
+        f"- {label}: "
+        + (
+            describe(topics[topic_id], name)
+            if describe is _companion
+            else describe(topics[topic_id])
+        )
         for topic_id, (label, describe) in _COUNTED.items()
         if topic_id in topics
     ]
 
 
-def _counts(topics: _Topics) -> list[str]:
-    lines = _count_lines(topics)
+def _counts(topics: _Topics, name: Name) -> list[str]:
+    lines = _count_lines(topics, name)
     return ["### Other topics", "", *lines] if lines else []
 
 
-def _account(export: Export) -> list[str]:
+def _account(export: Export, name: Name) -> list[str]:
     entries = export.get("account", {}).get("topics", {})
-    lines = _count_lines({key: entry["data"] for key, entry in entries.items()})
+    lines = _count_lines({key: entry["data"] for key, entry in entries.items()}, name)
     return ["## Account", "", *lines] if lines else []
 
 
@@ -300,7 +365,8 @@ def to_markdown(export: Export) -> str:
     )
     lines.append(_fields(meta, labels))
 
-    account = _account(export)
+    name = namer(export)
+    account = _account(export, name)
     if account:
         lines += ["", *account]
 
@@ -310,7 +376,7 @@ def to_markdown(export: Export) -> str:
         topics = {key: entry["data"] for key, entry in character["topics"].items()}
         lines += ["", f"## {_text(character['name'])}"]
         for section in (*_SECTIONS, _counts):
-            body = section(topics)
+            body = section(topics, name)
             if body:
                 lines += ["", *body]
     if not characters:

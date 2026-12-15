@@ -23,6 +23,8 @@ property in the envelope has a `title` (`<topic id> entry`) that names its gener
 
 - The export is the `ESOExporterData` global: `meta`, optional `account.topics`, and
   optional `characters[<characterId>]` with `name` and `topics`. See ARCHITECTURE.md 4.1.
+- Optional `names` holds what the game calls the ids: `meta` (API, game version, language) and
+  `kinds`, one table of id string to name per kind. See ARCHITECTURE.md 4.4.
 - An entry is `{ kind = "data", timestamp, data, report }`, as `LibExportStore.NewEntry`
   builds it.
 - No string reaches 2000 characters (the game drops those). Longer text is stored as

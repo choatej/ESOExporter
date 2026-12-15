@@ -46,7 +46,7 @@
         "id": {
           "type": "integer",
           "minimum": 0,
-          "description": "GetSlotBoundId: a collectible id, or an emote index on the emote wheel."
+          "description": "GetSlotBoundId: a collectible id, or an emote id on the emote wheel."
         },
         "categoryType": {
           "type": "integer",

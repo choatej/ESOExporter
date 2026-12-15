@@ -1,15 +1,17 @@
 -- ESOExporter.Commands
 -- The pure half of the slash commands: parse the text, choose the topics, word the replies.
 -- ESOExporter.lua registers /esoexport and its alias /eox and does the game calls.
--- Commands are added as they are needed; so far `save` and `clear`.
+-- Commands are added as they are needed; so far `save`, `names` and `clear`.
 --
 --   /esoexport save                   every effective topic (the tree's defaults plus the settings screen's choices)
 --   /esoexport save character.stats   every topic under a group, or one topic, whatever its setting
+--   /esoexport names                  reads every id's name again for what is stored
+--   /esoexport names sets quests      only those tables
 --   /esoexport clear                  removes every stored export, for all characters
 
 local Commands = {}
 
-Commands.USAGE = "Usage: /esoexport save [topic or group id ...] | clear  (alias /eox)"
+Commands.USAGE = "Usage: /esoexport save [topic or group id ...] | names [table ...] | clear  (alias /eox)"
 
 --- Split the command text into lower-case words.
 function Commands.Parse(text)
@@ -77,6 +79,23 @@ function Commands.ClearedLine(count)
     return "ESOExporter: cleared "
         .. plural(count, "stored topic", "stored topics")
         .. ". The file is updated on /reloadui, logout or quit."
+end
+
+--- The line printed after `names` has read the names again.
+function Commands.NamesLine(count)
+    return "ESOExporter: read "
+        .. plural(count, "name", "names")
+        .. " again. The file is written on /reloadui, logout or quit."
+end
+
+--- The line printed when some ids could not be looked up.
+function Commands.NamesFailedLine(count)
+    return "ESOExporter: " .. plural(count, "name", "names") .. " could not be read; the ids are kept."
+end
+
+--- The line printed for a `names` table that does not exist.
+function Commands.UnknownKindLine(word, kinds)
+    return "ESOExporter: there is no '" .. word .. "' table. Tables: " .. table.concat(kinds, ", ")
 end
 
 --- Chat lines reporting a run: a summary, then one line per failed topic. `written` says the UI has

@@ -17,6 +17,8 @@ Runner.lua
 Commands.lua
 Presets.lua
 Cleanup.lua
+Names.lua
+NameResolvers.lua
 Settings.lua
 ESOExporter.lua
 Extractors/Identity.lua

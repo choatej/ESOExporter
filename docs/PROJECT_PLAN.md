@@ -151,6 +151,17 @@ are in "Confirm before release"):
 - [ ] The overload and werewolf skill bars, and the werewolf effect.
 - [ ] Which collectible `categoryType` 8 is (most likely assistants).
 - [ ] The food and vampire stage effect ids, confirmed by name.
+- [ ] Names (ARCHITECTURE.md 4.4): save with the Everything preset, then compare names in the
+  Markdown view with the game, above all those read by string prefix (`SI_DERIVEDSTATS`,
+  `SI_ATTRIBUTES`, `SI_EQUIPSLOT`, `SI_ITEMTRAITTYPE`, `SI_GENDER`, `SI_LFGROLE` and the rest in
+  `NameResolvers.lua`), enchants, lore books and another character's recipes. See which tables
+  came out empty, how long the first save takes and how much it adds to the file, and try
+  `/eox names` and `/eox names sets`. First run (2026-12-14, #79): 32852 names, the file grew
+  from 10.6 to 12.1 MB, "Save and reload" took about 23 seconds; the prefixes answered. Fixed
+  after it: emotes were looked up by id as a list position, and id 0 was named. Then
+  `/eox names emotes weapon_types` replaced the wrong names, and a second character's save took
+  about 11 seconds and added 238 names (file 15.1 MB with both). The emote names match the wheel on screen.
+  Still to see: a repeat save on one character, for a like-for-like time. The 26 advanced stat types outside the game's panel have no name and show as ids.
 - [ ] Auto-clear removes exports older than its limit (needs a week).
 - [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
   add-on's one file.
@@ -306,7 +317,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | not started | |
+| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -365,7 +376,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | merged |
 | [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
-| planned | Names for ids in the outputs (`feat/names`) | M7.5 | planned |
+| [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | open |
 | planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
 | planned | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | planned |
 | planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
@@ -428,7 +439,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#68](https://github.com/choatej/ESOExporter/pull/68) | `tools/dev-setup.sh` checks for lychee and offers to install it (`chore/dev-setup-lychee`) | merged |
 | [#75](https://github.com/choatej/ESOExporter/pull/75) | Bump `ruff` to 0.17.7 | merged |
 | [#76](https://github.com/choatej/ESOExporter/pull/76) | Update the `uv-build` requirement | merged |
-| [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | open |
+| [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -438,15 +449,14 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M7.5, close-out before release.** Ask the maintainer:
+**Next: the rest of M7.5.** `feat/names` is done; open decisions 12 to 14 are answered. Ask the
+maintainer:
 
-1. How should ids get names (open decision 12)? Recommendation: the add-on also exports an
-   id-to-name table for the ids in the export.
-2. Which row first? Recommendation: `feat/names`, then `feat/settings-notes` and
-   `ci/typescript-lint`, with the in-game checks as the maintainer has time to play.
-3. Without LibAddonMenu, print a hint or require it (open decision 13)? Recommendation: a hint.
-4. Make `typescript`, `markdown` and `dependency-review` required checks (open decision 14)?
-   Recommendation: yes; the maintainer changes the ruleset.
+1. Which row next? Recommendation: `feat/settings-notes`, then `ci/typescript-lint`.
+2. Is there time to play? The in-game checks, the name checks first, need the maintainer.
+   Recommendation: yes, before the M8 user guide is written.
+3. Have `typescript`, `markdown` and `dependency-review` been added to the "main checks" ruleset?
+   Recommendation: add them now; only the maintainer changes it.
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.
@@ -686,15 +696,14 @@ tree if the save is felt.
 11. ~~Two game accounts on one PC share the export file.~~ Decided 2026-12-13: the account that
     wrote the export is remembered in the settings file, and a save by another account starts an
     empty export, as for another server.
-12. Names for ids (M7.5). (a) Reference data in the post-processors, which needs a source and an
-    update for each game patch; (b) the add-on also exports an id-to-name table for the ids in the
-    export, in the client's language; (c) ship ids and say so. Proposed: (b). It keeps records raw
-    and needs no outside data, but relaxes "names are resolved outside the game"
-    (ARCHITECTURE.md 4.2).
-13. Without LibAddonMenu-2.0 (M7.5): print a hint, or make it a required dependency. Proposed: a
-    hint.
-14. Whether `typescript`, `markdown` and `dependency-review` become required checks (M7.5).
-    Proposed: yes.
+12. ~~Names for ids (M7.5).~~ Decided 2026-12-14: the add-on also exports id-to-name tables, in
+    the client's language, and the post-processors do the lookups. A save adds the missing names; a
+    change of API version, game version or language reads them all again, as does `/eox names`.
+    See ARCHITECTURE.md 4.4.
+13. ~~Without LibAddonMenu-2.0 (M7.5).~~ Decided 2026-12-14: print a hint
+    (`feat/settings-notes`).
+14. ~~Required checks (M7.5).~~ Decided 2026-12-14: `typescript`, `markdown` and
+    `dependency-review` become required. Changing the ruleset is the maintainer's action.
 
 ## Assumptions to verify in game
 
