@@ -378,7 +378,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | merged |
 | [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
-| [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | open |
+| [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | merged |
 | planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
 | planned | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | planned |
 | planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
@@ -442,6 +442,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#75](https://github.com/choatej/ESOExporter/pull/75) | Bump `ruff` to 0.17.7 | merged |
 | [#76](https://github.com/choatej/ESOExporter/pull/76) | Update the `uv-build` requirement | merged |
 | [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | merged |
+| [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
