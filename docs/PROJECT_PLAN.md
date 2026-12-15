@@ -150,7 +150,8 @@ are in "Confirm before release"):
 - [ ] A character with the champion system locked, and one with an empty champion bar.
 - [ ] The overload and werewolf skill bars, and the werewolf effect.
 - [ ] Which collectible `categoryType` 8 is (most likely assistants).
-- [ ] The food and vampire stage effect ids, confirmed by name.
+- [ ] The food and vampire stage effect ids, confirmed by name. For food, see
+  [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
 - [ ] Names (ARCHITECTURE.md 4.4): save with the Everything preset, then compare names in the
   Markdown view with the game, above all those read by string prefix (`SI_DERIVEDSTATS`,
   `SI_ATTRIBUTES`, `SI_EQUIPSLOT`, `SI_ITEMTRAITTYPE`, `SI_GENDER`, `SI_LFGROLE` and the rest in
@@ -172,7 +173,8 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
 
 ### M8: First release
 
-- Packaging, versioning and changelog (see [CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
+- Packaging, versioning and changelog (see [CI_AND_RELEASES.md](CI_AND_RELEASES.md)). Another
+  project's release steps are worth reading first ([RELATED_PROJECTS.md](RELATED_PROJECTS.md)).
 - The security scans gate the release (see "Security and supply chain" there).
 - ESOUI listing and a CI release workflow. The ZIP ships `LICENSE`, as many
   published add-ons do; if the upload is rejected for it, use a comment-only `license.lua` that no
