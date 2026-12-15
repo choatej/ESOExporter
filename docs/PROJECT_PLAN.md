@@ -312,7 +312,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | |
+| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -371,7 +371,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#73](https://github.com/choatej/ESOExporter/pull/73) | Guilds, houses, companions and Alliance War (`feat/topic-social`) | M7 | merged |
 | [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
-| planned | Names for ids in the outputs (`feat/names`) | M7.5 | open |
+| [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | open |
 | planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
 | planned | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | planned |
 | planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
