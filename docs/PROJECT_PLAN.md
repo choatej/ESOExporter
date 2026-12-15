@@ -146,11 +146,14 @@ are in "Confirm before release"):
 - [ ] Against the game's own screens: achievement points, which lore category is the crafting
   motifs, the number of antiquity leads and whether antiquities are per character, house ids beyond
   the primary house.
-- [ ] Trait research in progress, a worn title, and a group role of none.
+- [x] Trait research in progress, a worn title, and a group role of none (2026-12-15: both seen;
+  the role cannot be unset in the game, so there is nothing more to check there).
 - [ ] A character with the champion system locked, and one with an empty champion bar.
-- [ ] The overload and werewolf skill bars, and the werewolf effect.
+- [ ] The overload and werewolf skill bars, and the werewolf effect. A character with lycanthropy
+  but without Hircene's Gift showed effect 31068; the bars and the active form are still unseen.
 - [ ] Which collectible `categoryType` 8 is (most likely assistants).
-- [ ] The food and vampire stage effect ids, confirmed by name. For food, see
+- [ ] The food and vampire stage effect ids, confirmed by name (2026-12-15: 135397 is named "Vampire
+  Stage 1"; the other stages are unseen). For food, see
   [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
 - [ ] Names (ARCHITECTURE.md 4.4): save with the Everything preset, then compare names in the
   Markdown view with the game, above all those read by string prefix (`SI_DERIVEDSTATS`,
@@ -162,6 +165,9 @@ are in "Confirm before release"):
   after it: emotes were looked up by id as a list position, and id 0 was named. Then
   `/eox names emotes weapon_types` replaced the wrong names, and a second character's save took
   about 11 seconds and added 238 names (file 15.1 MB with both). The emote names match the wheel on screen.
+  After a clear (2026-12-15), an Everything save of the fullest character took about 15 seconds and
+  the file was 12.0 MB with 32692 names, none of the 42 tables empty; the file held 14.9 MB with a
+  second character.
   Still to see: a repeat save on one character, for a like-for-like time. The 26 advanced stat types outside the game's panel have no name and show as ids.
 - [ ] Auto-clear removes exports older than its limit (needs a week).
 - [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
@@ -269,6 +275,7 @@ Added 2026-12-13. After the first release; until then everything is English.
 
 Accounted for, with no milestone. Move one into a milestone when it is wanted.
 
+- Outfit selection and guild nameplate: no topic has them (seen as unexported on 2026-12-15).
 - Extractors for riding, armory builds, outfit styles, DLC access, world progress, location and item
   set collections (put off at M7).
 - Build-site formats beyond ESO-Hub (open decision 10).
@@ -497,7 +504,9 @@ compare the build with the character:
 - [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
 - [ ] Curse: `1` shows a vampire and `2` a werewolf, and the stage buff ids (135397, 135399, 135400,
   135402) and lycanthropy (35658) are what the game reports. Exporting `GetPlayerCurseType` from the
-  add-on would replace the effect ids with the game's own answer.
+  add-on would replace the effect ids with the game's own answer. A lycanthropic character showed
+  effect 31068 ("Sanies Lupinus"), not 35658, which `esohub.py` matches: fix it in
+  `fix/in-game-checks`.
 - [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
 - [ ] Gear: a shield and a backup-bar poison import correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
@@ -513,6 +522,11 @@ Also before M8:
 
 What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
 checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
+
+**More was seen in game on 2026-12-15** (a second character, API 101051, 12.1.7): crafting research
+in progress exported with its duration and time remaining (clothing, line 11, trait 14); a worn title
+exported as `current`, the index of "Witch" in the titles list; and food was a clickable "Witchmother's
+Potent Brew" while "Increased Experience" was not clickable, so an experience bonus is not food.
 
 **The settings notes ran in game** (API 101051, 12.1.7, #81): with LibAddonMenu-2.0 removed the hint
 showed once and did not repeat after a reload; with it restored the settings screen and notes were as
