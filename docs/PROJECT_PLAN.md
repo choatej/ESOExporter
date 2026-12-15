@@ -514,6 +514,11 @@ Also before M8:
 What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
 checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
 
+**The settings notes ran in game** (API 101051, 12.1.7, #81): with LibAddonMenu-2.0 removed the hint
+showed once and did not repeat after a reload; with it restored the settings screen and notes were as
+expected. The maintainer notes that most add-ons, some popular ones, fail without LibAddonMenu, so
+its absence is rare in practice.
+
 **Champion points ran in game** (API 101051, 12.1.7): both topics saved and validate; 3 disciplines,
 118 stars, 852 nodes, nothing dropped, and each discipline's spent points equal the sum of its stars'
 points. The champion bar read works as written (12 slots, indexes 1 to 12, star ids found in
