@@ -160,9 +160,8 @@ are in "Confirm before release"):
   from 10.6 to 12.1 MB, "Save and reload" took about 23 seconds; the prefixes answered. Fixed
   after it: emotes were looked up by id as a list position, and id 0 was named. Then
   `/eox names emotes weapon_types` replaced the wrong names, and a second character's save took
-  about 11 seconds and added 238 names (file 15.1 MB with both). Still to confirm: the emote
-  names against the wheel on screen, and a repeat save on one character for a like-for-like time.
-  The 26 advanced stat types outside the game's panel have no name and show as ids.
+  about 11 seconds and added 238 names (file 15.1 MB with both). The emote names match the wheel on screen.
+  Still to see: a repeat save on one character, for a like-for-like time. The 26 advanced stat types outside the game's panel have no name and show as ids.
 - [ ] Auto-clear removes exports older than its limit (needs a week).
 - [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
   add-on's one file.
