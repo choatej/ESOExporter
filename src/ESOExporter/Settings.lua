@@ -15,7 +15,15 @@ local Settings = {}
 
 Settings.NOTE = "Choose what to export; your choices apply to all your characters. Saving also removes "
     .. "what you switch off from this character's saved data. The game writes the file when you reload "
-    .. "the UI, log out or quit."
+    .. "the UI, log out or quit. Topics marked large can add megabytes to that file, which the game "
+    .. "loads at every login, so switch them on only when you need them."
+
+--- Shown when LibAddonMenu-2.0 is not installed, so there is no settings screen.
+Settings.MISSING_LIBRARY_HINT = "ESOExporter: there is no settings screen because LibAddonMenu-2.0 is not "
+    .. "installed (it is optional). Install it from ESOUI to choose topics; until then /eox save saves the "
+    .. "default topics, and /eox save <topic id> saves a named one."
+
+Settings.HEAVY_TOOLTIP = "Large: can add megabytes to the saved file. Off by default."
 
 --- The LibAddonMenu control list for the tree.
 -- `overrides` is read and written in place by the checkboxes. `isAvailable(id)` says whether a
@@ -41,7 +49,7 @@ function Settings.Controls(index, overrides, isAvailable, actions, saved)
         local available = node.type ~= "topic" or isAvailable(id)
         local tooltip = node.description
         if node.cost == "heavy" then
-            tooltip = (tooltip and (tooltip .. " ") or "") .. "Large; off by default."
+            tooltip = (tooltip and (tooltip .. " ") or "") .. Settings.HEAVY_TOOLTIP
         end
         return {
             type = "checkbox",

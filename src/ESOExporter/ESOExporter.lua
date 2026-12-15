@@ -352,6 +352,10 @@ local function Greet()
         Print(line)
     end
     Exporter.settings.reloadNote = nil
+    if not LibAddonMenu2 and not Exporter.settings.libraryHintShown then
+        Exporter.settings.libraryHintShown = true
+        Print(Exporter.Settings.MISSING_LIBRARY_HINT)
+    end
     if Exporter.settings.reminder then
         local line = Exporter.Cleanup.Reminder(Exporter.Cleanup.Summary(ESOExporterData), now)
         if line then

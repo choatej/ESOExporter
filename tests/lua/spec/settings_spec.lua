@@ -106,7 +106,7 @@ describe("Settings.Controls", function()
     it("uses the description as the tooltip and notes a heavy topic", function()
         local boxes = checkboxes(build({}))
         eq(boxes.Identity.tooltip, "Who you are.")
-        eq(boxes.Bag.tooltip, "Large; off by default.")
+        eq(boxes.Bag.tooltip, Settings.HEAVY_TOOLTIP)
         eq(boxes.Offense.tooltip, nil)
     end)
 

@@ -146,11 +146,14 @@ are in "Confirm before release"):
 - [ ] Against the game's own screens: achievement points, which lore category is the crafting
   motifs, the number of antiquity leads and whether antiquities are per character, house ids beyond
   the primary house.
-- [ ] Trait research in progress, a worn title, and a group role of none.
+- [x] Trait research in progress, a worn title, and a group role of none (2026-12-15: both seen;
+  the role cannot be unset in the game, so there is nothing more to check there).
 - [ ] A character with the champion system locked, and one with an empty champion bar.
-- [ ] The overload and werewolf skill bars, and the werewolf effect.
+- [ ] The overload and werewolf skill bars, and the werewolf effect. A character with lycanthropy
+  but without Hircene's Gift showed effect 31068; the bars and the active form are still unseen.
 - [ ] Which collectible `categoryType` 8 is (most likely assistants).
-- [ ] The food and vampire stage effect ids, confirmed by name. For food, see
+- [ ] The food and vampire stage effect ids, confirmed by name (2026-12-15: 135397 is named "Vampire
+  Stage 1"; the other stages are unseen). For food, see
   [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
 - [ ] Names (ARCHITECTURE.md 4.4): save with the Everything preset, then compare names in the
   Markdown view with the game, above all those read by string prefix (`SI_DERIVEDSTATS`,
@@ -162,6 +165,9 @@ are in "Confirm before release"):
   after it: emotes were looked up by id as a list position, and id 0 was named. Then
   `/eox names emotes weapon_types` replaced the wrong names, and a second character's save took
   about 11 seconds and added 238 names (file 15.1 MB with both). The emote names match the wheel on screen.
+  After a clear (2026-12-15), an Everything save of the fullest character took about 15 seconds and
+  the file was 12.0 MB with 32692 names, none of the 42 tables empty; the file held 14.9 MB with a
+  second character.
   Still to see: a repeat save on one character, for a like-for-like time. The 26 advanced stat types outside the game's panel have no name and show as ids.
 - [ ] Auto-clear removes exports older than its limit (needs a week).
 - [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
@@ -269,6 +275,7 @@ Added 2026-12-13. After the first release; until then everything is English.
 
 Accounted for, with no milestone. Move one into a milestone when it is wanted.
 
+- Outfit selection and guild nameplate: no topic has them (seen as unexported on 2026-12-15).
 - Extractors for riding, armory builds, outfit styles, DLC access, world progress, location and item
   set collections (put off at M7).
 - Build-site formats beyond ESO-Hub (open decision 10).
@@ -319,7 +326,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79) |
+| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -380,7 +387,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
 | [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | merged |
 | planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
-| planned | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | planned |
+| [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | open |
 | planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
@@ -442,7 +449,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#75](https://github.com/choatej/ESOExporter/pull/75) | Bump `ruff` to 0.17.7 | merged |
 | [#76](https://github.com/choatej/ESOExporter/pull/76) | Update the `uv-build` requirement | merged |
 | [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | merged |
-| [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | open |
+| [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -452,10 +459,10 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: the rest of M7.5.** `feat/names` is done; open decisions 12 to 14 are answered. Ask the
+**Next: the rest of M7.5.** `feat/names` and `feat/settings-notes` are done; open decisions 12 to 14 are answered. Ask the
 maintainer:
 
-1. Which row next? Recommendation: `feat/settings-notes`, then `ci/typescript-lint`.
+1. Which row next? Recommendation: `ci/typescript-lint` (`feat/settings-notes` is done).
 2. Is there time to play? The in-game checks, the name checks first, need the maintainer.
    Recommendation: yes, before the M8 user guide is written.
 3. Have `typescript`, `markdown` and `dependency-review` been added to the "main checks" ruleset?
@@ -497,7 +504,9 @@ compare the build with the character:
 - [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
 - [ ] Curse: `1` shows a vampire and `2` a werewolf, and the stage buff ids (135397, 135399, 135400,
   135402) and lycanthropy (35658) are what the game reports. Exporting `GetPlayerCurseType` from the
-  add-on would replace the effect ids with the game's own answer.
+  add-on would replace the effect ids with the game's own answer. A lycanthropic character showed
+  effect 31068 ("Sanies Lupinus"), not 35658, which `esohub.py` matches: fix it in
+  `fix/in-game-checks`.
 - [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
 - [ ] Gear: a shield and a backup-bar poison import correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
@@ -513,6 +522,16 @@ Also before M8:
 
 What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
 checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
+
+**More was seen in game on 2026-12-15** (a second character, API 101051, 12.1.7): crafting research
+in progress exported with its duration and time remaining (clothing, line 11, trait 14); a worn title
+exported as `current`, the index of "Witch" in the titles list; and food was a clickable "Witchmother's
+Potent Brew" while "Increased Experience" was not clickable, so an experience bonus is not food.
+
+**The settings notes ran in game** (API 101051, 12.1.7, #81): with LibAddonMenu-2.0 removed the hint
+showed once and did not repeat after a reload; with it restored the settings screen and notes were as
+expected. The maintainer notes that most add-ons, some popular ones, fail without LibAddonMenu, so
+its absence is rare in practice.
 
 **Champion points ran in game** (API 101051, 12.1.7): both topics saved and validate; 3 disciplines,
 118 stars, 852 nodes, nothing dropped, and each discipline's spent points equal the sum of its stars'
