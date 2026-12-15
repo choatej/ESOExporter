@@ -184,6 +184,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   and `tools/dev-setup.sh` (`task setup`): checks every tool, login and per-machine item a
   session needs, and with `--install` puts pinned, checksum-verified StyLua, Task and uv in
   `~/.local/bin` without sudo. The ESO API documentation file is now git-ignored.
+- `docs/RELATED_PROJECTS.md`: what is worth revisiting in other people's projects.
 
 ### Changed
 
