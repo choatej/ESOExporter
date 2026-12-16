@@ -7,6 +7,7 @@ add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083
 - Currencies: 2 amounts
 - Bank: 1 item in 1 bag
 - House storage: 1 item in 1 bag
+- Furnishing vault: 1 item in 1 bag
 - Craft bag: 0 materials
 - Achievements: 1 of 2 completed
 - Collectibles: 1 of 2 unlocked

@@ -349,10 +349,11 @@ ESOExporterData.names = {
    An extractor that cannot be answered right now (house storage outside an owned house, a
    companion not summoned) returns `Runner.KEEP`: nothing is stored, so the earlier entry stays,
    and the summary says so. It is not a failure.
-   House storage can only be read in an owned house, so while its topic is switched on the add-on
-   also saves it there by itself: two seconds after arriving or after an item moves in a chest
-   (`ESOExporter.lua`). That save never drops another server's or account's export. The topic is
-   account-wide, so any character's visit updates it. Checked in game (API 101051): the save ran on
+   House storage and the furnishing vault can only be read in an owned house (outside one the game
+   answers a vault of 500 slots with none used, which a save must not store over the real contents),
+   so while their topics are switched on the add-on also saves them there by itself: two seconds after arriving or after an item moves in a chest
+   (`ESOExporter.lua`). That save never drops another server's or account's export. The topics are
+   account-wide, so any character's visit updates them. Checked in game (API 101051): the save ran on
    arriving in an owned house and recorded a change made to a chest.
 4. Spread work across frames with LibAsync so the client never stalls. LibAsync is optional:
    `RunAsync` takes a scheduler function, the game glue passes a LibAsync task's `Call`, and

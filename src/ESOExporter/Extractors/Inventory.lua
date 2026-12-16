@@ -8,15 +8,18 @@
 -- flags unless true. Empty slots have no record. Names are not stored.
 --
 -- backpack: { size, used, items }.
--- bank: { bags = { { bag, size, used, items }, ... } }, for the bank, the ESO Plus bank and the
--- furnishing vault. A bag of size 0 is left out.
--- house_storage: the same shape for the house storage chests, which are read only in a house the
--- player owns; elsewhere the earlier entry is kept. It also saves itself there (ESOExporter.lua).
+-- bank: { bags = { { bag, size, used, items }, ... } }, for the bank and the ESO Plus bank. A bag
+-- of size 0 is left out.
+-- house_storage and furnishing_vault: the same shape for the house storage chests and the
+-- furnishing vault. The game reports both only in a house the player owns (outside, the vault
+-- answers a size of 500 and no slots used), so elsewhere the earlier entry is kept. Both also save
+-- themselves there (ESOExporter.lua).
 -- craft_bag: { hasAccess, items }, where an item is { slot, link, count }.
 --
 -- The functions and constants are from the API 101051 documentation.
 
-local BANK_BAGS = { "BAG_BANK", "BAG_SUBSCRIBER_BANK", "BAG_FURNITURE_VAULT" }
+local BANK_BAGS = { "BAG_BANK", "BAG_SUBSCRIBER_BANK" }
+local VAULT_BAGS = { "BAG_FURNITURE_VAULT" }
 local HOUSE_BAGS = {
     "BAG_HOUSE_BANK_ONE",
     "BAG_HOUSE_BANK_TWO",
@@ -106,6 +109,17 @@ ESOExporter.Register("account.inventory.house_storage", function()
         return ESOExporter.Runner.KEEP
     end
     return storage
+end)
+
+ESOExporter.Register("account.inventory.furnishing_vault", function()
+    if not IsOwnerOfCurrentHouse() then
+        return ESOExporter.Runner.KEEP
+    end
+    local vault = readBags(VAULT_BAGS)
+    if #vault.bags == 0 then
+        return ESOExporter.Runner.KEEP
+    end
+    return vault
 end)
 
 -- The craft bag has no fixed size; its slots are walked from the game's own cursor.

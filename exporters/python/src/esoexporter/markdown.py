@@ -309,6 +309,7 @@ _COUNTED: dict[str, tuple[str, Callable[..., str]]] = {
     "account.currency": ("Currencies", _listed("currencies", "amount")),
     "account.inventory.bank": ("Bank", _bank),
     "account.inventory.house_storage": ("House storage", _bank),
+    "account.inventory.furnishing_vault": ("Furnishing vault", _bank),
     "account.inventory.craft_bag": ("Craft bag", _listed("items", "material")),
     "account.achievements": ("Achievements", _completed),
     "account.collectibles": ("Collectibles", _unlocked),

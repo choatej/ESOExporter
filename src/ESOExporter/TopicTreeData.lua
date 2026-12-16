@@ -44,6 +44,15 @@ ESOExporter.TopicTreeData = {
                             cost = "heavy",
                         },
                         {
+                            id = "account.inventory.furnishing_vault",
+                            type = "topic",
+                            label = "Furnishing vault",
+                            description = "Saved by itself when you are in a house you own.",
+                            default = false,
+                            scope = "account",
+                            cost = "heavy",
+                        },
+                        {
                             id = "account.inventory.craft_bag",
                             type = "topic",
                             label = "Craft bag",

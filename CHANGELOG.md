@@ -12,6 +12,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   from chat. The settings note and the large topics' tooltips say they can add megabytes to the file.
 - The export holds the game's names for its ids, and both post-processors show them in the
   Markdown view. `/eox names` reads them again, all or one table.
+- The furnishing vault is its own topic, saved by itself in a house you own and kept when you save
+  elsewhere. The game reports it empty outside a house, so it used to be saved empty over the real
+  contents whenever the bank was saved.
 - With House storage switched on, it is saved by itself when you are in a house you own.
 - House storage is its own topic and keeps its last saved contents when you save elsewhere; the
   summoned companion does the same when none is out.

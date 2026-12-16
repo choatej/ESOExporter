@@ -48,6 +48,39 @@ ESOExporterData =
 				},
 				["timestamp"] = 1795000000,
 			},
+			["account.inventory.furnishing_vault"] = {
+				["data"] = {
+					["bags"] = {
+						[1] = {
+							["bag"] = 18,
+							["items"] = {
+								[1] = {
+									["count"] = 1,
+									["link"] = "|H1:item:45100:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h",
+									["slot"] = 0,
+								},
+							},
+							["size"] = 500,
+							["used"] = 1,
+						},
+					},
+				},
+				["kind"] = "data",
+				["report"] = {
+					["booleans"] = 0,
+					["dropped"] = 0,
+					["droppedList"] = {
+					},
+					["longStrings"] = 0,
+					["nodes"] = 11,
+					["numbers"] = 5,
+					["stringBytes"] = 91,
+					["strings"] = 1,
+					["tables"] = 5,
+					["truncated"] = false,
+				},
+				["timestamp"] = 1795000000,
+			},
 			["account.companions"] = {
 				["data"] = {
 					["companions"] = {

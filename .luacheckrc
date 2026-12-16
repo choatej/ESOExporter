@@ -136,6 +136,7 @@ files["src/ESOExporter/"] = {
         "IsItemJunk",
         "IsItemStolen",
         "GetDisplayName",
+        "IsFurnitureVault",
         "IsHouseBankBag",
         "EVENT_INVENTORY_SINGLE_SLOT_UPDATE",
         "GetCollectibleDefaultNickname",
