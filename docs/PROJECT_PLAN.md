@@ -151,7 +151,10 @@ are in "Confirm before release"):
   and what a 10 MB file does to load time. A second save is refused while one runs.
 - [ ] Against the game's own screens: achievement points, which lore category is the crafting
   motifs, the number of antiquity leads and whether antiquities are per character, house ids beyond
-  the primary house.
+  the primary house. (2026-12-18: the export's 19445 achievement points match the game; lore
+  category 4 is "Crafting Motifs"; two characters exported identical antiquities and leads, so they
+  are account-wide. The export held 205 leads; the game shows no count beyond "over 100" that the
+  maintainer found. House ids are unseen.)
 - [x] Trait research in progress, a worn title, and a group role of none (2026-12-15: both seen;
   the role cannot be unset in the game, so there is nothing more to check there).
 - [ ] A character with the champion system locked, and one with an empty champion bar.
@@ -478,7 +481,7 @@ decisions 12 to 14 are answered and done. Ask the maintainer:
 What `fix/in-game-checks` already has to do:
 
 - **Game checks still open** (the unticked list above). The maintainer can play: ask for the
-  save timing with an Everything save, the comparisons with the game's screens,
+  save timing with an Everything save, house ids,
   nicknames, champion edge cases, other vampire stages, the overload bar and names. The werewolf
   and wayshrine rounds are done.
 
