@@ -8,6 +8,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- A daily workflow opens an issue when a newer game API version is on PTS or live.
 - Without LibAddonMenu-2.0 the add-on says once that there is no settings screen and how to save
   from chat. The settings note and the large topics' tooltips say they can add megabytes to the file.
 - The export holds the game's names for its ids, and both post-processors show them in the
