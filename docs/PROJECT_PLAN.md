@@ -478,9 +478,9 @@ decisions 12 to 14 are answered and done. Ask the maintainer:
 What `fix/in-game-checks` already has to do:
 
 - **Game checks still open** (the unticked list above). The maintainer can play: ask for the
-  wayshrine write, save timing with an Everything save, the comparisons with the game's screens,
+  save timing with an Everything save, the comparisons with the game's screens,
   nicknames, champion edge cases, other vampire stages, the overload bar and names. The werewolf
-  round is done.
+  and wayshrine rounds are done.
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.
