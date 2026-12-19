@@ -166,10 +166,11 @@ was done on 2026-12-19 (API 101051, 12.1.7).
 - [x] The food and vampire stage effect ids, confirmed by name (2026-12-19: vampire stages 1 to 4 are
   135397, 135399, 135400 and 135402. Two foods (61259, 68411) and a drink (84731) were clickable
   bonus effects; the experience scroll (66776) was not clickable).
-- [ ] Names (ARCHITECTURE.md 4.4). (2026-12-19: identity, stats, gear and skill bar names match the
+- [x] Names (ARCHITECTURE.md 4.4). (2026-12-19: identity, stats, gear and skill bar names match the
   game, as do lore books, achievements, champion stars and a quest; another character's recipes are
   named; no name table is empty. The 26 advanced stat types outside the game's panel show as ids,
-  and ship that way. Ten unlearned recipes have no name.) Still to see: a campaign name.
+  and ship that way. Ten unlearned recipes have no name. A campaign name, Gray Host for id 102, was
+  read once a home campaign was set.)
 - [x] Alliance War rank. (2026-12-19: the export's rank 0, 0 points and no home campaign were right.
   The 1756 of 9897 in the PVP tab's tooltip is veterancy progress, a separate system that no topic
   exports.)
