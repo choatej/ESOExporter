@@ -70,9 +70,12 @@ Also configured with CI: Dependabot for GitHub Actions and for the uv project
 (weekly, grouped), and a CI badge in the README, which `CLAUDE.md` allows once a
 workflow exists.
 
-An optional scheduled job (weekly) could open an issue when the live game API version
-moves past the one in the manifests, so the bump is not forgotten *(verify where the
-live version can be read reliably; ESOUI does not publish it as an API)*.
+A second workflow, `api-version.yml`, runs daily and on `workflow_dispatch`. It reads the API
+version from the README on the `live` and `pts` branches of
+[esoui/esoui](https://github.com/esoui/esoui), a community-run mirror of the game's UI source, and
+opens an issue assigned to the maintainer when either is past the manifest's `## APIVersion`: one
+for PTS and one for live, each only once. It is not a required check. The mirror can trail a patch,
+and GitHub turns scheduled workflows off after 60 days without repository activity.
 
 ## Versioning
 

@@ -1,0 +1,23 @@
+name: API version
+
+on:
+  schedule:
+    # Daily, off the hour, when scheduled runs are less likely to be delayed.
+    - cron: "23 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  api-version:
+    name: api-version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/scripts/check_api_version.py --open-issues
+        env:
+          GH_TOKEN: ${{ github.token }}
