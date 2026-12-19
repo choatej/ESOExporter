@@ -141,7 +141,9 @@ are in "Confirm before release"):
   and a save with no companion keeps the last one. (2026-12-15: the house storage and the companion
   were kept, and no nickname is in the housing topic; collectible and companion nicknames are
   unseen because none is set.)
-- [ ] A wayshrine loading screen writes the export file without `/reloadui`.
+- [x] Whether a wayshrine loading screen writes the export file without `/reloadui`. It does not
+  (2026-12-18: after a save and wayshrine travel, the file was still the one written by the reload
+  before the save, a few minutes later).
 - [x] The furnishing vault reads outside a house, and the bank reads away from a banker.
   (2026-12-15: the bank does, the vault does not; it became its own topic in #82, checked in game
   2026-12-18, see below.)
@@ -667,8 +669,8 @@ the vault entry below.)
 
 **Not yet checked** (none blocks M8's start):
 
-- Whether a loading screen (wayshrine travel) writes the export file without a `/reloadui`, and that
-  the furnishing vault reads outside a house.
+- ~~Whether a wayshrine loading screen writes the file, and whether the vault reads outside a house.~~
+  Neither does (see M7.5 and the vault entry above).
 
 - The fixes above, in game: nicknames, a save outside a house keeping the house storage, and a save
   with no companion keeping the last one.
