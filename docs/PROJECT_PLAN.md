@@ -335,7 +335,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84) |
+| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#88](https://github.com/choatej/ESOExporter/pull/88) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -399,6 +399,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | merged |
+| [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | open |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -461,7 +462,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | merged |
 | [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
 | [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | merged |
-| [#87](https://github.com/choatej/ESOExporter/pull/87) | Daily workflow that opens an issue when a newer game API version is on PTS or live (`ci/api-version-watch`) | open |
+| [#87](https://github.com/choatej/ESOExporter/pull/87) | Daily workflow that opens an issue when a newer game API version is on PTS or live (`ci/api-version-watch`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -516,8 +517,9 @@ compare the build with the character:
 - [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
 - [ ] Curse: the link's `1` shows a vampire and `2` a werewolf on ESO-Hub. The export now carries
   `GetPlayerCurseType` (1 vampire and 2 werewolf, both seen in game 2026-12-18).
-- [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
-- [ ] Gear: a shield and a backup-bar poison import correctly.
+- [x] Food: not sent, nor are drinks, potions and poisons (decided 2026-12-19, see
+  [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)).
+- [ ] Gear: a shield imports correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
 
 Also before M8:

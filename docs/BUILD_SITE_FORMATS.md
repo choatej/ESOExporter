@@ -46,6 +46,9 @@ under "Confirm before release" in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 https://eso-hub.com/<lang>/build-editor?addondata=<fields joined with ";">
 ```
 
+The trailing semicolons of the empty last fields are written as `%3B`: terminals leave them out of a
+clicked link, and ESO-Hub then imports nothing (seen 2026-12-19; the encoded form imports).
+
 `<lang>` is one of `en de fr ru es` (Combat Metrics falls back to `en`). The fields, in order, as
 the source comment gives them
 (`classId;RaceIds;combatRoleId;stamina:magicka:health;curse;mundusId;skillLine1Id,...;bar1skills;bar2skills;passives;slottedCp;passiveCp;gear;FoodIds;Potions;`):
@@ -63,10 +66,14 @@ the source comment gives them
 | 10 | passives | purchased passives' ability ids, crafting lines left out, comma-separated | `character.skills.lines` |
 | 11 | slotted CP | four star ids per discipline in discipline id order, `0` for an empty slot, comma-separated | `character.champion_points.slotted` |
 | 12 | other CP | `starId:points` for stars with points that are slotted or always on, comma-separated | `character.champion_points.assigned` |
-| 13 | gear | per worn item `slotId:armorOrWeaponType:setId:traitId:enchantId` (`0` for no set; shields *(verify)*); per poison slot `slotId:itemId[:craftEffects]` (backup slot id *(verify)*); comma-separated | `character.equipment.worn` |
-| 14 | food | food or drink ability id(s), comma-separated | `character.effects`: clickable bonus effects other than mundus *(guess)* |
-| 15 | potions | `itemId[:craftEffects]`, comma-separated | not available outside a fight; leave empty |
+| 13 | gear | per worn item `slotId:armorOrWeaponType:setId:traitId:enchantId` (`0` for no set; shields *(verify)*); poisons are not sent (see below); comma-separated | `character.equipment.worn` |
+| 14 | food | food or drink **item** id(s), comma-separated | not sent (see below) |
+| 15 | potions | `itemId[:craftEffects]`, comma-separated | not sent (see below) |
 | 16 | (empty) | trailing field | |
+
+**Consumables are not sent** (decided 2026-12-19). ESO-Hub reads food by item id, while the active
+effect only gives a buff id (seen: item id 68253 imports, buff id 61218 does not), and it has no
+Crown food, drink or poison to choose.
 
 Combat Metrics takes some fields (mundus, food, potions) from what it saw during a recorded fight.
 ESOExporter exports a character at rest, so mundus, food and the curse come from the active
