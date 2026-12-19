@@ -405,7 +405,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | merged |
-| [#86](https://github.com/choatej/ESOExporter/pull/86) | Fill-in checklist for the open in-game checks (`docs/in-game-checklist`) | M7.5 | open |
+| [#86](https://github.com/choatej/ESOExporter/pull/86) | Record the in-game checks and close M7.5, with the checklist (`docs/in-game-checklist`) | M7.5 | open |
 | [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | merged |
 | [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
