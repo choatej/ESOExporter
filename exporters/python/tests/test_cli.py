@@ -187,6 +187,17 @@ def test_esohub_without_optional_topics() -> None:
     assert esohub_link({}) is None
 
 
+def test_esohub_marks_lycanthropy_without_hircines_gift() -> None:
+    link = esohub_link(
+        {
+            "character.identity": {"data": {"raceId": 3, "classId": 6}},
+            "character.effects": {"data": {"effects": [{"abilityId": 31068}]}},
+        }
+    )
+    assert link is not None
+    assert link.url.split(";")[4] == "2"
+
+
 def test_esohub_poisons_carry_their_item_id_and_effects() -> None:
     items = [
         {"slot": 13, "link": "|H0:item:76827:36:50:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:6|h|h"},

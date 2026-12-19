@@ -155,7 +155,8 @@ are in "Confirm before release"):
 - [ ] A character with the champion system locked, and one with an empty champion bar.
 - [ ] The overload and werewolf skill bars, and the werewolf effect. A character with lycanthropy
   but without Hircene's Gift showed effect 31068; the bars and the active form are still unseen.
-- [ ] Which collectible `categoryType` 8 is (most likely assistants).
+- [x] Which collectible `categoryType` 8 is (Assistant, by the export's `collectible_categories` names,
+  2026-12-15).
 - [ ] The food and vampire stage effect ids, confirmed by name (2026-12-15: 135397 is named "Vampire
   Stage 1"; the other stages are unseen). For food, see
   [RELATED_PROJECTS.md](RELATED_PROJECTS.md).

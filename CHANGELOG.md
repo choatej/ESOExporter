@@ -6,6 +6,11 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ## [Unreleased]
 
+### Fixed
+
+- The ESO-Hub link marks a character as a werewolf from effect 31068 ("Sanies Lupinus"), which is
+  what the game reported for lycanthropy.
+
 ### Added
 
 - Without LibAddonMenu-2.0 the add-on says once that there is no settings screen and how to save

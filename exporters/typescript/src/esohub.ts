@@ -43,11 +43,13 @@ const POISON_SLOTS = [13, 14];
 
 // Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf), and these effect
 // ids mean the character has that curse (the vampire stage buffs; lycanthropy).
+// 31068 was seen in game.
 const CURSE_EFFECTS = new Map([
   [135397, 1],
   [135399, 1],
   [135400, 1],
   [135402, 1],
+  [31068, 2],
   [35658, 2],
 ]);
 // Guess: food and drink are the clickable bonus effects. An experience scroll may look the same.
