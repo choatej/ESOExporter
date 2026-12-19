@@ -17,7 +17,7 @@ Run these in the repository's main checkout, in WSL. Define `snap` again if you 
 
 ```sh
 mkdir -p .local/checks
-cp docs/IN_GAME_CHECKS.md .local/checks/results.md   # fill in this copy
+cp -n docs/IN_GAME_CHECKS.md .local/checks/results.md   # fill in this copy; never overwrites it
 snap() { cp /mnt/c/Users/*/OneDrive/Documents/"Elder Scrolls Online"/live/SavedVariables/ESOExporterData.lua ".local/checks/$1.lua" && echo "saved $1"; }
 ```
 
