@@ -170,8 +170,9 @@ was done on 2026-12-19 (API 101051, 12.1.7).
   game, as do lore books, achievements, champion stars and a quest; another character's recipes are
   named; no name table is empty. The 26 advanced stat types outside the game's panel show as ids,
   and ship that way. Ten unlearned recipes have no name.) Still to see: a campaign name.
-- [ ] Alliance War rank (2026-12-19: a character exported rank 0, 0 points and no campaign, while
-  the tester read rank 1 and 1756 of 9897 in the game).
+- [x] Alliance War rank. (2026-12-19: the export's rank 0, 0 points and no home campaign were right.
+  The 1756 of 9897 in the PVP tab's tooltip is veterancy progress, a separate system that no topic
+  exports.)
 - [ ] Auto-clear removes exports older than its limit (part E).
 - [x] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
   add-on's one file. (2026-12-19, from the export file.)
@@ -286,6 +287,8 @@ Added 2026-12-13. After the first release; until then everything is English.
 Accounted for, with no milestone. Move one into a milestone when it is wanted.
 
 - Outfit selection and guild nameplate: no topic has them (seen as unexported on 2026-12-15).
+- Alliance War veterancy (season, rank and progress): no topic has it (seen on 2026-12-19). The API
+  has `GetUnitVeterancyRank` and the `GetCurrentVeterancySeason...` functions.
 - Extractors for riding, armory builds, outfit styles, DLC access, world progress, location and item
   set collections (put off at M7).
 - Build-site formats beyond ESO-Hub (open decision 10).
