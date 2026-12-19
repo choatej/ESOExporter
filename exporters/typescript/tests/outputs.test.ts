@@ -104,12 +104,16 @@ describe("ESO-Hub links", () => {
     expect(link.url.split(";")[12]).toBe("13:76827:6,14:79690");
   });
 
-  test("marks lycanthropy without Hircene's Gift", () => {
+  test.each([
+    [undefined, "2"],
+    [0, "0"],
+    [1, "1"],
+  ])("prefers the game's curse type (%s) over the effects", (curseType, expected) => {
     const topics = {
-      "character.identity": { data: { raceId: 3, classId: 6 } },
-      "character.effects": { data: { effects: [{ abilityId: 31068 }] } },
+      "character.identity": { data: { raceId: 3, classId: 6, curseType } },
+      "character.effects": { data: { effects: [{ abilityId: 35658 }] } },
     } as unknown as Topics;
-    expect(esohubLink(topics)!.url.split(";")[4]).toBe("2");
+    expect(esohubLink(topics)!.url.split(";")[4]).toBe(expected);
   });
 });
 

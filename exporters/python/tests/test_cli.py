@@ -187,15 +187,19 @@ def test_esohub_without_optional_topics() -> None:
     assert esohub_link({}) is None
 
 
-def test_esohub_marks_lycanthropy_without_hircines_gift() -> None:
+@pytest.mark.parametrize(("curse_type", "expected"), [(None, "2"), (0, "0"), (1, "1")])
+def test_esohub_prefers_the_games_curse_type(curse_type: int | None, expected: str) -> None:
+    identity: dict[str, Any] = {"raceId": 3, "classId": 6}
+    if curse_type is not None:
+        identity["curseType"] = curse_type
     link = esohub_link(
         {
-            "character.identity": {"data": {"raceId": 3, "classId": 6}},
-            "character.effects": {"data": {"effects": [{"abilityId": 31068}]}},
+            "character.identity": {"data": identity},
+            "character.effects": {"data": {"effects": [{"abilityId": 35658}]}},
         }
     )
     assert link is not None
-    assert link.url.split(";")[4] == "2"
+    assert link.url.split(";")[4] == expected
 
 
 def test_esohub_poisons_carry_their_item_id_and_effects() -> None:

@@ -318,6 +318,9 @@ function Stubs.Game(values)
         return identity.championPoints or 810
     end
     -- The enum values are stand-ins; the test only needs a number that comes back unchanged.
+    _G.GetPlayerCurseType = function()
+        return identity.curseType or 0
+    end
     _G.GetSelectedLFGRole = function()
         return identity.lfgRole or 3
     end

@@ -153,8 +153,8 @@ are in "Confirm before release"):
 - [x] Trait research in progress, a worn title, and a group role of none (2026-12-15: both seen;
   the role cannot be unset in the game, so there is nothing more to check there).
 - [ ] A character with the champion system locked, and one with an empty champion bar.
-- [ ] The overload and werewolf skill bars, and the werewolf effect. A character with lycanthropy
-  but without Hircene's Gift showed effect 31068; the bars and the active form are still unseen.
+- [ ] The overload and werewolf skill bars, and the werewolf effect. (2026-12-18: the werewolf bar
+  and effect were seen, see below; the overload bar is unseen.)
 - [x] Which collectible `categoryType` 8 is (Assistant, by the export's `collectible_categories` names,
   2026-12-15).
 - [ ] The food and vampire stage effect ids, confirmed by name (2026-12-15: 135397 is named "Vampire
@@ -475,10 +475,10 @@ decisions 12 to 14 are answered and done. Ask the maintainer:
 
 What `fix/in-game-checks` already has to do:
 
-- **ESO-Hub curse.** A lycanthropic character without Hircene's Gift showed effect 31068 ("Sanies
-  Lupinus"), but `esohub.py` matches 35658. Fix it, and the TypeScript equivalent if it has the same
-  list. The active werewolf form is still unseen.
-- **Checklist.** Tick the `categoryType` 8 item: it is Assistant (see the check record).
+- **Game checks still open** (the unticked list above). The maintainer can play: ask for the
+  wayshrine write, save timing with an Everything save, the comparisons with the game's screens,
+  nicknames, champion edge cases, other vampire stages, the overload bar and names. The werewolf
+  round is done.
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.
@@ -514,11 +514,8 @@ The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, o
 compare the build with the character:
 
 - [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
-- [ ] Curse: `1` shows a vampire and `2` a werewolf, and the stage buff ids (135397, 135399, 135400,
-  135402) and lycanthropy (35658) are what the game reports. Exporting `GetPlayerCurseType` from the
-  add-on would replace the effect ids with the game's own answer. A lycanthropic character showed
-  effect 31068 ("Sanies Lupinus"), not 35658, which `esohub.py` matches: fix it in
-  `fix/in-game-checks`.
+- [ ] Curse: the link's `1` shows a vampire and `2` a werewolf on ESO-Hub. The export now carries
+  `GetPlayerCurseType` (2 is werewolf, seen in game); vampire as 1 is still unseen.
 - [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
 - [ ] Gear: a shield and a backup-bar poison import correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
@@ -539,6 +536,13 @@ checked" remarks are tracked in the M7.5 list and in "Confirm before release"; t
 in progress exported with its duration and time remaining (clothing, line 11, trait 14); a worn title
 exported as `current`, the index of "Witch" in the titles list; and food was a clickable "Witchmother's
 Potent Brew" while "Increased Experience" was not clickable, so an experience bonus is not food.
+
+**The werewolf form ran in game** (API 101051, 12.1.7, 2026-12-18): `GetPlayerCurseType` answered 2.
+A save while transformed had `activeCategory` 8 and a werewolf bar holding only Werewolf
+Transformation (32455), which matches the game, as the other five slots were empty. The effects held
+35658 "Lycanthropy" and not 31068 "Sanies Lupinus", which the same character showed earlier, with the
+disease but before completing Hircene's quest. The food was 84731 "Witchmother's Potent Brew"
+(clickable); 66776 "Increased Experience" was not.
 
 **The furnishing vault is not readable outside a house** (API 101051, 12.1.7, 2026-12-15): saved in
 the maintainer's house, the vault read 201 of 500 slots; saved outside, `GetBagSize` still answered 500

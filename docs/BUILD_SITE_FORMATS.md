@@ -56,7 +56,7 @@ the source comment gives them
 | 2 | race | race id | `character.identity` |
 | 3 | role | the game's `GetSelectedLFGRole` value, empty for no role | `character.identity` (`lfgRole`) |
 | 4 | attributes | `stamina:magicka:health` attribute points | `character.stats.resources` |
-| 5 | curse | `GetPlayerCurseType`: `0` none, `1` vampire, `2` werewolf *(verify numbers)* | `character.effects`: vampire stage buffs 135397, 135399, 135400, 135402 and lycanthropy 31068 (seen in game) or 35658 *(guess)* |
+| 5 | curse | `GetPlayerCurseType`: `0` none, `1` vampire, `2` werewolf *(verify numbers)* | `character.identity` `curseType`; older exports fall back to `character.effects`: vampire stage buffs 135397, 135399, 135400, 135402 and lycanthropy 35658 |
 | 6 | mundus | mundus id(s), comma-separated | `character.effects` (`mundus` records) |
 | 7 | skill lines | the active class skill line ids, comma-separated (lets subclassed lines through), not the class mastery line | `character.skills.lines` |
 | 8, 9 | bar 1, bar 2 | six entries per bar for slots 3 to 8, comma-separated: the base ability id, or `abilityId:script1:script2:script3` for a scribed skill | `character.skills.bars` |
