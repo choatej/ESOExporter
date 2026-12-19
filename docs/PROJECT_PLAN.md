@@ -142,12 +142,9 @@ are in "Confirm before release"):
   were kept, and no nickname is in the housing topic; collectible and companion nicknames are
   unseen because none is set.)
 - [ ] A wayshrine loading screen writes the export file without `/reloadui`.
-- [ ] The furnishing vault reads outside a house, and the bank reads away from a banker. (2026-12-15:
-  the bank does. The vault does not: outside a house the game answers 500 slots with none used, and a
-  bank save stored that over the 201 items from the house. It is now its own topic,
-  `account.inventory.furnishing_vault` (#82). To check in game: arrive in the house with a full
-  vault and see that it is saved, not saved empty before the game has loaded it, then save outside
-  and see it kept.)
+- [x] The furnishing vault reads outside a house, and the bank reads away from a banker.
+  (2026-12-15: the bank does, the vault does not; it became its own topic in #82, checked in game
+  2026-12-18, see below.)
 - [ ] An Everything save: how long it takes, whether the game hitches (LibAsync over many frames),
   and what a 10 MB file does to load time. A second save is refused while one runs.
 - [ ] Against the game's own screens: achievement points, which lore category is the crafting
@@ -540,6 +537,13 @@ Potent Brew" while "Increased Experience" was not clickable, so an experience bo
 the maintainer's house, the vault read 201 of 500 slots; saved outside, `GetBagSize` still answered 500
 but `GetNumBagUsedSlots` answered 0, and the bank save stored the empty vault over the full one. The
 bank itself (66 and 1 items) read away from a banker. The vault became its own topic in #82.
+
+**The furnishing vault topic ran in game** (API 101051, 12.1.7, 2026-12-18, #82). The automatic save
+read all 8 chests and the 203 vault items on arriving in each of four houses: one with every chest and
+the vault, one with only the vault, one with neither, and, as the first house after quitting the game,
+one with 3 chests and no vault. So what is placed in a house does not matter, and a save in one house
+does not drop another's chests. A manual save outdoors then updated the bank and kept the vault and
+house storage.
 
 **The settings notes ran in game** (API 101051, 12.1.7, #81): with LibAddonMenu-2.0 removed the hint
 showed once and did not repeat after a reload; with it restored the settings screen and notes were as
