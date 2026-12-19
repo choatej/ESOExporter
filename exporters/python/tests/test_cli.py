@@ -204,6 +204,24 @@ def test_esohub_prefers_the_games_curse_type(curse_type: int | None, expected: s
     assert unquote(link.url).split(";")[4] == expected
 
 
+def test_esohub_sends_the_skill_lines_ability_for_a_bar_slot() -> None:
+    identity = {"raceId": 3, "classId": 6}
+    slot = {"index": 3, "type": 1, "id": 39073, "abilityId": 39073, "progressionIndex": 28}
+    line = {
+        "type": 2,
+        "abilities": [{"abilityId": 39052, "progressionIndex": 28, "passive": False}],
+    }
+    link = esohub_link(
+        {
+            "character.identity": {"data": identity},
+            "character.skills.bars": {"data": {"bars": [{"category": 1, "slots": [slot]}]}},
+            "character.skills.lines": {"data": {"lines": [line]}},
+        }
+    )
+    assert link is not None
+    assert unquote(link.url).split(";")[8] == "39052,0,0,0,0,0"
+
+
 def test_esohub_leaves_poisons_out() -> None:
     items = [
         {"slot": 13, "link": "|H0:item:76827:36:50:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:6|h|h"},

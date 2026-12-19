@@ -62,7 +62,7 @@ the source comment gives them
 | 5 | curse | `GetPlayerCurseType`: `0` none, `1` vampire, `2` werewolf *(verify numbers)* | `character.identity` `curseType`; older exports fall back to `character.effects`: vampire stage buffs 135397, 135399, 135400, 135402 and lycanthropy 35658 |
 | 6 | mundus | mundus id(s), comma-separated | `character.effects` (`mundus` records) |
 | 7 | skill lines | the active class skill line ids, comma-separated (lets subclassed lines through), not the class mastery line | `character.skills.lines` |
-| 8, 9 | bar 1, bar 2 | six entries per bar for slots 3 to 8, comma-separated: the base ability id, or `abilityId:script1:script2:script3` for a scribed skill | `character.skills.bars` |
+| 8, 9 | bar 1, bar 2 | six entries per bar for slots 3 to 8, comma-separated: the skill line's ability id (matched by `progressionIndex`; a destruction staff skill is slotted as its element's version, which ESO-Hub does not show), or `abilityId:script1:script2:script3` for a scribed skill | `character.skills.bars` |
 | 10 | passives | purchased passives' ability ids, crafting lines left out, comma-separated | `character.skills.lines` |
 | 11 | slotted CP | four star ids per discipline in discipline id order, `0` for an empty slot, comma-separated | `character.champion_points.slotted` |
 | 12 | other CP | `starId:points` for stars with points that are slotted or always on, comma-separated | `character.champion_points.assigned` |

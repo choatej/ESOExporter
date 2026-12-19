@@ -92,23 +92,34 @@ def _passives(data: _Data) -> str:
     )
 
 
-def _skill(slot: _Data | None) -> str:
+def _generic_abilities(lines: _Data) -> dict[int, int]:
+    """progressionIndex to the ability id in the skill lines. ESO-Hub knows that one, not the
+    element's version of a destruction staff skill that a bar holds."""
+    return {
+        ability["progressionIndex"]: ability["abilityId"]
+        for line in lines["lines"]
+        for ability in line["abilities"]
+        if "progressionIndex" in ability and ability["abilityId"]
+    }
+
+
+def _skill(slot: _Data | None, generic: Mapping[int, int]) -> str:
     if slot is None:
         return "0"
     ability_id = slot.get("abilityId", 0)
     if slot["type"] == _CRAFTED_ABILITY and ability_id and "scriptIds" in slot:
         return _join((ability_id, *slot["scriptIds"]), ":")
-    return value_text(ability_id)
+    return value_text(generic.get(slot.get("progressionIndex", -1), ability_id))
 
 
-def _bar(data: _Data, category: int) -> str:
+def _bar(data: _Data, category: int, generic: Mapping[int, int]) -> str:
     slots = {
         slot["index"]: slot
         for bar in data["bars"]
         if bar["category"] == category
         for slot in bar["slots"]
     }
-    return _join(_skill(slots.get(index)) for index in _BAR_SLOTS)
+    return _join(_skill(slots.get(index), generic) for index in _BAR_SLOTS)
 
 
 def _slotted_stars(data: _Data) -> str:
@@ -169,6 +180,7 @@ def esohub_link(topics: Mapping[str, Any], lang: str = "en") -> Link | None:
 
     effects: list[_Data] = data[_EFFECTS]["effects"] if _EFFECTS in data else []
     slotted = data.get(_SLOTTED)
+    generic = _generic_abilities(data[_LINES]) if _LINES in data else {}
     slotted_ids = {slot["id"] for slot in slotted["slots"]} if slotted else set()
 
     fields = [
@@ -179,7 +191,7 @@ def esohub_link(topics: Mapping[str, Any], lang: str = "en") -> Link | None:
         value_text(_curse(identity, effects)),
         _mundus(effects),
         _skill_lines(data[_LINES]) if _LINES in data else "",
-        *(_bar(data[_BARS_TOPIC], bar) if _BARS_TOPIC in data else "" for bar in _BARS),
+        *(_bar(data[_BARS_TOPIC], bar, generic) if _BARS_TOPIC in data else "" for bar in _BARS),
         _passives(data[_LINES]) if _LINES in data else "",
         _slotted_stars(slotted) if slotted else "",
         _star_points(data[_ASSIGNED], slotted_ids) if _ASSIGNED in data else "",

@@ -72,6 +72,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "progressionIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The same ability's progressionIndex in character.skills.lines, whose abilityId can differ (an element's version of a destruction staff skill). Absent without a progression."
+        },
         "craftedAbilityId": {
           "type": "integer",
           "minimum": 0

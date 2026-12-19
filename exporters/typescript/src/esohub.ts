@@ -96,23 +96,39 @@ const passives = (data: CharacterSkillsLines) =>
     .map((ability) => ability.abilityId)
     .join(",");
 
-function skill(slot: Slot5 | undefined): string {
+/**
+ * progressionIndex to the ability id in the skill lines. ESO-Hub knows that one, not the element's
+ * version of a destruction staff skill that a bar holds.
+ */
+function genericAbilities(data: CharacterSkillsLines): Map<number, number> {
+  return new Map(
+    list(data.lines)
+      .flatMap((line) => list(line.abilities))
+      .flatMap((ability) =>
+        ability.progressionIndex !== undefined && ability.abilityId
+          ? [[ability.progressionIndex, ability.abilityId] as const]
+          : [],
+      ),
+  );
+}
+
+function skill(slot: Slot5 | undefined, generic: Map<number, number>): string {
   if (!slot) return "0";
   const abilityId = slot.abilityId ?? 0;
   if (slot.type === CRAFTED_ABILITY && abilityId && slot.scriptIds) {
     return [abilityId, ...slot.scriptIds].join(":");
   }
-  return String(abilityId);
+  return String(generic.get(slot.progressionIndex ?? -1) ?? abilityId);
 }
 
-function bar(data: CharacterSkillsBars, category: number): string {
+function bar(data: CharacterSkillsBars, category: number, generic: Map<number, number>): string {
   const slots = new Map(
     list(data.bars)
       .filter((each) => each.category === category)
       .flatMap((each) => list(each.slots))
       .map((slot) => [slot.index, slot]),
   );
-  return BAR_SLOTS.map((index) => skill(slots.get(index))).join(",");
+  return BAR_SLOTS.map((index) => skill(slots.get(index), generic)).join(",");
 }
 
 /** Four star ids per discipline, the filled ones first and 0 for each empty slot. */
@@ -169,6 +185,7 @@ export function esohubLink(topics: Topics, lang: Language = "en"): Link | undefi
   const effects = list(topics["character.effects"]?.data.effects ?? []);
   const lines = topics["character.skills.lines"]?.data;
   const bars = topics["character.skills.bars"]?.data;
+  const generic = lines ? genericAbilities(lines) : new Map<number, number>();
   const slotted = topics["character.champion_points.slotted"]?.data;
   const assigned = topics["character.champion_points.assigned"]?.data;
   const worn = topics["character.equipment.worn"]?.data;
@@ -182,7 +199,7 @@ export function esohubLink(topics: Topics, lang: Language = "en"): Link | undefi
     curse(identity.curseType, effects),
     mundus(effects),
     lines ? skillLines(lines) : "",
-    ...BARS.map((category) => (bars ? bar(bars, category) : "")),
+    ...BARS.map((category) => (bars ? bar(bars, category, generic) : "")),
     lines ? passives(lines) : "",
     slotted ? slottedStars(slotted) : "",
     assigned ? starPoints(assigned, slottedIds) : "",
