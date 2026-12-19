@@ -131,8 +131,8 @@ that is neither release work (M8) nor ease of use (M9).
   decision 13). Say on the heavy topics that they make the file large.
 - **TypeScript lint and format.** It has type checking and tests, but nothing like StyLua and
   Luacheck or Black and Ruff. Add them to `task check` and CI.
-- **Required checks.** `typescript`, `markdown` and `dependency-review` are not in the "main checks"
-  ruleset. Adding them is the maintainer's action (open decision 14).
+- **Required checks.** Done: `typescript`, `markdown` and `dependency-review` are in the "main
+  checks" ruleset (seen 2026-12-15; open decision 14).
 
 In-game checks to close (gathered from the check record below; ESO-Hub, browser and platform checks
 are in "Confirm before release"):
@@ -392,7 +392,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | merged |
 | planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
-| [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | open |
+| [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
@@ -455,6 +455,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#76](https://github.com/choatej/ESOExporter/pull/76) | Update the `uv-build` requirement | merged |
 | [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | merged |
 | [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
+| [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -464,14 +465,19 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: the rest of M7.5.** `feat/names` and `feat/settings-notes` are done; open decisions 12 to 14 are answered. Ask the
-maintainer:
+**Next: the rest of M7.5.** `feat/names`, `feat/settings-notes` and `fix/vault-topic` are done; open
+decisions 12 to 14 are answered and done. Ask the maintainer:
 
-1. Which row next? Recommendation: `ci/typescript-lint` (`feat/settings-notes` is done).
-2. Is there time to play? The in-game checks, the name checks first, need the maintainer.
-   Recommendation: yes, before the M8 user guide is written.
-3. Have `typescript`, `markdown` and `dependency-review` been added to the "main checks" ruleset?
-   Recommendation: add them now; only the maintainer changes it.
+1. Which row next? Recommendation: `fix/in-game-checks`, then `ci/typescript-lint`.
+2. Is there time to play? Recommendation: fix what is already known without waiting, and leave the
+   other checks open.
+
+What `fix/in-game-checks` already has to do:
+
+- **ESO-Hub curse.** A lycanthropic character without Hircene's Gift showed effect 31068 ("Sanies
+  Lupinus"), but `esohub.py` matches 35658. Fix it, and the TypeScript equivalent if it has the same
+  list. The active werewolf form is still unseen.
+- **Checklist.** Tick the `categoryType` 8 item: it is Assistant (see the check record).
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.
@@ -561,12 +567,11 @@ seen: a character with the champion system locked, or with an empty bar (covered
 The ally, memento and emote wheels came back with 8 slots each, the tool wheel with 4 (indexes 2 to
 5). Collectible slots are type 7 and emote slots type 8; `categoryType` is 5 on every memento and
 tool slot and 8 or 27 on the ally wheel. The quickslot wheel (7 filled of 8: food, a potion and four
-collectibles, then a companion) gave `categoryType` 3 for a costume, 5 for a memento and a tool, 10 for
-a non-combat pet and 27 for a companion, so 27 is companions and the ally wheel's 8 is most likely
-assistants (not confirmed against a named assistant). Poisons are not slottable on the quickslot
+collectibles, then a companion) gave `categoryType` 3, 5, 10 and 27. The export's
+`collectible_categories` names (2026-12-15) say 3 is Non-Combat Pet, 5 Memento, 8 Assistant, 10 Hat
+and 27 Companion, and the ally wheel's type 8 slots are four named assistants. Poisons are not slottable on the quickslot
 wheel. All wheels have 8 slots. The scrubbed real fixtures are `schema/fixtures/real/wheels.lua`
-and the quickslots in `schema/fixtures/real/equipment.lua`. Not seen: which kind `categoryType` 8
-is, with certainty.
+and the quickslots in `schema/fixtures/real/equipment.lua`.
 
 **The active effects topic ran in game** (API 101051, 12.1.7), twice: `character.effects` saved and
 validates, nothing dropped. First save: 3 effects, a mundus stone (ability 13975, `abilityType` 5, flagged
@@ -625,8 +630,7 @@ web page is one HTML file whose Content-Security-Policy blocks network requests,
 Playwright in Chromium only; Firefox is checked by hand before release (2026-12-13). The page was
 not tried with a real export from the game, or in Firefox or Safari.
 
-**For the maintainer:** the CI `typescript` job, which now runs the browser test, is not a required
-check until it is added to the "main checks" ruleset.
+The CI `typescript` job, which runs the browser test, is a required check since 2026-12-15.
 
 **M7 is code complete** (2026-12-13): every topic in the tree has an extractor, a schema, specs, a
 hand-built fixture entry and a Markdown line in both post-processors. Decided for M7:
@@ -743,7 +747,7 @@ tree if the save is felt.
 13. ~~Without LibAddonMenu-2.0 (M7.5).~~ Decided 2026-12-14: print a hint
     (`feat/settings-notes`).
 14. ~~Required checks (M7.5).~~ Decided 2026-12-14: `typescript`, `markdown` and
-    `dependency-review` become required. Changing the ruleset is the maintainer's action.
+    `dependency-review` become required. The maintainer added them (seen 2026-12-15).
 
 ## Assumptions to verify in game
 
