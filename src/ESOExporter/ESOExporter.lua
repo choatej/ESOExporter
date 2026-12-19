@@ -275,9 +275,10 @@ local function RegisterSettingsPanel()
     LibAddonMenu2:RegisterOptionControls(panelName, controls)
 end
 
--- House storage can only be read in a house the player owns, so while its topic is switched on it
--- is saved by itself there: on arriving, and after items move in or out of a chest.
-local HOUSE_TOPIC = "account.inventory.house_storage"
+-- House storage and the furnishing vault can only be read in a house the player owns, so while
+-- their topics are switched on they are saved by themselves there: on arriving, and after items
+-- move in or out of a chest or the vault.
+local HOUSE_TOPICS = { "account.inventory.house_storage", "account.inventory.furnishing_vault" }
 local HOUSE_TIMER = ADDON_NAME .. "HouseStorage"
 local HOUSE_WAIT_MS = 2000 -- the last of a burst of item moves is the one that saves
 local announceHouseSave = false
@@ -295,14 +296,23 @@ local function StoredExportIsOurs()
 end
 
 local function SaveHouseStorage()
+    if not IsOwnerOfCurrentHouse() or not StoredExportIsOurs() then
+        return
+    end
     local effective = Exporter.TopicTree.Resolve(Exporter.index, Exporter.overrides)
-    if not effective[HOUSE_TOPIC] or not IsOwnerOfCurrentHouse() or not StoredExportIsOurs() then
+    local ids = {}
+    for _, id in ipairs(HOUSE_TOPICS) do
+        if effective[id] then
+            ids[#ids + 1] = id
+        end
+    end
+    if #ids == 0 then
         return
     end
     local container, result = Exporter.Runner.Run({
         index = Exporter.index,
         registry = Exporter.registry,
-        ids = { HOUSE_TOPIC },
+        ids = ids,
         container = ESOExporterData,
         meta = Meta(),
         timestamp = GetTimeStamp(),
@@ -312,7 +322,9 @@ local function SaveHouseStorage()
     elseif #result.stored > 0 then
         ESOExporterData = container
         ESOExporterSettings.exportAccount = GetDisplayName()
-        UpdateNames(container, { topic = HOUSE_TOPIC })
+        for _, id in ipairs(ids) do
+            UpdateNames(container, { topic = id })
+        end
         if announceHouseSave then
             announceHouseSave = false
             Print("ESOExporter: saved the house storage. The file is written on /reloadui, logout or quit.")
@@ -335,7 +347,7 @@ local function ScheduleHouseSave()
 end
 
 local function OnSlotUpdate(_, bag)
-    if IsHouseBankBag(bag) and IsOwnerOfCurrentHouse() then
+    if (IsHouseBankBag(bag) or IsFurnitureVault(bag)) and IsOwnerOfCurrentHouse() then
         ScheduleHouseSave()
     end
 end

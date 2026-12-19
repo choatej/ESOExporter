@@ -240,6 +240,7 @@ local COLLECT = {
     ["account.inventory.craft_bag"] = items,
     ["account.inventory.bank"] = bags,
     ["account.inventory.house_storage"] = bags,
+    ["account.inventory.furnishing_vault"] = bags,
     ["account.achievements"] = function(add, data)
         each(data.achievements, function(record)
             add("achievements", record.id)

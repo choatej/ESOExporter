@@ -138,9 +138,13 @@ In-game checks to close (gathered from the check record below; ESO-Hub, browser 
 are in "Confirm before release"):
 
 - [ ] The M7 fixes: default nicknames are left out, a save outside a house keeps the house storage,
-  and a save with no companion keeps the last one.
+  and a save with no companion keeps the last one. (2026-12-15: the house storage and the companion
+  were kept, and no nickname is in the housing topic; collectible and companion nicknames are
+  unseen because none is set.)
 - [ ] A wayshrine loading screen writes the export file without `/reloadui`.
-- [ ] The furnishing vault reads outside a house, and the bank reads away from a banker.
+- [x] The furnishing vault reads outside a house, and the bank reads away from a banker.
+  (2026-12-15: the bank does, the vault does not; it became its own topic in #82, checked in game
+  2026-12-18, see below.)
 - [ ] An Everything save: how long it takes, whether the game hitches (LibAsync over many frames),
   and what a 10 MB file does to load time. A second save is refused while one runs.
 - [ ] Against the game's own screens: achievement points, which lore category is the crafting
@@ -326,7 +330,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81) |
+| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -387,7 +391,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
 | [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | merged |
 | planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
-| [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | open |
+| [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
+| [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | open |
 | planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
@@ -528,6 +533,18 @@ in progress exported with its duration and time remaining (clothing, line 11, tr
 exported as `current`, the index of "Witch" in the titles list; and food was a clickable "Witchmother's
 Potent Brew" while "Increased Experience" was not clickable, so an experience bonus is not food.
 
+**The furnishing vault is not readable outside a house** (API 101051, 12.1.7, 2026-12-15): saved in
+the maintainer's house, the vault read 201 of 500 slots; saved outside, `GetBagSize` still answered 500
+but `GetNumBagUsedSlots` answered 0, and the bank save stored the empty vault over the full one. The
+bank itself (66 and 1 items) read away from a banker. The vault became its own topic in #82.
+
+**The furnishing vault topic ran in game** (API 101051, 12.1.7, 2026-12-18, #82). The automatic save
+read all 8 chests and the 203 vault items on arriving in each of four houses: one with every chest and
+the vault, one with only the vault, one with neither, and, as the first house after quitting the game,
+one with 3 chests and no vault. So what is placed in a house does not matter, and a save in one house
+does not drop another's chests. A manual save outdoors then updated the bank and kept the vault and
+house storage.
+
 **The settings notes ran in game** (API 101051, 12.1.7, #81): with LibAddonMenu-2.0 removed the hint
 showed once and did not repeat after a reload; with it restored the settings screen and notes were as
 expected. The maintainer notes that most add-ons, some popular ones, fail without LibAddonMenu, so
@@ -634,7 +651,8 @@ scrubbed, trimmed real fixtures are `schema/fixtures/real/{inventory,collections
 
 **The automatic house storage save ran in game** (API 101051, 2026-12-13, #77): chat announced it on
 arrival, and the file, written after a `/reloadui`, held the eight chests with a change just made to
-one. The furnishing vault is part of the bank topic, so this save does not update it.
+one. (The furnishing vault was part of the bank topic then, so this save did not update it; see
+the vault entry below.)
 
 **Not yet checked** (none blocks M8's start):
 

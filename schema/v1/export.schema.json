@@ -103,6 +103,11 @@
           "$ref": "#/$defs/entry",
           "properties": { "data": { "$ref": "topics/account.inventory.house_storage.schema.json" } }
         },
+        "account.inventory.furnishing_vault": {
+          "title": "account.inventory.furnishing_vault entry",
+          "$ref": "#/$defs/entry",
+          "properties": { "data": { "$ref": "topics/account.inventory.furnishing_vault.schema.json" } }
+        },
         "account.inventory.craft_bag": {
           "title": "account.inventory.craft_bag entry",
           "$ref": "#/$defs/entry",

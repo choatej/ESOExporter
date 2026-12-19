@@ -152,6 +152,9 @@ describe("house storage saved by itself", function()
         IsHouseBankBag = function(bag)
             return bag == BAG_HOUSE_BANK_ONE
         end
+        IsFurnitureVault = function(bag)
+            return bag == BAG_FURNITURE_VAULT
+        end
         ESO.LoadAddOn("src/LibExportStore")
         ESO.LoadAddOn("src/ESOExporterData")
         ESO.LoadAddOn("src/ESOExporter")
@@ -186,6 +189,26 @@ describe("house storage saved by itself", function()
         game.fire(EVENT_INVENTORY_SINGLE_SLOT_UPDATE, BAG_HOUSE_BANK_ONE, 0)
         game.tick()
         truthy(stored())
+    end)
+
+    it("saves the furnishing vault by itself too, and again when its items move", function()
+        local vault = { BAG_FURNITURE_VAULT = { size = 500, [3] = { link = "|H1:item:5|h|h" } } }
+        local game = arrive({ bags = vault, inOwnHouse = true }, { ["account.inventory.furnishing_vault"] = true })
+        local topics = ESOExporterData and ESOExporterData.account and ESOExporterData.account.topics
+        falsy(topics, "nothing before the first timer")
+        game.fire(EVENT_PLAYER_ACTIVATED)
+        game.tick()
+        topics = ESOExporterData.account.topics
+        falsy(topics["account.inventory.house_storage"], "only the topics switched on")
+        eq(topics["account.inventory.furnishing_vault"].data.bags[1].items, {
+            { slot = 3, link = "|H1:item:5|h|h", count = 1 },
+        })
+        eq(#game.printed, 1)
+
+        ESOExporterData = nil
+        game.fire(EVENT_INVENTORY_SINGLE_SLOT_UPDATE, BAG_FURNITURE_VAULT, 3)
+        game.tick()
+        truthy(ESOExporterData.account.topics["account.inventory.furnishing_vault"])
     end)
 
     it("does nothing away from home, or with the topic switched off", function()
@@ -275,6 +298,36 @@ describe("inventory extractors", function()
         local data = save("account.inventory.bank", bankValues)
         eq(#data.bags, 1)
         eq(data.bags[1].items, { { slot = 1, link = "|H1:item:3|h|h", count = 1 } })
+    end)
+
+    it("leaves the furnishing vault out of the bank", function()
+        local data = save("account.inventory.bank", {
+            bags = {
+                BAG_BANK = { size = 2, [1] = { link = "|H1:item:3|h|h" } },
+                BAG_FURNITURE_VAULT = { size = 500, [0] = { link = "|H1:item:6|h|h" } },
+            },
+        })
+        eq(#data.bags, 1)
+        eq(data.bags[1].bag, BAG_BANK)
+    end)
+
+    it("reads the furnishing vault only in the player's own house, and keeps it empty when it is", function()
+        local vault = { BAG_FURNITURE_VAULT = { size = 500, [0] = { link = "|H1:item:6|h|h" } } }
+        falsy(
+            save("account.inventory.furnishing_vault", { bags = vault }),
+            "outside a house the game answers none used"
+        )
+        local data = save("account.inventory.furnishing_vault", { bags = vault, inOwnHouse = true })
+        eq(data.bags[1].size, 500)
+        eq(data.bags[1].items, { { slot = 0, link = "|H1:item:6|h|h", count = 1 } })
+
+        local empty = save(
+            "account.inventory.furnishing_vault",
+            { bags = { BAG_FURNITURE_VAULT = { size = 500 } }, inOwnHouse = true }
+        )
+        eq(empty.bags[1].used, 0)
+        eq(empty.bags[1].items, {})
+        falsy(save("account.inventory.furnishing_vault", { inOwnHouse = true }), "no vault at all keeps the old entry")
     end)
 
     it("reads house storage only in the player's own house", function()

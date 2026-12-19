@@ -222,6 +222,7 @@ const LISTED = [
   ["account.currency", "Currencies", "currencies", "amount"],
   ["account.inventory.bank", "Bank", "bags", "bag"],
   ["account.inventory.house_storage", "House storage", "bags", "bag"],
+  ["account.inventory.furnishing_vault", "Furnishing vault", "bags", "bag"],
   ["account.inventory.craft_bag", "Craft bag", "items", "material"],
 ] as const;
 
