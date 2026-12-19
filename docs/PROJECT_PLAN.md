@@ -398,7 +398,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#84](https://github.com/choatej/ESOExporter/pull/84) | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | merged |
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
-| [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | open |
+| [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | merged |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -470,14 +470,16 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: close M7.5.** Its pull request rows are done; what is left is the unticked "In-game checks
-to close" list. Ask the maintainer:
+**Next: close M7.5.** The open checks and their steps are in
+[IN_GAME_CHECKS.md](IN_GAME_CHECKS.md). The maintainer fills in a copy at
+`<primary>/.local/checks/results.md`, with snapshots of the export file beside it. Ask the
+maintainer:
 
-1. Is there time to play? Recommendation: yes, one session covering the Everything save timing,
-   house ids, collectible and companion nicknames, names, and the overload bar if a character has it.
-2. May the checks that need a character the maintainer does not have (champion system locked, empty
-   champion bar, other vampire stages) be closed with that written as the reason? Recommendation:
-   yes; they are covered offline or fall back safely.
+1. Is round 1 filled in? Recommendation: finish Parts A to C before starting; D and E can follow.
+
+Then read the results and snapshots, tick the lists in this file, fix what was found, and write a
+round 2 for what failed or depends on a round 1 answer. No personal data from the results enters
+the repository.
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.
