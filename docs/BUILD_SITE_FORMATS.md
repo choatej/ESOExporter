@@ -46,6 +46,9 @@ under "Confirm before release" in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 https://eso-hub.com/<lang>/build-editor?addondata=<fields joined with ";">
 ```
 
+The trailing semicolons of the empty last fields are written as `%3B`: terminals leave them out of a
+clicked link, and ESO-Hub then imports nothing (seen 2026-12-19; the encoded form imports).
+
 `<lang>` is one of `en de fr ru es` (Combat Metrics falls back to `en`). The fields, in order, as
 the source comment gives them
 (`classId;RaceIds;combatRoleId;stamina:magicka:health;curse;mundusId;skillLine1Id,...;bar1skills;bar2skills;passives;slottedCp;passiveCp;gear;FoodIds;Potions;`):

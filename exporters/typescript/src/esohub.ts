@@ -172,6 +172,15 @@ function gear(data: CharacterEquipmentWorn): string {
 }
 
 /**
+ * `data` with its trailing ";" percent-encoded. Terminals leave punctuation at the end of a link out
+ * of what a click opens, and ESO-Hub imports nothing without the last, empty fields.
+ */
+function keepEnd(data: string): string {
+  const kept = data.replace(/;+$/, "");
+  return kept + "%3B".repeat(data.length - kept.length);
+}
+
+/**
  * The Build Editor link for one character's `topics`, or undefined without the identity topic.
  *
  * Only raw ids go into the URL: no character name, id or server.
@@ -207,7 +216,7 @@ export function esohubLink(topics: Topics, lang: Language = "en"): Link | undefi
     "",
   ];
   return {
-    url: `https://eso-hub.com/${lang}/build-editor?addondata=${values.join(";")}`,
+    url: `https://eso-hub.com/${lang}/build-editor?addondata=${keepEnd(values.join(";"))}`,
     missingTopics: TOPICS.filter((topic) => !topics[topic]),
   };
 }

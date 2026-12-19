@@ -175,6 +175,13 @@ def _gear(data: _Data) -> str:
     return _join(entry for entry in entries if entry)
 
 
+def _keep_end(data: str) -> str:
+    """`data` with its trailing ";" percent-encoded. Terminals leave punctuation at the end of a
+    link out of what a click opens, and ESO-Hub imports nothing without the last, empty fields."""
+    kept = data.rstrip(";")
+    return kept + "%3B" * (len(data) - len(kept))
+
+
 def esohub_link(topics: Mapping[str, Any], lang: str = "en") -> Link | None:
     """The Build Editor link for one character's `topics`, or None without the identity topic.
 
@@ -207,4 +214,4 @@ def esohub_link(topics: Mapping[str, Any], lang: str = "en") -> Link | None:
         "",
     ]
     missing = [topic for topic in TOPICS if topic not in data]
-    return Link(_BASE_URL.format(lang=lang) + ";".join(fields), missing)
+    return Link(_BASE_URL.format(lang=lang) + _keep_end(";".join(fields)), missing)

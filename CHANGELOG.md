@@ -209,6 +209,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Fixed
 
+- An ESO-Hub link clicked in a terminal lost its last fields and imported nothing. Its trailing
+  semicolons are now written as `%3B`.
 - The export holds the game's curse type (none, vampire or werewolf), and the ESO-Hub link uses it
   instead of guessing from active effects.
 - A save no longer mixes servers: an export stored from another one (NA, EU or the test server)

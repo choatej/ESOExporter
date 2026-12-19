@@ -6,6 +6,7 @@ import os
 import shutil
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 import pytest
 
@@ -161,7 +162,8 @@ def test_esohub_fields_from_real_exports() -> None:
     assert link.missing_topics == []
     url, data = link.url.split("?addondata=")
     assert url == "https://eso-hub.com/de/build-editor"
-    fields = data.split(";")
+    assert data.endswith("%3B%3B")
+    fields = unquote(data).split(";")
     assert len(fields) == 16
     class_id, race_id, role, attributes, curse, mundus, lines, bar1, bar2 = fields[:9]
     passives, slotted, points, gear, food, potions, end = fields[9:]
@@ -182,7 +184,7 @@ def test_esohub_without_optional_topics() -> None:
     identity = {"raceId": 3, "classId": 6, "lfgRole": 0}
     link = esohub_link({"character.identity": {"data": identity}})
     assert link is not None
-    assert link.url == "https://eso-hub.com/en/build-editor?addondata=6;3;;;0;;;;;;;;;;;"
+    assert link.url == "https://eso-hub.com/en/build-editor?addondata=6;3;;;0" + "%3B" * 11
     assert link.missing_topics == list(TOPICS[1:])
     assert esohub_link({}) is None
 
@@ -199,7 +201,7 @@ def test_esohub_prefers_the_games_curse_type(curse_type: int | None, expected: s
         }
     )
     assert link is not None
-    assert link.url.split(";")[4] == expected
+    assert unquote(link.url).split(";")[4] == expected
 
 
 def test_esohub_poisons_carry_their_item_id_and_effects() -> None:
@@ -215,7 +217,7 @@ def test_esohub_poisons_carry_their_item_id_and_effects() -> None:
         }
     )
     assert link is not None
-    assert link.url.split(";")[12] == "13:76827:6,14:79690"
+    assert unquote(link.url).split(";")[12] == "13:76827:6,14:79690"
 
 
 def test_character_picks_one_by_name(capsys: pytest.CaptureFixture[str]) -> None:
