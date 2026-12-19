@@ -7,11 +7,12 @@
 --   /esoexport save character.stats   every topic under a group, or one topic, whatever its setting
 --   /esoexport names                  reads every id's name again for what is stored
 --   /esoexport names sets quests      only those tables
---   /esoexport clear                  removes every stored export, for all characters
+--   /esoexport clear                  removes every stored export, for all characters and the account
+--   /esoexport clear character        removes only the current character's stored export
 
 local Commands = {}
 
-Commands.USAGE = "Usage: /esoexport save [topic or group id ...] | names [table ...] | clear  (alias /eox)"
+Commands.USAGE = "Usage: /esoexport save [topic or group id ...] | names [table ...] | clear [character]  (alias /eox)"
 
 --- Split the command text into lower-case words.
 function Commands.Parse(text)
@@ -74,11 +75,26 @@ function Commands.StartLine(count)
     return "ESOExporter: saving " .. plural(count, "topic", "topics") .. " in the background..."
 end
 
---- The line printed after stored exports are removed.
+-- What no kind of clear touches, and when the change reaches the disk.
+local AFTER_CLEAR = " Settings and downloaded files are kept. The export file is updated on /reloadui, logout or quit."
+
+local function cleared(count, what)
+    return "ESOExporter: cleared " .. plural(count, "stored topic", "stored topics") .. what .. "." .. AFTER_CLEAR
+end
+
+--- The line printed after every stored export is removed.
 function Commands.ClearedLine(count)
-    return "ESOExporter: cleared "
-        .. plural(count, "stored topic", "stored topics")
-        .. ". The file is updated on /reloadui, logout or quit."
+    return cleared(count, ", for all characters and the account")
+end
+
+--- The line printed after the current character's export is removed.
+function Commands.ClearedCharacterLine(count)
+    return cleared(count, " for this character; other characters and the account data are kept")
+end
+
+--- The line printed after auto-clear removes the topics saved more than `days` days ago.
+function Commands.AutoClearedLine(count, days)
+    return cleared(count, " older than " .. plural(days, "day", "days"))
 end
 
 --- The line printed after `names` has read the names again.

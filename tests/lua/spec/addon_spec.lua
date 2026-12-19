@@ -336,7 +336,7 @@ describe("ESOExporter add-on", function()
         game.fire(EVENT_PLAYER_ACTIVATED)
         eq(ESOExporterData.characters, nil)
         truthy(ESOExporterData.meta, "an empty export is still written")
-        eq(game.printed, { ESOExporter.Commands.ClearedLine(1) })
+        eq(game.printed, { ESOExporter.Commands.AutoClearedLine(1, 7) })
     end)
 
     it("clears every export on /eox clear and keeps the settings", function()
@@ -354,6 +354,31 @@ describe("ESOExporter add-on", function()
         eq(ESOExporterSettings.reminder, true)
         SLASH_COMMANDS["/eox"]("clear")
         eq(game.printed[3], "ESOExporter: there were no stored exports.")
+    end)
+
+    it("clears only the current character on /eox clear character", function()
+        local game = loadAll({ characterId = "4500000000000001" })
+        game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
+        SLASH_COMMANDS["/eox"]("save character.identity")
+        local meta = ESOExporterData.meta
+        local other = { topics = { ["character.identity"] = { kind = "data", report = {} } } }
+        ESOExporterData.characters["4500000000000002"] = other
+
+        ESOExporter.saving = true
+        SLASH_COMMANDS["/eox"]("clear character")
+        truthy(ESOExporterData.characters["4500000000000001"], "not while a save is running")
+        ESOExporter.saving = false
+        SLASH_COMMANDS["/eox"]("clear character")
+        eq(ESOExporterData.characters, { ["4500000000000002"] = other })
+        truthy(ESOExporterData.names, "the other character still needs names")
+        eq(ESOExporterData.meta, meta)
+        eq(game.printed[#game.printed], ESOExporter.Commands.ClearedCharacterLine(1))
+
+        SLASH_COMMANDS["/eox"]("clear character")
+        eq(game.printed[#game.printed], "ESOExporter: there were no stored exports for this character.")
+        SLASH_COMMANDS["/eox"]("clear everyone")
+        eq(game.printed[#game.printed], ESOExporter.Commands.USAGE)
+        truthy(ESOExporterData.characters["4500000000000002"], "a mistyped scope removes nothing")
     end)
 
     -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them

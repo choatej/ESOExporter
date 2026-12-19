@@ -143,7 +143,7 @@ function Settings.Controls(index, overrides, isAvailable, actions, saved)
         controls[#controls + 1] = {
             type = "dropdown",
             name = "Clear old exports automatically",
-            tooltip = "Checked when you log in or reload.",
+            tooltip = "Removes older topics, for all characters and the account. Checked when you log in or reload.",
             choices = { "Never", "After 7 days", "After 30 days" },
             choicesValues = { 0, 7, 30 },
             default = 0,
@@ -158,10 +158,12 @@ function Settings.Controls(index, overrides, isAvailable, actions, saved)
     if actions and actions.clear then
         controls[#controls + 1] = {
             type = "button",
-            name = "Clear exports",
+            name = "Clear all exports",
             func = actions.clear,
             isDangerous = true,
-            warning = "Removes every stored export, for all your characters. Your settings are kept.",
+            warning = "Removes every stored export, for all your characters and the account. Your settings and "
+                .. "any files you have downloaded are kept. To remove only this character's, type "
+                .. "/eox clear character.",
         }
     end
     return controls
