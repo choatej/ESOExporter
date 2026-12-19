@@ -515,7 +515,7 @@ compare the build with the character:
 
 - [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
 - [ ] Curse: the link's `1` shows a vampire and `2` a werewolf on ESO-Hub. The export now carries
-  `GetPlayerCurseType` (2 is werewolf, seen in game); vampire as 1 is still unseen.
+  `GetPlayerCurseType` (1 vampire and 2 werewolf, both seen in game 2026-12-18).
 - [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
 - [ ] Gear: a shield and a backup-bar poison import correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
@@ -538,7 +538,8 @@ exported as `current`, the index of "Witch" in the titles list; and food was a c
 Potent Brew" while "Increased Experience" was not clickable, so an experience bonus is not food.
 
 **The werewolf form ran in game** (API 101051, 12.1.7, 2026-12-18): `GetPlayerCurseType` answered 2,
-and a later save exported it as `curseType` 2.
+and a later save exported it as `curseType` 2. A stage 1 vampire exported 1, with effect 135397
+"Vampire Stage 1".
 A save while transformed had `activeCategory` 8 and a werewolf bar holding only Werewolf
 Transformation (32455), which matches the game, as the other five slots were empty. The effects held
 35658 "Lycanthropy" and not 31068 "Sanies Lupinus", which the same character showed earlier, with the
