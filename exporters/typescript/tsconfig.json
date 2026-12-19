@@ -15,5 +15,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "scripts", "browser", "playwright.config.ts"]
+  "include": ["src", "tests", "scripts", "browser", "playwright.config.ts", "eslint.config.js"]
 }

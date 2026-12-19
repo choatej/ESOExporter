@@ -146,7 +146,7 @@ document.addEventListener("drop", (event) => {
 // The slot a launcher fills. It is base64 so that no text in the file can end the element.
 const preloaded = byId("preloaded").textContent?.trim();
 if (preloaded) {
-  void open("the export stored in this page", async () =>
-    Uint8Array.from(atob(preloaded), (char) => char.charCodeAt(0)),
+  void open("the export stored in this page", () =>
+    Promise.resolve(Uint8Array.from(atob(preloaded), (char) => char.charCodeAt(0))),
   );
 }

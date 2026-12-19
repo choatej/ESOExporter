@@ -43,8 +43,8 @@ device (or another handheld as a stand-in) is available. M5 is done: the Python 
 Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
 M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
 tree topic has an extractor, checked in game (see the plan for what is still unconfirmed). M7.5
-(close-out before release) is in progress: the export now carries names for its ids (not yet checked
-in game). Then M8 (first release), M9 (ease of use) and M10 (i18n and l10n). Merged work is in `git log` and the plan.
+(close-out before release) is in progress: its pull requests are done, and some in-game checks are
+still open, names for ids among them. Then M8 (first release), M9 (ease of use) and M10 (i18n and l10n). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -120,7 +120,7 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
 
 ## Commands
 
-Needs Task, LuaJIT, Lua 5.1, Luacheck, StyLua 0.20.0, [uv](https://docs.astral.sh/uv/) and Node 22.12+;
+Needs Task, LuaJIT, Lua 5.1, Luacheck, StyLua 0.20.0, [uv](https://docs.astral.sh/uv/) and Node 22.13+;
 `tools/dev-setup.sh` checks them and `docs/DEVELOPMENT.md` says how to get them.
 
 ```sh
@@ -131,7 +131,8 @@ task hygiene       # repo hygiene: no personal data, fixture names, manifests
 task hygiene:prs   # also compare the plan's PR rows with GitHub (needs a logged-in gh)
 task python:check  # Python (exporters/python and tools, a uv workspace): black, ruff, pyrefly, pytest
 task test:python   # Python tests only, including schema validation
-task ts:check      # TypeScript (exporters/typescript): models, tsc, Vitest, browser bundle
+task ts:check      # TypeScript (exporters/typescript): models, Prettier, ESLint, tsc, Vitest, browser
+task ts:format     # apply Prettier
 lua5.1 tests/lua/run.lua   # also run under stock Lua 5.1, closer to the game
 ```
 

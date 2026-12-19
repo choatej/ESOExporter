@@ -52,9 +52,7 @@ function expand(schema: Schema, found: Schema[] = []): Schema[] {
 
 /** Whether an empty table is a list: a list is allowed and a non-empty object is not. */
 function isList(schemas: Schema[]): boolean {
-  const openObject = schemas.some(
-    ({ node }) => node.type === "object" && node.maxProperties !== 0,
-  );
+  const openObject = schemas.some(({ node }) => node.type === "object" && node.maxProperties !== 0);
   return !openObject && schemas.some(({ node }) => node.type === "array");
 }
 
@@ -113,7 +111,7 @@ export function normalize(data: unknown): Normalized {
   const version = isTable(meta) ? meta["schema"] : undefined;
   if (Number.isInteger(version) && version !== SCHEMA_VERSION) {
     throw new ExportError(
-      `the export uses schema ${version}; this tool reads schema ${SCHEMA_VERSION}`,
+      `the export uses schema ${String(version)}; this tool reads schema ${SCHEMA_VERSION}`,
     );
   }
   validate(data);

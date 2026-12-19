@@ -6,25 +6,34 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "scripts": {
     "models": "node scripts/gen-models.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint --max-warnings 0 .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "node scripts/build-page.mjs",
     "test:browser": "playwright test",
-    "check": "npm run models && npm run typecheck && npm test && npm run build && npm run test:browser"
+    "check": "npm run models && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:browser"
   },
   "dependencies": {
     "ajv": "^8.20.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
     "@types/node": "^22.20.8",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "json-schema-to-typescript": "^16.0.0",
-    "typescript": "^7.0.2",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   }
 }

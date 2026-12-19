@@ -88,8 +88,7 @@ const mundus = (effects: Effect[]) =>
 const food = (effects: Effect[]) =>
   effects
     .filter(
-      (effect) =>
-        effect.abilityType === ABILITY_TYPE_BONUS && effect.canClickOff && !effect.mundus,
+      (effect) => effect.abilityType === ABILITY_TYPE_BONUS && effect.canClickOff && !effect.mundus,
     )
     .map((effect) => effect.abilityId)
     .join(",");

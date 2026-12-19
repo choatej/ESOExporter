@@ -85,9 +85,7 @@ describe("ESO-Hub links", () => {
     const identity = handBuilt().characters![ONE]!.topics["character.identity"]!;
     identity.data = { ...identity.data, classId: 6, raceId: 3, lfgRole: 0 };
     const link = esohubLink({ "character.identity": identity }, "de")!;
-    expect(link.url).toBe(
-      "https://eso-hub.com/de/build-editor?addondata=6;3;;;0;;;;;;;;;;;",
-    );
+    expect(link.url).toBe("https://eso-hub.com/de/build-editor?addondata=6;3;;;0;;;;;;;;;;;");
     expect(link.missingTopics).toEqual(TOPICS.slice(1));
     expect(esohubLink({})).toBeUndefined();
   });

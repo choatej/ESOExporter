@@ -167,6 +167,7 @@ jobs:
               - '.github/workflows/**'
             typescript:
               - 'exporters/typescript/**'
+              - '.editorconfig'
               - '.gitattributes'
               # The models are generated from the schema, and the tests read the fixtures.
               - 'schema/**'
@@ -315,6 +316,11 @@ jobs:
       # Git-ignored output, needed before the type check.
       - if: needs.changes.outputs.typescript != 'false'
         run: npm run models
+      # The whole project each time: it is small, and the type-aware rules read across files.
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm run format:check
+      - if: needs.changes.outputs.typescript != 'false'
+        run: npm run lint
       - if: needs.changes.outputs.typescript != 'false'
         run: npm run typecheck
       - if: needs.changes.outputs.typescript != 'false'
