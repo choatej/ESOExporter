@@ -6,11 +6,6 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ## [Unreleased]
 
-### Fixed
-
-- The export holds the game's curse type (none, vampire or werewolf), and the ESO-Hub link uses it
-  instead of guessing from active effects.
-
 ### Added
 
 - Without LibAddonMenu-2.0 the add-on says once that there is no settings screen and how to save
@@ -211,6 +206,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Fixed
 
+- The export holds the game's curse type (none, vampire or werewolf), and the ESO-Hub link uses it
+  instead of guessing from active effects.
 - A save no longer mixes servers: an export stored from another one (NA, EU or the test server)
   is dropped, with a chat line saying so.
 - `/esoexport clear` and auto-clear did not clear the file: the game does not write a SavedVariables

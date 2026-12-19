@@ -471,19 +471,14 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: the rest of M7.5.** `feat/names`, `feat/settings-notes` and `fix/vault-topic` are done; open
-decisions 12 to 14 are answered and done. Ask the maintainer:
+**Next: TypeScript lint and format (`ci/typescript-lint`), the last M7.5 pull request row.** The
+first round of in-game checks is done (`fix/in-game-checks`). Ask the maintainer:
 
-1. Which row next? Recommendation: `fix/in-game-checks`, then `ci/typescript-lint`.
-2. Is there time to play? Recommendation: fix what is already known without waiting, and leave the
-   other checks open.
-
-What `fix/in-game-checks` already has to do:
-
-- **Game checks still open** (the unticked list above). The maintainer can play: ask for the
-  save timing with an Everything save, house ids,
-  nicknames, champion edge cases, other vampire stages, the overload bar and names. The werewolf
-  and wayshrine rounds are done.
+1. Which linter and formatter? Recommendation: ESLint with typescript-eslint, and Prettier.
+2. Is there time to play, for the unticked M7.5 checks (save timing with an Everything save, house
+   ids, nicknames, champion edge cases, other vampire stages, the overload bar, names)?
+   Recommendation: do the lint work without waiting; a check that stays open needs a written reason
+   before M7.5 closes.
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.
