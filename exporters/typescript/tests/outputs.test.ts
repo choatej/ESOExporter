@@ -92,6 +92,18 @@ describe("ESO-Hub links", () => {
     expect(esohubLink({})).toBeUndefined();
   });
 
+  test("sends the skill lines' ability for a bar slot", () => {
+    const topics = topicsOf(handBuilt());
+    const slot = { index: 3, type: 1, id: 39073, abilityId: 39073, progressionIndex: 28 };
+    const ability = { abilityId: 39052, progressionIndex: 28, passive: false };
+    const bars = topics["character.skills.bars"]!;
+    bars.data = { bars: [{ category: 1, slots: [slot] }] };
+    const lines = topics["character.skills.lines"]!;
+    lines.data = { lines: [{ type: 2, abilities: [ability] }] } as unknown as typeof lines.data;
+    const link = esohubLink(topics)!;
+    expect(decodeURIComponent(link.url).split(";")[8]).toBe("39052,0,0,0,0,0");
+  });
+
   test("leaves poisons out", () => {
     const topics = topicsOf(handBuilt());
     const worn = topics["character.equipment.worn"]!;

@@ -209,6 +209,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Fixed
 
+- A destruction staff skill on a bar now shows in ESO-Hub. The export ties each bar slot to its
+  skill line ability, and the link sends that one.
 - The ESO-Hub link no longer sends food, drink, potions or poisons, which ESO-Hub did not import.
 - An ESO-Hub link clicked in a terminal lost its last fields and imported nothing. Its trailing
   semicolons are now written as `%3B`.
