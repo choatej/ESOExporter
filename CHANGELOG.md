@@ -8,6 +8,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- `/esoexport clear character` removes only the current character's stored topics. The login
+  reminder, the chat replies and the settings screen's button, now "Clear all exports", say what a
+  clear removes and that settings and downloaded files are kept.
 - A daily workflow opens an issue when a newer game API version is on PTS or live.
 - Without LibAddonMenu-2.0 the add-on says once that there is no settings screen and how to save
   from chat. The settings note and the large topics' tooltips say they can add megabytes to the file.
