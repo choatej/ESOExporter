@@ -398,7 +398,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#84](https://github.com/choatej/ESOExporter/pull/84) | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | merged |
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
-| planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
+| [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | open |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
