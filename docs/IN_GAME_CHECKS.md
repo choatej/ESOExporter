@@ -50,6 +50,9 @@ Use the character with the most data. Settings > Add-Ons > ESOExporter > Preset:
 
 ### Names against the game
 
+This needs the snapshot from A5. If you have not made it, `/reloadui` in game, then run
+`snap A-everything` (the function from "Set up"). Then:
+
 ```sh
 uv run --package esoexporter esoexport .local/checks/A-everything.lua --format markdown -o .local/checks/A.md
 ```
