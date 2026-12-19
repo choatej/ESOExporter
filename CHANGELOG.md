@@ -209,6 +209,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Fixed
 
+- The ESO-Hub link no longer sends food, drink, potions or poisons, which ESO-Hub did not import.
 - An ESO-Hub link clicked in a terminal lost its last fields and imported nothing. Its trailing
   semicolons are now written as `%3B`.
 - The export holds the game's curse type (none, vampire or werewolf), and the ESO-Hub link uses it

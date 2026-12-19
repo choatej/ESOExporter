@@ -399,7 +399,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | merged |
-| [#88](https://github.com/choatej/ESOExporter/pull/88) | Keep the end of an ESO-Hub link clicked in a terminal (`fix/esohub-trailing`) | M7.5 | open |
+| [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | open |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -517,8 +517,9 @@ compare the build with the character:
 - [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
 - [ ] Curse: the link's `1` shows a vampire and `2` a werewolf on ESO-Hub. The export now carries
   `GetPlayerCurseType` (1 vampire and 2 werewolf, both seen in game 2026-12-18).
-- [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
-- [ ] Gear: a shield and a backup-bar poison import correctly.
+- [x] Food: not sent, nor are drinks, potions and poisons (decided 2026-12-19, see
+  [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)).
+- [ ] Gear: a shield imports correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
 
 Also before M8:

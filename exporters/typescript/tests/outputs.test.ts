@@ -92,7 +92,7 @@ describe("ESO-Hub links", () => {
     expect(esohubLink({})).toBeUndefined();
   });
 
-  test("poisons carry their item id and effects", () => {
+  test("leaves poisons out", () => {
     const topics = topicsOf(handBuilt());
     const worn = topics["character.equipment.worn"]!;
     const items = [
@@ -101,7 +101,7 @@ describe("ESO-Hub links", () => {
     ];
     worn.data = { items } as unknown as typeof worn.data;
     const link = esohubLink(topics)!;
-    expect(decodeURIComponent(link.url).split(";")[12]).toBe("13:76827:6,14:79690");
+    expect(decodeURIComponent(link.url).split(";")[12]).toBe("");
   });
 
   test.each([

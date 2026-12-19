@@ -169,7 +169,7 @@ def test_esohub_fields_from_real_exports() -> None:
     passives, slotted, points, gear, food, potions, end = fields[9:]
     assert (class_id, race_id, role) == ("6", "3", "1")
     assert attributes == "0:25:39"  # stamina:magicka:health
-    assert (curse, mundus, food) == ("1", "13975", "68411")
+    assert (curse, mundus, food) == ("1", "13975", "")
     assert lines == "22,27,28"
     assert bar1.split(",")[1] == "215731:5:24:64"  # a scribed skill and its scripts
     assert len(bar1.split(",")) == len(bar2.split(",")) == 6
@@ -204,7 +204,7 @@ def test_esohub_prefers_the_games_curse_type(curse_type: int | None, expected: s
     assert unquote(link.url).split(";")[4] == expected
 
 
-def test_esohub_poisons_carry_their_item_id_and_effects() -> None:
+def test_esohub_leaves_poisons_out() -> None:
     items = [
         {"slot": 13, "link": "|H0:item:76827:36:50:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:6|h|h"},
         {"slot": 14, "link": "|H0:item:79690:6:1:0:0:0:0:0:0:0:0:0:0:0:0:36:0:0:0:0:0|h|h"},
@@ -217,7 +217,7 @@ def test_esohub_poisons_carry_their_item_id_and_effects() -> None:
         }
     )
     assert link is not None
-    assert unquote(link.url).split(";")[12] == "13:76827:6,14:79690"
+    assert unquote(link.url).split(";")[12] == ""
 
 
 def test_character_picks_one_by_name(capsys: pytest.CaptureFixture[str]) -> None:

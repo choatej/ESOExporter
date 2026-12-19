@@ -27,13 +27,10 @@ _UNSLOTTABLE_STAR = 0  # ChampionSkillType
 _CHAMPION_SLOTS = (range(5, 9), range(9, 13), range(1, 5))
 # EquipSlot values in the order Combat Metrics sends them: weapons, apparel, jewellery.
 _GEAR_SLOTS = (4, 5, 20, 21, 0, 3, 2, 16, 6, 8, 9, 1, 11, 12)
-_POISON_SLOTS = (13, 14)
 
 # Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
 # `curseType` falls back to these effect ids (the vampire stage buffs; lycanthropy).
 _CURSE_EFFECTS = {135397: 1, 135399: 1, 135400: 1, 135402: 1, 35658: 2}
-# Guess: food and drink are the clickable bonus effects. An experience scroll may look the same.
-_ABILITY_TYPE_BONUS = 5
 
 # The topics the link is made of. Identity is the one it cannot do without.
 _IDENTITY = "character.identity"
@@ -74,16 +71,6 @@ def _curse(identity: _Data, effects: list[_Data]) -> int:
 
 def _mundus(effects: list[_Data]) -> str:
     return _join(effect["abilityId"] for effect in effects if effect.get("mundus"))
-
-
-def _food(effects: list[_Data]) -> str:
-    return _join(
-        effect["abilityId"]
-        for effect in effects
-        if effect.get("abilityType") == _ABILITY_TYPE_BONUS
-        and effect.get("canClickOff")
-        and not effect.get("mundus")
-    )
 
 
 def _skill_lines(data: _Data) -> str:
@@ -144,17 +131,6 @@ def _star_points(data: _Data, slotted: set[int]) -> str:
     )
 
 
-def _poison(item: _Data) -> str:
-    # |H0:item:<itemId>:...:<craftEffects>|h|h
-    fields = item["link"].split("|h")[0].split(":")
-    item_id = fields[2] if len(fields) > 3 else ""
-    if not item_id.isdecimal():
-        return ""
-    effects = fields[-1]
-    with_effects = effects.isdecimal() and int(effects) > 0
-    return _join((item["slot"], item_id, *([effects] if with_effects else [])), ":")
-
-
 def _gear(data: _Data) -> str:
     worn = {item["slot"]: item for item in data["items"]}
     entries = [
@@ -171,7 +147,6 @@ def _gear(data: _Data) -> str:
         for slot in _GEAR_SLOTS
         if (item := worn.get(slot))
     ]
-    entries += [_poison(worn[slot]) for slot in _POISON_SLOTS if slot in worn]
     return _join(entry for entry in entries if entry)
 
 
@@ -209,8 +184,10 @@ def esohub_link(topics: Mapping[str, Any], lang: str = "en") -> Link | None:
         _slotted_stars(slotted) if slotted else "",
         _star_points(data[_ASSIGNED], slotted_ids) if _ASSIGNED in data else "",
         _gear(data[_WORN]) if _WORN in data else "",
-        _food(effects),
-        "",  # potions: not known outside a fight
+        # Food, drink and potions are not sent, and poisons are left out of the gear: ESO-Hub
+        # reads item ids and lacks the Crown ones (docs/BUILD_SITE_FORMATS.md).
+        "",
+        "",
         "",
     ]
     missing = [topic for topic in TOPICS if topic not in data]
