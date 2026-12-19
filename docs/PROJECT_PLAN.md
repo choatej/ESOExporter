@@ -134,54 +134,53 @@ that is neither release work (M8) nor ease of use (M9).
   checks" ruleset (seen 2026-12-15; open decision 14).
 
 In-game checks to close (gathered from the check record below; ESO-Hub, browser and platform checks
-are in "Confirm before release"):
+are in "Confirm before release"). Round 1 of [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md), parts A to C,
+was done on 2026-12-19 (API 101051, 12.1.7).
 
-- [ ] The M7 fixes: default nicknames are left out, a save outside a house keeps the house storage,
-  and a save with no companion keeps the last one. (2026-12-15: the house storage and the companion
-  were kept, and no nickname is in the housing topic; collectible and companion nicknames are
-  unseen because none is set.)
+- [x] The M7 fixes: default nicknames are left out, a save outside a house keeps the house storage,
+  and a save with no companion keeps the last one. (2026-12-19: nicknames given to a mount, a pet and
+  a house were exported and no others; companions cannot be renamed.)
 - [x] Whether a wayshrine loading screen writes the export file without `/reloadui`. It does not
   (2026-12-18: after a save and wayshrine travel, the file was still the one written by the reload
   before the save, a few minutes later).
 - [x] The furnishing vault reads outside a house, and the bank reads away from a banker.
   (2026-12-15: the bank does, the vault does not; it became its own topic in #82, checked in game
   2026-12-18, see below.)
-- [ ] An Everything save: how long it takes, whether the game hitches (LibAsync over many frames),
-  and what a 10 MB file does to load time. A second save is refused while one runs.
-- [ ] Against the game's own screens: achievement points, which lore category is the crafting
-  motifs, the number of antiquity leads and whether antiquities are per character, house ids beyond
-  the primary house. (2026-12-18: the export's 19445 achievement points match the game; lore
-  category 4 is "Crafting Motifs"; two characters exported identical antiquities and leads, so they
-  are account-wide. The export held 205 leads; the game shows no count beyond "over 100" that the
-  maintainer found. House ids are unseen.)
+- [ ] An Everything save: how long it takes, whether the game hitches, and what a large file does to
+  load time. (2026-12-19: once the names are stored, a save takes under a second with no hitch; 36
+  topics saved and 2 kept, away from a house. With an 18 MB file a character took 30 and 25 seconds
+  to load. Still to do: the same with a small file, part E.)
+- [x] Against the game's own screens: achievement points, which lore category is the crafting
+  motifs, antiquity leads and whether antiquities are per character, house ids beyond the primary
+  house. (2026-12-18: the 19445 achievement points match; lore category 4 is "Crafting Motifs";
+  antiquities and leads are account-wide. 2026-12-19: 23 houses and two further house ids match.)
 - [x] Trait research in progress, a worn title, and a group role of none (2026-12-15: both seen;
   the role cannot be unset in the game, so there is nothing more to check there).
-- [ ] A character with the champion system locked, and one with an empty champion bar.
-- [ ] The overload and werewolf skill bars, and the werewolf effect. (2026-12-18: the werewolf bar
-  and effect were seen, see below; the overload bar is unseen.)
+- [x] An empty champion bar (2026-12-19: no slots, nothing spent). The locked champion system is
+  closed unchecked, see below.
+- [x] The overload and werewolf skill bars, and the werewolf effect. (2026-12-18: the werewolf bar
+  and effect. 2026-12-19: with Overload active `GetActiveHotbarCategory` is 0, so there is no
+  separate bar.)
 - [x] Which collectible `categoryType` 8 is (Assistant, by the export's `collectible_categories` names,
   2026-12-15).
-- [ ] The food and vampire stage effect ids, confirmed by name (2026-12-15: 135397 is named "Vampire
-  Stage 1"; the other stages are unseen). For food, see
-  [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
-- [ ] Names (ARCHITECTURE.md 4.4): save with the Everything preset, then compare names in the
-  Markdown view with the game, above all those read by string prefix (`SI_DERIVEDSTATS`,
-  `SI_ATTRIBUTES`, `SI_EQUIPSLOT`, `SI_ITEMTRAITTYPE`, `SI_GENDER`, `SI_LFGROLE` and the rest in
-  `NameResolvers.lua`), enchants, lore books and another character's recipes. See which tables
-  came out empty, how long the first save takes and how much it adds to the file, and try
-  `/eox names` and `/eox names sets`. First run (2026-12-14, #79): 32852 names, the file grew
-  from 10.6 to 12.1 MB, "Save and reload" took about 23 seconds; the prefixes answered. Fixed
-  after it: emotes were looked up by id as a list position, and id 0 was named. Then
-  `/eox names emotes weapon_types` replaced the wrong names, and a second character's save took
-  about 11 seconds and added 238 names (file 15.1 MB with both). The emote names match the wheel on screen.
-  After a clear (2026-12-15), an Everything save of the fullest character took about 15 seconds and
-  the file was 12.0 MB with 32692 names, none of the 42 tables empty; the file held 14.9 MB with a
-  second character.
-  Still to see: a repeat save on one character, for a like-for-like time. The 26 advanced stat types outside the game's panel have no name and show as ids.
-- [ ] Auto-clear removes exports older than its limit (needs a week).
-- [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
-  add-on's one file.
-- [ ] Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there.
+- [x] The food and vampire stage effect ids, confirmed by name (2026-12-19: vampire stages 1 to 4 are
+  135397, 135399, 135400 and 135402. Two foods (61259, 68411) and a drink (84731) were clickable
+  bonus effects; the experience scroll (66776) was not clickable).
+- [ ] Names (ARCHITECTURE.md 4.4). (2026-12-19: identity, stats, gear and skill bar names match the
+  game, as do lore books, achievements, champion stars and a quest; another character's recipes are
+  named; no name table is empty. The 26 advanced stat types outside the game's panel show as ids,
+  and ship that way. Ten unlearned recipes have no name.) Still to see: a campaign name.
+- [ ] Alliance War rank (2026-12-19: a character exported rank 0, 0 points and no campaign, while
+  the tester read rank 1 and 1756 of 9897 in the game).
+- [ ] Auto-clear removes exports older than its limit (part E).
+- [x] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
+  add-on's one file. (2026-12-19, from the export file.)
+
+Closed unchecked, to revisit if the chance comes (decided 2026-12-19):
+
+- A character with the champion system locked: it opens for the whole account; covered offline.
+- A second save being refused while one runs: a save ends too fast to try; covered offline.
+- The number of antiquity leads: the game shows only "over 100".
 
 *Exit:* the outputs name what they show (or the maintainer has chosen to ship ids and the outputs
 and guide say so), every check above is ticked or explained, and TypeScript is linted in CI.
@@ -220,6 +219,8 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     through WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an `ESO_LIVE_DIR`
     that has no `AddOns` folder. Proposed: port the scripts to Python rather than keep PowerShell
     copies, and try the Lua tools on native Windows first.
+  - Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there
+    (moved from M7.5 on 2026-12-19; the test server is not installed).
 - ESOUI topic and badges added to the repository once the listing exists.
 - A Python package that works once installed. Today the wheel does not hold the schema, and
   `esoexport` fails on its first run looking for it (`schema.py` reads the repository). The package
@@ -477,7 +478,8 @@ the maintainer the questions below in one batch, each with a recommendation.
 `<primary>/.local/checks/results.md`, with snapshots of the export file beside it. Ask the
 maintainer:
 
-1. Is round 1 filled in? Recommendation: finish Parts A to C before starting; D and E can follow.
+1. Are parts D and E filled in? Parts A to C are recorded above. Recommendation: finish both, then
+   write round 2 (the campaign name and Alliance War rank, and whatever D and E turn up).
 
 Then read the results and snapshots, tick the lists in this file, fix what was found, and write a
 round 2 for what failed or depends on a round 1 answer. No personal data from the results enters

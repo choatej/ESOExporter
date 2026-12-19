@@ -43,8 +43,8 @@ device (or another handheld as a stand-in) is available. M5 is done: the Python 
 Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
 M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
 tree topic has an extractor, checked in game (see the plan for what is still unconfirmed). M7.5
-(close-out before release) is in progress: its pull requests are done, and some in-game checks are
-still open, names for ids among them. Then M8 (first release), M9 (ease of use) and M10 (i18n and l10n). Merged work is in `git log` and the plan.
+(close-out before release) is in progress: its pull requests are done, and a few in-game checks are
+still open (see the plan). Then M8 (first release), M9 (ease of use) and M10 (i18n and l10n). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
