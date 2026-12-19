@@ -41,8 +41,8 @@ const CHAMPION_SLOTS = [
 const GEAR_SLOTS = [4, 5, 20, 21, 0, 3, 2, 16, 6, 8, 9, 1, 11, 12];
 const POISON_SLOTS = [13, 14];
 
-// Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf), and these effect
-// ids mean the character has that curse (the vampire stage buffs; lycanthropy).
+// Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
+// `curseType` falls back to these effect ids (the vampire stage buffs; lycanthropy).
 const CURSE_EFFECTS = new Map([
   [135397, 1],
   [135399, 1],
@@ -76,8 +76,8 @@ function attributes(data: CharacterStatsResources): string {
   return STAMINA_MAGICKA_HEALTH.map((attribute) => points.get(attribute) ?? 0).join(":");
 }
 
-const curse = (effects: Effect[]) =>
-  Math.max(0, ...effects.map((effect) => CURSE_EFFECTS.get(effect.abilityId) ?? 0));
+const curse = (curseType: number | undefined, effects: Effect[]) =>
+  curseType ?? Math.max(0, ...effects.map((effect) => CURSE_EFFECTS.get(effect.abilityId) ?? 0));
 
 const mundus = (effects: Effect[]) =>
   effects
@@ -195,7 +195,7 @@ export function esohubLink(topics: Topics, lang: Language = "en"): Link | undefi
     identity.raceId,
     identity.lfgRole || "", // 0 is "no role chosen"
     resources ? attributes(resources) : "",
-    curse(effects),
+    curse(identity.curseType, effects),
     mundus(effects),
     lines ? skillLines(lines) : "",
     ...BARS.map((category) => (bars ? bar(bars, category) : "")),

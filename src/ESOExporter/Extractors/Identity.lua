@@ -15,5 +15,7 @@ ESOExporter.Register("character.identity", function()
         championPoints = GetPlayerChampionPointsEarned(),
         -- The group finder role (LFG_ROLE_* enum value), raw; the ESO-Hub link needs it.
         lfgRole = GetSelectedLFGRole(),
+        -- The game's CURSE_TYPE_* value, raw; the ESO-Hub link needs it.
+        curseType = GetPlayerCurseType(),
     }
 end)

@@ -59,7 +59,8 @@ Decisions made with the maintainer:
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
 - Records keep raw ids; the add-on stores the game's names for them beside the records, and the
   post-processors do the lookups (ARCHITECTURE.md 4.4).
-- Not confirmed in game: which effect ids are the food and the vampire stage (see the plan).
+- The ESO-Hub curse comes from `GetPlayerCurseType`. Food is still guessed from effects, and only
+  vampire stage 1 has been seen by name (see the plan).
 - The default post-processor is TypeScript in one HTML file. It ships on the GitHub release, not in
   the add-on's download: ESOUI's rules name only lua, xml and dds files there, and we are not asking
   for an exception for now. Generated data models are never committed; each language generates its own.

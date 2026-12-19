@@ -141,7 +141,9 @@ are in "Confirm before release"):
   and a save with no companion keeps the last one. (2026-12-15: the house storage and the companion
   were kept, and no nickname is in the housing topic; collectible and companion nicknames are
   unseen because none is set.)
-- [ ] A wayshrine loading screen writes the export file without `/reloadui`.
+- [x] Whether a wayshrine loading screen writes the export file without `/reloadui`. It does not
+  (2026-12-18: after a save and wayshrine travel, the file was still the one written by the reload
+  before the save, a few minutes later).
 - [x] The furnishing vault reads outside a house, and the bank reads away from a banker.
   (2026-12-15: the bank does, the vault does not; it became its own topic in #82, checked in game
   2026-12-18, see below.)
@@ -149,13 +151,17 @@ are in "Confirm before release"):
   and what a 10 MB file does to load time. A second save is refused while one runs.
 - [ ] Against the game's own screens: achievement points, which lore category is the crafting
   motifs, the number of antiquity leads and whether antiquities are per character, house ids beyond
-  the primary house.
+  the primary house. (2026-12-18: the export's 19445 achievement points match the game; lore
+  category 4 is "Crafting Motifs"; two characters exported identical antiquities and leads, so they
+  are account-wide. The export held 205 leads; the game shows no count beyond "over 100" that the
+  maintainer found. House ids are unseen.)
 - [x] Trait research in progress, a worn title, and a group role of none (2026-12-15: both seen;
   the role cannot be unset in the game, so there is nothing more to check there).
 - [ ] A character with the champion system locked, and one with an empty champion bar.
-- [ ] The overload and werewolf skill bars, and the werewolf effect. A character with lycanthropy
-  but without Hircene's Gift showed effect 31068; the bars and the active form are still unseen.
-- [ ] Which collectible `categoryType` 8 is (most likely assistants).
+- [ ] The overload and werewolf skill bars, and the werewolf effect. (2026-12-18: the werewolf bar
+  and effect were seen, see below; the overload bar is unseen.)
+- [x] Which collectible `categoryType` 8 is (Assistant, by the export's `collectible_categories` names,
+  2026-12-15).
 - [ ] The food and vampire stage effect ids, confirmed by name (2026-12-15: 135397 is named "Vampire
   Stage 1"; the other stages are unseen). For food, see
   [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
@@ -330,7 +336,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82) |
+| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -390,7 +396,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
 | [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | merged |
-| planned | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | planned |
+| [#84](https://github.com/choatej/ESOExporter/pull/84) | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | open |
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
@@ -455,7 +461,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#76](https://github.com/choatej/ESOExporter/pull/76) | Update the `uv-build` requirement | merged |
 | [#78](https://github.com/choatej/ESOExporter/pull/78) | Plan M7.5 (close-out) and M10 (i18n and l10n), and fill gaps in M8 and M9 (`docs/plan-m7.5-m10`) | merged |
 | [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
-| [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | open |
+| [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -465,19 +471,14 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: the rest of M7.5.** `feat/names`, `feat/settings-notes` and `fix/vault-topic` are done; open
-decisions 12 to 14 are answered and done. Ask the maintainer:
+**Next: TypeScript lint and format (`ci/typescript-lint`), the last M7.5 pull request row.** The
+first round of in-game checks is done (`fix/in-game-checks`). Ask the maintainer:
 
-1. Which row next? Recommendation: `fix/in-game-checks`, then `ci/typescript-lint`.
-2. Is there time to play? Recommendation: fix what is already known without waiting, and leave the
-   other checks open.
-
-What `fix/in-game-checks` already has to do:
-
-- **ESO-Hub curse.** A lycanthropic character without Hircene's Gift showed effect 31068 ("Sanies
-  Lupinus"), but `esohub.py` matches 35658. Fix it, and the TypeScript equivalent if it has the same
-  list. The active werewolf form is still unseen.
-- **Checklist.** Tick the `categoryType` 8 item: it is Assistant (see the check record).
+1. Which linter and formatter? Recommendation: ESLint with typescript-eslint, and Prettier.
+2. Is there time to play, for the unticked M7.5 checks (save timing with an Everything save, house
+   ids, nicknames, champion edge cases, other vampire stages, the overload bar, names)?
+   Recommendation: do the lint work without waiting; a check that stays open needs a written reason
+   before M7.5 closes.
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.
@@ -513,11 +514,8 @@ The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, o
 compare the build with the character:
 
 - [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
-- [ ] Curse: `1` shows a vampire and `2` a werewolf, and the stage buff ids (135397, 135399, 135400,
-  135402) and lycanthropy (35658) are what the game reports. Exporting `GetPlayerCurseType` from the
-  add-on would replace the effect ids with the game's own answer. A lycanthropic character showed
-  effect 31068 ("Sanies Lupinus"), not 35658, which `esohub.py` matches: fix it in
-  `fix/in-game-checks`.
+- [ ] Curse: the link's `1` shows a vampire and `2` a werewolf on ESO-Hub. The export now carries
+  `GetPlayerCurseType` (1 vampire and 2 werewolf, both seen in game 2026-12-18).
 - [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
 - [ ] Gear: a shield and a backup-bar poison import correctly.
 - [ ] Skills, scribed skills, passives, champion points and mundus match.
@@ -538,6 +536,15 @@ checked" remarks are tracked in the M7.5 list and in "Confirm before release"; t
 in progress exported with its duration and time remaining (clothing, line 11, trait 14); a worn title
 exported as `current`, the index of "Witch" in the titles list; and food was a clickable "Witchmother's
 Potent Brew" while "Increased Experience" was not clickable, so an experience bonus is not food.
+
+**The werewolf form ran in game** (API 101051, 12.1.7, 2026-12-18): `GetPlayerCurseType` answered 2,
+and a later save exported it as `curseType` 2. A stage 1 vampire exported 1, with effect 135397
+"Vampire Stage 1".
+A save while transformed had `activeCategory` 8 and a werewolf bar holding only Werewolf
+Transformation (32455), which matches the game, as the other five slots were empty. The effects held
+35658 "Lycanthropy" and not 31068 "Sanies Lupinus", which the same character showed earlier, with the
+disease but before completing Hircene's quest. The food was 84731 "Witchmother's Potent Brew"
+(clickable); 66776 "Increased Experience" was not.
 
 **The furnishing vault is not readable outside a house** (API 101051, 12.1.7, 2026-12-15): saved in
 the maintainer's house, the vault read 201 of 500 slots; saved outside, `GetBagSize` still answered 500
@@ -660,8 +667,8 @@ the vault entry below.)
 
 **Not yet checked** (none blocks M8's start):
 
-- Whether a loading screen (wayshrine travel) writes the export file without a `/reloadui`, and that
-  the furnishing vault reads outside a house.
+- ~~Whether a wayshrine loading screen writes the file, and whether the vault reads outside a house.~~
+  Neither does (see M7.5 and the vault entry above).
 
 - The fixes above, in game: nicknames, a save outside a house keeping the house storage, and a save
   with no companion keeping the last one.

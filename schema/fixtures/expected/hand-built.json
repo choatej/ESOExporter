@@ -722,6 +722,7 @@
           "data": {
             "alliance": 1,
             "championPoints": 810,
+            "curseType": 0,
             "classId": 2,
             "gender": 2,
             "level": 50,
@@ -734,9 +735,9 @@
             "dropped": 0,
             "droppedList": [],
             "longStrings": 0,
-            "nodes": 8,
-            "numbers": 7,
-            "stringBytes": 53,
+            "nodes": 9,
+            "numbers": 8,
+            "stringBytes": 62,
             "strings": 0,
             "tables": 1,
             "truncated": false

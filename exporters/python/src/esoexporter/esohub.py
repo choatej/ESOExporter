@@ -29,8 +29,8 @@ _CHAMPION_SLOTS = (range(5, 9), range(9, 13), range(1, 5))
 _GEAR_SLOTS = (4, 5, 20, 21, 0, 3, 2, 16, 6, 8, 9, 1, 11, 12)
 _POISON_SLOTS = (13, 14)
 
-# Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf), and these effect
-# ids mean the character has that curse (the vampire stage buffs; lycanthropy).
+# Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
+# `curseType` falls back to these effect ids (the vampire stage buffs; lycanthropy).
 _CURSE_EFFECTS = {135397: 1, 135399: 1, 135400: 1, 135402: 1, 35658: 2}
 # Guess: food and drink are the clickable bonus effects. An experience scroll may look the same.
 _ABILITY_TYPE_BONUS = 5
@@ -65,7 +65,9 @@ def _attributes(data: _Data) -> str:
     return _join((points.get(attribute, 0) for attribute in _STAMINA_MAGICKA_HEALTH), ":")
 
 
-def _curse(effects: list[_Data]) -> int:
+def _curse(identity: _Data, effects: list[_Data]) -> int:
+    if "curseType" in identity:
+        return identity["curseType"]
     curses = (_CURSE_EFFECTS.get(effect["abilityId"], 0) for effect in effects)
     return max(curses, default=0)
 
@@ -192,7 +194,7 @@ def esohub_link(topics: Mapping[str, Any], lang: str = "en") -> Link | None:
         value_text(identity["raceId"]),
         value_text(identity.get("lfgRole") or ""),  # 0 is "no role chosen"
         _attributes(data[_RESOURCES]) if _RESOURCES in data else "",
-        value_text(_curse(effects)),
+        value_text(_curse(identity, effects)),
         _mundus(effects),
         _skill_lines(data[_LINES]) if _LINES in data else "",
         *(_bar(data[_BARS_TOPIC], bar) if _BARS_TOPIC in data else "" for bar in _BARS),

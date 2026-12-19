@@ -55,6 +55,7 @@ files["src/ESOExporter/"] = {
         "GetItemLinkTraitType",
         "GetItemLinkAppliedEnchantId",
         "GetItemLinkFinalEnchantId",
+        "GetPlayerCurseType",
         "GetSelectedLFGRole",
         "GetSlotStackSize",
         "DoesItemHaveDurability",

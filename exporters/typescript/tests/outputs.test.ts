@@ -103,6 +103,18 @@ describe("ESO-Hub links", () => {
     const link = esohubLink(topics)!;
     expect(link.url.split(";")[12]).toBe("13:76827:6,14:79690");
   });
+
+  test.each([
+    [undefined, "2"],
+    [0, "0"],
+    [1, "1"],
+  ])("prefers the game's curse type (%s) over the effects", (curseType, expected) => {
+    const topics = {
+      "character.identity": { data: { raceId: 3, classId: 6, curseType } },
+      "character.effects": { data: { effects: [{ abilityId: 35658 }] } },
+    } as unknown as Topics;
+    expect(esohubLink(topics)!.url.split(";")[4]).toBe(expected);
+  });
 });
 
 describe("redaction", () => {
