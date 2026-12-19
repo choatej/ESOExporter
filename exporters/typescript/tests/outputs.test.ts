@@ -85,12 +85,26 @@ describe("ESO-Hub links", () => {
     const identity = handBuilt().characters![ONE]!.topics["character.identity"]!;
     identity.data = { ...identity.data, classId: 6, raceId: 3, lfgRole: 0 };
     const link = esohubLink({ "character.identity": identity }, "de")!;
-    expect(link.url).toBe("https://eso-hub.com/de/build-editor?addondata=6;3;;;0;;;;;;;;;;;");
+    expect(link.url).toBe(
+      "https://eso-hub.com/de/build-editor?addondata=6;3;;;0" + "%3B".repeat(11),
+    );
     expect(link.missingTopics).toEqual(TOPICS.slice(1));
     expect(esohubLink({})).toBeUndefined();
   });
 
-  test("poisons carry their item id and effects", () => {
+  test("sends the skill lines' ability for a bar slot", () => {
+    const topics = topicsOf(handBuilt());
+    const slot = { index: 3, type: 1, id: 39073, abilityId: 39073, progressionIndex: 28 };
+    const ability = { abilityId: 39052, progressionIndex: 28, passive: false };
+    const bars = topics["character.skills.bars"]!;
+    bars.data = { bars: [{ category: 1, slots: [slot] }] };
+    const lines = topics["character.skills.lines"]!;
+    lines.data = { lines: [{ type: 2, abilities: [ability] }] } as unknown as typeof lines.data;
+    const link = esohubLink(topics)!;
+    expect(decodeURIComponent(link.url).split(";")[8]).toBe("39052,0,0,0,0,0");
+  });
+
+  test("leaves poisons out", () => {
     const topics = topicsOf(handBuilt());
     const worn = topics["character.equipment.worn"]!;
     const items = [
@@ -99,7 +113,7 @@ describe("ESO-Hub links", () => {
     ];
     worn.data = { items } as unknown as typeof worn.data;
     const link = esohubLink(topics)!;
-    expect(link.url.split(";")[12]).toBe("13:76827:6,14:79690");
+    expect(decodeURIComponent(link.url).split(";")[12]).toBe("");
   });
 
   test.each([
@@ -111,7 +125,7 @@ describe("ESO-Hub links", () => {
       "character.identity": { data: { raceId: 3, classId: 6, curseType } },
       "character.effects": { data: { effects: [{ abilityId: 35658 }] } },
     } as unknown as Topics;
-    expect(esohubLink(topics)!.url.split(";")[4]).toBe(expected);
+    expect(decodeURIComponent(esohubLink(topics)!.url).split(";")[4]).toBe(expected);
   });
 });
 

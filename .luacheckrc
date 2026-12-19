@@ -67,6 +67,7 @@ files["src/ESOExporter/"] = {
         "ACTION_TYPE_NOTHING",
         "GetSlotType",
         "GetSlotBoundId",
+        "GetAbilityProgressionXPInfoFromAbilityId",
         "GetSlotItemLink",
         "GetSlotItemCount",
         "GetCurrentQuickslot",

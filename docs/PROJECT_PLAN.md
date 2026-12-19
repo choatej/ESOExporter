@@ -340,7 +340,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86) |
+| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -405,6 +405,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | merged |
 | [#86](https://github.com/choatej/ESOExporter/pull/86) | Fill-in checklist for the open in-game checks (`docs/in-game-checklist`) | M7.5 | open |
+| [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | merged |
+| [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -482,8 +484,8 @@ the maintainer the questions below in one batch, each with a recommendation.
 `<primary>/.local/checks/results.md`, with snapshots of the export file beside it. Ask the
 maintainer:
 
-1. Are parts D and E filled in? Parts A to C are recorded above. Recommendation: finish both, then
-   write round 2 (the campaign name and Alliance War rank, and whatever D and E turn up).
+1. Is part E filled in (clearing, load time with a small file, auto-clear)? Parts A to D are
+   recorded above. Recommendation: finish it, then close M7.5.
 
 Then read the results and snapshots, tick the lists in this file, fix what was found, and write a
 round 2 for what failed or depends on a round 1 answer. No personal data from the results enters
@@ -522,17 +524,21 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, open the link and
 compare the build with the character:
 
-- [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
-- [ ] Curse: the link's `1` shows a vampire and `2` a werewolf on ESO-Hub. The export now carries
-  `GetPlayerCurseType` (1 vampire and 2 werewolf, both seen in game 2026-12-18).
-- [ ] Food: the right food or drink appears, and no experience scroll or other bonus is sent as one.
-- [ ] Gear: a shield and a backup-bar poison import correctly.
-- [ ] Skills, scribed skills, passives, champion points and mundus match.
+- [x] Role: tank, healer and damage show the same role on ESO-Hub (2026-12-19).
+- [x] Curse: a vampire and a werewolf show as such (2026-12-19). The link carries no vampire stage.
+- [x] Food: not sent, nor are drinks, potions and poisons (decided 2026-12-19, see
+  [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)).
+- [x] Gear: sets, traits, enchants and types match, and a shield imports when it has a set
+  (2026-12-19, tried with stand-in values). ESO-Hub drops a shield with none, and asks for a set
+  when equipment is added by hand.
+- [x] Skills, scribed skills, passives, champion points and mundus match (2026-12-19, after #89 for a
+  destruction staff skill).
 
 Also before M8:
 
-- [ ] Open the built viewer in Firefox with a real export: it loads, both downloads work, and the
-  ESO-Hub link opens. Try Safari too, on the Mac.
+- [x] Open the built viewer in Firefox with a real export: it loads, both downloads work, redaction
+  works and the ESO-Hub link opens (2026-12-19, Firefox 162 and Brave on Windows 11).
+- [ ] The same in Safari, on the Mac.
 - [ ] The platform checks in M8: Steam Deck (with the settings screen in gamepad mode), Linux and
   macOS, including the macOS and Steam paths marked *(verify)* in `DEVELOPMENT.md`.
 

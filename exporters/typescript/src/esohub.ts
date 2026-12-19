@@ -15,7 +15,6 @@ import type {
   CharacterSkillsLines,
   CharacterStatsResources,
   Effect,
-  Item,
   Slot5,
   Topics,
 } from "./generated/models.ts";
@@ -39,7 +38,6 @@ const CHAMPION_SLOTS = [
 ];
 // EquipSlot values in the order Combat Metrics sends them: weapons, apparel, jewellery.
 const GEAR_SLOTS = [4, 5, 20, 21, 0, 3, 2, 16, 6, 8, 9, 1, 11, 12];
-const POISON_SLOTS = [13, 14];
 
 // Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
 // `curseType` falls back to these effect ids (the vampire stage buffs; lycanthropy).
@@ -50,8 +48,6 @@ const CURSE_EFFECTS = new Map([
   [135402, 1],
   [35658, 2],
 ]);
-// Guess: food and drink are the clickable bonus effects. An experience scroll may look the same.
-const ABILITY_TYPE_BONUS = 5;
 
 /** The topics the link is made of. `character.identity` is the one it cannot do without. */
 export const TOPICS = [
@@ -85,14 +81,6 @@ const mundus = (effects: Effect[]) =>
     .map((effect) => effect.abilityId)
     .join(",");
 
-const food = (effects: Effect[]) =>
-  effects
-    .filter(
-      (effect) => effect.abilityType === ABILITY_TYPE_BONUS && effect.canClickOff && !effect.mundus,
-    )
-    .map((effect) => effect.abilityId)
-    .join(",");
-
 /** The active class skill lines. A class mastery line is not one of them. */
 const skillLines = (data: CharacterSkillsLines) =>
   list(data.lines)
@@ -108,23 +96,39 @@ const passives = (data: CharacterSkillsLines) =>
     .map((ability) => ability.abilityId)
     .join(",");
 
-function skill(slot: Slot5 | undefined): string {
+/**
+ * progressionIndex to the ability id in the skill lines. ESO-Hub knows that one, not the element's
+ * version of a destruction staff skill that a bar holds.
+ */
+function genericAbilities(data: CharacterSkillsLines): Map<number, number> {
+  return new Map(
+    list(data.lines)
+      .flatMap((line) => list(line.abilities))
+      .flatMap((ability) =>
+        ability.progressionIndex !== undefined && ability.abilityId
+          ? [[ability.progressionIndex, ability.abilityId] as const]
+          : [],
+      ),
+  );
+}
+
+function skill(slot: Slot5 | undefined, generic: Map<number, number>): string {
   if (!slot) return "0";
   const abilityId = slot.abilityId ?? 0;
   if (slot.type === CRAFTED_ABILITY && abilityId && slot.scriptIds) {
     return [abilityId, ...slot.scriptIds].join(":");
   }
-  return String(abilityId);
+  return String(generic.get(slot.progressionIndex ?? -1) ?? abilityId);
 }
 
-function bar(data: CharacterSkillsBars, category: number): string {
+function bar(data: CharacterSkillsBars, category: number, generic: Map<number, number>): string {
   const slots = new Map(
     list(data.bars)
       .filter((each) => each.category === category)
       .flatMap((each) => list(each.slots))
       .map((slot) => [slot.index, slot]),
   );
-  return BAR_SLOTS.map((index) => skill(slots.get(index))).join(",");
+  return BAR_SLOTS.map((index) => skill(slots.get(index), generic)).join(",");
 }
 
 /** Four star ids per discipline, the filled ones first and 0 for each empty slot. */
@@ -146,16 +150,6 @@ function starPoints(data: CharacterChampionPointsAssigned, slotted: Set<number>)
     .join(",");
 }
 
-function poison(item: Item): string {
-  // |H0:item:<itemId>:...:<craftEffects>|h|h
-  const parts = item.link.split("|h")[0]!.split(":");
-  const itemId = parts.length > 3 ? parts[2]! : "";
-  if (!/^\d+$/.test(itemId)) return "";
-  const effects = parts.at(-1)!;
-  const withEffects = /^\d+$/.test(effects) && Number(effects) > 0;
-  return [item.slot, itemId, ...(withEffects ? [effects] : [])].join(":");
-}
-
 function gear(data: CharacterEquipmentWorn): string {
   const worn = new Map(list(data.items).map((item) => [item.slot, item]));
   const equipped = GEAR_SLOTS.flatMap((slot) => {
@@ -164,11 +158,18 @@ function gear(data: CharacterEquipmentWorn): string {
     const kind = item.armorType || item.weaponType;
     return [[slot, kind, item.setId ?? 0, item.trait, item.finalEnchantId].join(":")];
   });
-  const poisons = POISON_SLOTS.flatMap((slot) => {
-    const item = worn.get(slot);
-    return item ? [poison(item)] : [];
-  });
-  return [...equipped, ...poisons].filter(Boolean).join(",");
+  return equipped.filter(Boolean).join(",");
+}
+
+/**
+ * `data` with its trailing ";" percent-encoded. Terminals leave punctuation at the end of a link out
+ * of what a click opens, and ESO-Hub imports nothing without the last, empty fields.
+ */
+function keepEnd(data: string): string {
+  // A loop: the regular expression /;+$/ backtracks on a long run of ";" that is not at the end.
+  let end = data.length;
+  while (data[end - 1] === ";") end -= 1;
+  return data.slice(0, end) + "%3B".repeat(data.length - end);
 }
 
 /**
@@ -184,6 +185,7 @@ export function esohubLink(topics: Topics, lang: Language = "en"): Link | undefi
   const effects = list(topics["character.effects"]?.data.effects ?? []);
   const lines = topics["character.skills.lines"]?.data;
   const bars = topics["character.skills.bars"]?.data;
+  const generic = lines ? genericAbilities(lines) : new Map<number, number>();
   const slotted = topics["character.champion_points.slotted"]?.data;
   const assigned = topics["character.champion_points.assigned"]?.data;
   const worn = topics["character.equipment.worn"]?.data;
@@ -197,17 +199,19 @@ export function esohubLink(topics: Topics, lang: Language = "en"): Link | undefi
     curse(identity.curseType, effects),
     mundus(effects),
     lines ? skillLines(lines) : "",
-    ...BARS.map((category) => (bars ? bar(bars, category) : "")),
+    ...BARS.map((category) => (bars ? bar(bars, category, generic) : "")),
     lines ? passives(lines) : "",
     slotted ? slottedStars(slotted) : "",
     assigned ? starPoints(assigned, slottedIds) : "",
     worn ? gear(worn) : "",
-    food(effects),
-    "", // potions: not known outside a fight
+    // Food, drink and potions are not sent, and poisons are left out of the gear: ESO-Hub reads
+    // item ids and lacks the Crown ones (docs/BUILD_SITE_FORMATS.md).
+    "",
+    "",
     "",
   ];
   return {
-    url: `https://eso-hub.com/${lang}/build-editor?addondata=${values.join(";")}`,
+    url: `https://eso-hub.com/${lang}/build-editor?addondata=${keepEnd(values.join(";"))}`,
     missingTopics: TOPICS.filter((topic) => !topics[topic]),
   };
 }

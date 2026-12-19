@@ -13,8 +13,10 @@
 --
 -- bars: the primary, backup, overload and werewolf bars, each { category, slots }, a bar with
 -- nothing on it left out, plus activeCategory. One slot record per filled slot (3 to 7 abilities,
--- 8 ultimate): { index, type, id, abilityId, craftedAbilityId, scriptIds }. `id` is
+-- 8 ultimate): { index, type, id, abilityId, progressionIndex, craftedAbilityId, scriptIds }. `id` is
 -- GetSlotBoundId as answered; for a scribed skill it is read as the crafted ability id.
+-- progressionIndex ties a slot to its ability in `lines`, whose abilityId can differ: a destruction
+-- staff skill is slotted as its element's version (seen in game).
 --
 -- The functions and constants are from the API 101050 documentation. Checked in game on API 101051
 -- (12.1.7): 105 lines, 756 abilities and 7612 nodes (about 58 KB of strings) came out, nothing
@@ -113,6 +115,10 @@ local function slotRecord(index, category)
         record.scriptIds = scriptIds(id)
     elseif actionType == ACTION_TYPE_ABILITY then
         record.abilityId = id
+        local hasProgression, progressionIndex = GetAbilityProgressionXPInfoFromAbilityId(id)
+        if hasProgression then
+            record.progressionIndex = progressionIndex
+        end
     end
     return record
 end

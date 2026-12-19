@@ -83,6 +83,7 @@ describe("skills extractors", function()
     it("records filled bar slots with scribing scripts and leaves empty bars out", function()
         local data = save("bars", {
             activeCategory = 1,
+            progressionOf = { [101] = 7 },
             bars = {
                 [0] = { [3] = { type = 1, id = 101 }, [8] = { type = 9, id = 5 } },
                 [8] = { [4] = { type = 1, id = 300 } },
@@ -93,7 +94,7 @@ describe("skills extractors", function()
             {
                 category = 0,
                 slots = {
-                    { index = 3, type = 1, id = 101, abilityId = 101 },
+                    { index = 3, type = 1, id = 101, abilityId = 101, progressionIndex = 7 },
                     { index = 8, type = 9, id = 5, abilityId = 1005, craftedAbilityId = 5, scriptIds = { 6, 7, 0 } },
                 },
             },

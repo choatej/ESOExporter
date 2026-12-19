@@ -506,6 +506,11 @@ function Stubs.Game(values)
     _G.GetAbilityProgressionInfo = function(index)
         return "Name", progressions[index].morph, progressions[index].rank
     end
+    -- values.progressionOf = { [abilityId] = progressionIndex }, for the ids that have one.
+    _G.GetAbilityProgressionXPInfoFromAbilityId = function(abilityId)
+        local found = (values.progressionOf or {})[abilityId]
+        return found ~= nil, found or 0
+    end
     _G.MORPH_SLOT_BASE = 0
     _G.GetProgressionSkillMorphSlotAbilityId = function(id)
         return progressionsById[id].base
