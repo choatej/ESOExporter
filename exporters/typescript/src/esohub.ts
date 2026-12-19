@@ -3,8 +3,8 @@
  * exporters/python's `esohub.py`, and both must write the same link for the same topics.
  *
  * The format is described in docs/BUILD_SITE_FORMATS.md. ESO-Hub does not document it; it was
- * learned from the add-on that produces it (Combat Metrics), so values marked "guess" below are not
- * yet confirmed against the site. docs/PROJECT_PLAN.md lists what to confirm before a release.
+ * learned from the add-on that produces it (Combat Metrics) and checked against the
+ * site by hand (docs/PROJECT_PLAN.md, "Confirm before release").
  */
 
 import type {
@@ -39,7 +39,7 @@ const CHAMPION_SLOTS = [
 // EquipSlot values in the order Combat Metrics sends them: weapons, apparel, jewellery.
 const GEAR_SLOTS = [4, 5, 20, 21, 0, 3, 2, 16, 6, 8, 9, 1, 11, 12];
 
-// Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
+// The curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
 // `curseType` falls back to these effect ids (the vampire stage buffs; lycanthropy).
 const CURSE_EFFECTS = new Map([
   [135397, 1],

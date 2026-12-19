@@ -42,9 +42,9 @@ M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is d
 device (or another handheld as a stand-in) is available. M5 is done: the Python command line writes JSON,
 Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
 M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
-tree topic has an extractor, checked in game (see the plan for what is still unconfirmed). M7.5
-(close-out before release) is in progress: its pull requests are done, and some in-game checks are
-still open, names for ids among them. Then M8 (first release), M9 (ease of use) and M10 (i18n and l10n). Merged work is in `git log` and the plan.
+tree topic has an extractor, checked in game. M7.5 (close-out before release) is done: the open
+in-game checks were run on 2026-12-19. Next is M8 (first release), then M9 (ease of use) and M10
+(i18n and l10n). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -59,8 +59,8 @@ Decisions made with the maintainer:
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
 - Records keep raw ids; the add-on stores the game's names for them beside the records, and the
   post-processors do the lookups (ARCHITECTURE.md 4.4).
-- The ESO-Hub curse comes from `GetPlayerCurseType`. Food is still guessed from effects, and only
-  vampire stage 1 has been seen by name (see the plan).
+- The ESO-Hub curse comes from `GetPlayerCurseType`. The ESO-Hub link sends no food, drink, potions
+  or poisons (docs/BUILD_SITE_FORMATS.md).
 - The default post-processor is TypeScript in one HTML file. It ships on the GitHub release, not in
   the add-on's download: ESOUI's rules name only lua, xml and dds files there, and we are not asking
   for an exception for now. Generated data models are never committed; each language generates its own.

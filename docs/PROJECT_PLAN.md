@@ -134,54 +134,56 @@ that is neither release work (M8) nor ease of use (M9).
   checks" ruleset (seen 2026-12-15; open decision 14).
 
 In-game checks to close (gathered from the check record below; ESO-Hub, browser and platform checks
-are in "Confirm before release"):
+are in "Confirm before release"). Round 1 of [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md), parts A to C,
+was done on 2026-12-19 (API 101051, 12.1.7).
 
-- [ ] The M7 fixes: default nicknames are left out, a save outside a house keeps the house storage,
-  and a save with no companion keeps the last one. (2026-12-15: the house storage and the companion
-  were kept, and no nickname is in the housing topic; collectible and companion nicknames are
-  unseen because none is set.)
+- [x] The M7 fixes: default nicknames are left out, a save outside a house keeps the house storage,
+  and a save with no companion keeps the last one. (2026-12-19: nicknames given to a mount, a pet and
+  a house were exported and no others; companions cannot be renamed.)
 - [x] Whether a wayshrine loading screen writes the export file without `/reloadui`. It does not
   (2026-12-18: after a save and wayshrine travel, the file was still the one written by the reload
   before the save, a few minutes later).
 - [x] The furnishing vault reads outside a house, and the bank reads away from a banker.
   (2026-12-15: the bank does, the vault does not; it became its own topic in #82, checked in game
   2026-12-18, see below.)
-- [ ] An Everything save: how long it takes, whether the game hitches (LibAsync over many frames),
-  and what a 10 MB file does to load time. A second save is refused while one runs.
-- [ ] Against the game's own screens: achievement points, which lore category is the crafting
-  motifs, the number of antiquity leads and whether antiquities are per character, house ids beyond
-  the primary house. (2026-12-18: the export's 19445 achievement points match the game; lore
-  category 4 is "Crafting Motifs"; two characters exported identical antiquities and leads, so they
-  are account-wide. The export held 205 leads; the game shows no count beyond "over 100" that the
-  maintainer found. House ids are unseen.)
+- [x] An Everything save: how long it takes, whether the game hitches, and what a large file does to
+  load time. (2026-12-19: once the names are stored, a save takes under a second with no hitch; 36
+  topics saved and 2 kept, away from a house. A character loaded in 30 and 25 seconds with an 18 MB
+  file and in 21 and 23 seconds after a clear: perhaps a few seconds, from two tries each.)
+- [x] Against the game's own screens: achievement points, which lore category is the crafting
+  motifs, antiquity leads and whether antiquities are per character, house ids beyond the primary
+  house. (2026-12-18: the 19445 achievement points match; lore category 4 is "Crafting Motifs";
+  antiquities and leads are account-wide. 2026-12-19: 23 houses and two further house ids match.)
 - [x] Trait research in progress, a worn title, and a group role of none (2026-12-15: both seen;
   the role cannot be unset in the game, so there is nothing more to check there).
-- [ ] A character with the champion system locked, and one with an empty champion bar.
-- [ ] The overload and werewolf skill bars, and the werewolf effect. (2026-12-18: the werewolf bar
-  and effect were seen, see below; the overload bar is unseen.)
+- [x] An empty champion bar (2026-12-19: no slots, nothing spent). The locked champion system is
+  closed unchecked, see below.
+- [x] The overload and werewolf skill bars, and the werewolf effect. (2026-12-18: the werewolf bar
+  and effect. 2026-12-19: with Overload active `GetActiveHotbarCategory` is 0, so there is no
+  separate bar.)
 - [x] Which collectible `categoryType` 8 is (Assistant, by the export's `collectible_categories` names,
   2026-12-15).
-- [ ] The food and vampire stage effect ids, confirmed by name (2026-12-15: 135397 is named "Vampire
-  Stage 1"; the other stages are unseen). For food, see
-  [RELATED_PROJECTS.md](RELATED_PROJECTS.md).
-- [ ] Names (ARCHITECTURE.md 4.4): save with the Everything preset, then compare names in the
-  Markdown view with the game, above all those read by string prefix (`SI_DERIVEDSTATS`,
-  `SI_ATTRIBUTES`, `SI_EQUIPSLOT`, `SI_ITEMTRAITTYPE`, `SI_GENDER`, `SI_LFGROLE` and the rest in
-  `NameResolvers.lua`), enchants, lore books and another character's recipes. See which tables
-  came out empty, how long the first save takes and how much it adds to the file, and try
-  `/eox names` and `/eox names sets`. First run (2026-12-14, #79): 32852 names, the file grew
-  from 10.6 to 12.1 MB, "Save and reload" took about 23 seconds; the prefixes answered. Fixed
-  after it: emotes were looked up by id as a list position, and id 0 was named. Then
-  `/eox names emotes weapon_types` replaced the wrong names, and a second character's save took
-  about 11 seconds and added 238 names (file 15.1 MB with both). The emote names match the wheel on screen.
-  After a clear (2026-12-15), an Everything save of the fullest character took about 15 seconds and
-  the file was 12.0 MB with 32692 names, none of the 42 tables empty; the file held 14.9 MB with a
-  second character.
-  Still to see: a repeat save on one character, for a like-for-like time. The 26 advanced stat types outside the game's panel have no name and show as ids.
-- [ ] Auto-clear removes exports older than its limit (needs a week).
-- [ ] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
-  add-on's one file.
-- [ ] Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there.
+- [x] The food and vampire stage effect ids, confirmed by name (2026-12-19: vampire stages 1 to 4 are
+  135397, 135399, 135400 and 135402. Two foods (61259, 68411) and a drink (84731) were clickable
+  bonus effects; the experience scroll (66776) was not clickable).
+- [x] Names (ARCHITECTURE.md 4.4). (2026-12-19: identity, stats, gear and skill bar names match the
+  game, as do lore books, achievements, champion stars and a quest; another character's recipes are
+  named; no name table is empty. The 26 advanced stat types outside the game's panel show as ids,
+  and ship that way. Ten unlearned recipes have no name. A campaign name, Gray Host for id 102, was
+  read once a home campaign was set.)
+- [x] Alliance War rank. (2026-12-19: the export's rank 0, 0 points and no home campaign were right.
+  The 1756 of 9897 in the PVP tab's tooltip is veterancy progress, a separate system that no topic
+  exports.)
+- [x] Auto-clear removes exports older than its limit. (2026-12-19: with one of 26 entries
+  backdated, the 7 day limit removed that one and kept 25.)
+- [x] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
+  add-on's one file. (2026-12-19, from the export file.)
+
+Closed unchecked, to revisit if the chance comes (decided 2026-12-19):
+
+- A character with the champion system locked: it opens for the whole account; covered offline.
+- A second save being refused while one runs: a save ends too fast to try; covered offline.
+- The number of antiquity leads: the game shows only "over 100".
 
 *Exit:* the outputs name what they show (or the maintainer has chosen to ship ids and the outputs
 and guide say so), every check above is ticked or explained, and TypeScript is linted in CI.
@@ -220,6 +222,8 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     through WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an `ESO_LIVE_DIR`
     that has no `AddOns` folder. Proposed: port the scripts to Python rather than keep PowerShell
     copies, and try the Lua tools on native Windows first.
+  - Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there
+    (moved from M7.5 on 2026-12-19; the test server is not installed).
 - ESOUI topic and badges added to the repository once the listing exists.
 - A Python package that works once installed. Today the wheel does not hold the schema, and
   `esoexport` fails on its first run looking for it (`schema.py` reads the repository). The package
@@ -285,6 +289,8 @@ Added 2026-12-13. After the first release; until then everything is English.
 Accounted for, with no milestone. Move one into a milestone when it is wanted.
 
 - Outfit selection and guild nameplate: no topic has them (seen as unexported on 2026-12-15).
+- Alliance War veterancy (season, rank and progress): no topic has it (seen on 2026-12-19). The API
+  has `GetUnitVeterancyRank` and the `GetCurrentVeterancySeason...` functions.
 - Extractors for riding, armory builds, outfit styles, DLC access, world progress, location and item
   set collections (put off at M7).
 - Build-site formats beyond ESO-Hub (open decision 10).
@@ -335,7 +341,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
+| M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -399,8 +405,9 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | merged |
+| [#86](https://github.com/choatej/ESOExporter/pull/86) | Record the in-game checks and close M7.5, with the checklist (`docs/in-game-checklist`) | M7.5 | open |
 | [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | merged |
-| [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | open |
+| [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -473,17 +480,22 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: close M7.5.** Its pull request rows are done; what is left is the unticked "In-game checks
-to close" list. Ask the maintainer:
+**Next: M8, the first release.** M7.5 closed on 2026-12-19. Ask:
 
-1. Is there time to play? Recommendation: yes, one session covering the Everything save timing,
-   house ids, collectible and companion nicknames, names, and the overload bar if a character has it.
-2. May the checks that need a character the maintainer does not have (champion system locked, empty
-   champion bar, other vampire stages) be closed with that written as the reason? Recommendation:
-   yes; they are covered offline or fall back safely.
+1. Which M8 row first? Recommendation: `feat/clear-scope` (`/eox clear character` and wording that
+   says what a clear removes). It is small, needs no open decision, and the user guide depends on it.
+2. Should the release changelog be generated from commit messages (open decision 1 in
+   [CI_AND_RELEASES.md](CI_AND_RELEASES.md))? Recommendation: yes.
+3. A personal access token or a GitHub App for release pull requests (decision 3)? Recommendation:
+   a fine-grained token.
+4. The Python versions and systems as the CI matrix has them (decision 4)? Recommendation: yes.
+5. Release candidates for testers (decision 7)? Recommendation: not for 0.1.0.
 
-The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
-starts, before release-please.
+Questions 2 to 5 are needed before `ci/release-please` and `ci/release-artifacts`, not before the
+first row. The platform checks and Safari come last, just before the release.
+
+The round 1 results and export snapshots are in the maintainer's `<primary>/.local/checks/`. They
+are private and can be deleted once nobody wants to compare against them.
 
 **The tree's topics all have extractors.** Later topics are under "Not scheduled". The tree's
 ids and groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes `tree.json`, the
@@ -515,18 +527,21 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, open the link and
 compare the build with the character:
 
-- [ ] Role: the game's LFG role value selects the same role on ESO-Hub (try tank and healer too).
-- [ ] Curse: the link's `1` shows a vampire and `2` a werewolf on ESO-Hub. The export now carries
-  `GetPlayerCurseType` (1 vampire and 2 werewolf, both seen in game 2026-12-18).
+- [x] Role: tank, healer and damage show the same role on ESO-Hub (2026-12-19).
+- [x] Curse: a vampire and a werewolf show as such (2026-12-19). The link carries no vampire stage.
 - [x] Food: not sent, nor are drinks, potions and poisons (decided 2026-12-19, see
   [BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)).
-- [ ] Gear: a shield imports correctly.
-- [ ] Skills, scribed skills, passives, champion points and mundus match.
+- [x] Gear: sets, traits, enchants and types match, and a shield imports when it has a set
+  (2026-12-19, tried with stand-in values). ESO-Hub drops a shield with none, and asks for a set
+  when equipment is added by hand.
+- [x] Skills, scribed skills, passives, champion points and mundus match (2026-12-19, after #89 for a
+  destruction staff skill).
 
 Also before M8:
 
-- [ ] Open the built viewer in Firefox with a real export: it loads, both downloads work, and the
-  ESO-Hub link opens. Try Safari too, on the Mac.
+- [x] Open the built viewer in Firefox with a real export: it loads, both downloads work, redaction
+  works and the ESO-Hub link opens (2026-12-19, Firefox 162 and Brave on Windows 11).
+- [ ] The same in Safari, on the Mac.
 - [ ] The platform checks in M8: Steam Deck (with the settings screen in gamepad mode), Linux and
   macOS, including the macOS and Steam paths marked *(verify)* in `DEVELOPMENT.md`.
 
@@ -534,6 +549,10 @@ Also before M8:
 
 What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
 checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
+
+**Round 1 of the in-game checks ran on 2026-12-19** (API 101051, 12.1.7), from
+[IN_GAME_CHECKS.md](IN_GAME_CHECKS.md). The results are ticked in the M7.5 list and in "Confirm
+before release"; the older "not seen" remarks below are settled there.
 
 **More was seen in game on 2026-12-15** (a second character, API 101051, 12.1.7): crafting research
 in progress exported with its duration and time remaining (clothing, line 11, trait 14); a worn title

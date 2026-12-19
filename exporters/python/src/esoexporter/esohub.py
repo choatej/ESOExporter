@@ -1,8 +1,8 @@
 """The ESO-Hub Build Editor link: a normalized export's character as a URL of raw ids.
 
 The format is described in docs/BUILD_SITE_FORMATS.md. ESO-Hub does not document it; it was
-learned from the add-on that produces it (Combat Metrics), so values marked "guess" below are not
-yet confirmed against the site. docs/PROJECT_PLAN.md lists what to confirm before a release.
+learned from the add-on that produces it (Combat Metrics) and checked against the
+site by hand (docs/PROJECT_PLAN.md, "Confirm before release").
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ _CHAMPION_SLOTS = (range(5, 9), range(9, 13), range(1, 5))
 # EquipSlot values in the order Combat Metrics sends them: weapons, apparel, jewellery.
 _GEAR_SLOTS = (4, 5, 20, 21, 0, 3, 2, 16, 6, 8, 9, 1, 11, 12)
 
-# Guess: the curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
+# The curse field is the game's CurseType (0 none, 1 vampire, 2 werewolf). An export without
 # `curseType` falls back to these effect ids (the vampire stage buffs; lycanthropy).
 _CURSE_EFFECTS = {135397: 1, 135399: 1, 135400: 1, 135402: 1, 35658: 2}
 
