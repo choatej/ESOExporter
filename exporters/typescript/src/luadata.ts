@@ -73,7 +73,7 @@ class Parser {
 
   private fail(message: string): LuaDataError {
     let line = 1;
-    for (let at = this.text.indexOf("\n"); at >= 0 && at < this.pos; ) {
+    for (let at = this.text.indexOf("\n"); at >= 0 && at < this.pos;) {
       line += 1;
       at = this.text.indexOf("\n", at + 1);
     }

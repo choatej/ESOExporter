@@ -193,6 +193,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Changed
 
+- The TypeScript post-processor is formatted with Prettier and linted with ESLint, in `task check`
+  and CI. Developing it now needs Node 22.13 or later.
 - `tools/dev-setup.sh` checks for lychee, which `task markdown:check` needs, and `--install` asks
   whether to install the version CI uses. It is optional.
 - The docs and `tools/dev-setup.sh` no longer assume where the repository is cloned: reference

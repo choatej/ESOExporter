@@ -1,0 +1,7 @@
+dist/
+test-results/
+src/generated/
+src/.generating-*/
+samples/
+package-lock.json
+*.md

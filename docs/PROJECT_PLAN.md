@@ -129,8 +129,7 @@ that is neither release work (M8) nor ease of use (M9).
   such character, for example). Fix what they find.
 - **Settings notes.** Without LibAddonMenu there is no settings screen and nothing says why (open
   decision 13). Say on the heavy topics that they make the file large.
-- **TypeScript lint and format.** It has type checking and tests, but nothing like StyLua and
-  Luacheck or Black and Ruff. Add them to `task check` and CI.
+- **TypeScript lint and format.** Done: Prettier and ESLint are in `task check` and CI.
 - **Required checks.** Done: `typescript`, `markdown` and `dependency-review` are in the "main
   checks" ruleset (seen 2026-12-15; open decision 14).
 
@@ -396,10 +395,10 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#74](https://github.com/choatej/ESOExporter/pull/74) | In-game fixes, house storage topic and real fixtures (`fix/m7-in-game`) | M7 | merged |
 | [#77](https://github.com/choatej/ESOExporter/pull/77) | Save house storage by itself in an owned house (`feat/house-autosave`) | M7 | merged |
 | [#79](https://github.com/choatej/ESOExporter/pull/79) | Names for ids in the outputs (`feat/names`) | M7.5 | merged |
-| [#84](https://github.com/choatej/ESOExporter/pull/84) | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | open |
+| [#84](https://github.com/choatej/ESOExporter/pull/84) | In-game checks and the fixes they need (`fix/in-game-checks`) | M7.5 | merged |
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
-| planned | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | planned |
+| [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | open |
 | planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
@@ -471,14 +470,14 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: TypeScript lint and format (`ci/typescript-lint`), the last M7.5 pull request row.** The
-first round of in-game checks is done (`fix/in-game-checks`). Ask the maintainer:
+**Next: close M7.5.** Its pull request rows are done; what is left is the unticked "In-game checks
+to close" list. Ask the maintainer:
 
-1. Which linter and formatter? Recommendation: ESLint with typescript-eslint, and Prettier.
-2. Is there time to play, for the unticked M7.5 checks (save timing with an Everything save, house
-   ids, nicknames, champion edge cases, other vampire stages, the overload bar, names)?
-   Recommendation: do the lint work without waiting; a check that stays open needs a written reason
-   before M7.5 closes.
+1. Is there time to play? Recommendation: yes, one session covering the Everything save timing,
+   house ids, collectible and companion nicknames, names, and the overload bar if a character has it.
+2. May the checks that need a character the maintainer does not have (champion system locked, empty
+   champion bar, other vampire stages) be closed with that written as the reason? Recommendation:
+   yes; they are covered offline or fall back safely.
 
 The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
 starts, before release-please.

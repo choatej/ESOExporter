@@ -6,7 +6,7 @@ the Python tool's Markdown view, ESO-Hub links and redacted export, in a browser
 expected files in `schema/fixtures/expected/` come from the Python tests
 (`UPDATE_EXPECTED=1`, see [its README](../python/README.md)).
 
-Needs Node 22.12 or later.
+Needs Node 22.13 or later.
 
 ```sh
 npm ci

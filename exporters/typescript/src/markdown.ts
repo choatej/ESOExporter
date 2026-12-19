@@ -15,8 +15,10 @@ import { namer, type Name } from "./names.ts";
 
 const SPECIAL = /[\\`*_[\]<>#|~&]/g;
 // What Python's str.split() and str.splitlines() break on; JavaScript's \s differs.
+/* eslint-disable no-control-regex -- the control characters are the point */
 const SPACES = /[\t-\r\x1c- \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/;
 const LINE_BREAK = /\r\n|[\n-\r\x1c-\x1e\x85\u2028\u2029]/;
+/* eslint-enable no-control-regex */
 
 // Field, label, label when only the id is known, kind of name.
 const IDENTITY = [
@@ -114,8 +116,7 @@ function stats(topics: Topics, name: Name): string[] {
     lines.push("### Attributes", "", `Unspent points: ${text(resources.unspentPoints)}`);
     for (const resource of list(resources.resources)) {
       const found = name("attributes", resource.attribute);
-      const title =
-        found === undefined ? `Attribute id ${text(resource.attribute)}` : text(found);
+      const title = found === undefined ? `Attribute id ${text(resource.attribute)}` : text(found);
       const heading = `#### ${title}: ${text(resource.points)} points`;
       lines.push("", heading, "", ...statTable(list(resource.stats), name));
     }
@@ -293,7 +294,11 @@ const WORDED: readonly (readonly [string, string, (data: Each, name: Name) => st
         ? `${text(data.xp)} of ${text(data.xpMax)} experience`
         : `${text(data.xp)} experience`,
   ],
-  ["character.quests.journal", "Quest journal", (data) => count(records(data.quests).length, "quest")],
+  [
+    "character.quests.journal",
+    "Quest journal",
+    (data) => count(records(data.quests).length, "quest"),
+  ],
   [
     "character.quests.completed",
     "Completed quests",
@@ -315,8 +320,7 @@ const WORDED: readonly (readonly [string, string, (data: Each, name: Name) => st
   ],
 ];
 
-const unlocked = (value: unknown) =>
-  tally(value, (each) => each.unlocked === true, "unlocked");
+const unlocked = (value: unknown) => tally(value, (each) => each.unlocked === true, "unlocked");
 
 const records = (value: unknown) => list(value as Records) as Each[];
 
@@ -398,7 +402,7 @@ export function toMarkdown(data: Export): string {
     ]),
   ];
   const name = namer(data);
-  const account = countLines((data.account?.topics ?? {}) as Topics, name);
+  const account = countLines(data.account?.topics ?? {}, name);
   if (account.length) lines.push("", "## Account", "", ...account);
   const characters = Object.entries(data.characters ?? {}).sort(
     ([idA, a], [idB, b]) => compareText(a.name, b.name) || compareText(idA, idB),

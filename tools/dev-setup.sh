@@ -379,10 +379,10 @@ for tool in git python3 task luajit lua5.1 luacheck stylua uv node npm; do
                 fi
                 ;;
             node)
-                if node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 12) ? 0 : 1)'; then
+                if node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 13) ? 0 : 1)'; then
                     ok "node $(node --version)"
                 else
-                    missing "node 22.12 or later (found $(node --version 2>&1); see https://nodejs.org)"
+                    missing "node 22.13 or later (found $(node --version 2>&1); see https://nodejs.org)"
                 fi
                 ;;
             luajit) ok "$(luajit -v 2>&1 | head -1)" ;;
@@ -391,7 +391,7 @@ for tool in git python3 task luajit lua5.1 luacheck stylua uv node npm; do
         esac
     else
         case "$tool" in
-            node | npm) missing "$tool (Node 22.12 or later: https://nodejs.org)" ;;
+            node | npm) missing "$tool (Node 22.13 or later: https://nodejs.org)" ;;
             *) missing "$tool" ;;
         esac
         case "$tool" in

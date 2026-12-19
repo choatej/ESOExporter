@@ -103,13 +103,16 @@ test("ESO-Hub links and redaction match the Python tool", async ({ page }) => {
 
 test("a file dropped on the page is read", async ({ page }) => {
   await page.goto(pathToFileURL(BUILT).href);
-  await page.evaluate((text) => {
-    const transfer = new DataTransfer();
-    transfer.items.add(new File([text], "dropped.lua"));
-    document.body.dispatchEvent(
-      new DragEvent("drop", { dataTransfer: transfer, bubbles: true, cancelable: true }),
-    );
-  }, readFileSync(HAND_BUILT, "utf8"));
+  await page.evaluate(
+    (text) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([text], "dropped.lua"));
+      document.body.dispatchEvent(
+        new DragEvent("drop", { dataTransfer: transfer, bubbles: true, cancelable: true }),
+      );
+    },
+    readFileSync(HAND_BUILT, "utf8"),
+  );
   await expect(page.locator("#status")).toContainText("Read dropped.lua.");
   expect(problems).toEqual([]);
 });
@@ -120,7 +123,10 @@ test("data put in the page's slot is shown on opening", async ({ page }, testInf
   expect(built.split(`${slot}</script>`)).toHaveLength(2);
   const data = readFileSync(HAND_BUILT).toString("base64");
   const file = testInfo.outputPath("loaded.html");
-  writeFileSync(file, built.replace(`${slot}</script>`, () => `${slot}${data}</script>`));
+  writeFileSync(
+    file,
+    built.replace(`${slot}</script>`, () => `${slot}${data}</script>`),
+  );
 
   await page.goto(pathToFileURL(file).href);
   await expect(page.locator("#status")).toContainText("Read the export stored in this page.");
