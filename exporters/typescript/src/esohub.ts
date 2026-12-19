@@ -176,8 +176,10 @@ function gear(data: CharacterEquipmentWorn): string {
  * of what a click opens, and ESO-Hub imports nothing without the last, empty fields.
  */
 function keepEnd(data: string): string {
-  const kept = data.replace(/;+$/, "");
-  return kept + "%3B".repeat(data.length - kept.length);
+  // A loop: the regular expression /;+$/ backtracks on a long run of ";" that is not at the end.
+  let end = data.length;
+  while (data[end - 1] === ";") end -= 1;
+  return data.slice(0, end) + "%3B".repeat(data.length - end);
 }
 
 /**
