@@ -537,7 +537,8 @@ in progress exported with its duration and time remaining (clothing, line 11, tr
 exported as `current`, the index of "Witch" in the titles list; and food was a clickable "Witchmother's
 Potent Brew" while "Increased Experience" was not clickable, so an experience bonus is not food.
 
-**The werewolf form ran in game** (API 101051, 12.1.7, 2026-12-18): `GetPlayerCurseType` answered 2.
+**The werewolf form ran in game** (API 101051, 12.1.7, 2026-12-18): `GetPlayerCurseType` answered 2,
+and a later save exported it as `curseType` 2.
 A save while transformed had `activeCategory` 8 and a werewolf bar holding only Werewolf
 Transformation (32455), which matches the game, as the other five slots were empty. The effects held
 35658 "Lycanthropy" and not 31068 "Sanies Lupinus", which the same character showed earlier, with the
