@@ -1,5 +1,8 @@
 # In-game checks: round 1
 
+**Run on 2026-12-19.** The results are recorded in [PROJECT_PLAN.md](PROJECT_PLAN.md). Kept for the
+steps, to reuse before a release.
+
 The open checks of M7.5 and "Confirm before release" in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 Fill in a copy of this file, not this one: the results can name your characters. Copy it to the
 git-ignored `.local/` (see "Set up").

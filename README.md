@@ -10,7 +10,7 @@ structured Lua tables, plus tools that turn that data into whatever format you
 need (Markdown, JSON, and more).
 
 > **Status: pre-alpha.** Nothing is released yet. The add-on and both post-processors
-> are being built in the open; the newest topics are not yet checked in game. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+> are being built in the open; in-game checks on Steam Deck, Linux and macOS are still to come. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 > for the design and [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the plan.
 
 ## Why

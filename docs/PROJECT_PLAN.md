@@ -146,10 +146,10 @@ was done on 2026-12-19 (API 101051, 12.1.7).
 - [x] The furnishing vault reads outside a house, and the bank reads away from a banker.
   (2026-12-15: the bank does, the vault does not; it became its own topic in #82, checked in game
   2026-12-18, see below.)
-- [ ] An Everything save: how long it takes, whether the game hitches, and what a large file does to
+- [x] An Everything save: how long it takes, whether the game hitches, and what a large file does to
   load time. (2026-12-19: once the names are stored, a save takes under a second with no hitch; 36
-  topics saved and 2 kept, away from a house. With an 18 MB file a character took 30 and 25 seconds
-  to load. Still to do: the same with a small file, part E.)
+  topics saved and 2 kept, away from a house. A character loaded in 30 and 25 seconds with an 18 MB
+  file and in 21 and 23 seconds after a clear: perhaps a few seconds, from two tries each.)
 - [x] Against the game's own screens: achievement points, which lore category is the crafting
   motifs, antiquity leads and whether antiquities are per character, house ids beyond the primary
   house. (2026-12-18: the 19445 achievement points match; lore category 4 is "Crafting Motifs";
@@ -174,7 +174,8 @@ was done on 2026-12-19 (API 101051, 12.1.7).
 - [x] Alliance War rank. (2026-12-19: the export's rank 0, 0 points and no home campaign were right.
   The 1756 of 9897 in the PVP tab's tooltip is veterancy progress, a separate system that no topic
   exports.)
-- [ ] Auto-clear removes exports older than its limit (part E).
+- [x] Auto-clear removes exports older than its limit. (2026-12-19: with one of 26 entries
+  backdated, the 7 day limit removed that one and kept 25.)
 - [x] Character ids are stable and unique, and every global in `## SavedVariables` is written to the
   add-on's one file. (2026-12-19, from the export file.)
 
@@ -340,7 +341,7 @@ see "Order and dependencies" above.
 | M5 | Python post-processor | real output from M2 or M3 | done | [#47](https://github.com/choatej/ESOExporter/pull/47), [#48](https://github.com/choatej/ESOExporter/pull/48), [#53](https://github.com/choatej/ESOExporter/pull/53), [#55](https://github.com/choatej/ESOExporter/pull/55) |
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
-| M7.5 | Close-out before release | M7 | in progress | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
+| M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
 | M8 | First release | M4, M6, M7.5 | not started | |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
@@ -479,20 +480,22 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: close M7.5.** The open checks and their steps are in
-[IN_GAME_CHECKS.md](IN_GAME_CHECKS.md). The maintainer fills in a copy at
-`<primary>/.local/checks/results.md`, with snapshots of the export file beside it. Ask the
-maintainer:
+**Next: M8, the first release.** M7.5 closed on 2026-12-19. Ask:
 
-1. Is part E filled in (clearing, load time with a small file, auto-clear)? Parts A to D are
-   recorded above. Recommendation: finish it, then close M7.5.
+1. Which M8 row first? Recommendation: `feat/clear-scope` (`/eox clear character` and wording that
+   says what a clear removes). It is small, needs no open decision, and the user guide depends on it.
+2. Should the release changelog be generated from commit messages (open decision 1 in
+   [CI_AND_RELEASES.md](CI_AND_RELEASES.md))? Recommendation: yes.
+3. A personal access token or a GitHub App for release pull requests (decision 3)? Recommendation:
+   a fine-grained token.
+4. The Python versions and systems as the CI matrix has them (decision 4)? Recommendation: yes.
+5. Release candidates for testers (decision 7)? Recommendation: not for 0.1.0.
 
-Then read the results and snapshots, tick the lists in this file, fix what was found, and write a
-round 2 for what failed or depends on a round 1 answer. No personal data from the results enters
-the repository.
+Questions 2 to 5 are needed before `ci/release-please` and `ci/release-artifacts`, not before the
+first row. The platform checks and Safari come last, just before the release.
 
-The open decisions in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (1 to 4 and 7) are asked when M8
-starts, before release-please.
+The round 1 results and export snapshots are in the maintainer's `<primary>/.local/checks/`. They
+are private and can be deleted once nobody wants to compare against them.
 
 **The tree's topics all have extractors.** Later topics are under "Not scheduled". The tree's
 ids and groups are a starting catalog: an extractor PR may split, merge or rename nodes, and changes `tree.json`, the
@@ -546,6 +549,10 @@ Also before M8:
 
 What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
 checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
+
+**Round 1 of the in-game checks ran on 2026-12-19** (API 101051, 12.1.7), from
+[IN_GAME_CHECKS.md](IN_GAME_CHECKS.md). The results are ticked in the M7.5 list and in "Confirm
+before release"; the older "not seen" remarks below are settled there.
 
 **More was seen in game on 2026-12-15** (a second character, API 101051, 12.1.7): crafting research
 in progress exported with its duration and time remaining (clothing, line 11, trait 14); a worn title
