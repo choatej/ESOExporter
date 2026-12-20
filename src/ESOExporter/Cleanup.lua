@@ -53,7 +53,8 @@ function Cleanup.Reminder(summary, now)
         .. Cleanup.Size(summary)
         .. ")"
         .. age
-        .. ". /eox clear removes them."
+        .. ". /eox clear all removes all of them, /eox clear character only this character's;"
+        .. " settings and downloaded files are kept."
 end
 
 -- Remove the old entries of one owner (the account, or a character). Returns how many, and
@@ -105,6 +106,26 @@ function Cleanup.RemoveOlderThan(container, days, now)
     end
     -- With nothing left there is nothing for the names to name.
     if removed > 0 and not (container.account or container.characters) then
+        container.names = nil
+    end
+    return container, removed
+end
+
+--- Remove, in place, one character's stored topics. The account's and other characters' stay, and so
+-- does `meta`, which says whose server the rest is from. Returns the container and how many topics
+-- went.
+function Cleanup.RemoveCharacter(container, characterId)
+    local characters = type(container) == "table" and container.characters
+    if not characters or not characters[characterId] then
+        return container, 0
+    end
+    local removed = LibExportStore.Summarize(characters[characterId]).entries
+    characters[characterId] = nil
+    if next(characters) == nil then
+        container.characters = nil
+    end
+    -- With nothing left there is nothing for the names to name.
+    if LibExportStore.Summarize(container).entries == 0 then
         container.names = nil
     end
     return container, removed

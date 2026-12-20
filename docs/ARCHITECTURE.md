@@ -435,9 +435,13 @@ Once per UI load, at the first `EVENT_PLAYER_ACTIVATED` (so also after a reload)
 (pure) first removes entries older than the auto-clear setting (never, 7 or 30 days; never by
 default), then, unless the reminder is switched off, prints one line if exports are stored: how
 many topics, an estimated size, the oldest one's age and how to clear them. The add-on cannot know
-whether a post-processor ran, so it goes by age and size. `/esoexport clear`, or a confirmed button
-in the panel, removes every character's and the account's exports and keeps the settings. The file
-on disk follows at the next reload, logout or quit. A clear leaves an export holding only `meta`,
+whether a post-processor ran, so it goes by age and size. `/esoexport clear all`, or a confirmed button
+in the panel, removes every character's and the account's exports. `/esoexport clear character`
+removes only the current character's, and leaves `meta`, which says whose server the rest is from;
+there is no per-server scope, since a file holds one server's data. A bare `/esoexport clear`
+removes nothing and names both commands, so the wider one has to be typed on purpose (decided
+2026-12-20: a bare `save` covers only the current character and the account). Auto-clear and both commands
+keep the settings, cannot reach downloaded files, and say so in chat. The file on disk follows at the next reload, logout or quit. A clear leaves an export holding only `meta`,
 never nil: the game does not write a SavedVariables file whose global is nil, so the old file would
 stay and load again (found in game).
 

@@ -8,6 +8,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- `/esoexport clear character` removes only the current character's stored topics, and removing
+  everything is now `/esoexport clear all`; a bare `clear` removes nothing and names both. The login
+  reminder, the chat replies and the settings screen's button, now "Clear all exports", say what a
+  clear removes and that settings and downloaded files are kept.
 - A daily workflow opens an issue when a newer game API version is on PTS or live.
 - Without LibAddonMenu-2.0 the add-on says once that there is no settings screen and how to save
   from chat. The settings note and the large topics' tooltips say they can add megabytes to the file.
@@ -46,7 +50,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
   and the server name.
 - A login reminder saying how many exported topics are stored, how big and how old (on by default),
   an optional auto-clear of exports older than 7 or 30 days, and clearing every stored export with
-  `/esoexport clear` or a confirmed button in the settings screen.
+  `/esoexport clear all` or a confirmed button in the settings screen.
 - Presets in the settings screen: Default, Everything and ESO-Hub build. Picking one sets the
   checkboxes, which can then be changed; the list shows "Custom" when they match no preset.
 - The settings screen's choices are saved, account-wide, in `ESOExporter`'s own SavedVariables, and

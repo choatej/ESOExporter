@@ -177,7 +177,7 @@ Open the link and compare the build with the character.
 
 ## Part E: clearing (last, it removes the exports)
 
-- [ ] **E1.** Set Preset to **Default**. Press **Clear exports** (or `/eox clear`), then
+- [ ] **E1.** Set Preset to **Default**. Press **Clear all exports** (or `/eox clear all`), then
   `/reloadui`.
   - Result (chat line):
 - [ ] **E2. Load time, small file.** As A6, twice.

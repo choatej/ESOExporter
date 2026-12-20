@@ -207,11 +207,12 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     - how to use the hosted viewer;
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
-- Clearer clearing. Today a clear removes everything in the export file (every character and the
-  account data), and `/eox clear` does so without asking. Add `/eox clear character` for this
-  character's export only; no per-server scope, since a file holds one server's data. Make the
-  button, the login reminder and the chat reply say what is removed and that settings and
-  downloaded files are kept.
+- Clearer clearing. Done (`feat/clear-scope`): `/eox clear all` removes everything in the export
+  file (every character and the account data), `/eox clear character` only this character's export,
+  and a bare `/eox clear` removes nothing and names both (decided 2026-12-20: a bare `save` covers
+  only the current character, so a bare `clear` must not reach further). There is no per-server
+  scope, since a file holds one server's data. The button, the login reminder and the chat replies
+  say what is removed and that settings and downloaded files are kept.
 - Platform support, also before the first release (decided 2026-12-13). Done last, just before
   the release:
   - In-game checks on Steam Deck, Linux and macOS, including the deferred gamepad-mode check of the
@@ -342,7 +343,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | not started | |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -405,10 +406,10 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#81](https://github.com/choatej/ESOExporter/pull/81) | Settings notes: missing LibAddonMenu and large topics (`feat/settings-notes`) | M7.5 | merged |
 | [#82](https://github.com/choatej/ESOExporter/pull/82) | The furnishing vault as its own topic, kept outside a house (`fix/vault-topic`) | M7.5 | merged |
 | [#85](https://github.com/choatej/ESOExporter/pull/85) | TypeScript lint and format in `task check` and CI (`ci/typescript-lint`) | M7.5 | merged |
-| [#86](https://github.com/choatej/ESOExporter/pull/86) | Record the in-game checks and close M7.5, with the checklist (`docs/in-game-checklist`) | M7.5 | open |
+| [#86](https://github.com/choatej/ESOExporter/pull/86) | Record the in-game checks and close M7.5, with the checklist (`docs/in-game-checklist`) | M7.5 | merged |
 | [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | merged |
 | [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
-| planned | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | planned |
+| [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and `clear all`, and wording that says what a clear removes (`feat/clear-scope`) | M8 | open |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
@@ -480,19 +481,16 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release.** M7.5 closed on 2026-12-19. Ask:
+**Next: M8, the first release, continued.** `feat/clear-scope` is done. Ask:
 
-1. Which M8 row first? Recommendation: `feat/clear-scope` (`/eox clear character` and wording that
-   says what a clear removes). It is small, needs no open decision, and the user guide depends on it.
-2. Should the release changelog be generated from commit messages (open decision 1 in
-   [CI_AND_RELEASES.md](CI_AND_RELEASES.md))? Recommendation: yes.
-3. A personal access token or a GitHub App for release pull requests (decision 3)? Recommendation:
-   a fine-grained token.
-4. The Python versions and systems as the CI matrix has them (decision 4)? Recommendation: yes.
-5. Release candidates for testers (decision 7)? Recommendation: not for 0.1.0.
+1. Which M8 row next? Recommendation: `feat/packaging` (the add-on zip, a Python wheel that works
+   once installed, the manifest checks). The release rows build on it, and it needs no setup.
+2. Is the fine-grained token for release pull requests made? It is needed for `ci/release-please`,
+   not for `feat/packaging`. Recommendation: make it before that row starts.
 
-Questions 2 to 5 are needed before `ci/release-please` and `ci/release-artifacts`, not before the
-first row. The platform checks and Safari come last, just before the release.
+Decided 2026-12-19: the changelog is generated by release-please, release pull requests use a
+fine-grained personal access token, the Python matrix stays as CI has it, and 0.1.0 has no release
+candidates. The platform checks and Safari come last, just before the release.
 
 The round 1 results and export snapshots are in the maintainer's `<primary>/.local/checks/`. They
 are private and can be deleted once nobody wants to compare against them.
@@ -511,8 +509,7 @@ relying on any game function. They download from
 **Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,
 `ci/release-please` and `ci/release-artifacts` do not depend on the product work
 ([CI_AND_RELEASES.md](CI_AND_RELEASES.md)) and can be done earlier if the maintainer
-wants; ask before starting one, because release-please needs those open decisions
-answered first.
+wants; ask before starting one.
 
 #### Prompt for the next session
 
@@ -549,6 +546,11 @@ Also before M8:
 
 What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
 checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
+
+**Clearing by scope** (`feat/clear-scope`, checked 2026-12-20, 12.1.7): the login reminder names
+both commands and a bare `/eox clear` removes nothing. `/eox clear character` left the other
+character, the account data and the names unchanged, and `/eox clear all` and **Clear all exports**
+each left only `meta`.
 
 **Round 1 of the in-game checks ran on 2026-12-19** (API 101051, 12.1.7), from
 [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md). The results are ticked in the M7.5 list and in "Confirm
@@ -756,10 +758,9 @@ tree if the save is felt.
    Python: `datamodel-code-generator` writing `TypedDict`s.
 7. ~~Name of the data add-on that owns `ESOExporterData`.~~ Decided in the add-on skeleton
    pull request: `ESOExporterData` (folder, manifest and SavedVariables global).
-8. CI and release choices: generated changelog, one repository version, the token for
-   release pull requests, ESOUI upload automation, release
-   candidates. See "Open decisions" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md); they are
-   needed before the M8 release rows, not before.
+8. CI and release choices. Decided 2026-12-19: generated changelog, one repository version, a
+   fine-grained token for release pull requests, no release candidates for 0.1.0. ESOUI uploads are
+   by hand at first. See "Decisions" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md).
 9. ~~Presets (M4).~~ Decided 2026-12-10: built into the add-on (Default, Everything, ESO-Hub
    build), applied once and then freely changed, shown as "Custom" when diverged.
 10. Build-site formats beyond ESO-Hub. UESP's character viewer accepts an uploaded

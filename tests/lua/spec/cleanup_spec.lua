@@ -23,14 +23,31 @@ describe("Cleanup", function()
         local one = { characters = { a = { topics = { t = entry(0) } } } }
         eq(
             Cleanup.Reminder(Cleanup.Summary(one), NOW),
-            "ESOExporter: 1 exported topic is stored (about 6 KB), saved today. /eox clear removes them."
+            "ESOExporter: 1 exported topic is stored (about 6 KB), saved today."
+                .. " /eox clear all removes all of them, /eox clear character only this character's;"
+                .. " settings and downloaded files are kept."
         )
         local two = { characters = { a = { topics = { t = entry(0), u = entry(3) } } } }
         eq(
             Cleanup.Reminder(Cleanup.Summary(two), NOW),
             "ESOExporter: 2 exported topics are stored (about 12 KB), the oldest saved 3 days ago."
-                .. " /eox clear removes them."
+                .. " /eox clear all removes all of them, /eox clear character only this character's;"
+                .. " settings and downloaded files are kept."
         )
+    end)
+
+    it("removes one character, and the names once nothing is left", function()
+        local container = {
+            meta = { schema = 1 },
+            names = { kinds = {} },
+            characters = { a = { topics = { t = entry(0), u = entry(1) } } },
+        }
+        local kept, removed = Cleanup.RemoveCharacter(container, "b")
+        eq(removed, 0)
+        truthy(kept.characters.a)
+        kept, removed = Cleanup.RemoveCharacter(container, "a")
+        eq(removed, 2)
+        eq(kept, { meta = { schema = 1 } })
     end)
 
     it("gives a large size in MB", function()

@@ -176,10 +176,17 @@ function Exporter.SaveAndReload()
     end)
 end
 
---- Remove every stored export, for all characters. Settings are kept.
-function Exporter.Clear()
+local function CanClear()
     if Exporter.saving then
         Print("ESOExporter: a save is still running; clear when it has finished.")
+        return false
+    end
+    return true
+end
+
+--- Remove every stored export, for all characters and the account. Settings are kept.
+function Exporter.Clear()
+    if not CanClear() then
         return
     end
     local count = Exporter.Cleanup.Summary(ESOExporterData).entries
@@ -190,6 +197,20 @@ function Exporter.Clear()
         Print("ESOExporter: there were no stored exports.")
     else
         Print(Exporter.Commands.ClearedLine(count))
+    end
+end
+
+--- Remove the current character's stored export only.
+function Exporter.ClearCharacter()
+    if not CanClear() then
+        return
+    end
+    local removed
+    ESOExporterData, removed = Exporter.Cleanup.RemoveCharacter(ESOExporterData, GetCurrentCharacterId())
+    if removed == 0 then
+        Print("ESOExporter: there were no stored exports for this character.")
+    else
+        Print(Exporter.Commands.ClearedCharacterLine(removed))
     end
 end
 
@@ -231,7 +252,11 @@ function Exporter.HandleCommand(text)
     elseif words[1] == "names" then
         Exporter.RebuildNames({ unpack(words, 2) })
     elseif words[1] == "clear" and #words == 1 then
+        Print(Exporter.Commands.CLEAR_HELP)
+    elseif words[1] == "clear" and words[2] == "all" and #words == 2 then
         Exporter.Clear()
+    elseif words[1] == "clear" and words[2] == "character" and #words == 2 then
+        Exporter.ClearCharacter()
     else
         Print(Exporter.Commands.USAGE)
     end
@@ -358,7 +383,7 @@ local function Greet()
     local removed
     ESOExporterData, removed = Exporter.Cleanup.RemoveOlderThan(ESOExporterData, Exporter.settings.autoClearDays, now)
     if removed > 0 then
-        Print(Exporter.Commands.ClearedLine(removed))
+        Print(Exporter.Commands.AutoClearedLine(removed, Exporter.settings.autoClearDays))
     end
     for _, line in ipairs(Exporter.settings.reloadNote or {}) do
         Print(line)
