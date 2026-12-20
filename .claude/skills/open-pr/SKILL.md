@@ -42,8 +42,7 @@ settings or secrets.
    squash commit and the `pr-title` check enforces it.
 6. Push with `-u` and open the PR with `gh pr create`. The body says what and why, how it was
    checked, any "stacked on #N", and ends with the attribution line from the session instructions.
-
-To change a PR's body later, use
+   To change a PR's body later, use
    `gh api -X PATCH repos/{owner}/{repo}/pulls/<number> -F body=@<file>`: `gh pr edit` failed here
    with a "Projects (classic)" deprecation error (2026-12-20).
 

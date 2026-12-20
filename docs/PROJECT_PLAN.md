@@ -476,6 +476,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
 | [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | merged |
 | [#87](https://github.com/choatej/ESOExporter/pull/87) | Daily workflow that opens an issue when a newer game API version is on PTS or live (`ci/api-version-watch`) | merged |
+| [#92](https://github.com/choatej/ESOExporter/pull/92) | Hand off to `feat/packaging`: kickoff notes and merged rows (`docs/packaging-handoff`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
