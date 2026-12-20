@@ -4,10 +4,24 @@ version = "0.1.0"
 description = "Post-processing tools for ESOExporter SavedVariables exports"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jon Choate" }]
+keywords = ["elder-scrolls-online", "eso", "savedvariables"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment :: Role-Playing",
+]
 requires-python = ">=3.11"
 dependencies = [
     "jsonschema>=4.18",
 ]
+
+[project.urls]
+Repository = "https://github.com/choatej/ESOExporter"
+Issues = "https://github.com/choatej/ESOExporter/issues"
+Changelog = "https://github.com/choatej/ESOExporter/blob/main/CHANGELOG.md"
 
 [project.scripts]
 esoexport = "esoexporter.cli:main"

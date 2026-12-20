@@ -8,6 +8,9 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- Release packages: the add-on zip, and a Python wheel and sdist that work without a checkout
+  (they carry the schema). CI builds them and tests the installed wheel; `task package` does the
+  same. Manifests are now also checked for an `## APIVersion` floor and known dependencies.
 - `/esoexport help`, or `/esoexport` on its own, lists the commands.
 - `/esoexport status` says how many topics are stored, for whom, how big and how old. Chat
   messages are shorter, and the commands in them are colored. `ESOExporterData` is marked as a

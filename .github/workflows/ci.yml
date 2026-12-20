@@ -97,6 +97,7 @@ jobs:
       python_app_targets: ${{ (github.event_name != 'pull_request' || steps.filter.outputs.python_config_any_modified != 'false') && '.' || steps.filter.outputs.python_app_files_all_changed_files || 'none' }}
       python_tools_targets: ${{ (github.event_name != 'pull_request' || steps.filter.outputs.python_config_any_modified != 'false') && '.' || steps.filter.outputs.python_tools_files_all_changed_files || 'none' }}
       typescript: ${{ github.event_name != 'pull_request' || steps.filter.outputs.typescript_any_modified }}
+      package: ${{ github.event_name != 'pull_request' || steps.filter.outputs.package_any_modified }}
     steps:
       # No checkout: on a pull request the action lists the files through the GitHub API.
       - uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
@@ -164,6 +165,21 @@ jobs:
               # and manifests.
               - 'schema/**'
               - 'src/**'
+              # A test builds the add-on zip and compares the two licence files.
+              - 'LICENSE'
+              - 'CHANGELOG.md'
+              - '.github/workflows/**'
+            package:
+              - 'src/**'
+              - 'exporters/python/**'
+              - 'schema/**'
+              - 'tools/scripts/**'
+              - 'LICENSE'
+              - 'CHANGELOG.md'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.python-version'
+              - '.gitattributes'
               - '.github/workflows/**'
             typescript:
               - 'exporters/typescript/**'
@@ -333,6 +349,40 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: needs.changes.outputs.typescript != 'false'
         run: npm run test:browser
+
+  package:
+    name: package
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - if: needs.changes.outputs.package == 'false'
+        run: echo "Nothing that is packaged changed in this pull request; nothing to check."
+      - if: needs.changes.outputs.package != 'false'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.package != 'false'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.11"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - if: needs.changes.outputs.package != 'false'
+        run: uv sync --locked --all-packages
+      # Builds the add-on zip, wheel and sdist, then installs the wheel and converts a fixture.
+      - if: needs.changes.outputs.package != 'false'
+        run: uv run python tools/scripts/build_packages.py --check
+      - if: needs.changes.outputs.package != 'false'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: |
+            dist/*.zip
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
 
   markdown:
     name: markdown

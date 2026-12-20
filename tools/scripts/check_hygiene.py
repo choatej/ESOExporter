@@ -4,8 +4,8 @@ Standard library only, so CI can run it without installing anything. Four checks
 
 * no tracked file is one that `.gitignore` or the personal-data rules say must stay local;
 * fixtures contain only names listed in `schema/fixtures/allowed-names.txt`;
-* each add-on folder in `src/` has a manifest of the same name that is well formed and lists
-  only files that exist;
+* each add-on folder in `src/` has a manifest of the same name that is well formed, lists only
+  files that exist, is not older than the API floor and depends only on known add-ons;
 * the pull request rows in `docs/PROJECT_PLAN.md` are well formed (link number matches the text,
   no number twice, a known state).
 
@@ -42,6 +42,16 @@ PLAN_PR_ROW = re.compile(r"^\|\s*\[#(\d+)\]\([^)]*?/pull/(\d+)\)\s*\|.*\|\s*([^|
 ACCOUNT_NAME = re.compile(r"(?<![\w.@])@[A-Za-z0-9][A-Za-z0-9_\-]{2,}")
 CHARACTER_NAME = re.compile(r"""["']?name["']?\]?\s*[=:]\s*["']([^"']*)["']""")
 MANIFEST_KEY = re.compile(r"^##\s*([A-Za-z]+)\s*:\s*(.*?)\s*$")
+
+# The oldest API version any manifest may declare: the only one the add-on supports.
+API_VERSION_FLOOR = 101051
+# The add-ons a manifest may depend on: the ones in src/, and the ESOUI libraries the code uses.
+KNOWN_DEPENDENCIES = {
+    "ESOExporterData",
+    "LibExportStore",
+    "LibAsync",
+    "LibAddonMenu-2.0",
+}
 
 
 def git_lines(root: Path, *args: str) -> list[str]:
@@ -135,12 +145,21 @@ def check_manifests(root: Path) -> list[str]:
         for key in ("Title", "APIVersion", "AddOnVersion"):
             if key not in directives:
                 problems.append(f"{label}: missing ## {key}")
-        if "APIVersion" in directives and not all(
-            part.isdigit() for part in directives["APIVersion"].split()
-        ):
-            problems.append(
-                f"{label}: ## APIVersion must be integers, got {directives['APIVersion']!r}"
-            )
+        if "APIVersion" in directives:
+            versions = directives["APIVersion"].split()
+            if not versions or not all(part.isdigit() for part in versions):
+                problems.append(
+                    f"{label}: ## APIVersion must be integers, got {directives['APIVersion']!r}"
+                )
+            elif min(map(int, versions)) < API_VERSION_FLOOR:
+                problems.append(f"{label}: ## APIVersion is older than {API_VERSION_FLOOR}")
+        for key in ("DependsOn", "OptionalDependsOn"):
+            for dependency in directives.get(key, "").split():
+                name = dependency.split(">=")[0]
+                if name not in KNOWN_DEPENDENCIES:
+                    problems.append(
+                        f"{label}: ## {key} names {name!r}, which is not a known add-on"
+                    )
         if "AddOnVersion" in directives and not directives["AddOnVersion"].isdigit():
             problems.append(f"{label}: ## AddOnVersion must be an integer")
         if not listed:
