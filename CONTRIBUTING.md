@@ -107,6 +107,7 @@ task python:check  # Python format check, lint, type check and tests
 task python:models # generate the data models from the schema (python:check does this too)
 task ts:check      # TypeScript models, format check, lint, type check, tests and browser bundle
 task ts:format     # apply Prettier
+task package       # add-on zip, wheel and sdist into dist/, and test the installed wheel
 ```
 
 CI runs the same checks (`.github/workflows/ci.yml`): on a pull request, those for what
