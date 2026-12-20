@@ -207,11 +207,12 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     - how to use the hosted viewer;
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
-- Clearer clearing. Done (`feat/clear-scope`): `/eox clear` removes everything in the export file
-  (every character and the account data) without asking, `/eox clear character` only this
-  character's export, and there is no per-server scope, since a file holds one server's data. The
-  button, the login reminder and the chat replies say what is removed and that settings and
-  downloaded files are kept.
+- Clearer clearing. Done (`feat/clear-scope`): `/eox clear all` removes everything in the export
+  file (every character and the account data), `/eox clear character` only this character's export,
+  and a bare `/eox clear` removes nothing and names both (decided 2026-12-20: a bare `save` covers
+  only the current character, so a bare `clear` must not reach further). There is no per-server
+  scope, since a file holds one server's data. The button, the login reminder and the chat replies
+  say what is removed and that settings and downloaded files are kept.
 - Platform support, also before the first release (decided 2026-12-13). Done last, just before
   the release:
   - In-game checks on Steam Deck, Linux and macOS, including the deferred gamepad-mode check of the
@@ -408,7 +409,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#86](https://github.com/choatej/ESOExporter/pull/86) | Record the in-game checks and close M7.5, with the checklist (`docs/in-game-checklist`) | M7.5 | merged |
 | [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | merged |
 | [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
-| [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and wording that says what a clear removes (`feat/clear-scope`) | M8 | open |
+| [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and `clear all`, and wording that says what a clear removes (`feat/clear-scope`) | M8 | open |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |

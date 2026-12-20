@@ -252,6 +252,8 @@ function Exporter.HandleCommand(text)
     elseif words[1] == "names" then
         Exporter.RebuildNames({ unpack(words, 2) })
     elseif words[1] == "clear" and #words == 1 then
+        Print(Exporter.Commands.CLEAR_HELP)
+    elseif words[1] == "clear" and words[2] == "all" and #words == 2 then
         Exporter.Clear()
     elseif words[1] == "clear" and words[2] == "character" and #words == 2 then
         Exporter.ClearCharacter()

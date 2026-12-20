@@ -53,7 +53,7 @@ function Cleanup.Reminder(summary, now)
         .. Cleanup.Size(summary)
         .. ")"
         .. age
-        .. ". /eox clear removes all of them, /eox clear character only this character's;"
+        .. ". /eox clear all removes all of them, /eox clear character only this character's;"
         .. " settings and downloaded files are kept."
 end
 
