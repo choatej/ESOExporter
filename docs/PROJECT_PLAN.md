@@ -346,7 +346,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94) |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -416,7 +416,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status` and `/eox help`, the data add-on listed as a library (`feat/brief-messages`) | M8 | merged |
 | [#93](https://github.com/choatej/ESOExporter/pull/93) | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | merged |
 | [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | merged |
-| planned | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | planned |
+| [#95](https://github.com/choatej/ESOExporter/pull/95) | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | open |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
