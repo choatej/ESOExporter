@@ -415,7 +415,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and `clear all`, and wording that says what a clear removes (`feat/clear-scope`) | M8 | merged |
 | [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status` and `/eox help`, the data add-on listed as a library (`feat/brief-messages`) | M8 | merged |
 | [#93](https://github.com/choatej/ESOExporter/pull/93) | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | merged |
-| [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | open |
+| [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | merged |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
@@ -491,6 +491,12 @@ the maintainer the questions below in one batch, each with a recommendation.
 
 1. Which M8 row next? Recommendation: `ci/release-please`, if the token below exists; otherwise
    `docs/release-cleanup`, which needs no setup.
+   - `ci/release-please`: release-please config, version markers in every place listed under
+     "Versioning" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (the viewer's version is in
+     `package.json` and `package-lock.json`), the `## AddOnVersion` derivation and its check, and
+     the changelog switch.
+   - `docs/release-cleanup`: the files listed in the M8 milestone above (`CHANGELOG.md`,
+     `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `ARCHITECTURE.md`).
 2. Is the fine-grained token for release pull requests made and stored as a repository secret? It
    was not on 2026-12-20, and the maintainer chose to do it later. It needs access to this
    repository only, with read and write for Contents and Pull requests; the suggested secret name
