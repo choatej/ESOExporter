@@ -140,3 +140,18 @@ def test_plan_against_github() -> None:
     assert any("#3 (open) has no row" in p for p in problems)
     assert any("#5 (merged) has no row" in p for p in problems)
     assert not any("#4" in p for p in problems)
+
+
+@pytest.mark.parametrize(
+    ("lines", "problem"),
+    [
+        ("## APIVersion: 101050\n", "older than"),
+        ("## APIVersion: 101050 101051\n", "older than"),
+        ("## APIVersion: 101051\n## DependsOn: LibExportStor>=1\n", "'LibExportStor'"),
+        ("## APIVersion: 101051\n## OptionalDependsOn: LibNope\n", "'LibNope'"),
+    ],
+)
+def test_manifest_api_floor_and_dependencies(tmp_path: Path, lines: str, problem: str) -> None:
+    write(tmp_path, "src/Lib/Lib.txt", f"## Title: Lib\n## AddOnVersion: 1\n{lines}Lib.lua\n")
+    write(tmp_path, "src/Lib/Lib.lua", "")
+    assert any(problem in p for p in hygiene.check_manifests(tmp_path))

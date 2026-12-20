@@ -1,20 +1,25 @@
 # esoexporter (Python post-processor)
 
-Reads an ESOExporter SavedVariables file outside the game, validates it against the
-schema in `../../schema`, and writes it as JSON, as a Markdown summary or as ESO-Hub Build Editor links. It is a
-[uv](https://docs.astral.sh/uv/) project. It reads the schema from the repository, so run it
-from a checkout.
+Reads the SavedVariables file of the [ESOExporter](https://github.com/choatej/ESOExporter)
+add-on for The Elder Scrolls Online outside the game, validates it, and writes it as JSON, as a
+Markdown summary or as ESO-Hub Build Editor links. It needs Python 3.11 or newer.
+
+## Install
+
+Install the wheel from a release:
+
+```sh
+uv tool install ./esoexporter-X.Y.Z-py3-none-any.whl   # or: pipx install <the same file>
+```
 
 ## Command line
 
-From this directory (from the repository root, use `uv run --package esoexporter esoexport`):
-
 ```sh
-uv run esoexport ESOExporterData.lua                        # JSON to standard output
-uv run esoexport ESOExporterData.lua -o export.json         # JSON to a file
-uv run esoexport ESOExporterData.lua --format markdown -o build.md
-uv run esoexport ESOExporterData.lua --redact               # safe to share
-uv run esoexport ESOExporterData.lua --format esohub --character "My Character"
+esoexport ESOExporterData.lua                        # JSON to standard output
+esoexport ESOExporterData.lua -o export.json         # JSON to a file
+esoexport ESOExporterData.lua --format markdown -o build.md
+esoexport ESOExporterData.lua --redact               # safe to share
+esoexport ESOExporterData.lua --format esohub --character "My Character"
 ```
 
 | Option | Meaning |
@@ -33,13 +38,14 @@ their part empty; both are reported on standard error. The link holds no charact
 ESO-Hub does not document the format, so some values (curse, shields) are not yet
 confirmed: compare the build with your character.
 
-Names of items, sets, abilities and the like are not resolved yet, so the Markdown view shows
-the game's ids and item links. Errors and skipped topics go to standard error.
+The Markdown view shows the game's names where the export holds them, and ids and item links
+otherwise. Errors and skipped topics go to standard error.
 
 ## From Python
 
 `esoexporter.luadata` is a safe SavedVariables reader and `esoexporter.model` the normalized
-model (ARCHITECTURE.md 3.4).
+model
+([architecture](https://github.com/choatej/ESOExporter/blob/main/docs/ARCHITECTURE.md), 3.4).
 
 ```python
 from esoexporter.model import load_export, to_json
@@ -48,6 +54,11 @@ result = load_export("ESOExporterData.lua")  # raises ExportError if it cannot b
 print(to_json(result.export))
 print(result.skipped_topics)  # topics this version has no schema for
 ```
+
+## From a checkout
+
+This is a [uv](https://docs.astral.sh/uv/) project inside the ESOExporter repository. Run the
+command without installing it with `uv run --package esoexporter esoexport`.
 
 After a deliberate change to the model or a fixture, rewrite the expected output with
 `UPDATE_EXPECTED=1 uv run pytest tests/test_model.py` (JSON), `tests/test_outputs.py` (Markdown and
@@ -67,4 +78,5 @@ uv run black --check .       # formatting (`uv run black .` applies it)
 uv run pyrefly check         # type check
 ```
 
-From the repository root, `task python:check` runs all of the above.
+From the repository root, `task python:check` runs all of the above, and `task package` builds the
+wheel and sdist (a plain `uv build` leaves out the schema).

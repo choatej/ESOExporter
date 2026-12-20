@@ -131,6 +131,11 @@ tasks:
     cmds:
       - python3 tools/scripts/check_api_names.py
 
+  package:
+    desc: Build the add-on zip, wheel and sdist into dist/, and test the installed wheel (needs uv)
+    cmds:
+      - uv run python tools/scripts/build_packages.py --check {{.CLI_ARGS}}
+
   check:
     desc: Everything CI will run later - formatting, lint and tests
     cmds:
@@ -141,3 +146,4 @@ tasks:
       - task: ts:check
       - task: hygiene
       - task: api:check
+      - task: package

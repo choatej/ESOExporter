@@ -1,7 +1,7 @@
 # CI and release plan
 
 Status: **draft, for the maintainer's review.** The CI workflow is implemented (
-<https://github.com/choatej/ESOExporter/pull/10>); the `package` job and everything under "Release process" onwards are not. It is
+<https://github.com/choatej/ESOExporter/pull/10>), with its `package` job; everything under "Release process" onwards is not. It is
 delivered as the pull requests in the table at the end, and the decisions it needs are in
 "Decisions". Anything marked *(verify)* is an assumption to check before relying on it.
 
@@ -30,15 +30,16 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | `dependency-review` | On pull requests, fails one that adds or updates to a dependency with a known vulnerability, development dependencies included | Not yet a required check in the ruleset |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
-| `package` (not yet) | Build the add-on zip and the Python wheel and sdist, and check them | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Added with the packaging pull request |
+| `package` | `tools/scripts/build_packages.py --check`: build the add-on zip, the wheel and the sdist, then install the wheel and convert a fixture with it | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Also `task package`. Not yet a required check in the ruleset |
 | `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check`. Not yet a required check in the ruleset |
 | `repo-hygiene` | `tools/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
 
 **Manifest checks** (a script, unit tested): each add-on folder name equals its
 manifest file name; every file listed in a manifest exists; `## Title`, `## APIVersion`
-and `## AddOnVersion` are present and numeric. Still to add: an `## APIVersion` floor
-kept in one place, `## AddOnVersion` matching the version derived from `## Version`
-(with the release-please pull request), and known `## DependsOn` names.
+and `## AddOnVersion` are present and numeric; no `## APIVersion` is older than the floor
+(`API_VERSION_FLOOR` in `check_hygiene.py`); and `## DependsOn` and `## OptionalDependsOn` name
+only known add-ons. Still to add, with the release-please pull request: `## AddOnVersion`
+matching the version derived from `## Version`.
 
 **Personal-data guard**: fails if a tracked file matches paths `.gitignore` already
 blocks, or if a fixture contains an `@account` name or a character name not on the
@@ -48,8 +49,8 @@ replacement for it.
 
 **Only what changed, on pull requests.** A `changes` job asks
 [`tj-actions/changed-files`](https://github.com/tj-actions/changed-files) what the pull request
-touched, and the `lua` and `python` jobs do their work only when something they depend on is in
-it. The path lists are in `ci.yml` and follow what each job reads rather than its language: the
+touched, and the `lua`, `python` and `package` jobs, among others, do their work only when
+something they depend on is in it. The path lists are in `ci.yml` and follow what each job reads rather than its language: the
 Python tests read `schema/` and `src/`, so those trigger them too, and any workflow change
 triggers both. `pr-title`, `repo-hygiene` and the link check always run.
 
@@ -130,7 +131,7 @@ Hotfixes are the same flow: a `fix:` commit, then the release PR.
 
 | Artifact | What | Why |
 |---|---|---|
-| `ESOExporter-X.Y.Z.zip` | The add-on package: top-level folders `ESOExporter/`, `ESOExporterData/` and `LibExportStore/`, each with its manifest, plus `LICENSE` and the changelog (ESOUI's rules name only lua, xml and dds, but license files are common in published add-ons; fall back to a comment-only `license.lua` if rejected). No post-processor | This is what players unzip into `Documents/Elder Scrolls Online/live/AddOns`, and what ESOUI hosts. Folder names equal manifest names. No `.git`, tests, docs or tooling |
+| `ESOExporter-X.Y.Z.zip` | The add-on package: top-level folders `ESOExporter/`, `ESOExporterData/` and `LibExportStore/`, each with its manifest, plus `LICENSE` in each folder and the changelog in `ESOExporter/`, so nothing loose lands in `AddOns` (ESOUI's rules name only lua, xml and dds, but license files are common in published add-ons; fall back to a comment-only `license.lua` if rejected). No post-processor | This is what players unzip into `Documents/Elder Scrolls Online/live/AddOns`, and what ESOUI hosts. Folder names equal manifest names. No `.git`, tests, docs or tooling |
 | `esoexporter-X.Y.Z-py3-none-any.whl` and `esoexporter-X.Y.Z.tar.gz` | The Python post-processor | Same files that go to PyPI |
 | `esoexporter-viewer-X.Y.Z.html` | The default post-processor as one self-contained file | Open it in a browser, offline, nothing to install |
 | `SHA256SUMS` | Checksums of all of the above | Verification |
@@ -155,8 +156,9 @@ listing.
 
 ## Post-processor packaging
 
-**Python tool.** A standard wheel and sdist built by `uv build`, published to PyPI and
-attached to the release. It installs as a command with `uv tool install esoexporter`
+**Python tool.** A standard wheel and sdist, published to PyPI and attached to the release.
+`tools/scripts/build_packages.py` builds them from a temporary copy of the project that also
+holds the schema and the generated models; a plain `uv build` leaves out the schema. It installs as a command with `uv tool install esoexporter`
 or `pipx install esoexporter`, and runs without installing through `uvx esoexporter`.
 The command-line entry point (`[project.scripts]`) arrives with milestone M5. It
 declares `requires-python >=3.11` and depends only on `jsonschema`. A standalone
@@ -223,7 +225,7 @@ is where their numbers and links go once they are opened.
 | Branch | Title | Milestone | State |
 |---|---|---|---|
 | `ci/workflow` | CI workflow, PR title check, Dependabot, README badge ([#10](https://github.com/choatej/ESOExporter/pull/10)); the checks are required by the ruleset | housekeeping | merged |
-| `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests | M8 | planned |
+| `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests | M8 | done |
 | `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch | M8 | planned |
 | `ci/release-artifacts` | Release job: build, checksums, attestations, upload; PyPI trusted publishing | M8 | planned |
 | `ci/pages` | Publish the viewer to GitHub Pages from the release | M8 | planned |

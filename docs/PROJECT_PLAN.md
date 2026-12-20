@@ -229,12 +229,12 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
   - Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there
     (moved from M7.5 on 2026-12-19; the test server is not installed).
 - ESOUI topic and badges added to the repository once the listing exists.
-- A Python package that works once installed. Today the wheel does not hold the schema, and
-  `esoexport` fails on its first run looking for it (`schema.py` reads the repository). The package
-  job installs the built wheel and converts a fixture, generates the models before building, and
-  the package's README and metadata (the PyPI page) no longer assume a checkout.
-- The manifest checks still missing from [CI_AND_RELEASES.md](CI_AND_RELEASES.md): an
-  `## APIVersion` floor, `## AddOnVersion` matching `## Version`, known `## DependsOn` names.
+- A Python package that works once installed. Done (`feat/packaging`): the built wheel holds the
+  schema and models, the `package` job installs it and converts a fixture, and the package's
+  README and metadata no longer assume a checkout. The add-on zip is built by the same script.
+- The manifest checks in [CI_AND_RELEASES.md](CI_AND_RELEASES.md): the `## APIVersion` floor and
+  known `## DependsOn` names are done (`feat/packaging`); `## AddOnVersion` matching `## Version`
+  comes with `ci/release-please`.
 - Both post-processors report their version (`esoexport --version`, a line on the page), which the
   bug template already asks for.
 - Publish the viewer to GitHub Pages from the release.
@@ -346,7 +346,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91) |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -414,7 +414,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
 | [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and `clear all`, and wording that says what a clear removes (`feat/clear-scope`) | M8 | merged |
 | [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status` and `/eox help`, the data add-on listed as a library (`feat/brief-messages`) | M8 | merged |
-| planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
+| [#93](https://github.com/choatej/ESOExporter/pull/93) | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | merged |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | Version reporting in both post-processors (`feat/version-reporting`) | M8 | planned |
@@ -476,7 +476,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
 | [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | merged |
 | [#87](https://github.com/choatej/ESOExporter/pull/87) | Daily workflow that opens an issue when a newer game API version is on PTS or live (`ci/api-version-watch`) | merged |
-| [#92](https://github.com/choatej/ESOExporter/pull/92) | Hand off to `feat/packaging`: kickoff notes and merged rows (`docs/packaging-handoff`) | open |
+| [#92](https://github.com/choatej/ESOExporter/pull/92) | Hand off to `feat/packaging`: kickoff notes and merged rows (`docs/packaging-handoff`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -486,13 +486,16 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release, continued.** `feat/clear-scope` (#90) and `feat/brief-messages`
-(#91) are merged and checked in game. Ask:
+**Next: M8, the first release, continued.** `feat/packaging` builds the add-on zip, the wheel
+and the sdist (`task package`; `tools/scripts/build_packages.py`). Ask:
 
-1. Which M8 row next? Recommendation: `feat/packaging` (the add-on zip, a Python wheel that works
-   once installed, the manifest checks). The release rows build on it, and it needs no setup.
-2. Is the fine-grained token for release pull requests made? It is needed for `ci/release-please`,
-   not for `feat/packaging`. Recommendation: make it before that row starts.
+1. Which M8 row next? Recommendation: `ci/release-please`, if the token below exists; otherwise
+   `feat/version-reporting`, which needs no setup.
+2. Is the fine-grained token for release pull requests made and stored as a repository secret? It
+   was not on 2026-12-20. It needs access to this repository only, with read and write for
+   Contents and Pull requests; the suggested secret name is `RELEASE_PLEASE_TOKEN`.
+3. Should `package` be a required check in the "main checks" ruleset? Recommendation: yes, added
+   by the maintainer; it reports on every pull request.
 
 Decided 2026-12-19: the changelog is generated by release-please, release pull requests use a
 fine-grained personal access token, the Python matrix stays as CI has it, and 0.1.0 has no release
@@ -512,8 +515,8 @@ relying on any game function. They download from
 <https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
 `tools/dev-setup.sh --install`.)
 
-**Ready any time, outside the milestone order.** The M8 rows `feat/packaging`,
-`ci/release-please` and `ci/release-artifacts` do not depend on the product work
+**Ready any time, outside the milestone order.** The M8 rows `ci/release-please` and
+`ci/release-artifacts` do not depend on the product work
 ([CI_AND_RELEASES.md](CI_AND_RELEASES.md)) and can be done earlier if the maintainer
 wants; ask before starting one.
 

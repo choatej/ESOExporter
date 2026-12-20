@@ -9,7 +9,10 @@ from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT202012
 
 ROOT = Path(__file__).resolve().parents[4]
-SCHEMA_DIR = ROOT / "schema" / "v1"
+# An installed package carries its own copy (tools/scripts/build_packages.py puts it there); a
+# checkout has none and reads the repository's.
+_PACKAGED = Path(__file__).resolve().parent / "_schema" / "v1"
+SCHEMA_DIR = _PACKAGED if _PACKAGED.is_dir() else ROOT / "schema" / "v1"
 
 
 def export_registry() -> tuple[dict[str, Any], Registry]:
