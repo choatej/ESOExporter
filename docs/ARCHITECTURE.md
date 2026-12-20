@@ -423,7 +423,7 @@ ESOExporterData.names = {
   data is owned by a separate small add-on. Splitting keeps the data file easy
   to find, parse and delete. **Decided: separate.** A small data add-on
   `ESOExporterData` (`src/ESOExporterData/`, which lists the `ESOExporterData` global and has
-  no code, and marked `IsLibrary` so the add-on list shows it with the libraries *(verify)*) owns the export file; the main add-on depends on it and on `LibExportStore`.
+  no code, and marked `IsLibrary` so the add-on list shows it with the libraries; its file is still written and loaded, checked in game 2026-12-20) owns the export file; the main add-on depends on it and on `LibExportStore`.
 - SavedVariables are loaded into memory at login, so stored exports cost memory
   and load time until cleared. Exports are therefore meant to be short-lived.
 - The file is written only on `/reloadui`, logout or quit, so a clear reaches

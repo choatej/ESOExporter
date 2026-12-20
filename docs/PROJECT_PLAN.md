@@ -549,6 +549,10 @@ Also before M8:
 What has been seen in game, moved here from earlier kickoff notes. Its "not seen" and "not yet
 checked" remarks are tracked in the M7.5 list and in "Confirm before release"; tick them there.
 
+**Brief messages and the data add-on as a library** (`feat/brief-messages`, checked 2026-12-20,
+12.1.7): `ESOExporterData` is listed under libraries and its file is still written and loaded. A
+save, `clear character` and `clear all` each left the file as expected.
+
 **Clearing by scope** (`feat/clear-scope`, checked 2026-12-20, 12.1.7): the login reminder names
 both commands and a bare `/eox clear` removes nothing. `/eox clear character` left the other
 character, the account data and the names unchanged, and `/eox clear all` and **Clear all exports**
