@@ -11,7 +11,8 @@ SavedVariables file, or a path-traversal bug in a file-writing tool.
 
 ## Supported versions
 
-There are no releases yet. Once there are, the latest release is supported.
+Only the latest release is supported; fixes go into the next one. Until 0.1.0 is released, report
+problems found on `main`.
 
 ## Scope
 

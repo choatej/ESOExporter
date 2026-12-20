@@ -36,8 +36,8 @@ esoexport ESOExporterData.lua --format esohub --character "My Character"
 Open the link in a browser; the build appears in ESO-Hub's editor. Save in game with the "ESO-Hub
 build" preset first. A character without identity data gets no link, and other missing topics leave
 their part empty; both are reported on standard error. The link holds no character name or id.
-ESO-Hub does not document the format, so some values (curse, shields) are not yet
-confirmed: compare the build with your character.
+ESO-Hub does not document the format, so compare the build with your character. It drops a shield
+that has no set, and the link sends no food, drink, potions or poisons.
 
 The Markdown view shows the game's names where the export holds them, and ids and item links
 otherwise. Errors and skipped topics go to standard error.

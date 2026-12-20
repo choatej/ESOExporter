@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **draft, agreed at project start.** Update this document in the same
+Status: **describes the code as built for 0.1.0.** Update this document in the same
 pull request as any change that affects it. Anything marked *(verify)* is an
 assumption about the game that must be checked in game before relying on it.
 The delivery order is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
@@ -269,7 +269,7 @@ A topic key is the topic's full dotted id from the topic tree (section 6).
 
 An `<entry>` is `{ kind = "data", timestamp = <epoch>, data = <table>, report = <table> }`
 (what `LibExportStore.NewEntry` builds). Characters are keyed by character id, a
-decimal string, because names can change and repeat across servers *(verify)*.
+decimal string, because names can change and repeat across servers.
 Account-level and character-level topics are separate scopes so the layout does not
 assume "character".
 
@@ -363,7 +363,7 @@ ESOExporterData.names = {
    without it), for the heavy topics that need to yield inside their own work. A step that
    raises outside an extractor's `pcall` ends the save through the task's `OnError` handler.
    Checked in game with LibAsync 3.1.6 (API 101051): start line, background run and summary.
-   *(Still unchecked: a save long enough to span frames; verify with the first slow topic.)*
+   A save of every topic took under a second with no hitch once the names were stored (2026-12-19).
 5. Sanitize each result into an entry and `Put` it into the container.
 6. Print a one-line summary (counts, size, dropped values) and remind the user
    that the file is written on `/reloadui`, logout or quit.
@@ -412,14 +412,14 @@ ESOExporterData.names = {
   without typing. It reloads only when the
   save has finished (a LibAsync save spans frames), not at all if the save stops with an error, and
   keeps the summary in the settings to print after the reload, which empties the chat.
-  *(Verify in game: the panel, and whether it is reachable in gamepad mode on Steam Deck.)*
+  The panel was checked in game on Windows. *(Verify: that it is reachable in gamepad mode on Steam
+  Deck.)*
 - **Commands** accept the same ids for one-off exports; a group id means every topic
   below it.
 
 ## 7. SavedVariables handling
 
-- `SavedVariables/<AddOn>.lua` contains every global the add-on lists
-  *(verify)*. Settings and exports therefore share one file unless the export
+- `SavedVariables/<AddOn>.lua` contains every global the add-on lists. Settings and exports therefore share one file unless the export
   data is owned by a separate small add-on. Splitting keeps the data file easy
   to find, parse and delete. **Decided: separate.** A small data add-on
   `ESOExporterData` (`src/ESOExporterData/`, which lists the `ESOExporterData` global and has
@@ -508,7 +508,7 @@ pyproject.toml         the uv workspace of the two Python projects, with one loc
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
 .github/               CI workflow (ci.yml), Dependabot, issue and PR templates
-docs/                  this file, the project plan, and build-site format research
+docs/                  this file, the project plan, development, release and research notes
 ```
 
 ## 14. Decisions
@@ -528,5 +528,4 @@ docs/                  this file, the project plan, and build-site format resear
 
 ## 15. Open questions
 
-- Whether LibAddonMenu can express the topic tree directly.
 - The final name of the export library.
