@@ -29,6 +29,7 @@ esoexport ESOExporterData.lua --format esohub --character "My Character"
 | `--lang en\|de\|fr\|ru\|es` | The language of the ESO-Hub page (default `en`), with `--format esohub` only. |
 | `-o FILE`, `--output FILE` | Write to a file instead of standard output. It refuses to overwrite the input. |
 | `--redact` | Character names become "Character 1", "Character 2" and so on, character ids "1", "2", and the server name is left out. Item links are unchanged. |
+| `--version` | Print the version and exit. |
 
 ## ESO-Hub links
 

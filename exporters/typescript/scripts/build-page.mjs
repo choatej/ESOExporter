@@ -3,7 +3,7 @@
 /**
  * Build the default post-processor as one self-contained file, dist/esoexporter.html: the
  * bundled script and the style are inline, and a Content-Security-Policy allows exactly those
- * two by hash and nothing from anywhere else.
+ * two by hash and nothing from anywhere else. The page shows the version in package.json.
  *
  *     node scripts/build-page.mjs
  */
@@ -50,6 +50,8 @@ const script = `\n${bundle.outputFiles[0]?.text ?? ""}`.replaceAll("\r\n", "\n")
 // Either would change where the browser thinks the inline script ends.
 if (/<\/script|<!--/i.test(script)) throw new Error("the bundle cannot be inlined in a page");
 
+const { version } = JSON.parse(readFileSync(join(PROJECT, "package.json"), "utf8"));
+
 // Nothing is allowed unless listed, so the page cannot fetch, post or load anything.
 const policy = [
   "default-src 'none'",
@@ -64,6 +66,7 @@ let page = replaceOnce(
   "<!-- content-security-policy -->",
   `<meta http-equiv="Content-Security-Policy" content="${policy}" />`,
 );
+page = replaceOnce(page, "<!-- version -->", `ESOExporter viewer ${version}`);
 page = replaceOnce(page, "<script></script>", `<script>${script}</script>`);
 
 // So that nothing from an earlier build is taken for part of this one.

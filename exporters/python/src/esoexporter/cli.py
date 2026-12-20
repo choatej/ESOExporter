@@ -6,6 +6,7 @@ import argparse
 import os
 import sys
 from collections.abc import Sequence
+from importlib.metadata import version
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -27,6 +28,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Read an ESOExporter SavedVariables file and write it as JSON, Markdown or "
         "ESO-Hub Build Editor links.",
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('esoexporter')}")
     parser.add_argument("file", type=Path, help="the ESOExporterData.lua SavedVariables file")
     parser.add_argument(
         "--format",

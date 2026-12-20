@@ -27,11 +27,11 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | Job | Runs | Notes |
 |---|---|---|
 | `pr-title` | Conventional Commits check on the PR title | Allowed types: `feat fix perf revert docs chore test refactor build ci style`. Scopes: `addon lib schema python web tools ci docs release plan deps deps-dev` |
-| `dependency-review` | On pull requests, fails one that adds or updates to a dependency with a known vulnerability, development dependencies included | Not yet a required check in the ruleset |
+| `dependency-review` | On pull requests, fails one that adds or updates to a dependency with a known vulnerability, development dependencies included | |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
-| `package` | `tools/scripts/build_packages.py --check`: build the add-on zip, the wheel and the sdist, then install the wheel and convert a fixture with it | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Also `task package`. Not yet a required check in the ruleset |
-| `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check`. Not yet a required check in the ruleset |
+| `package` | `tools/scripts/build_packages.py --check`: build the add-on zip, the wheel and the sdist, then install the wheel and convert a fixture with it | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Also `task package` |
+| `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check` |
 | `repo-hygiene` | `tools/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
 
 **Manifest checks** (a script, unit tested): each add-on folder name equals its
@@ -103,7 +103,8 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
   `x-release-please-version` markers where the format allows:
   - each add-on manifest's `## Version: X.Y.Z`;
   - `exporters/python/pyproject.toml` (`version`) and `uv.lock`;
-  - the web tool's version constant, when it exists;
+  - `exporters/typescript/package.json` and `package-lock.json`, from which the viewer takes
+    the version it shows;
   - `CHANGELOG.md` (generated; see Decisions).
 - **`## AddOnVersion`** is an integer the game compares, so it must grow with the
   semver. Derive it as `major * 10000 + minor * 100 + patch` (0.1.0 is 100, 1.2.3 is

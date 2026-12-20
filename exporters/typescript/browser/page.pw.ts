@@ -101,6 +101,14 @@ test("ESO-Hub links and redaction match the Python tool", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("the page shows its version", async ({ page }) => {
+  const project = join(import.meta.dirname, "../package.json");
+  const { version } = JSON.parse(readFileSync(project, "utf8")) as { version: string };
+  await page.goto(pathToFileURL(BUILT).href);
+  await expect(page.locator("footer")).toHaveText(`ESOExporter viewer ${version}`);
+  expect(problems).toEqual([]);
+});
+
 test("a file dropped on the page is read", async ({ page }) => {
   await page.goto(pathToFileURL(BUILT).href);
   await page.evaluate(

@@ -172,6 +172,8 @@ jobs:
             package:
               - 'src/**'
               - 'exporters/python/**'
+              # Its version must agree with the others.
+              - 'exporters/typescript/package.json'
               - 'schema/**'
               - 'tools/scripts/**'
               - 'LICENSE'
