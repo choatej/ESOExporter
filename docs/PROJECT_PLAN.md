@@ -201,7 +201,9 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
   user can find the post-processor without knowing about GitHub.
 - User documentation, which also gates the release (decided 2026-12-13): no release until the
   guide is written and matches what is being released.
-  - Usage: install, configure, export, post-process, clear.
+  - Usage: install, configure, export, post-process, clear. Say where the export file is
+    (`SavedVariables/ESOExporterData.lua`), since chat no longer names it, and list the commands as
+    `/eox help` does.
   - What to do with the data:
     - where to upload it (ESO-Hub; other sites only once supported);
     - how to use the hosted viewer;
@@ -411,7 +413,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | merged |
 | [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
 | [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and `clear all`, and wording that says what a clear removes (`feat/clear-scope`) | M8 | merged |
-| [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status` and `/eox help`, the data add-on listed as a library (`feat/brief-messages`) | M8 | open |
+| [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status` and `/eox help`, the data add-on listed as a library (`feat/brief-messages`) | M8 | merged |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
@@ -474,6 +476,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#80](https://github.com/choatej/ESOExporter/pull/80) | Notes on what to revisit from related projects (`docs/related-project-notes`) | merged |
 | [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | merged |
 | [#87](https://github.com/choatej/ESOExporter/pull/87) | Daily workflow that opens an issue when a newer game API version is on PTS or live (`ci/api-version-watch`) | merged |
+| [#92](https://github.com/choatej/ESOExporter/pull/92) | Hand off to `feat/packaging`: kickoff notes and merged rows (`docs/packaging-handoff`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -483,7 +486,8 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release, continued.** `feat/clear-scope` is done. Ask:
+**Next: M8, the first release, continued.** `feat/clear-scope` (#90) and `feat/brief-messages`
+(#91) are merged and checked in game. Ask:
 
 1. Which M8 row next? Recommendation: `feat/packaging` (the add-on zip, a Python wheel that works
    once installed, the manifest checks). The release rows build on it, and it needs no setup.
