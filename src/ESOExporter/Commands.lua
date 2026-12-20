@@ -1,10 +1,12 @@
 -- ESOExporter.Commands
 -- The pure half of the slash commands: parse the text, choose the topics, word the replies.
 -- ESOExporter.lua registers /esoexport and its alias /eox and does the game calls.
--- Commands are added as they are needed; so far `save`, `names` and `clear`.
+-- Commands are added as they are needed; so far `save`, `status`, `names`, `clear` and `help`.
 --
+--   /esoexport help                   lists the commands, as does /esoexport on its own
 --   /esoexport save                   every effective topic (the tree's defaults plus the settings screen's choices)
 --   /esoexport save character.stats   every topic under a group, or one topic, whatever its setting
+--   /esoexport status                 says how much is stored, how big and how old
 --   /esoexport names                  reads every id's name again for what is stored
 --   /esoexport names sets quests      only those tables
 --   /esoexport clear                  removes nothing; says what the two commands below remove
@@ -13,8 +15,28 @@
 
 local Commands = {}
 
-Commands.USAGE =
-    "Usage: /esoexport save [topic or group id ...] | names [table ...] | clear character|all  (alias /eox)"
+-- A slash command inside a chat line, colored to set it apart without quotes that might get typed.
+local COMMAND_COLOR = "|cE6C35C"
+function Commands.Command(text)
+    return COMMAND_COLOR .. text .. "|r"
+end
+local command = Commands.Command
+
+--- The reply to `help`, and to the command on its own: one chat line each.
+Commands.HELP = {
+    "ESOExporter commands (" .. command("/esoexport") .. " works too):",
+    command("/eox save") .. " - save the topics switched on in settings",
+    command("/eox save <id>") .. " - save one topic or group, e.g. character.stats",
+    command("/eox status") .. " - how much is stored",
+    command("/eox clear character") .. " - remove this character's export",
+    command("/eox clear all") .. " - remove every export",
+    command("/eox names") .. " - read the id names again",
+    command("/eox help") .. " - this list",
+}
+
+Commands.UNKNOWN_COMMAND = "ESOExporter: unknown command. " .. command("/eox help") .. " lists them."
+
+local RELOAD = command("/reloadui") .. " to write the file."
 
 --- Split the command text into lower-case words.
 function Commands.Parse(text)
@@ -74,29 +96,28 @@ end
 
 --- The one line printed when a save that runs across frames starts.
 function Commands.StartLine(count)
-    return "ESOExporter: saving " .. plural(count, "topic", "topics") .. " in the background..."
+    return "ESOExporter: saving " .. plural(count, "topic", "topics") .. "..."
 end
 
--- What no kind of clear touches, and when the change reaches the disk.
-local AFTER_CLEAR = " Settings and downloaded files are kept. The export file is updated on /reloadui, logout or quit."
-
 local function cleared(count, what)
-    return "ESOExporter: cleared " .. plural(count, "stored topic", "stored topics") .. what .. "." .. AFTER_CLEAR
+    return "ESOExporter: cleared " .. plural(count, "topic", "topics") .. what .. "."
 end
 
 --- The reply to a `clear` that does not say how much, which removes nothing.
-Commands.CLEAR_HELP = "ESOExporter: nothing was removed. /eox clear character removes this character's stored "
-    .. "topics; /eox clear all removes those of every character and the account. Settings and downloaded "
-    .. "files are kept."
+Commands.CLEAR_HELP = "ESOExporter: nothing was removed. "
+    .. command("/eox clear character")
+    .. " removes this character's stored topics; "
+    .. command("/eox clear all")
+    .. " removes those of every character and the account. Settings and downloaded files are kept."
 
 --- The line printed after every stored export is removed.
 function Commands.ClearedLine(count)
-    return cleared(count, ", for all characters and the account")
+    return cleared(count, " (all characters and the account)")
 end
 
 --- The line printed after the current character's export is removed.
 function Commands.ClearedCharacterLine(count)
-    return cleared(count, " for this character; other characters and the account data are kept")
+    return cleared(count, " for this character")
 end
 
 --- The line printed after auto-clear removes the topics saved more than `days` days ago.
@@ -104,11 +125,12 @@ function Commands.AutoClearedLine(count, days)
     return cleared(count, " older than " .. plural(days, "day", "days"))
 end
 
+--- The line printed after the house storage is saved by itself.
+Commands.HOUSE_SAVED = "ESOExporter: saved the house storage. " .. RELOAD
+
 --- The line printed after `names` has read the names again.
 function Commands.NamesLine(count)
-    return "ESOExporter: read "
-        .. plural(count, "name", "names")
-        .. " again. The file is written on /reloadui, logout or quit."
+    return "ESOExporter: read " .. plural(count, "name", "names") .. ". " .. RELOAD
 end
 
 --- The line printed when some ids could not be looked up.
@@ -140,11 +162,13 @@ function Commands.Summary(result, written)
     if result.dropped > 0 then
         parts[#parts + 1] = plural(result.dropped, "value", "values") .. " dropped"
     end
-    local file = ". The file is written on /reloadui, logout or quit (SavedVariables/ESOExporterData.lua)."
+    local line = table.concat(parts, "; ")
     if written then
-        file = ". The export file is written (SavedVariables/ESOExporterData.lua)."
+        line = line .. "; the file is written."
+    else
+        line = line .. ". " .. RELOAD
     end
-    local lines = { table.concat(parts, "; ") .. file }
+    local lines = { line }
     if result.discarded then
         table.insert(
             lines,

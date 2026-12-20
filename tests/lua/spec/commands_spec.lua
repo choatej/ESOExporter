@@ -50,8 +50,8 @@ end)
 
 describe("Commands.StartLine", function()
     it("says how many topics will be saved", function()
-        eq(Commands.StartLine(1), "ESOExporter: saving 1 topic in the background...")
-        eq(Commands.StartLine(12), "ESOExporter: saving 12 topics in the background...")
+        eq(Commands.StartLine(1), "ESOExporter: saving 1 topic...")
+        eq(Commands.StartLine(12), "ESOExporter: saving 12 topics...")
     end)
 end)
 
@@ -85,7 +85,7 @@ describe("Commands.Summary", function()
             failed = { { id = "a.d", message = string.rep("x", 3000) } },
             dropped = 0,
         })
-        truthy(lines[1]:find("The export file is written", 1, true), lines[1])
+        truthy(lines[1]:find("the file is written", 1, true), lines[1])
         falsy(lines[1]:find("/reloadui", 1, true))
         eq(#lines[2], 500)
     end)

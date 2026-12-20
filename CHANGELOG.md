@@ -8,6 +8,10 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- `/esoexport help`, or `/esoexport` on its own, lists the commands.
+- `/esoexport status` says how many topics are stored, for whom, how big and how old. Chat
+  messages are shorter, and the commands in them are colored. `ESOExporterData` is marked as a
+  library, so the add-on list shows it with the libraries.
 - `/esoexport clear character` removes only the current character's stored topics, and removing
   everything is now `/esoexport clear all`; a bare `clear` removes nothing and names both. The login
   reminder, the chat replies and the settings screen's button, now "Clear all exports", say what a

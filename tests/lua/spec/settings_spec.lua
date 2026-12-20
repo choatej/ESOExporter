@@ -3,6 +3,7 @@
 ESO.Load("src/ESOExporter/TopicTreeData.lua")
 ESO.Load("src/ESOExporter/TopicTree.lua")
 ESO.Load("src/ESOExporter/Presets.lua")
+ESO.Load("src/ESOExporter/Commands.lua")
 ESO.Load("src/ESOExporter/Settings.lua")
 
 local TopicTree = ESOExporter.TopicTree

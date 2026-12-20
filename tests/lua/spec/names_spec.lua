@@ -183,7 +183,7 @@ describe("ESOExporter names", function()
         eq(ESOExporterData.names.kinds.classes["2"], "old")
         SLASH_COMMANDS["/eox"]("names")
         eq(ESOExporterData.names.kinds.classes["2"], "class 2")
-        truthy(lastLine(game):find("read 5 names again", 1, true))
+        truthy(lastLine(game):find("read 5 names", 1, true))
     end)
 
     it("says when there is nothing to name, or no such table", function()

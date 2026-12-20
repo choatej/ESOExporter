@@ -2,6 +2,7 @@
 
 ESO.Load("src/LibExportStore/LibExportStore.lua")
 ESO.Load("src/ESOExporter/Names.lua")
+ESO.Load("src/ESOExporter/Commands.lua")
 ESO.Load("src/ESOExporter/Cleanup.lua")
 
 local Cleanup = ESOExporter.Cleanup
@@ -15,24 +16,28 @@ end
 
 describe("Cleanup", function()
     it("says nothing when nothing is stored", function()
-        eq(Cleanup.Reminder(Cleanup.Summary(nil), NOW), nil)
-        eq(Cleanup.Reminder(Cleanup.Summary({ meta = {} }), NOW), nil)
+        eq(Cleanup.Reminder(Cleanup.Summary(nil)), nil)
+        eq(Cleanup.Reminder(Cleanup.Summary({ meta = {} })), nil)
     end)
 
-    it("reminds with the count, size and age", function()
+    it("reminds with the count and size", function()
         local one = { characters = { a = { topics = { t = entry(0) } } } }
         eq(
-            Cleanup.Reminder(Cleanup.Summary(one), NOW),
-            "ESOExporter: 1 exported topic is stored (about 6 KB), saved today."
-                .. " /eox clear all removes all of them, /eox clear character only this character's;"
-                .. " settings and downloaded files are kept."
+            Cleanup.Reminder(Cleanup.Summary(one)),
+            "ESOExporter: 1 topic stored (about 6 KB). |cE6C35C/eox clear|r to remove."
         )
-        local two = { characters = { a = { topics = { t = entry(0), u = entry(3) } } } }
+    end)
+
+    it("reports what is stored for whom, its size and when it was saved", function()
+        eq(Cleanup.Status(nil, "a", NOW), "ESOExporter: nothing is stored.")
+        local container = {
+            account = { topics = { t = entry(9) } },
+            characters = { a = { topics = { t = entry(3), u = entry(4) } }, b = { topics = { t = entry(5) } } },
+        }
         eq(
-            Cleanup.Reminder(Cleanup.Summary(two), NOW),
-            "ESOExporter: 2 exported topics are stored (about 12 KB), the oldest saved 3 days ago."
-                .. " /eox clear all removes all of them, /eox clear character only this character's;"
-                .. " settings and downloaded files are kept."
+            Cleanup.Status(container, "a", NOW),
+            "ESOExporter: 4 topics stored, about 23 KB (this character 2, other characters 1, account 1)."
+                .. " Last saved 3 days ago."
         )
     end)
 
