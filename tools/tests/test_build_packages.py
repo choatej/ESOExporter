@@ -63,3 +63,17 @@ def test_versions_must_agree(tmp_path: Path) -> None:
     project.write_text('[project]\nversion = "0.1.0"\n', encoding="utf-8")
     with pytest.raises(packages.PackageError, match=r"0\.2\.0"):
         packages.release_version(tmp_path)
+
+
+def test_the_viewer_version_must_agree(tmp_path: Path) -> None:
+    manifest = tmp_path / "src" / "ESOExporter" / "ESOExporter.txt"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text("## Version: 0.2.0\n", encoding="utf-8")
+    project = tmp_path / packages.PYTHON_PROJECT / "pyproject.toml"
+    project.parent.mkdir(parents=True)
+    project.write_text('[project]\nversion = "0.2.0"\n', encoding="utf-8")
+    web = tmp_path / packages.WEB_PACKAGE
+    web.parent.mkdir(parents=True)
+    web.write_text('{"version": "0.1.0"}\n', encoding="utf-8")
+    with pytest.raises(packages.PackageError, match="viewer"):
+        packages.release_version(tmp_path)

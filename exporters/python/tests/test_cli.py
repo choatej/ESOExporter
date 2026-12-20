@@ -4,6 +4,7 @@ import copy
 import json
 import os
 import shutil
+import tomllib
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
@@ -39,6 +40,14 @@ def test_output_to_a_file(tmp_path: Path, capsys: pytest.CaptureFixture[str], op
     assert main([str(HAND_BUILT), option, str(path)]) == 0
     assert capsys.readouterr().out == ""
     assert path.read_bytes() == to_json(hand_built()).encode("utf-8")
+
+
+def test_version(capsys: pytest.CaptureFixture[str]) -> None:
+    project = tomllib.loads((ROOT / "exporters/python/pyproject.toml").read_text(encoding="utf-8"))
+    with pytest.raises(SystemExit) as stopped:
+        main(["--version"])
+    assert stopped.value.code == 0
+    assert capsys.readouterr().out == f"esoexport {project['project']['version']}\n"
 
 
 def test_markdown_format(capsys: pytest.CaptureFixture[str]) -> None:

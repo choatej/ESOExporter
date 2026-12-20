@@ -235,8 +235,8 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
 - The manifest checks in [CI_AND_RELEASES.md](CI_AND_RELEASES.md): the `## APIVersion` floor and
   known `## DependsOn` names are done (`feat/packaging`); `## AddOnVersion` matching `## Version`
   comes with `ci/release-please`.
-- Both post-processors report their version (`esoexport --version`, a line on the page), which the
-  bug template already asks for.
+- Both post-processors report their version (`esoexport --version`, a line at the foot of the page),
+  which the bug template already asks for. Done (`feat/version-reporting`).
 - Publish the viewer to GitHub Pages from the release.
 - Bring the existing docs up to date for release: `CHANGELOG.md` (statements that are no longer
   true, and what the 0.1.0 notes say), `README.md`, `CONTRIBUTING.md` ("planned" layout,
@@ -346,7 +346,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93) |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -415,9 +415,9 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and `clear all`, and wording that says what a clear removes (`feat/clear-scope`) | M8 | merged |
 | [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status` and `/eox help`, the data add-on listed as a library (`feat/brief-messages`) | M8 | merged |
 | [#93](https://github.com/choatej/ESOExporter/pull/93) | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | merged |
+| [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | merged |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
-| planned | Version reporting in both post-processors (`feat/version-reporting`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | planned | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | planned |
@@ -486,20 +486,26 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release, continued.** `feat/packaging` builds the add-on zip, the wheel
-and the sdist (`task package`; `tools/scripts/build_packages.py`). Ask:
+**Next: M8, the first release, continued.** Both post-processors now report their version
+(`feat/version-reporting`). Ask:
 
 1. Which M8 row next? Recommendation: `ci/release-please`, if the token below exists; otherwise
-   `feat/version-reporting`, which needs no setup.
+   `docs/release-cleanup`, which needs no setup.
+   - `ci/release-please`: release-please config, version markers in every place listed under
+     "Versioning" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) (the viewer's version is in
+     `package.json` and `package-lock.json`), the `## AddOnVersion` derivation and its check, and
+     the changelog switch.
+   - `docs/release-cleanup`: the files listed in the M8 milestone above (`CHANGELOG.md`,
+     `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `ARCHITECTURE.md`).
 2. Is the fine-grained token for release pull requests made and stored as a repository secret? It
-   was not on 2026-12-20. It needs access to this repository only, with read and write for
-   Contents and Pull requests; the suggested secret name is `RELEASE_PLEASE_TOKEN`.
-3. Should `package` be a required check in the "main checks" ruleset? Recommendation: yes, added
-   by the maintainer; it reports on every pull request.
+   was not on 2026-12-20, and the maintainer chose to do it later. It needs access to this
+   repository only, with read and write for Contents and Pull requests; the suggested secret name
+   is `RELEASE_PLEASE_TOKEN`.
 
 Decided 2026-12-19: the changelog is generated by release-please, release pull requests use a
 fine-grained personal access token, the Python matrix stays as CI has it, and 0.1.0 has no release
-candidates. The platform checks and Safari come last, just before the release.
+candidates. The platform checks and Safari come last, just before the release. Decided 2026-12-20:
+`package` is a required check in the "main checks" ruleset (added that day).
 
 The round 1 results and export snapshots are in the maintainer's `<primary>/.local/checks/`. They
 are private and can be deleted once nobody wants to compare against them.

@@ -8,6 +8,8 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- Both post-processors say which version they are: `esoexport --version`, and a line at the foot
+  of the viewer page.
 - Release packages: the add-on zip, and a Python wheel and sdist that work without a checkout
   (they carry the schema). CI builds them and tests the installed wheel; `task package` does the
   same. Manifests are now also checked for an `## APIVersion` floor and known dependencies.

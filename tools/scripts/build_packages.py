@@ -36,6 +36,7 @@ ADDON_SUFFIXES = {".lua", ".xml", ".dds", ".txt", ".addon", ".md"}
 # A fixed time, so the same files always give the same zip.
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 PYTHON_PROJECT = "exporters/python"
+WEB_PACKAGE = "exporters/typescript/package.json"
 # Where the installed package looks for the schema (esoexporter/schema.py).
 PACKAGED_SCHEMA = "src/esoexporter/_schema/v1"
 FIXTURE = "schema/fixtures/hand-built/ESOExporterData.lua"
@@ -47,13 +48,16 @@ class PackageError(RuntimeError):
 
 
 def release_version(root: Path) -> str:
-    """The one version of the repository, which the add-on and the Python project must agree on."""
+    """The repository's one version, which the add-on and both post-processors must agree on."""
     manifest = root / "src" / "ESOExporter" / "ESOExporter.txt"
     addon = parse_manifest(manifest.read_text(encoding="utf-8"))[0].get("Version")
     project = root / PYTHON_PROJECT / "pyproject.toml"
     python = tomllib.loads(project.read_text(encoding="utf-8"))["project"]["version"]
     if addon != python:
         raise PackageError(f"the add-on is version {addon} but the Python project is {python}")
+    web = json.loads((root / WEB_PACKAGE).read_text(encoding="utf-8"))["version"]
+    if addon != web:
+        raise PackageError(f"the add-on is version {addon} but the viewer is {web}")
     return python
 
 
