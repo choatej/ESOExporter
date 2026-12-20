@@ -411,7 +411,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#88](https://github.com/choatej/ESOExporter/pull/88) | ESO-Hub link: keep its end when clicked in a terminal, and leave consumables out (`fix/esohub-trailing`) | M7.5 | merged |
 | [#89](https://github.com/choatej/ESOExporter/pull/89) | Send ESO-Hub the skill line's ability for a bar slot (`fix/esohub-bar-skills`) | M7.5 | merged |
 | [#90](https://github.com/choatej/ESOExporter/pull/90) | `/eox clear character` and `clear all`, and wording that says what a clear removes (`feat/clear-scope`) | M8 | merged |
-| [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status`, the data add-on listed as a library (`feat/brief-messages`) | M8 | open |
+| [#91](https://github.com/choatej/ESOExporter/pull/91) | Shorter chat messages, colored commands, `/eox status` and `/eox help`, the data add-on listed as a library (`feat/brief-messages`) | M8 | open |
 | planned | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | planned |
 | planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |

@@ -8,6 +8,7 @@ the project follows [Semantic Versioning](https://semver.org/) once it is releas
 
 ### Added
 
+- `/esoexport help`, or `/esoexport` on its own, lists the commands.
 - `/esoexport status` says how many topics are stored, for whom, how big and how old. Chat
   messages are shorter, and the commands in them are colored. `ESOExporterData` is marked as a
   library, so the add-on list shows it with the libraries.

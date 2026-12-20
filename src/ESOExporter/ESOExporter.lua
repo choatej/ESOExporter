@@ -243,7 +243,11 @@ end
 
 function Exporter.HandleCommand(text)
     local words = Exporter.Commands.Parse(text)
-    if words[1] == "save" then
+    if #words == 0 or (words[1] == "help" and #words == 1) then
+        for _, line in ipairs(Exporter.Commands.HELP) do
+            Print(line)
+        end
+    elseif words[1] == "save" then
         local ids = {}
         for i = 2, #words do
             ids[#ids + 1] = words[i]
@@ -260,7 +264,7 @@ function Exporter.HandleCommand(text)
     elseif words[1] == "clear" and words[2] == "character" and #words == 2 then
         Exporter.ClearCharacter()
     else
-        Print(Exporter.Commands.USAGE)
+        Print(Exporter.Commands.UNKNOWN_COMMAND)
     end
 end
 

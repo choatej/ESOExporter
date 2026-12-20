@@ -1,8 +1,9 @@
 -- ESOExporter.Commands
 -- The pure half of the slash commands: parse the text, choose the topics, word the replies.
 -- ESOExporter.lua registers /esoexport and its alias /eox and does the game calls.
--- Commands are added as they are needed; so far `save`, `status`, `names` and `clear`.
+-- Commands are added as they are needed; so far `save`, `status`, `names`, `clear` and `help`.
 --
+--   /esoexport help                   lists the commands, as does /esoexport on its own
 --   /esoexport save                   every effective topic (the tree's defaults plus the settings screen's choices)
 --   /esoexport save character.stats   every topic under a group, or one topic, whatever its setting
 --   /esoexport status                 says how much is stored, how big and how old
@@ -21,7 +22,19 @@ function Commands.Command(text)
 end
 local command = Commands.Command
 
-Commands.USAGE = "Usage: " .. command("/eox save [id ...] | status | names [table ...] | clear character|all")
+--- The reply to `help`, and to the command on its own: one chat line each.
+Commands.HELP = {
+    "ESOExporter commands (" .. command("/esoexport") .. " works too):",
+    command("/eox save") .. " - save the topics switched on in settings",
+    command("/eox save <id>") .. " - save one topic or group, e.g. character.stats",
+    command("/eox status") .. " - how much is stored",
+    command("/eox clear character") .. " - remove this character's export",
+    command("/eox clear all") .. " - remove every export",
+    command("/eox names") .. " - read the id names again",
+    command("/eox help") .. " - this list",
+}
+
+Commands.UNKNOWN_COMMAND = "ESOExporter: unknown command. " .. command("/eox help") .. " lists them."
 
 local RELOAD = command("/reloadui") .. " to write the file."
 
