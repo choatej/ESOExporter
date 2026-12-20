@@ -1,7 +1,7 @@
 # Contributing to ESOExporter
 
-Thanks for your interest. The project is pre-alpha, so the best first step is to
-open an issue to discuss what you want to change.
+Thanks for your interest. The project is young, so the best first step is to open
+an issue to discuss what you want to change.
 
 ## Development environment
 
@@ -63,19 +63,19 @@ Say "stacked on #N" in the description. Merge in order, parent first:
 3. Check that `git diff origin/main --stat` lists only the child's own changes,
    then squash-merge it.
 
-## Repository layout (planned)
+## Repository layout
 
 ```text
-src/<AddOn>/       the add-on (folder name must match its manifest name)
-src/<Lib>/         the export library (own manifest, IsLibrary)
-schema/            the versioned data contract and golden fixtures
+src/ESOExporter/       the add-on (folder name must match its manifest name)
+src/ESOExporterData/   the data add-on that owns the export file
+src/LibExportStore/    the export library (own manifest, IsLibrary)
+schema/                the versioned data contract, topic tree and golden fixtures
 exporters/python/      Python post-processor
-exporters/typescript/  default post-processor
+exporters/typescript/  default post-processor (the viewer)
 tools/                 development scripts, not shipped
-docs/              design notes
+tests/lua/             offline Lua tests
+docs/                  design, plan and development notes
 ```
-
-Directories appear as the corresponding pull requests land.
 
 ## Code style
 
