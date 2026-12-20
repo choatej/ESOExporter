@@ -55,6 +55,7 @@ Decisions made with the maintainer:
 - The topic tree is a fresh one, nothing ported from CharacterMarkdown's config.
 - Presets are applied once and then freely changed; users make none of their own.
 - Export everything the API answers, not only what the default UI shows, zeros included.
+- Chat messages are short, with no verbosity setting; commands in them are colored, not quoted.
 - A switched-off topic is removed from the saved data by a save with no topic names.
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
 - Records keep raw ids; the add-on stores the game's names for them beside the records, and the

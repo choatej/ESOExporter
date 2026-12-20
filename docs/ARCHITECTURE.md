@@ -423,7 +423,7 @@ ESOExporterData.names = {
   data is owned by a separate small add-on. Splitting keeps the data file easy
   to find, parse and delete. **Decided: separate.** A small data add-on
   `ESOExporterData` (`src/ESOExporterData/`, which lists the `ESOExporterData` global and has
-  no code) owns the export file; the main add-on depends on it and on `LibExportStore`.
+  no code, and marked `IsLibrary` so the add-on list shows it with the libraries *(verify)*) owns the export file; the main add-on depends on it and on `LibExportStore`.
 - SavedVariables are loaded into memory at login, so stored exports cost memory
   and load time until cleared. Exports are therefore meant to be short-lived.
 - The file is written only on `/reloadui`, logout or quit, so a clear reaches
@@ -434,14 +434,17 @@ ESOExporterData.names = {
 Once per UI load, at the first `EVENT_PLAYER_ACTIVATED` (so also after a reload), `Cleanup.lua`
 (pure) first removes entries older than the auto-clear setting (never, 7 or 30 days; never by
 default), then, unless the reminder is switched off, prints one line if exports are stored: how
-many topics, an estimated size, the oldest one's age and how to clear them. The add-on cannot know
+many topics and an estimated size, and the command that removes them. `/esoexport status` adds who
+they belong to and when the last was saved. The add-on cannot know
 whether a post-processor ran, so it goes by age and size. `/esoexport clear all`, or a confirmed button
 in the panel, removes every character's and the account's exports. `/esoexport clear character`
 removes only the current character's, and leaves `meta`, which says whose server the rest is from;
 there is no per-server scope, since a file holds one server's data. A bare `/esoexport clear`
 removes nothing and names both commands, so the wider one has to be typed on purpose (decided
 2026-12-20: a bare `save` covers only the current character and the account). Auto-clear and both commands
-keep the settings, cannot reach downloaded files, and say so in chat. The file on disk follows at the next reload, logout or quit. A clear leaves an export holding only `meta`,
+keep the settings and cannot reach downloaded files; the bare `clear` reply and the button's warning say so.
+Chat lines are kept short, with no setting for longer ones, and commands in them are colored rather
+than quoted (decided 2026-12-20). The file on disk follows at the next reload, logout or quit. A clear leaves an export holding only `meta`,
 never nil: the game does not write a SavedVariables file whose global is nil, so the old file would
 stay and load again (found in game).
 

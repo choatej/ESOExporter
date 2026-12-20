@@ -194,7 +194,7 @@ function Exporter.Clear()
     -- would stay on disk and load again. An export with only `meta` is valid and empty.
     ESOExporterData = { meta = Meta() }
     if count == 0 then
-        Print("ESOExporter: there were no stored exports.")
+        Print("ESOExporter: nothing to clear.")
     else
         Print(Exporter.Commands.ClearedLine(count))
     end
@@ -208,7 +208,7 @@ function Exporter.ClearCharacter()
     local removed
     ESOExporterData, removed = Exporter.Cleanup.RemoveCharacter(ESOExporterData, GetCurrentCharacterId())
     if removed == 0 then
-        Print("ESOExporter: there were no stored exports for this character.")
+        Print("ESOExporter: nothing to clear for this character.")
     else
         Print(Exporter.Commands.ClearedCharacterLine(removed))
     end
@@ -249,6 +249,8 @@ function Exporter.HandleCommand(text)
             ids[#ids + 1] = words[i]
         end
         Exporter.Save(ids)
+    elseif words[1] == "status" and #words == 1 then
+        Print(Exporter.Cleanup.Status(ESOExporterData, GetCurrentCharacterId(), GetTimeStamp()))
     elseif words[1] == "names" then
         Exporter.RebuildNames({ unpack(words, 2) })
     elseif words[1] == "clear" and #words == 1 then
@@ -352,7 +354,7 @@ local function SaveHouseStorage()
         end
         if announceHouseSave then
             announceHouseSave = false
-            Print("ESOExporter: saved the house storage. The file is written on /reloadui, logout or quit.")
+            Print(Exporter.Commands.HOUSE_SAVED)
         end
     end
 end
@@ -394,7 +396,7 @@ local function Greet()
         Print(Exporter.Settings.MISSING_LIBRARY_HINT)
     end
     if Exporter.settings.reminder then
-        local line = Exporter.Cleanup.Reminder(Exporter.Cleanup.Summary(ESOExporterData), now)
+        local line = Exporter.Cleanup.Reminder(Exporter.Cleanup.Summary(ESOExporterData))
         if line then
             Print(line)
         end

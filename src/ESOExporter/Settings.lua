@@ -19,9 +19,10 @@ Settings.NOTE = "Choose what to export; your choices apply to all your character
     .. "loads at every login, so switch them on only when you need them."
 
 --- Shown when LibAddonMenu-2.0 is not installed, so there is no settings screen.
-Settings.MISSING_LIBRARY_HINT = "ESOExporter: there is no settings screen because LibAddonMenu-2.0 is not "
-    .. "installed (it is optional). Install it from ESOUI to choose topics; until then /eox save saves the "
-    .. "default topics, and /eox save <topic id> saves a named one."
+Settings.MISSING_LIBRARY_HINT = "ESOExporter: no settings screen without LibAddonMenu-2.0 (optional, from "
+    .. "ESOUI). "
+    .. ESOExporter.Commands.Command("/eox save")
+    .. " saves the default topics."
 
 Settings.HEAVY_TOOLTIP = "Large: can add megabytes to the saved file. Off by default."
 
@@ -163,7 +164,8 @@ function Settings.Controls(index, overrides, isAvailable, actions, saved)
             isDangerous = true,
             warning = "Removes every stored export, for all your characters and the account. Your settings and "
                 .. "any files you have downloaded are kept. To remove only this character's, type "
-                .. "/eox clear character.",
+                .. ESOExporter.Commands.Command("/eox clear character")
+                .. ".",
         }
     end
     return controls

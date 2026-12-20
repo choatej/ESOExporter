@@ -34,27 +34,44 @@ function Cleanup.Size(summary)
 end
 
 --- The login reminder line, or nil when nothing is stored.
-function Cleanup.Reminder(summary, now)
+function Cleanup.Reminder(summary)
     if summary.entries == 0 then
         return nil
     end
-    local age = ""
-    if summary.oldest then
-        local days = math.floor((now - summary.oldest) / DAY)
-        if days < 1 then
-            age = ", saved today"
-        else
-            age = ", the oldest saved " .. plural(days, "day", "days") .. " ago"
-        end
-    end
     return "ESOExporter: "
-        .. plural(summary.entries, "exported topic is", "exported topics are")
+        .. plural(summary.entries, "topic", "topics")
         .. " stored ("
         .. Cleanup.Size(summary)
-        .. ")"
-        .. age
-        .. ". /eox clear all removes all of them, /eox clear character only this character's;"
-        .. " settings and downloaded files are kept."
+        .. "). "
+        .. ESOExporter.Commands.Command("/eox clear")
+        .. " to remove."
+end
+
+--- The reply to `status`: what is stored, for whom, how big and how old.
+function Cleanup.Status(container, characterId, now)
+    local summary = Cleanup.Summary(container)
+    if summary.entries == 0 then
+        return "ESOExporter: nothing is stored."
+    end
+    local characters = type(container.characters) == "table" and container.characters or {}
+    local mine = LibExportStore.Summarize(characters[characterId]).entries
+    local account = LibExportStore.Summarize(container.account).entries
+    local line = "ESOExporter: "
+        .. plural(summary.entries, "topic", "topics")
+        .. " stored, "
+        .. Cleanup.Size(summary)
+        .. " (this character "
+        .. mine
+        .. ", other characters "
+        .. (summary.entries - mine - account)
+        .. ", account "
+        .. account
+        .. ")."
+    if summary.newest then
+        local days = math.floor((now - summary.newest) / DAY)
+        line = line .. " Last saved " .. (days < 1 and "today." or plural(days, "day", "days") .. " ago.")
+    end
+    return line
 end
 
 -- Remove the old entries of one owner (the account, or a character). Returns how many, and
