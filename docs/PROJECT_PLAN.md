@@ -421,7 +421,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
-| [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | open |
+| [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
+| [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | open |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -496,6 +497,10 @@ the maintainer the questions below in one batch, each with a recommendation.
    and Pull requests read and write) and run `tools/set-release-token.sh`, which checks it and stores it.
 3. Did you read the user guide against the add-on? Its release gate is your confirmation when you
    approve the release; the macOS and Steam paths in it are still unchecked.
+
+Scope of `ci/release-please`: [CI_AND_RELEASES.md](CI_AND_RELEASES.md), "Versioning" (bump rules,
+`initial-version` 0.1.0, which files carry the version, the `AddOnVersion` formula), "Release process"
+and "Release PR token". Pull requests it opens must start CI, which is why it uses the token.
 
 The `[Unreleased]` section of `CHANGELOG.md` is now a short, player-facing draft of the 0.1.0 notes.
 `ci/release-please` must carry it into the 0.1.0 release, since the generated notes would otherwise
