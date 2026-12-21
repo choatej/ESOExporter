@@ -209,6 +209,22 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     - how to use the hosted viewer;
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
+  - Screenshots also gate the release (decided 2026-12-20): no release until the guide carries them.
+    They live in `docs/images/` as PNG, each under about 200 KB, one window size, with alt text and a
+    caption. Must have:
+    1. the settings screen (preset, topic groups, **Save and reload**), with the large topics visible;
+    2. the viewer with a loaded, redacted export (file picker, Markdown view, downloads, ESO-Hub
+       link and language box, Redact);
+    3. the viewer before a file is loaded.
+
+    Should have: the chat output of `/eox save` and `/eox status`; the character-select add-ons list
+    with the three folders ticked; `SavedVariables` showing `ESOExporterData.lua` beside
+    `ESOExporterSettings.lua`; the ESO-Hub Build Editor with an imported link; redaction before and
+    after. Skip the command line (a code block is clearer) and gamepad mode (unchecked).
+    They must show no real character, account or guild names, no Windows user name in a path, and
+    come from a scrubbed fixture or a throwaway character. The viewer ones can come from a fixture
+    through the headless Chromium setup the browser tests use. Check that `task package` and the
+    Markdown lint accept the images and that the links survive in the release files.
 - Clearer clearing. Done (`feat/clear-scope`): `/eox clear all` removes everything in the export
   file (every character and the account data), `/eox clear character` only this character's export,
   and a bare `/eox clear` removes nothing and names both (decided 2026-12-20: a bare `save` covers
@@ -423,6 +439,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | open |
+| planned | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | planned |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -497,6 +514,11 @@ the maintainer the questions below in one batch, each with a recommendation.
    and Pull requests read and write) and run `tools/set-release-token.sh`, which checks it and stores it.
 3. Did you read the user guide against the add-on? Its release gate is your confirmation when you
    approve the release; the macOS and Steam paths in it are still unchecked.
+4. Screenshots gate the release (see M8, "User documentation"). Which to capture yourself (the
+   settings screen, chat output, character select and the Build Editor need the game or a browser
+   session) and which can I generate from a fixture (the two viewer shots)? Recommendation: you take
+   the in-game ones, I generate the viewer ones and wire all of them into the guide in one PR
+   (`docs/guide-screenshots`).
 
 Scope of `ci/release-please`: [CI_AND_RELEASES.md](CI_AND_RELEASES.md), "Versioning" (bump rules,
 `initial-version` 0.1.0, which files carry the version, the `AddOnVersion` formula), "Release process"
