@@ -422,6 +422,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
+| [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | open |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
