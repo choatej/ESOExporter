@@ -211,7 +211,9 @@ from the add-on they were released with.
   separate token *(verify when building `ci/release-artifacts`)*.
 - **Documentation gates a release** (decided 2026-12-13): the user guide in the M8 milestone of
   [PROJECT_PLAN.md](PROJECT_PLAN.md) is written and matches the version being released. A job
-  cannot judge that, so the maintainer confirms it when approving the release.
+  cannot judge that, so the maintainer confirms it when approving the release. The guide also
+  carries its screenshots (decided 2026-12-20; the list is in the plan), with no personal data in
+  them.
 - The release job builds from the tagged commit in a clean runner. Attestations and
   `SHA256SUMS` let anyone check a download.
 - Release-please opens its pull requests with the default token, and pull requests

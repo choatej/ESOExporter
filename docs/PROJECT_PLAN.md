@@ -209,6 +209,22 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     - how to use the hosted viewer;
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
+  - Screenshots also gate the release (decided 2026-12-20): no release until the guide carries them.
+    They live in `docs/images/` as PNG, each under about 200 KB, one window size, with alt text and a
+    caption. Must have:
+    1. the settings screen (preset, topic groups, **Save and reload**), with the large topics visible;
+    2. the viewer with a loaded, redacted export (file picker, Markdown view, downloads, ESO-Hub
+       link and language box, Redact);
+    3. the viewer before a file is loaded.
+
+    Should have: the chat output of `/eox save` and `/eox status`; the character-select add-ons list
+    with the three folders ticked; `SavedVariables` showing `ESOExporterData.lua` beside
+    `ESOExporterSettings.lua`; the ESO-Hub Build Editor with an imported link; redaction before and
+    after. Skip the command line (a code block is clearer) and gamepad mode (unchecked).
+    They must show no real character, account or guild names, no Windows user name in a path, and
+    come from a scrubbed fixture or a throwaway character. The viewer ones can come from a fixture
+    through the headless Chromium setup the browser tests use. Check that `task package` and the
+    Markdown lint accept the images and that the links survive in the release files.
 - Clearer clearing. Done (`feat/clear-scope`): `/eox clear all` removes everything in the export
   file (every character and the account data), `/eox clear character` only this character's export,
   and a bare `/eox clear` removes nothing and names both (decided 2026-12-20: a bare `save` covers
@@ -427,6 +443,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#100](https://github.com/choatej/ESOExporter/pull/100) | Dependabot: Python group, 2 updates (`dependabot/uv/python-3197b3900e`) | M8 | merged |
 | [#101](https://github.com/choatej/ESOExporter/pull/101) | Dependabot: uv-build 0.14 (`dependabot/uv/uv-build-gte-0.14.0-and-lt-0.15`) | M8 | merged |
 | [#102](https://github.com/choatej/ESOExporter/pull/102) | Screenshots in the user guide gate the first release (`docs/screenshots-gate`) | M8 | merged |
+| planned | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | planned |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -482,6 +499,10 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | merged |
 | [#87](https://github.com/choatej/ESOExporter/pull/87) | Daily workflow that opens an issue when a newer game API version is on PTS or live (`ci/api-version-watch`) | merged |
 | [#92](https://github.com/choatej/ESOExporter/pull/92) | Hand off to `feat/packaging`: kickoff notes and merged rows (`docs/packaging-handoff`) | merged |
+| [#99](https://github.com/choatej/ESOExporter/pull/99) | Bump `@playwright/test` to 1.66.1 | merged |
+| [#100](https://github.com/choatej/ESOExporter/pull/100) | Bump two Python dev dependencies | merged |
+| [#101](https://github.com/choatej/ESOExporter/pull/101) | Update the `uv-build` requirement to 0.14 | merged |
+| [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -504,6 +525,11 @@ config, markers, `AddOnVersion` sync and the `release-please` workflow). Ask:
    PyPI trusted publishing, and publishing the draft release), then `ci/pages`.
 4. Did you read the user guide against the add-on? Its release gate is your confirmation when you
    approve the release; the macOS and Steam paths in it are still unchecked.
+4. Screenshots gate the release (see M8, "User documentation"). Which to capture yourself (the
+   settings screen, chat output, character select and the Build Editor need the game or a browser
+   session) and which can I generate from a fixture (the two viewer shots)? Recommendation: you take
+   the in-game ones, I generate the viewer ones and wire all of them into the guide in one PR
+   (`docs/guide-screenshots`).
 
 Notes for `ci/release-artifacts`: releases are created as drafts with the tag already made, so it
 must publish them after attaching the files. README wording that says nothing is released changes
