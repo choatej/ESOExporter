@@ -234,7 +234,7 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
   README and metadata no longer assume a checkout. The add-on zip is built by the same script.
 - The manifest checks in [CI_AND_RELEASES.md](CI_AND_RELEASES.md): the `## APIVersion` floor and
   known `## DependsOn` names are done (`feat/packaging`); `## AddOnVersion` matching `## Version`
-  comes with `ci/release-please`.
+  is done (`ci/release-please`).
 - Both post-processors report their version (`esoexport --version`, a line at the foot of the page),
   which the bug template already asks for. Done (`feat/version-reporting`).
 - Publish the viewer to GitHub Pages from the release.

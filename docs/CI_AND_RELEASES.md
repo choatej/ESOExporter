@@ -38,8 +38,8 @@ versions, so changing the matrix means updating the ruleset's required checks to
 manifest file name; every file listed in a manifest exists; `## Title`, `## APIVersion`
 and `## AddOnVersion` are present and numeric; no `## APIVersion` is older than the floor
 (`API_VERSION_FLOOR` in `check_hygiene.py`); and `## DependsOn` and `## OptionalDependsOn` name
-only known add-ons. Still to add, with the release-please pull request: `## AddOnVersion`
-matching the version derived from `## Version`.
+only known add-ons; and `## AddOnVersion` equals the value derived from `## Version`
+(`add_on_version` in `check_hygiene.py`).
 
 **Personal-data guard**: fails if a tracked file matches paths `.gitignore` already
 blocks, or if a fixture contains an `@account` name or a character name not on the
@@ -106,6 +106,16 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
   - `exporters/typescript/package.json` and `package-lock.json`, from which the viewer takes
     the version it shows;
   - `CHANGELOG.md` (generated; see Decisions).
+- **How it is wired** (`ci/release-please`): `release-please-config.json` and
+  `.release-please-manifest.json` (empty, so `initial-version` applies) at the root; the workflow
+  `release-please.yml` runs on pushes to `main` with `RELEASE_PLEASE_TOKEN`. The release PR is
+  titled `chore(release): X.Y.Z` (the `pr-title` check allows that scope) and the GitHub release is
+  a draft with the tag created at once (`draft`, `force-tag-creation`), for `ci/release-artifacts`
+  to attach files and publish. Manifests, `ESOExporter.lua` and `pyproject.toml` carry
+  `x-release-please` markers (in a manifest, `#` comment lines around `## Version`, since a trailing
+  comment would become part of the value); the two `package.json` files are edited by JSON path. The
+  workflow's second job, on the release branch, runs `tools/scripts/sync_versions.py` for
+  `## AddOnVersion` and `uv lock` for `uv.lock`, and commits the result with the same token.
 - **`## AddOnVersion`** is an integer the game compares, so it must grow with the
   semver. Derive it as `major * 10000 + minor * 100 + patch` (0.1.0 is 100, 1.2.3 is
   10203). A script computes it, the `repo-hygiene` job checks the manifests agree, and
@@ -270,7 +280,7 @@ is where their numbers and links go once they are opened.
 |---|---|---|---|
 | `ci/workflow` | CI workflow, PR title check, Dependabot, README badge ([#10](https://github.com/choatej/ESOExporter/pull/10)); the checks are required by the ruleset | housekeeping | merged |
 | `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests | M8 | done |
-| `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch | M8 | planned |
+| `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch | M8 | done |
 | `ci/release-artifacts` | Release job: build, checksums, attestations, upload; PyPI trusted publishing | M8 | planned |
 | `ci/pages` | Publish the viewer to GitHub Pages from the release | M8 | planned |
 | `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | merged |

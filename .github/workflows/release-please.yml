@@ -1,0 +1,73 @@
+name: Release PR
+
+# Keeps a standing release pull request up to date from the Conventional Commit titles on main,
+# and on its merge creates the tag and a draft GitHub release. See docs/CI_AND_RELEASES.md,
+# "Versioning" and "Release PR token".
+#
+# It runs with RELEASE_PLEASE_TOKEN, a fine-grained personal access token, not the default token:
+# pull requests and pushes made with the default token do not start other workflows, so the
+# required checks would never run on the release pull request.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: release-please
+    runs-on: ubuntu-latest
+    # The workflow never runs for a fork, which has no secret.
+    if: github.repository == 'choatej/ESOExporter'
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      pr: ${{ steps.release.outputs.pr }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # release-please edits the version fields it has markers or paths for. Two things it cannot do
+  # are done here, on the release branch, so the release pull request is complete and CI checks it:
+  # `## AddOnVersion` (computed from `## Version`) and the version of `esoexporter` in uv.lock.
+  derived-versions:
+    name: derived-versions
+    needs: release-please
+    if: needs.release-please.outputs.pr != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the release branch name
+        id: branch
+        env:
+          PR: ${{ needs.release-please.outputs.pr }}
+        run: echo "name=$(printf '%s' "$PR" | jq -r .headBranchName)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.branch.outputs.name }}
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Sync AddOnVersion and uv.lock
+        run: |
+          python3 tools/scripts/sync_versions.py
+          uv lock
+      - name: Commit what changed
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore(release): sync AddOnVersion and uv.lock"
+          git push

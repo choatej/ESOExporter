@@ -8,6 +8,6 @@
 
 ## Checklist
 
-- [ ] CHANGELOG updated under `[Unreleased]` (if user-visible)
+- [ ] PR title is a Conventional Commit written for players if user-visible (it becomes the changelog entry)
 - [ ] Docs updated (if behaviour or layout changed)
 - [ ] No personal data (real SavedVariables, account names) in the diff
