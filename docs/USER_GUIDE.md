@@ -1,0 +1,185 @@
+# ESOExporter user guide
+
+ESOExporter copies information about your characters and account out of The Elder Scrolls Online
+into a file, so you can read it, share it or turn it into a build link without typing it in. It has
+two parts: an **add-on** that runs in the game, and a **viewer** (or a command line) that reads the
+file outside the game.
+
+This guide is for version 0.1.0. It covers the PC, macOS and Steam Deck game, not consoles, and the
+add-on is in English only.
+
+## How it works
+
+ESO add-ons cannot write files. The game writes one file for each add-on, called SavedVariables,
+only when you reload the UI (`/reloadui`), log out or quit. So the steps are always:
+
+1. In game, choose what to save and save it.
+2. Reload the UI, log out or quit, so the game writes the file.
+3. Open the file in the viewer, or run `esoexport` on it.
+
+The viewer runs in your browser and uploads nothing.
+
+## Install
+
+Take the files from the [latest release](https://github.com/choatej/ESOExporter/releases).
+
+1. Unzip the add-on zip into the game's `AddOns` folder. It adds three folders: `ESOExporter`,
+   `ESOExporterData` and `LibExportStore`.
+2. Optional, from [ESOUI](https://www.esoui.com/): **LibAddonMenu-2.0** gives you the settings
+   screen (without it the add-on works through chat commands only), and **LibAsync** spreads a save
+   across several frames so the game does not stutter.
+3. Start the game and make sure add-ons are allowed on the character-select screen.
+
+Where the game folder is (it holds `AddOns` and `SavedVariables`):
+
+| System | Folder |
+|---|---|
+| Windows | `Documents\Elder Scrolls Online\live` (OneDrive may move `Documents`) |
+| macOS | `~/Documents/Elder Scrolls Online/live` |
+| Linux (Steam, Proton) | inside the game's Proton prefix, for example `~/.steam/steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live` |
+| Steam Deck | the Linux path above |
+
+The macOS and Steam paths have not been checked on those systems yet. If yours differs, search for
+`ESOExporterData.lua` after a first save.
+
+## Save your data
+
+### With the settings screen
+
+Open **Settings > Add-Ons > ESOExporter**.
+
+1. Pick a **preset**: *Default*, *Everything*, or *ESO-Hub build* (only what the ESO-Hub link
+   needs). A preset only sets the checkboxes. Change any of them afterwards and the preset shows as
+   *Custom*.
+2. Tick or untick groups and topics. Your choices apply to all your characters.
+3. Press **Save and reload**. The UI reloads and the game writes the file.
+
+Saving also **removes what you have switched off** from this character's stored data, so the file
+matches your choices.
+
+Some topics can be large (the bank, backpack, craft bag, house storage, furnishing vault, achievements, collectibles,
+antiquities, recipes, motifs and completed quests). They are off by default. Every topic that is on makes the file
+bigger, and the game loads the file at every login, so switch large topics on only when you need
+them.
+
+### With chat commands
+
+`/esoexport` and `/eox` are the same command.
+
+| Command | What it does |
+|---|---|
+| `/eox save` | Saves the topics that are switched on in settings. Then type `/reloadui`. |
+| `/eox save character.stats` | Saves one topic or a whole group, whether or not it is switched on. Nothing is removed. |
+| `/eox status` | Says how much is stored, how big it is and how old. |
+| `/eox names` | Reads the game's names for the stored ids again. `/eox names sets quests` does only those tables. |
+| `/eox clear character` | Removes this character's stored export. |
+| `/eox clear all` | Removes every stored export, for all characters and the account. |
+| `/eox help` | Lists the commands. |
+
+`/eox clear` on its own removes nothing; it says what the two forms remove. Your settings and any
+files you have already downloaded are kept in every case.
+
+### What is saved
+
+Groups of topics, each of which you can switch on or off:
+
+- **Character:** identity, stats (resources, offense, defense, advanced), worn gear and quickslots,
+  active effects, ally, memento, emote and tool wheels, skill lines and skill bars, champion points
+  (assigned and slotted), carried currencies, titles, antiquities, crafting knowledge, experience,
+  quests, Alliance War rank, the summoned companion and the backpack.
+- **Account:** currencies, the bank, house storage, the furnishing vault, the craft bag,
+  achievements, collectibles, guild memberships, houses and companions unlocked.
+
+The file keeps the game's ids and also stores the game's names for them, so the viewer can show
+names. Everything the game will tell the add-on is saved, zeros included, not only what its own
+screens show.
+
+**House storage and the furnishing vault** can only be read inside a house you own. If they are
+switched on, the add-on saves them by itself when you enter one.
+
+### Things to know
+
+- **One file holds one server's data and one game account's data.** Saving on another server or
+  account replaces what was stored from the first, and says so in chat.
+- A character's data is only as new as its last save. Characters you have not saved since changing
+  something show the older data.
+- At login a chat line says how much is stored. Switch that off with *Remind me at login*. *Clear
+  old exports automatically* can remove topics saved more than 7 or 30 days ago.
+
+## Open the file
+
+The file is `ESOExporterData.lua`, in the `SavedVariables` folder beside `AddOns`. Copy it
+somewhere if you like; the add-on never reads it back from there.
+
+### The viewer
+
+Open the viewer's HTML file in a browser, then choose the file or drop it on the page.
+
+- Each character gets a Markdown view: identity, stats, worn gear, skill bars, and a count for
+  each other topic.
+- **Download JSON** is the whole export in a structured form. **Download Markdown** is the text
+  view. Use the JSON for your own scripts.
+- **ESO-Hub:** a link per character that opens the build in the
+  [ESO-Hub Build Editor](https://eso-hub.com/en/build-editor). The language box sets the language
+  of that page.
+- **Redact** replaces character and guild names and ids, and leaves out the server and nicknames.
+  Tick it before you share an export.
+
+It has been tried in Firefox and Brave on Windows. Safari has not been checked yet.
+
+### The command line
+
+For scripts and automation. It needs Python 3.11 or newer.
+
+```sh
+uv tool install ./esoexporter-0.1.0-py3-none-any.whl   # or: pipx install <the same file>
+esoexport ESOExporterData.lua --format markdown -o build.md
+esoexport ESOExporterData.lua --redact -o export.json
+esoexport ESOExporterData.lua --format esohub --character "My Character"
+```
+
+All the options are in the [Python README](../exporters/python/README.md).
+
+## ESO-Hub build links
+
+1. Pick the **ESO-Hub build** preset, press **Save and reload**.
+2. Open the file in the viewer (or run `esoexport --format esohub`) and open the character's link.
+3. **Check the build.** ESO-Hub does not publish the link's format, so compare the result with
+   your character.
+
+What to expect: the link carries the role, curse, gear (sets, traits, enchants), skills and scribed
+skills, passives, champion points and mundus. It carries **no** food, drink, potions or poisons, no
+character name and no vampire stage. ESO-Hub drops a shield that has no set, and asks for a set when
+you add equipment by hand. A character with no identity data gets no link.
+
+## Sharing an export safely
+
+An export holds your character names, guild names, server, account-linked data and item links.
+Before you post or send one:
+
+- Use **Redact** in the viewer or `--redact` on the command line.
+- Never post `ESOExporterData.lua` itself. It holds everything you saved, unredacted.
+- Check the output; redaction covers names, ids and the server, and item links are unchanged.
+
+## Cleaning up
+
+Stored data stays in SavedVariables until you remove it. `/eox clear character` and
+`/eox clear all` (or the *Clear all exports* button) remove it. To stop the add-on completely,
+delete or disable its three folders; the file `ESOExporterData.lua` can be deleted when the game is
+closed.
+
+## Troubleshooting
+
+| Problem | What to try |
+|---|---|
+| No settings screen | LibAddonMenu-2.0 is missing. Install it, or use the chat commands. |
+| `/eox` does nothing | The add-on is not enabled for this character, or add-ons are off at character select. |
+| The file is missing or old | The game writes it only on `/reloadui`, logout or quit. Reload, then look again. |
+| The file is very large or logins are slow | Switch off large topics (bank, backpack, craft bag, house storage, achievements, collectibles), save again to remove them, and reload. |
+| A topic is missing from the viewer | It was switched off, or the save said "not readable now", which keeps earlier data. Check the chat line printed after the save. |
+| House storage is missing | Save while inside a house you own, with the topic switched on. |
+| A name shows as an id | Run `/eox names`, then reload. |
+| The viewer says it cannot read the file | Use the file from `SavedVariables/ESOExporterData.lua`, not `ESOExporterSettings.lua`, and make sure it is not empty. |
+
+To report a problem, use the [issue tracker](https://github.com/choatej/ESOExporter/issues) and
+attach a **redacted** export, not the original file.

@@ -421,7 +421,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
-| planned | User guide: usage and what to do with the data (`docs/user-guide`) | M8 | planned |
+| [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | open |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -486,17 +486,16 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release, continued.** The existing docs are up to date
-(`docs/release-cleanup`). Ask:
+**Next: M8, the first release, continued.** The existing docs are up to date and the user guide
+(`docs/USER_GUIDE.md`) is written. Ask:
 
-1. Which M8 row next? Recommendation: `docs/user-guide`, which gates the release and needs no
-   setup; `ci/release-please` if the token below exists.
-2. Where should the guide live? Recommendation: `docs/USER_GUIDE.md`, linked from `README.md`, so
-   it is versioned with the code and the ESOUI listing can link to it.
-3. Is the fine-grained token for release pull requests stored as a repository secret? It was not on
-   2026-12-20, and the maintainer chose to do it later. It needs access to this repository only,
-   with read and write for Contents and Pull requests; the suggested secret name is
-   `RELEASE_PLEASE_TOKEN`.
+1. Which M8 row next? Recommendation: `ci/release-please` once the token below is stored (it is the
+   only row that needs you first); until then `ci/release-artifacts` or `ci/pages`, which do not.
+2. Is `RELEASE_PLEASE_TOKEN` stored? It was not on 2026-12-20. Create the fine-grained token as
+   "Release PR token" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) says (this repository only; Contents
+   and Pull requests read and write) and run `tools/set-release-token.sh`, which checks it and stores it.
+3. Did you read the user guide against the add-on? Its release gate is your confirmation when you
+   approve the release; the macOS and Steam paths in it are still unchecked.
 
 The `[Unreleased]` section of `CHANGELOG.md` is now a short, player-facing draft of the 0.1.0 notes.
 `ci/release-please` must carry it into the 0.1.0 release, since the generated notes would otherwise

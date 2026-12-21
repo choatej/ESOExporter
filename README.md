@@ -53,6 +53,8 @@ Nothing is released yet. From 0.1.0, each
 
 ## Use
 
+The [user guide](docs/USER_GUIDE.md) has the full steps. In short:
+
 1. In game, choose topics in the add-on's settings and press **Save and reload**, or type
    `/eox save` and then `/reloadui`. `/eox help` lists the commands.
 2. Open `SavedVariables/ESOExporterData.lua`, beside the `AddOns` folder, in the viewer or with

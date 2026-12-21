@@ -29,5 +29,6 @@ The first release, 0.1.0. Checked in game on API 101051 (game 12.1.7).
   character, JSON and Markdown downloads, redaction and ESO-Hub Build Editor links.
 - **`esoexport`**, a Python command line with the same outputs.
 - **`LibExportStore`**, the library that splits and sanitizes data so SavedVariables can hold it.
+- A [user guide](docs/USER_GUIDE.md): install, save, open, share safely and troubleshoot.
 
 The add-on is in English only.
