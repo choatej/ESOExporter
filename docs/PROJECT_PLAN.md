@@ -438,7 +438,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
-| [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | open |
+| [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
 | planned | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | planned |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
@@ -495,6 +495,10 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#83](https://github.com/choatej/ESOExporter/pull/83) | Record the session's in-game findings and the next step (`docs/session-notes`) | merged |
 | [#87](https://github.com/choatej/ESOExporter/pull/87) | Daily workflow that opens an issue when a newer game API version is on PTS or live (`ci/api-version-watch`) | merged |
 | [#92](https://github.com/choatej/ESOExporter/pull/92) | Hand off to `feat/packaging`: kickoff notes and merged rows (`docs/packaging-handoff`) | merged |
+| [#99](https://github.com/choatej/ESOExporter/pull/99) | Bump `@playwright/test` to 1.66.1 | merged |
+| [#100](https://github.com/choatej/ESOExporter/pull/100) | Bump two Python dev dependencies | merged |
+| [#101](https://github.com/choatej/ESOExporter/pull/101) | Update the `uv-build` requirement to 0.14 | merged |
+| [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
