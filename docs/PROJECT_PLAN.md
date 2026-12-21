@@ -497,8 +497,9 @@ config, markers, `AddOnVersion` sync and the `release-please` workflow). Ask:
 1. Did the first `release-please` run on `main` open a release PR? Check the Actions tab. Things that
    were not verified offline: the `package-lock.json` JSON path, how it updated `CHANGELOG.md`, and
    the token's Pull requests write grant. Fix what it shows before the next row.
-2. The 0.1.0 notes. The `[Unreleased]` draft in `CHANGELOG.md` is untouched. Recommendation: replace
-   the generated section in the release PR by hand once; or ask for a step that does it.
+2. The 0.1.0 notes. The `[Unreleased]` draft in `CHANGELOG.md` is carried into the release PR's
+   changelog section and body by `carry_notes.py`. Read both in the release PR; the carry step is
+   also untested against real release-please output.
 3. Which M8 row next? Recommendation: `ci/release-artifacts` (build, checksums, attestations, upload,
    PyPI trusted publishing, and publishing the draft release), then `ci/pages`.
 4. Did you read the user guide against the add-on? Its release gate is your confirmation when you

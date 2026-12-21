@@ -115,7 +115,11 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
   `x-release-please` markers (in a manifest, `#` comment lines around `## Version`, since a trailing
   comment would become part of the value); the two `package.json` files are edited by JSON path. The
   workflow's second job, on the release branch, runs `tools/scripts/sync_versions.py` for
-  `## AddOnVersion` and `uv lock` for `uv.lock`, and commits the result with the same token.
+  `## AddOnVersion` and `uv lock` for `uv.lock`, and commits the result with the same token. It
+  also runs `tools/scripts/carry_notes.py`: text under `## [Unreleased]` in `CHANGELOG.md` replaces
+  the generated notes for the version, in the file and in the release PR body (which becomes the
+  release notes). This is how the hand-written 0.1.0 notes are carried; with nothing under
+  `[Unreleased]` it does nothing, and it is safe to repeat.
 - **`## AddOnVersion`** is an integer the game compares, so it must grow with the
   semver. Derive it as `major * 10000 + minor * 100 + patch` (0.1.0 is 100, 1.2.3 is
   10203). A script computes it, the `repo-hygiene` job checks the manifests agree, and

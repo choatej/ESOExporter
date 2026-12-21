@@ -40,7 +40,9 @@ jobs:
 
   # release-please edits the version fields it has markers or paths for. Two things it cannot do
   # are done here, on the release branch, so the release pull request is complete and CI checks it:
-  # `## AddOnVersion` (computed from `## Version`) and the version of `esoexporter` in uv.lock.
+  # `## AddOnVersion` (computed from `## Version`), the version of `esoexporter` in uv.lock, and
+  # carrying hand-written notes: text under `## [Unreleased]` in CHANGELOG.md replaces the generated
+  # notes for the version, in the file and in the pull request body (tools/scripts/carry_notes.py).
   derived-versions:
     name: derived-versions
     needs: release-please
@@ -61,6 +63,12 @@ jobs:
         run: |
           python3 tools/scripts/sync_versions.py
           uv lock
+      - name: Carry the hand-written release notes
+        id: version
+        run: |
+          version=$(sed -n 's/^## Version: *//p' src/ESOExporter/ESOExporter.txt)
+          echo "number=$version" >> "$GITHUB_OUTPUT"
+          python3 tools/scripts/carry_notes.py changelog CHANGELOG.md "$version"
       - name: Commit what changed
         run: |
           if git diff --quiet; then
@@ -69,5 +77,21 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore(release): sync AddOnVersion and uv.lock"
+          git commit -am "chore(release): sync AddOnVersion and uv.lock, carry the release notes"
           git push
+      # The GitHub release's notes are the release pull request's body, so it gets the same text.
+      - name: Put the same notes in the pull request body
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          PR: ${{ needs.release-please.outputs.pr }}
+          VERSION: ${{ steps.version.outputs.number }}
+        run: |
+          number=$(printf '%s' "$PR" | jq -r .number)
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq .body > "$RUNNER_TEMP/body.md"
+          cp "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/body.before.md"
+          python3 tools/scripts/carry_notes.py body "$RUNNER_TEMP/body.md" CHANGELOG.md "$VERSION"
+          if cmp -s "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/body.before.md"; then
+            echo "The body already has the notes."
+          else
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -F body=@"$RUNNER_TEMP/body.md"
+          fi

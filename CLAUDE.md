@@ -116,7 +116,7 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
   `git config user.email 401076+choatej@users.noreply.github.com`.
 - Keep docs in the same PR as the change: `ARCHITECTURE.md`, `PROJECT_PLAN.md`
   (PR table). Do not edit `CHANGELOG.md`: release-please generates it from the PR title (the
-  `[Unreleased]` 0.1.0 draft stays until the first release PR, see the plan's kickoff notes).
+  `[Unreleased]` 0.1.0 draft is carried into the release PR by `tools/scripts/carry_notes.py`).
 - After a merge, sync local `main` (`git pull --ff-only`) and delete the branch.
 - Badges and topics: no ESOUI badge or topic until an ESOUI listing exists; CI
   badge only once a workflow exists.
