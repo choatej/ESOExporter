@@ -426,7 +426,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#99](https://github.com/choatej/ESOExporter/pull/99) | Dependabot: Playwright 1.66.1 (`dependabot/npm_and_yarn/exporters/typescript/npm-f2518155b2`) | M8 | merged |
 | [#100](https://github.com/choatej/ESOExporter/pull/100) | Dependabot: Python group, 2 updates (`dependabot/uv/python-3197b3900e`) | M8 | merged |
 | [#101](https://github.com/choatej/ESOExporter/pull/101) | Dependabot: uv-build 0.14 (`dependabot/uv/uv-build-gte-0.14.0-and-lt-0.15`) | M8 | merged |
-| [#102](https://github.com/choatej/ESOExporter/pull/102) | Screenshots in the user guide gate the first release (`docs/screenshots-gate`) | M8 | open |
+| [#102](https://github.com/choatej/ESOExporter/pull/102) | Screenshots in the user guide gate the first release (`docs/screenshots-gate`) | M8 | merged |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
