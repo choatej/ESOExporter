@@ -346,7 +346,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95) |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95), [#103](https://github.com/choatej/ESOExporter/pull/103) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -417,12 +417,16 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#93](https://github.com/choatej/ESOExporter/pull/93) | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | merged |
 | [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | merged |
 | [#95](https://github.com/choatej/ESOExporter/pull/95) | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | merged |
-| planned | release-please versioning and release PRs (`ci/release-please`) | M8 | planned |
+| [#103](https://github.com/choatej/ESOExporter/pull/103) | release-please versioning and release PRs (`ci/release-please`) | M8 | open |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
-| [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | open |
+| [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
+| [#99](https://github.com/choatej/ESOExporter/pull/99) | Dependabot: Playwright 1.66.1 (`dependabot/npm_and_yarn/exporters/typescript/npm-f2518155b2`) | M8 | merged |
+| [#100](https://github.com/choatej/ESOExporter/pull/100) | Dependabot: Python group, 2 updates (`dependabot/uv/python-3197b3900e`) | M8 | merged |
+| [#101](https://github.com/choatej/ESOExporter/pull/101) | Dependabot: uv-build 0.14 (`dependabot/uv/uv-build-gte-0.14.0-and-lt-0.15`) | M8 | merged |
+| [#102](https://github.com/choatej/ESOExporter/pull/102) | Screenshots in the user guide gate the first release (`docs/screenshots-gate`) | M8 | open |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -487,25 +491,22 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release, continued.** The existing docs are up to date and the user guide
-(`docs/USER_GUIDE.md`) is written. Ask:
+**Next: M8, the first release, continued.** `ci/release-please` is #103 (the
+config, markers, `AddOnVersion` sync and the `release-please` workflow). Ask:
 
-1. Which M8 row next? Recommendation: `ci/release-please` once the token below is stored (it is the
-   only row that needs you first); until then `ci/release-artifacts` or `ci/pages`, which do not.
-2. Is `RELEASE_PLEASE_TOKEN` stored? It was not on 2026-12-20. Create the fine-grained token as
-   "Release PR token" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md) says (this repository only; Contents
-   and Pull requests read and write) and run `tools/set-release-token.sh`, which checks it and stores it.
-3. Did you read the user guide against the add-on? Its release gate is your confirmation when you
+1. Did the first `release-please` run on `main` open a release PR? Check the Actions tab. Things that
+   were not verified offline: the `package-lock.json` JSON path, how it updated `CHANGELOG.md`, and
+   the token's Pull requests write grant. Fix what it shows before the next row.
+2. The 0.1.0 notes. The `[Unreleased]` draft in `CHANGELOG.md` is untouched. Recommendation: replace
+   the generated section in the release PR by hand once; or ask for a step that does it.
+3. Which M8 row next? Recommendation: `ci/release-artifacts` (build, checksums, attestations, upload,
+   PyPI trusted publishing, and publishing the draft release), then `ci/pages`.
+4. Did you read the user guide against the add-on? Its release gate is your confirmation when you
    approve the release; the macOS and Steam paths in it are still unchecked.
 
-Scope of `ci/release-please`: [CI_AND_RELEASES.md](CI_AND_RELEASES.md), "Versioning" (bump rules,
-`initial-version` 0.1.0, which files carry the version, the `AddOnVersion` formula), "Release process"
-and "Release PR token". Pull requests it opens must start CI, which is why it uses the token.
-
-The `[Unreleased]` section of `CHANGELOG.md` is now a short, player-facing draft of the 0.1.0 notes.
-`ci/release-please` must carry it into the 0.1.0 release, since the generated notes would otherwise
-list every commit since the start. `README.md` describes the release artifacts as coming, so change
-that wording when 0.1.0 is out.
+Notes for `ci/release-artifacts`: releases are created as drafts with the tag already made, so it
+must publish them after attaching the files. README wording that says nothing is released changes
+when 0.1.0 is out. `RELEASE_PLEASE_TOKEN` expires; put its date in your calendar.
 
 Decided 2026-12-19: the changelog is generated by release-please, release pull requests use a
 fine-grained personal access token, the Python matrix stays as CI has it, and 0.1.0 has no release
