@@ -1,5 +1,5 @@
 ## Title: ESOExporter
-## Author: Jon Choate
+## Author: choatej
 ## Version: 0.1.0
 ## AddOnVersion: 1
 ## APIVersion: 101051

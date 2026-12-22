@@ -5,7 +5,7 @@ description = "Post-processing tools for ESOExporter SavedVariables exports"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Jon Choate" }]
+authors = [{ name = "choatej" }]
 keywords = ["elder-scrolls-online", "eso", "savedvariables"]
 classifiers = [
     "Development Status :: 3 - Alpha",
