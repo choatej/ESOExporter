@@ -498,7 +498,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#99](https://github.com/choatej/ESOExporter/pull/99) | Bump `@playwright/test` to 1.66.1 | merged |
 | [#100](https://github.com/choatej/ESOExporter/pull/100) | Bump two Python dev dependencies | merged |
 | [#101](https://github.com/choatej/ESOExporter/pull/101) | Update the `uv-build` requirement to 0.14 | merged |
-| [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | open |
+| [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | merged |
+| [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
