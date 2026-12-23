@@ -433,7 +433,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#93](https://github.com/choatej/ESOExporter/pull/93) | Add-on and Python packaging, install test and manifest checks (`feat/packaging`) | M8 | merged |
 | [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | merged |
 | [#95](https://github.com/choatej/ESOExporter/pull/95) | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | merged |
-| [#103](https://github.com/choatej/ESOExporter/pull/103) | release-please versioning and release PRs (`ci/release-please`) | M8 | open |
+| [#103](https://github.com/choatej/ESOExporter/pull/103) | release-please versioning and release PRs (`ci/release-please`) | M8 | merged |
 | planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
@@ -499,6 +499,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#100](https://github.com/choatej/ESOExporter/pull/100) | Bump two Python dev dependencies | merged |
 | [#101](https://github.com/choatej/ESOExporter/pull/101) | Update the `uv-build` requirement to 0.14 | merged |
 | [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | merged |
+| [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.

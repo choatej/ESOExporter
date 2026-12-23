@@ -291,7 +291,7 @@ local function RegisterSettingsPanel()
     LibAddonMenu2:RegisterAddonPanel(panelName, {
         type = "panel",
         name = ADDON_NAME,
-        author = "Jon Choate",
+        author = "choatej",
         version = Exporter.VERSION,
         registerForRefresh = true, -- greys and un-greys children when a parent changes
         registerForDefaults = true,

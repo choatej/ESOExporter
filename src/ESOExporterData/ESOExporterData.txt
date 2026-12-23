@@ -1,5 +1,5 @@
 ## Title: ESOExporter Data
-## Author: Jon Choate
+## Author: choatej
 # x-release-please-start-version
 ## Version: 0.1.0
 # x-release-please-end
