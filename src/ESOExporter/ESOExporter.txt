@@ -1,7 +1,9 @@
 ## Title: ESOExporter
 ## Author: choatej
+# x-release-please-start-version
 ## Version: 0.1.0
-## AddOnVersion: 1
+# x-release-please-end
+## AddOnVersion: 100
 ## APIVersion: 101051
 ## DependsOn: LibExportStore>=1 ESOExporterData>=1
 ## OptionalDependsOn: LibAsync LibAddonMenu-2.0

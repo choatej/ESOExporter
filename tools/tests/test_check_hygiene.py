@@ -57,7 +57,8 @@ def test_fixtures_need_an_allow_list(tmp_path: Path) -> None:
 
 
 GOOD_MANIFEST = (
-    "## Title: Lib\n## AddOnVersion: 1\n## APIVersion: 101051 101052\n; comment\nLib.lua\n"
+    "## Title: Lib\n## Version: 0.1.0\n## AddOnVersion: 100\n"
+    "## APIVersion: 101051 101052\n; comment\nLib.lua\n"
 )
 
 
@@ -71,10 +72,11 @@ def test_manifest_ok(tmp_path: Path) -> None:
     ("manifest", "expected"),
     [
         (GOOD_MANIFEST.replace("Lib.lua", "Other.lua"), "Other.lua"),
-        (GOOD_MANIFEST.replace("## AddOnVersion: 1\n", ""), "AddOnVersion"),
+        (GOOD_MANIFEST.replace("## AddOnVersion: 100\n", ""), "AddOnVersion"),
         (GOOD_MANIFEST.replace("101051 101052", "abc"), "APIVersion"),
-        (GOOD_MANIFEST.replace("AddOnVersion: 1", "AddOnVersion: 1.0"), "integer"),
-        ("## Title: Lib\n## AddOnVersion: 1\n## APIVersion: 1\n", "no files"),
+        (GOOD_MANIFEST.replace("AddOnVersion: 100", "AddOnVersion: 1.0"), "integer"),
+        ("## Title: Lib\n## Version: 0.1.0\n## AddOnVersion: 100\n## APIVersion: 1\n", "no files"),
+        (GOOD_MANIFEST.replace("AddOnVersion: 100", "AddOnVersion: 1"), "needs 100"),
     ],
 )
 def test_manifest_problems(tmp_path: Path, manifest: str, expected: str) -> None:
