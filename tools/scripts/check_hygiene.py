@@ -41,6 +41,7 @@ PLAN_PR_ROW = re.compile(r"^\|\s*\[#(\d+)\]\([^)]*?/pull/(\d+)\)\s*\|.*\|\s*([^|
 
 ACCOUNT_NAME = re.compile(r"(?<![\w.@])@[A-Za-z0-9][A-Za-z0-9_\-]{2,}")
 CHARACTER_NAME = re.compile(r"""["']?name["']?\]?\s*[=:]\s*["']([^"']*)["']""")
+SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 MANIFEST_KEY = re.compile(r"^##\s*([A-Za-z]+)\s*:\s*(.*?)\s*$")
 
 # The oldest API version any manifest may declare: the only one the add-on supports.
@@ -111,6 +112,17 @@ def check_fixture_names(root: Path, files: Iterable[str]) -> list[str]:
     return problems
 
 
+def add_on_version(version: str) -> int:
+    """The integer the game compares: major * 10000 + minor * 100 + patch (0.1.0 is 100)."""
+    match = SEMVER.match(version)
+    if not match:
+        raise ValueError(f"not a release version: {version!r}")
+    major, minor, patch = map(int, match.groups())
+    if minor > 99 or patch > 99:
+        raise ValueError(f"{version}: minor and patch must be 99 or less for ## AddOnVersion")
+    return major * 10000 + minor * 100 + patch
+
+
 def parse_manifest(text: str) -> tuple[dict[str, str], list[str]]:
     """Return the `## Key: value` directives and the listed file paths."""
     directives: dict[str, str] = {}
@@ -125,6 +137,24 @@ def parse_manifest(text: str) -> tuple[dict[str, str], list[str]]:
         elif not line.startswith(("#", ";")) and "$(" not in line:
             listed.append(line.replace("\\", "/"))
     return directives, listed
+
+
+def check_add_on_version(label: object, directives: dict[str, str]) -> list[str]:
+    """## AddOnVersion must be what ## Version works out to."""
+    if "Version" not in directives:
+        return [f"{label}: missing ## Version"]
+    if not directives.get("AddOnVersion", "").isdigit():
+        return []  # reported separately
+    try:
+        expected = add_on_version(directives["Version"])
+    except ValueError as error:
+        return [f"{label}: {error}"]
+    if int(directives["AddOnVersion"]) != expected:
+        return [
+            f"{label}: ## AddOnVersion is {directives['AddOnVersion']} but ## Version "
+            f"{directives['Version']} needs {expected} (tools/scripts/sync_versions.py fixes it)"
+        ]
+    return []
 
 
 def check_manifests(root: Path) -> list[str]:
@@ -162,6 +192,7 @@ def check_manifests(root: Path) -> list[str]:
                     )
         if "AddOnVersion" in directives and not directives["AddOnVersion"].isdigit():
             problems.append(f"{label}: ## AddOnVersion must be an integer")
+        problems.extend(check_add_on_version(label, directives))
         if not listed:
             problems.append(f"{label}: lists no files")
         for name in listed:

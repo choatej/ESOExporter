@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "esoexporter",
+      "include-component-in-tag": false,
+      "initial-version": "0.1.0",
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": true,
+      "pull-request-title-pattern": "chore(release): ${version}",
+      "draft": true,
+      "force-tag-creation": true,
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        "src/ESOExporter/ESOExporter.txt",
+        "src/ESOExporterData/ESOExporterData.txt",
+        "src/LibExportStore/LibExportStore.txt",
+        "src/ESOExporter/ESOExporter.lua",
+        "exporters/python/pyproject.toml",
+        { "type": "json", "path": "exporters/typescript/package.json", "jsonpath": "$.version" },
+        {
+          "type": "json",
+          "path": "exporters/typescript/package-lock.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "exporters/typescript/package-lock.json",
+          "jsonpath": "$.packages[''].version"
+        }
+      ]
+    }
+  }
+}

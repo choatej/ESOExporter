@@ -29,7 +29,7 @@ settings or secrets.
    - Markdown changed: `task markdown:check`
    - code that touches the game: describe the in-game check and the game version in the PR body
 4. **Update the docs in the same PR** (skip a file only if it truly does not apply):
-   - `CHANGELOG.md` under `[Unreleased]`
+   - not `CHANGELOG.md`: release-please generates it from the PR title, so write the title for players
    - `docs/ARCHITECTURE.md` if the design changed
    - `docs/PROJECT_PLAN.md`: milestone status table, and the pull request tables
    - if this PR finishes a step: `CLAUDE.md` "Where we are" and the plan's "Kickoff notes" for the
