@@ -522,11 +522,10 @@ config, markers, `AddOnVersion` sync and the `release-please` workflow). Ask:
    PyPI trusted publishing, and publishing the draft release), then `ci/pages`.
 4. Did you read the user guide against the add-on? Its release gate is your confirmation when you
    approve the release; the macOS and Steam paths in it are still unchecked.
-5. Screenshots gate the release (see M8, "User documentation"). Which to capture yourself (the
-   settings screen, chat output, character select and the Build Editor need the game or a browser
-   session) and which can I generate from a fixture (the two viewer shots)? Recommendation: you take
-   the in-game ones, I generate the viewer ones and wire all of them into the guide in one PR
-   (`docs/guide-screenshots`).
+5. The guide has its must-have screenshots. Three should-haves are missing: `SavedVariables` with
+   both files, the ESO-Hub Build Editor with an imported link, and redaction before and after. Add
+   them before the release? Recommendation: add the `SavedVariables` and Build Editor shots, and
+   skip the redaction pair, since the loaded viewer already shows Redact in use.
 
 Notes for `ci/release-artifacts`: releases are created as drafts with the tag already made, so it
 must publish them after attaching the files. README wording that says nothing is released changes
