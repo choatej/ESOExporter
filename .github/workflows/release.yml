@@ -1,0 +1,126 @@
+name: Release
+
+# Builds the files of a release from its tag, attaches them to the draft GitHub release that
+# release-please made, and publishes it. release-please.yml calls it when a release pull request
+# is merged. Run it by hand with a tag to finish a release that stopped half way; it only touches
+# a release that is still a draft. See docs/CI_AND_RELEASES.md, "Release process".
+#
+# Merging the release pull request is the maintainer's confirmation: nothing asks again.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      RELEASE_SCAN_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of the draft release, such as v0.1.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  # CI and CodeQL passed on the tagged commit, and no security alert is open.
+  gate:
+    name: release-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Check the tagged commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCAN_TOKEN: ${{ secrets.RELEASE_SCAN_TOKEN }}
+        run: |
+          python3 tools/scripts/release_gate.py --repo "$GITHUB_REPOSITORY" --sha "$(git rev-parse HEAD)"
+
+  # No secrets and no write permission: it runs the project's and its dependencies' build code.
+  build:
+    name: release-build
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.11"
+          enable-cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Build the add-on zip, wheel and sdist
+        run: |
+          uv sync --locked --all-packages
+          uv run python tools/scripts/build_packages.py --check
+      - name: Build the viewer
+        working-directory: exporters/typescript
+        run: |
+          npm ci --no-audit --no-fund
+          npm run models
+          npm run build
+      - name: Name the files and write checksums
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          version="${TAG#v}"
+          cp exporters/typescript/dist/esoexporter.html "dist/esoexporter-viewer-$version.html"
+          cd dist
+          # Naming each file fails the job if one is missing or carries another version.
+          sha256sum "ESOExporter-$version.zip" "esoexporter-$version-py3-none-any.whl" \
+            "esoexporter-$version.tar.gz" "esoexporter-viewer-$version.html" > SHA256SUMS
+          mkdir ../release
+          awk '{print $2}' SHA256SUMS | xargs -I{} cp {} ../release/
+          cp SHA256SUMS ../release/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  publish:
+    name: release-publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Verify the downloaded files
+        working-directory: release
+        run: sha256sum --check SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release/*
+      - name: Attach the files and publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          if [ "$draft" != true ]; then
+            echo "$TAG is already published; leaving it alone." >&2
+            exit 1
+          fi
+          gh release upload "$TAG" release/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false

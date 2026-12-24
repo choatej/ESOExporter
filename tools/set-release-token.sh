@@ -5,6 +5,9 @@
 #   tools/set-release-token.sh             prompt for the token (input is hidden)
 #   tools/set-release-token.sh --check     only check the token; store nothing
 #   GH_RELEASE_TOKEN=... tools/set-release-token.sh    take the token from the environment
+#   tools/set-release-token.sh --scan      the same for RELEASE_SCAN_TOKEN, the read-only token
+#                                          the release gate reads security alerts with
+#                                          (--scan --check only checks it)
 #
 # GitHub cannot create a fine-grained token through its API, so you make it in the browser (the
 # steps are in the doc). This script then checks what that token can reach, and only if the checks
@@ -21,14 +24,20 @@ set -euo pipefail
 REPO="${REPO:-choatej/ESOExporter}"
 SECRET_NAME="RELEASE_PLEASE_TOKEN"
 check_only=0
-case "${1:-}" in
-    --check) check_only=1 ;;
-    "") ;;
-    *)
-        echo "usage: $0 [--check]" >&2
-        exit 2
-        ;;
-esac
+scan=0
+for arg in "$@"; do
+    case "$arg" in
+        --check) check_only=1 ;;
+        --scan)
+            scan=1
+            SECRET_NAME="RELEASE_SCAN_TOKEN"
+            ;;
+        *)
+            echo "usage: $0 [--scan] [--check]" >&2
+            exit 2
+            ;;
+    esac
+done
 
 for tool in gh curl; do
     command -v "$tool" > /dev/null || {
@@ -72,6 +81,30 @@ status="$(api -o /dev/null -w '%{http_code}' https://api.github.com/user)"
 }
 echo "ok: the token is valid"
 
+store() {
+    if [ "$check_only" = 1 ]; then
+        echo "Checks passed; nothing stored (--check)."
+        exit 0
+    fi
+    printf '%s' "$token" | gh secret set "$SECRET_NAME" --repo "$REPO"
+    echo "Stored $SECRET_NAME on $REPO."
+}
+
+if [ "$scan" = 1 ]; then
+    for alerts in dependabot code-scanning secret-scanning; do
+        code="$(api -o /dev/null -w '%{http_code}' "https://api.github.com/repos/$REPO/$alerts/alerts?per_page=1")"
+        if [ "$code" = 200 ]; then
+            echo "ok: it can read the $alerts alerts"
+        else
+            echo "FAIL: it cannot read the $alerts alerts (HTTP $code). Set that permission to Read-only." >&2
+            fail=1
+        fi
+    done
+    [ "$fail" = 0 ] || exit 1
+    store
+    exit 0
+fi
+
 repo_json="$(api "https://api.github.com/repos/$REPO")"
 if printf '%s' "$repo_json" | grep -q '"full_name"'; then
     echo "ok: it can read $REPO"
@@ -99,10 +132,4 @@ else
 fi
 
 [ "$fail" = 0 ] || exit 1
-if [ "$check_only" = 1 ]; then
-    echo "Checks passed; nothing stored (--check)."
-    exit 0
-fi
-
-printf '%s' "$token" | gh secret set "$SECRET_NAME" --repo "$REPO"
-echo "Stored $SECRET_NAME on $REPO."
+store

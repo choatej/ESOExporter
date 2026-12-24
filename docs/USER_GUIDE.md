@@ -133,7 +133,7 @@ somewhere if you like; the add-on never reads it back from there.
 
 ### The viewer
 
-Open the viewer's HTML file in a browser, then choose the file or drop it on the page.
+Open the viewer (`esoexporter-viewer-X.Y.Z.html` on the release) in a browser, then choose the file or drop it on the page.
 
 ![The viewer before a file is loaded, with a file chooser, a Redact checkbox and the ESO-Hub language box](images/viewer-empty.png)
 
