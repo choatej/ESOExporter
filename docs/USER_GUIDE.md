@@ -30,6 +30,10 @@ Take the files from the [latest release](https://github.com/choatej/ESOExporter/
    across several frames so the game does not stutter.
 3. Start the game and make sure add-ons are allowed on the character-select screen.
 
+   ![The add-on list with ESOExporter ticked, showing LibExportStore and ESOExporterData as required add-ons](images/addon-list.png)
+
+   *ESOExporter in the add-on list, with the two add-ons it requires.*
+
 Where the game folder is (it holds `AddOns` and `SavedVariables`):
 
 | System | Folder |
@@ -48,6 +52,10 @@ The macOS and Steam paths have not been checked on those systems yet. If yours d
 
 Open **Settings > Add-Ons > ESOExporter**.
 
+![The ESOExporter settings screen with the Save and reload button, the Default preset and the account topics](images/settings-screen.png)
+
+*The settings screen: the preset, **Save and reload** and the first topics.*
+
 1. Pick a **preset**: *Default*, *Everything*, or *ESO-Hub build* (only what the ESO-Hub link
    needs). A preset only sets the checkboxes. Change any of them afterwards and the preset shows as
    *Custom*.
@@ -61,6 +69,10 @@ Some topics can be large (the bank, backpack, craft bag, house storage, furnishi
 antiquities, recipes, motifs and completed quests). They are off by default. Every topic that is on makes the file
 bigger, and the game loads the file at every login, so switch large topics on only when you need
 them.
+
+![The Account storage group opened, with the bank, house storage, furnishing vault and craft bag switched off](images/settings-large-topics.png)
+
+*Large topics, such as those under Account storage, are off by default.*
 
 ### With chat commands
 
@@ -78,6 +90,14 @@ them.
 
 `/eox clear` on its own removes nothing; it says what the two forms remove. Your settings and any
 files you have already downloaded are kept in every case.
+
+![Chat lines saying 27 topics are being saved and were saved, and to type /reloadui](images/chat-save.png)
+
+*`/eox save` in chat.*
+
+![A chat line saying how many topics are stored, their size and when they were last saved](images/chat-status.png)
+
+*`/eox status` in chat.*
 
 ### What is saved
 
@@ -115,6 +135,10 @@ somewhere if you like; the add-on never reads it back from there.
 
 Open the viewer's HTML file in a browser, then choose the file or drop it on the page.
 
+![The viewer before a file is loaded, with a file chooser, a Redact checkbox and the ESO-Hub language box](images/viewer-empty.png)
+
+*The viewer before a file is loaded.*
+
 - Each character gets a Markdown view: identity, stats, worn gear, skill bars, and a count for
   each other topic.
 - **Download JSON** is the whole export in a structured form. **Download Markdown** is the text
@@ -126,6 +150,10 @@ Open the viewer's HTML file in a browser, then choose the file or drop it on the
   Tick it before you share an export.
 
 It has been tried in Firefox and Brave on Windows. Safari has not been checked yet.
+
+![The viewer with a redacted export loaded: an ESO-Hub link, two download buttons and the Markdown view of Character 1](images/viewer-loaded.png)
+
+*A loaded export with **Redact** ticked.*
 
 ### The command line
 

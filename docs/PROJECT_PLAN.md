@@ -439,7 +439,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
-| planned | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | planned |
+| [#106](https://github.com/choatej/ESOExporter/pull/106) | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | open |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -499,7 +499,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#100](https://github.com/choatej/ESOExporter/pull/100) | Bump two Python dev dependencies | merged |
 | [#101](https://github.com/choatej/ESOExporter/pull/101) | Update the `uv-build` requirement to 0.14 | merged |
 | [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | merged |
-| [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | open |
+| [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -522,11 +522,10 @@ config, markers, `AddOnVersion` sync and the `release-please` workflow). Ask:
    PyPI trusted publishing, and publishing the draft release), then `ci/pages`.
 4. Did you read the user guide against the add-on? Its release gate is your confirmation when you
    approve the release; the macOS and Steam paths in it are still unchecked.
-5. Screenshots gate the release (see M8, "User documentation"). Which to capture yourself (the
-   settings screen, chat output, character select and the Build Editor need the game or a browser
-   session) and which can I generate from a fixture (the two viewer shots)? Recommendation: you take
-   the in-game ones, I generate the viewer ones and wire all of them into the guide in one PR
-   (`docs/guide-screenshots`).
+5. The guide has its must-have screenshots. Three should-haves are missing: `SavedVariables` with
+   both files, the ESO-Hub Build Editor with an imported link, and redaction before and after. Add
+   them before the release? Recommendation: add the `SavedVariables` and Build Editor shots, and
+   skip the redaction pair, since the loaded viewer already shows Redact in use.
 
 Notes for `ci/release-artifacts`: releases are created as drafts with the tag already made, so it
 must publish them after attaching the files. README wording that says nothing is released changes
