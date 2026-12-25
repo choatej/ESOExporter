@@ -434,7 +434,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | merged |
 | [#95](https://github.com/choatej/ESOExporter/pull/95) | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | merged |
 | [#103](https://github.com/choatej/ESOExporter/pull/103) | release-please versioning and release PRs (`ci/release-please`) | M8 | merged |
-| [#107](https://github.com/choatej/ESOExporter/pull/107) | Release workflow: gate, build, attest and publish the release files (`ci/release-artifacts`) | M8 | open |
+| [#107](https://github.com/choatej/ESOExporter/pull/107) | Release workflow: gate, build, attest and publish the release files (`ci/release-artifacts`) | M8 | merged |
+| [#108](https://github.com/choatej/ESOExporter/pull/108) | Gear as a table and skill slots numbered 1 to 5 in the post-processors (`feat/gear-table-slot-numbers`) | M8 | open |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
