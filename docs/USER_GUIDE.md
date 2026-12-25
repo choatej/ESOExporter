@@ -62,8 +62,8 @@ Open **Settings > Add-Ons > ESOExporter**.
 2. Tick or untick groups and topics. Your choices apply to all your characters.
 3. Press **Save and reload**. The UI reloads and the game writes the file.
 
-Saving also **removes what you have switched off** from this character's stored data, so the file
-matches your choices.
+Saving also **removes what you have switched off** from the stored data of this character and of
+the account, so the file matches your choices. Other characters' data is left alone.
 
 Some topics can be large (the bank, backpack, craft bag, house storage, furnishing vault, achievements, collectibles,
 antiquities, recipes, motifs and completed quests). They are off by default. Every topic that is on makes the file
@@ -141,8 +141,8 @@ Open the viewer (`esoexporter-viewer-X.Y.Z.html` on the release) in a browser, t
 
 - Each character gets a Markdown view: identity, stats, worn gear, skill bars, and a count for
   each other topic.
-- **Download JSON** is the whole export in a structured form. **Download Markdown** is the text
-  view. Use the JSON for your own scripts.
+- **Download JSON** is that character and the account data in structured form. **Download
+  Markdown** is the text view of the same. Use the JSON for your own scripts.
 - **ESO-Hub:** a link per character that opens the build in the
   [ESO-Hub Build Editor](https://eso-hub.com/en/build-editor). The language box sets the language
   of that page.

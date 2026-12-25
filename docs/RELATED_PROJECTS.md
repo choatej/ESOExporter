@@ -14,9 +14,9 @@ to ZeniMax and are not covered by that license.
 
 | When | What | Where in that repository |
 |---|---|---|
-| M7.5 food check, and before the ESO-Hub food field is trusted (M8) | Food and drink effect ids, instead of guessing from "clickable bonus effect" | `data/buffs/food_drink.json`, `scripts/generate_food_buffs.py` |
-| M8, release workflow | Release steps: dry run, beta first, tag, then check what was published | `.claude/skills/release/SKILL.md`, `scripts/release.py` |
-| When stacked PRs conflict on `CHANGELOG.md` | One changelog fragment per change, gathered at release, with a CI check | `changelog.d/README.md`, `.github/workflows/changelog.yml` |
+| If food or drink is ever identified or sent to ESO-Hub | Food and drink effect ids, instead of guessing from "clickable bonus effect" | `data/buffs/food_drink.json`, `scripts/generate_food_buffs.py` |
+| Before the first release (M8) | Release steps: dry run, beta first, tag, then check what was published | `.claude/skills/release/SKILL.md`, `scripts/release.py` |
+| If the generated changelog is not enough | One changelog fragment per change, gathered at release, with a CI check | `changelog.d/README.md`, `.github/workflows/changelog.yml` |
 | Any change to `open-pr` | A critical review of each PR by a reviewer that did not write it, every finding answered before merge | `AGENTS.md` |
 | Each game update | A report of ids that stopped appearing after a patch, as renumbering candidates | `scripts/check_data_staleness.py` |
 | If an output links set or skill names (M9 or later) | ESO-Hub page maps generated from its sitemaps, with the set name aliases | `data/esohub/`, `scripts/generate_esohub_links.py`, `docs/research/esohub-icons-and-tooltips.md` |
@@ -27,7 +27,7 @@ to ZeniMax and are not covered by that license.
   is generated from the [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)
   add-on (version 19), so go to the library and check its license before using the data. It lists
   `68411`, the effect in our `effects.lua` fixture, as a food that raises all maximums. It says
-  nothing about the vampire stage ids (`135397`, `135399`), which are still unconfirmed.
+  nothing about the vampire stage ids; those were confirmed in game on 2026-12-19.
 - **ESO-Hub.** The research note measured how names map to page slugs, and describes an
   undocumented tooltip API. ESO-Hub states no terms for that API, so ask them before using it.
 - **UESP.** Its export is keyed by game ids, but it blocks heavy use (their skill records an HTTP

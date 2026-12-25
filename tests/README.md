@@ -1,12 +1,13 @@
 # Tests
 
-Offline Lua tests run under LuaJIT, which implements the same Lua 5.1 the game uses.
-No game and no dependencies are needed.
+Offline Lua tests run under LuaJIT, and under stock Lua 5.1, which is closer to the game: the two
+differ, so CI runs both. No game and no libraries are needed.
 
 ```sh
-task test              # run every spec
+task test              # run every spec under LuaJIT
+lua5.1 tests/lua/run.lua   # and under stock Lua 5.1
 task test -- export    # only specs whose file name contains "export"
-task check             # formatting, lint and tests
+task check             # formatting, lint, every test and the packaging check
 ```
 
 Specs live in `tests/lua/spec/*_spec.lua` and use `describe`, `it`, `before_each`

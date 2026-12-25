@@ -11,7 +11,7 @@ Needs Node 22.13 or later.
 ```sh
 npm ci
 npx playwright install chromium   # once, for the browser test
-npm run check    # generate the models, type check, test, build the page, test it in a browser
+npm run check    # generate the models, format check, lint, type check, test, build, browser test
 ```
 
 `task ts:check` at the repository root does the same.

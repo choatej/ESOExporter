@@ -13,7 +13,8 @@ tools/dev-setup.sh                 # check only; lists what is missing
 sudo apt-get install -y luajit lua5.1 lua-check   # Debian, Ubuntu, WSL (see below for macOS)
 tools/dev-setup.sh --install       # StyLua, Task and uv into ~/.local/bin; uv sync; commit email;
                                    # asks before installing lychee and the deploy-eso-addon skill
-task check                         # everything CI runs, and the API name check
+task check                         # what CI runs except the Markdown checks, and the API name check
+task markdown:check                # the Markdown lint and link check (needs lychee)
 task api:check                     # game names against the API documentation (skips without it)
 lua5.1 tests/lua/run.lua           # the specs under stock Lua 5.1 too
 ```
@@ -28,8 +29,8 @@ Run the `sudo apt-get` line in your own terminal. A command typed with `!` in Cl
 run by a Claude Code session, has no terminal to ask for a password and fails with "a terminal
 is required to read the password". `tools/dev-setup.sh` needs no password and works from either.
 
-`--install` never uses `sudo` and touches nothing outside `~/.local/bin` (or `--bin-dir`),
-this checkout's git config and `.venv`. It downloads pinned releases and checks
+`--install` never uses `sudo`. It writes to `~/.local/bin` (or `--bin-dir`), this checkout's git
+config and `.venv`, and, only if you say yes, the skill under `~/.claude`. It downloads pinned releases and checks
 their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 
 ## Supported systems

@@ -40,11 +40,13 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 
 M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is deferred until a
 device (or another handheld as a stand-in) is available. M5 is done: the Python command line writes JSON,
-Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
+Markdown and ESO-Hub links (compared with the character on ESO-Hub on 2026-12-19; see "Confirm before
+release" in the plan).
 M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
 tree topic has an extractor, checked in game. M7.5 (close-out before release) is done: the open
-in-game checks were run on 2026-12-19. M8 (first release) is under way (release-please and the release workflow are set up; Pages, PyPI and the platform checks remain; merging the release PR publishes); then M9 (ease of use) and
-M10 (i18n and l10n). `task package` builds the add-on zip, wheel and sdist. The release-facing docs are up to date and
+in-game checks were run on 2026-12-19. M8 (first release) is under way: release-please and the release workflow are set up, and merging
+the release PR publishes; the plan lists what remains (Pages, the download link, the platform checks
+and the ESOUI listing; PyPI is deferred). Then M9 (ease of use) and M10 (i18n and l10n). `task package` builds the add-on zip, wheel and sdist. The release-facing docs are up to date and
 the user guide is written (`docs/USER_GUIDE.md`). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
@@ -127,7 +129,7 @@ Needs Task, LuaJIT, Lua 5.1, Luacheck, StyLua 0.20.0, [uv](https://docs.astral.s
 `tools/dev-setup.sh` checks them and `docs/DEVELOPMENT.md` says how to get them.
 
 ```sh
-task check     # format check, luacheck, offline tests
+task check     # everything below but the Markdown and PR row checks, plus the API name check
 task format    # apply StyLua
 task test      # Lua tests only; `task test -- export` filters by spec name
 task hygiene       # repo hygiene: no personal data, fixture names, manifests
@@ -137,6 +139,7 @@ task test:python   # Python tests only, including schema validation
 task ts:check      # TypeScript (exporters/typescript): models, Prettier, ESLint, tsc, Vitest, browser
 task ts:format     # apply Prettier
 task package       # add-on zip, wheel and sdist into dist/, and test the installed wheel
+task markdown:check  # markdownlint and the link check (not part of task check)
 lua5.1 tests/lua/run.lua   # also run under stock Lua 5.1, closer to the game
 ```
 
