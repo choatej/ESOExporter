@@ -41,7 +41,8 @@ def test_fixture_normalizes_to_the_expected_output(name: str) -> None:
     if os.environ.get("UPDATE_EXPECTED"):
         path.parent.mkdir(exist_ok=True)
         path.write_text(output, encoding="utf-8")
-    assert json.loads(output) == json.loads(path.read_text(encoding="utf-8"))
+    # Byte for byte: the other post-processor must write the same text, key order included.
+    assert output == path.read_text(encoding="utf-8")
     assert not list(export_validator().iter_errors(json.loads(output)))
 
 
