@@ -88,15 +88,17 @@ Unspent points: 0
 
 ### Gear
 
-- Head: test item `|H0:item:100001:364:50:0:0:0|h|h` (set Test \| Set, trait Test Trait, enchant Test Enchant, count 1, condition 96)
-- Slot 4: `|H0:item:100002:364:50:0:0:0|h|h` (trait 7, enchant 210, count 1, charges 320)
+| Slot | Item | Set | Trait | Enchant | Count | Condition | Charges | Link |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Head | test item | Test \| Set | Test Trait | Test Enchant | 1 | 96 |  | `\|H0:item:100001:364:50:0:0:0\|h\|h` |
+| 4 |  |  | 7 | 210 | 1 |  | 320 | `\|H0:item:100002:364:50:0:0:0\|h\|h` |
 
 ### Skill bars
 
 #### Bar category 0
 
-- Slot 3: ability Test Ability, crafted ability 5, scripts 11 12 13
-- Slot 8: ability 700001
+- Slot 1: ability Test Ability, crafted ability 5, scripts 11 12 13
+- Ultimate: ability 700001
 
 ### Other topics
 

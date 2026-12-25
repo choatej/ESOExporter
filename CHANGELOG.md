@@ -26,7 +26,8 @@ The first release, 0.1.0. Checked in game on API 101051 (game 12.1.7).
 - A login reminder about stored data, and optional auto-clear after 7 or 30 days.
 - One export file holds one server's and one game account's data.
 - **The viewer**, one HTML file that runs in a browser and uploads nothing: a Markdown view of each
-  character, JSON and Markdown downloads, redaction and ESO-Hub Build Editor links.
+  character, JSON and Markdown downloads, redaction and ESO-Hub Build Editor links. Worn gear is
+  a table, and skill bar slots are numbered 1 to 5 plus "Ultimate", as players count them.
 - **`esoexport`**, a Python command line with the same outputs.
 - **`LibExportStore`**, the library that splits and sanitizes data so SavedVariables can hold it.
 - A [user guide](docs/USER_GUIDE.md): install, save, open, share safely and troubleshoot.

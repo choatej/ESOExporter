@@ -140,15 +140,15 @@ def _stats(topics: _Topics, name: Name) -> list[str]:
     return lines[1:] if lines[:1] == [""] else lines
 
 
-_GEAR_LABELS = (
-    ("setId", "set"),
-    ("trait", "trait"),
-    ("finalEnchantId", "enchant"),
-    ("count", "count"),
-    ("condition", "condition"),
-    ("charges", "charges"),
+# Field, column heading, kind of name. A column shows only when some item has the field.
+_GEAR_COLUMNS = (
+    ("setId", "Set", "sets"),
+    ("trait", "Trait", "traits"),
+    ("finalEnchantId", "Enchant", "enchants"),
+    ("count", "Count", ""),
+    ("condition", "Condition", ""),
+    ("charges", "Charges", ""),
 )
-_GEAR_KINDS = {"setId": "sets", "trait": "traits", "finalEnchantId": "enchants"}
 _ITEM_ID = re.compile(r"\|H\d:item:(\d+)")
 
 
@@ -156,16 +156,42 @@ def _gear(topics: _Topics, name: Name) -> list[str]:
     data = topics.get("character.equipment.worn")
     if data is None:
         return []
-    items = []
-    for item in data["items"]:
+    items = data["items"]
+    if not items:
+        return ["### Gear", "", "None."]
+    found = [_ITEM_ID.search(item["link"]) for item in items]
+    titles = [name("items", each[1]) if each else None for each in found]
+    named = any(title is not None for title in titles)
+    columns = [column for column in _GEAR_COLUMNS if any(column[0] in item for item in items)]
+    headings = ["Slot", *(["Item"] if named else []), *(column[1] for column in columns), "Link"]
+    lines = ["### Gear", "", "| " + " | ".join(headings) + " |", "|" + " --- |" * len(headings)]
+    for item, title in zip(items, titles, strict=True):
         slot = name("equip_slots", item["slot"])
-        where = f"Slot {_text(item['slot'])}" if slot is None else _text(slot)
-        found = _ITEM_ID.search(item["link"])
-        title = name("items", found[1]) if found else None
-        link = _code(item["link"]) if title is None else f"{_text(title)} {_code(item['link'])}"
-        details = _fields(item, _GEAR_LABELS, name, _GEAR_KINDS)
-        items.append(f"- {where}: {link} ({details})")
-    return ["### Gear", "", *(items or ["None."])]
+        cells = [_text(item["slot"] if slot is None else slot)]
+        if named:
+            cells.append("" if title is None else _text(title))
+        for key, _, kind in columns:
+            if key not in item:
+                cells.append("")
+                continue
+            shown = name(kind, item[key]) if kind else None
+            cells.append(_text(item[key] if shown is None else shown))
+        # A pipe ends a table cell even inside a code span, unless it is escaped.
+        cells.append(_code(item["link"]).replace("|", "\\|"))
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
+
+
+# The game counts an action bar's slots from 3; players call them 1 to 5, and 8 the ultimate.
+_FIRST_SLOT = 3
+_ULTIMATE_SLOT = 8
+
+
+def _slot_label(index: int) -> str:
+    if index == _ULTIMATE_SLOT:
+        return "Ultimate"
+    ability = _FIRST_SLOT <= index < _ULTIMATE_SLOT
+    return f"Slot {_text(index - _FIRST_SLOT + 1 if ability else index)}"
 
 
 _SLOT_LABELS = (("abilityId", "ability"), ("craftedAbilityId", "crafted ability"))
@@ -191,7 +217,7 @@ def _bars(topics: _Topics, name: Name) -> list[str]:
                 ]
                 separator = " " if all(each is None for each in found) else ", "
                 details += ", scripts " + separator.join(shown)
-            lines.append(f"- Slot {_text(slot['index'])}: {details}")
+            lines.append(f"- {_slot_label(slot['index'])}: {details}")
     return lines if data["bars"] else [*lines, "", "None."]
 
 

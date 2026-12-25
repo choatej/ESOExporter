@@ -25,6 +25,16 @@ describe("character views", () => {
     }
   });
 
+  test("the gear table is cut out of the Markdown for the page", () => {
+    const [view] = characterViews(handBuilt(), PLAIN);
+    const { before, gear, after } = view!.parts;
+    expect(before.endsWith("### Gear\n")).toBe(true);
+    expect(gear!.headings.at(-1)).toBe("Link");
+    expect(gear!.rows.map((row) => row.at(-1)!.slice(0, 4))).toEqual(["|H0:", "|H0:"]);
+    expect(after.startsWith("\n### Skill bars\n")).toBe(true);
+    expect(before + after).not.toContain("|H0:");
+  });
+
   test("characters are ordered by name", () => {
     const data = handBuilt();
     data.characters![ONE]!.name = "Zed";

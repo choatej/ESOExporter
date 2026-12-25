@@ -106,7 +106,8 @@ def test_markdown_holds_the_build_summary() -> None:
     view = markdown.to_markdown(export)
     topics = export["characters"][ONE]["topics"]
     for item in topics["character.equipment.worn"]["data"]["items"]:
-        assert f"`{item['link']}`" in view
+        escaped = item["link"].replace("|", "\\|")
+        assert f"| `{escaped}` |\n" in view
     for heading in ("Identity", "Attributes", "Offense", "Defense", "Gear", "Skill bars"):
         assert f"\n### {heading}\n" in view
     assert "\n## Test Character One\n" in view
@@ -142,7 +143,7 @@ def test_markdown_escapes_strings_from_the_file() -> None:
     worn["items"][0]["link"] = "|H`x`\n# heading"
     view = markdown.to_markdown(export)
     assert r"## \<img src=x\> \# \*bold\*" in view
-    assert "``|H`x` # heading``" in view
+    assert "``\\|H`x` # heading``" in view
 
 
 def test_markdown_of_an_export_with_no_characters() -> None:
