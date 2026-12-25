@@ -1,4 +1,4 @@
-"""The topic tree: its schema, the rules a schema cannot state, and its Lua copy."""
+"""The topic tree: its schema, the rules a schema cannot state, and the files made from it."""
 
 import copy
 import json
@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 from jsonschema import Draft202012Validator
 
+import gen_topics_doc
 import gen_tree_lua
 from esoexporter import luadata
 
@@ -124,3 +125,14 @@ def test_fixture_topics_are_in_the_tree_unless_synthetic() -> None:
 def test_lua_copy_is_current() -> None:
     committed = (ROOT / gen_tree_lua.OUTPUT).read_text(encoding="utf-8")
     assert committed == gen_tree_lua.generate(ROOT)
+
+
+def test_topic_list_is_current() -> None:
+    committed = (ROOT / gen_topics_doc.OUTPUT).read_text(encoding="utf-8")
+    assert committed == gen_topics_doc.generate(ROOT)
+
+
+def test_topic_list_has_every_id() -> None:
+    text = gen_topics_doc.generate(ROOT)
+    for node_id in nodes_by_id():
+        assert text.count(f"| `{node_id}` |") == 1

@@ -225,13 +225,10 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     come from a scrubbed fixture or a throwaway character. The viewer ones can come from a fixture
     through the headless Chromium setup the browser tests use. Check that `task package` and the
     Markdown lint accept the images and that the links survive in the release files.
-- A topic list, which also gates the release (added 2026-12-25). The user guide shows how to name
-  a topic (`/eox save character.stats`) but not which names exist. The list is its own document
-  (proposed: `docs/TOPICS.md`), linked from the guide, since it will change at a different pace and
-  would make the guide very long. List every group and
-  topic in [`tree.json`](../schema/v1/tree.json) with its id as typed, its settings label, its scope
-  and whether it is on by default or large. Say that a group id covers everything under it. Generate
-  the list or test it against `tree.json`, so that it cannot drift.
+- A topic list, which also gates the release (added 2026-12-25). Done (`docs/topic-list`):
+  [TOPICS.md](TOPICS.md), linked from the guide, is generated from
+  [`tree.json`](../schema/v1/tree.json) by `tools/scripts/gen_topics_doc.py`, and a test fails when
+  it is out of date (decided 2026-12-25).
 - Topic selection in the Python command line (added 2026-12-25; wanted, but does not gate the
   release). The guide tells a user to give an AI assistant only what the question needs, so
   `esoexport` should take a list of topics and write only those. Proposed: the same ids as
@@ -535,23 +532,22 @@ the maintainer the questions below in one batch, each with a recommendation.
 
 **Next: M8, the first release, continued.** release-please (#103) and the release workflow
 (`release.yml`, `ci/release-artifacts`) are in place; nothing has been released yet. **Merging the
-release PR (#105) publishes 0.1.0 with no further question.** Ask:
+release PR (#105) publishes 0.1.0 with no further question.** The topic list is done. Ask:
 
-1. API 101052 is on PTS ([issue #96](https://github.com/choatej/ESOExporter/issues/96)); the
-   manifests list 101051 only. Release 0.1.0 before the game update goes live, or check 101052
-   first? Recommendation: release on 101051 if M8 is met first, else bump after an in-game check.
-   Support is expected after 0.1.0; its plan is [PLAN_101052.md](PLAN_101052.md).
-2. Which M8 row next? Recommendation: `ci/pages`, then `feat/download-link`, then the platform
+1. Which M8 row next? Recommendation: `ci/pages`, then `feat/download-link`, then the platform
    checks and Safari, then merge #105. `ci/pypi` can follow 0.1.0.
-3. Did you read the user guide against the add-on? Merging the release PR is your confirmation; the
-   macOS and Steam paths in it are still unchecked.
-4. The guide has its must-have screenshots. Three should-haves are missing: `SavedVariables` with
-   both files, the ESO-Hub Build Editor with an imported link, and redaction before and after. Add
-   them before the release? Recommendation: add the `SavedVariables` and Build Editor shots, and
-   skip the redaction pair.
+2. Have you read the user guide and [TOPICS.md](TOPICS.md) against the add-on? Merging the release
+   PR is your confirmation; the macOS and Steam paths in the guide are still unchecked.
+3. Two screenshots are still to add before the release: `SavedVariables` with both files, and the
+   ESO-Hub Build Editor with an imported link. Can you take them?
 
-Added 2026-12-25: `docs/topic-list` must merge before #105, so do it before the release whatever
-question 2 decides. `feat/cli-topics` can follow 0.1.0; its open choices are listed under M8.
+Decided 2026-12-25:
+
+- API 101052 ([issue #96](https://github.com/choatej/ESOExporter/issues/96)): release 0.1.0 on
+  101051 if M8 is met before the game update goes live, else bump after an in-game check. Support is
+  otherwise expected after 0.1.0; its plan is [PLAN_101052.md](PLAN_101052.md).
+- Add the two screenshots above before the release, and skip the redaction before-and-after pair.
+- `feat/cli-topics` can follow 0.1.0; its open choices are listed under M8.
 
 A review on 2026-12-25 found M8 work that the rows did not show:
 

@@ -81,7 +81,7 @@ them.
 | Command | What it does |
 |---|---|
 | `/eox save` | Saves the topics that are switched on in settings. Then type `/reloadui`. |
-| `/eox save character.stats` | Saves one topic or a whole group, whether or not it is switched on. Nothing is removed. |
+| `/eox save character.stats` | Saves one topic or a whole group, whether or not it is switched on. Nothing is removed. The ids are in the [topic list](TOPICS.md). |
 | `/eox status` | Says how much is stored, how big it is and how old. |
 | `/eox names` | Reads the game's names for the stored ids again. `/eox names sets quests` does only those tables. |
 | `/eox clear character` | Removes this character's stored export. |
@@ -101,7 +101,8 @@ files you have already downloaded are kept in every case.
 
 ### What is saved
 
-Groups of topics, each of which you can switch on or off:
+Groups of topics, each of which you can switch on or off. The [topic list](TOPICS.md) has every
+one, with the id to type after `/eox save`:
 
 - **Character:** identity, stats (resources, offense, defense, advanced), worn gear and quickslots,
   active effects, ally, memento, emote and tool wheels, skill lines and skill bars, champion points
