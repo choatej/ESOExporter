@@ -24,7 +24,8 @@ describe("Cleanup", function()
         local one = { characters = { a = { topics = { t = entry(0) } } } }
         eq(
             Cleanup.Reminder(Cleanup.Summary(one)),
-            "ESOExporter: 1 topic stored (about 6 KB). |cE6C35C/eox clear|r to remove."
+            "ESOExporter: 1 topic stored (about 6 KB). |cE6C35C/eox clear character|r or "
+                .. "|cE6C35C/eox clear all|r to remove."
         )
     end)
 

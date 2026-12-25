@@ -87,14 +87,14 @@ tasks:
       - npm run models
 
   ts:format:
-    desc: Format the TypeScript project with Prettier (needs Node 22.13+)
+    desc: Format the TypeScript project with Prettier (needs Node 26+)
     dir: exporters/typescript
     deps: [ts:install]
     cmds:
       - npm run format
 
   ts:check:
-    desc: TypeScript models, format check, lint, type check, tests, build and browser test (needs Node 22.13+)
+    desc: TypeScript models, format check, lint, type check, tests, build and browser test (needs Node 26+)
     dir: exporters/typescript
     deps: [ts:install]
     cmds:

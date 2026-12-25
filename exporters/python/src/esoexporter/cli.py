@@ -48,7 +48,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--redact",
         action="store_true",
-        help="replace character names and ids with numbers and leave out the server name",
+        help="number character and guild names and ids; leave out the server name and nicknames",
     )
     return parser
 

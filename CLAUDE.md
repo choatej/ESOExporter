@@ -125,7 +125,7 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
 
 ## Commands
 
-Needs Task, LuaJIT, Lua 5.1, Luacheck, StyLua 0.20.0, [uv](https://docs.astral.sh/uv/) and Node 22.13+;
+Needs Task, LuaJIT, Lua 5.1, Luacheck, StyLua 0.20.0, [uv](https://docs.astral.sh/uv/) and Node 26+;
 `tools/dev-setup.sh` checks them and `docs/DEVELOPMENT.md` says how to get them.
 
 ```sh

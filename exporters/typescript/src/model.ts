@@ -11,6 +11,7 @@
  * - topics without a schema (from a newer add-on) are left out and reported.
  */
 
+import { compareText } from "./lists.ts";
 import type { Export } from "./generated/models.ts";
 import { LuaDataError, parseSavedVariables, type LuaTable } from "./luadata.ts";
 import { exportValidator, knownTopics, resolveRef, rootSchema, type Schema } from "./schema.ts";
@@ -144,17 +145,31 @@ export function loadExport(source: Uint8Array | string): Normalized {
   return normalize(data);
 }
 
-function sortKeys(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(sortKeys);
-  if (!isTable(value)) return value;
-  return Object.fromEntries(
-    Object.keys(value)
-      .sort()
-      .map((key) => [key, sortKeys(value[key])]),
-  );
+/**
+ * `value` as JSON.stringify writes it with an indent of 2, but with every object's keys sorted as
+ * text. An object lists integer-like keys first and by number however they were added, so sorting a
+ * copy of it and stringifying that would order the name tables differently from Python.
+ */
+function write(value: unknown, indent: string): string {
+  const inner = `${indent}  `;
+  let open = "{";
+  let close = "}";
+  let items: string[];
+  if (Array.isArray(value)) {
+    [open, close] = ["[", "]"];
+    items = value.map((item) => write(item, inner));
+  } else if (isTable(value)) {
+    items = Object.keys(value)
+      .sort(compareText)
+      .map((key) => `${JSON.stringify(key)}: ${write(value[key], inner)}`);
+  } else {
+    return JSON.stringify(value);
+  }
+  if (!items.length) return open + close;
+  return `${open}\n${inner}${items.join(`,\n${inner}`)}\n${indent}${close}`;
 }
 
 /** The normalized model as JSON text, with sorted keys so output is stable. */
 export function toJson(data: Export): string {
-  return `${JSON.stringify(sortKeys(data), null, 2)}\n`;
+  return `${write(data, "")}\n`;
 }
