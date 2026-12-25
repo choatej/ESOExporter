@@ -141,8 +141,8 @@ Open the viewer (`esoexporter-viewer-X.Y.Z.html` on the release) in a browser, t
 
 - Each character gets a Markdown view: identity, stats, worn gear, skill bars, and a count for
   each other topic.
-- **Download JSON** is the whole export in a structured form. **Download Markdown** is the text
-  view. Use the JSON for your own scripts.
+- **Download JSON** is that character and the account data in structured form. **Download
+  Markdown** is the text view of the same. Use the JSON for your own scripts.
 - **ESO-Hub:** a link per character that opens the build in the
   [ESO-Hub Build Editor](https://eso-hub.com/en/build-editor). The language box sets the language
   of that page.
@@ -188,6 +188,58 @@ Before you post or send one:
 - Use **Redact** in the viewer or `--redact` on the command line.
 - Never post `ESOExporterData.lua` itself. It holds everything you saved, unredacted.
 - Check the output; redaction covers names, ids and the server, and item links are unchanged.
+
+## Asking an AI assistant about your export
+
+An AI assistant can read an export and answer questions about your character. What you give it
+leaves your computer and goes to that service, so tick **Redact** (or use `--redact`) first, and
+never give it `ESOExporterData.lua`. See "Sharing an export safely" above.
+
+### Which file to give it
+
+| File | Holds | Use it for |
+|---|---|---|
+| **Markdown** (start here) | Identity, stats, worn gear and skill bars in full. Every other topic is one line of counts. | Questions about your build: gear, bars, stats. |
+| **JSON** | Every saved topic in full. | Questions that need the details: champion point stars, passives, inventory, achievements, recipes, quests. |
+
+The Markdown view is small. The JSON can be several megabytes with large topics on, which is more
+than many assistants accept. Switch on only the topics your question needs, **Save and reload**,
+and download again. (Switching a topic off and saving removes it from the file.)
+
+To get the files, use the buttons in the viewer, or the command line:
+
+```sh
+esoexport ESOExporterData.lua --redact --format markdown -o build.md
+esoexport ESOExporterData.lua --redact -o export.json
+```
+
+After redacting, characters are called `Character 1`, `Character 2` and so on. With `--character`,
+give the real name; the output still says `Character 1`.
+
+### How to ask
+
+Attach the file, say what it is, say what you want, and tell the assistant what it may not assume.
+For example:
+
+> This is an export of my Elder Scrolls Online character, made by the ESOExporter add-on. I play a
+> damage dealer in veteran dungeons. Look at my gear, skill bars and stats, and suggest up to three
+> changes, with the reason for each. Use only what is in the file for what I have now. The Markdown
+> gives only counts for some topics, so ask me rather than guess what is behind them. Tell me if
+> your knowledge of the game may be older than the game version in the file.
+
+With the JSON, add how it is laid out, so it can find things:
+
+> Each topic's data is under `characters.<id>.topics.<topic>.data`, or `account.topics.<topic>.data`
+> for account data. Ids are the game's ids; look their names up in `names.kinds.<kind>.<id>`.
+
+Other questions to try:
+
+- "Which slots on my gear have no enchant, or an enchant that does not suit my role?"
+- "Which champion point stars have I spent points on?" (JSON)
+- "Which crafting traits do I still have to research?" (JSON)
+
+Check the answer before you act on it. An assistant can get set bonuses, patch changes and ids
+wrong. The export is also only as new as your last save.
 
 ## Cleaning up
 
