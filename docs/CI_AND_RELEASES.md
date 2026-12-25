@@ -1,7 +1,8 @@
 # CI and release plan
 
 Status: **draft, for the maintainer's review.** The CI workflow is implemented (
-<https://github.com/choatej/ESOExporter/pull/10>), with its `package` job; everything under "Release process" onwards is not. It is
+<https://github.com/choatej/ESOExporter/pull/10>), with its `package` job, and so are release-please and the release workflow (except PyPI and
+Pages, and nothing has been released through it yet). It is
 delivered as the pull requests in the table at the end, and the decisions it needs are in
 "Decisions". Anything marked *(verify)* is an assumption to check before relying on it.
 
@@ -132,13 +133,21 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
 
 1. Work merges to `main` through squash-merged PRs with conventional titles.
 2. release-please keeps the release PR current. Reviewing it is the changelog review.
-3. The maintainer merges the release PR. That creates tag `vX.Y.Z` and the GitHub
-   release (draft until the artifacts are attached, then published).
-4. In the **same workflow run** (events created with the default token do not start
-   other workflows), a `release` job builds and attaches the artifacts, then the
-   publish jobs run.
-5. A release candidate (`vX.Y.Z-rc.N`) can be cut the same way and is marked
-   pre-release; it is not published to ESOUI or PyPI.
+3. The maintainer merges the release PR. That creates tag `vX.Y.Z` and a draft GitHub release.
+   **The merge is the only confirmation** (decided 2026-12-24): everything after it is automatic,
+   so merge only when the version is ready to be public.
+4. In the same workflow run (events created with the default token do not start other workflows),
+   `release-please.yml` calls `release.yml`, which has three jobs:
+   - `release-gate` (`tools/scripts/release_gate.py`): waits for CI and CodeQL on the tagged commit,
+     then fails on any open Dependabot, code scanning or secret scanning alert, or if it cannot read
+     them;
+   - `release-build`: builds every file from the tag, with no secrets and no write permission, and
+     writes `SHA256SUMS`;
+   - `release-publish`: attests the files, attaches them to the draft and publishes it.
+5. If a job fails, the release stays a draft. Fix the cause and re-run the failed jobs, or run the
+   `Release` workflow by hand with the tag. It refuses a release that is already published.
+
+PyPI publishing is not part of this yet (deferred 2026-12-24). Release candidates are not built.
 
 Hotfixes are the same flow: a `fix:` commit, then the release PR.
 
@@ -147,7 +156,7 @@ Hotfixes are the same flow: a `fix:` commit, then the release PR.
 | Artifact | What | Why |
 |---|---|---|
 | `ESOExporter-X.Y.Z.zip` | The add-on package: top-level folders `ESOExporter/`, `ESOExporterData/` and `LibExportStore/`, each with its manifest, plus `LICENSE` in each folder and the changelog in `ESOExporter/`, so nothing loose lands in `AddOns` (ESOUI's rules name only lua, xml and dds, but license files are common in published add-ons; fall back to a comment-only `license.lua` if rejected). No post-processor | This is what players unzip into `Documents/Elder Scrolls Online/live/AddOns`, and what ESOUI hosts. Folder names equal manifest names. No `.git`, tests, docs or tooling |
-| `esoexporter-X.Y.Z-py3-none-any.whl` and `esoexporter-X.Y.Z.tar.gz` | The Python post-processor | Same files that go to PyPI |
+| `esoexporter-X.Y.Z-py3-none-any.whl` and `esoexporter-X.Y.Z.tar.gz` | The Python post-processor | Also what will go to PyPI |
 | `esoexporter-viewer-X.Y.Z.html` | The default post-processor as one self-contained file | Open it in a browser, offline, nothing to install |
 | `SHA256SUMS` | Checksums of all of the above | Verification |
 | Build provenance attestations | GitHub artifact attestations for each file | Proves the files came from this workflow |
@@ -166,7 +175,7 @@ listing.
 |---|---|---|
 | GitHub Releases | Everything above | Automatic, from the release workflow |
 | ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
-| PyPI | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
+| PyPI (not yet; deferred 2026-12-24) | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
 | GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players, and the user guide describes it. The file still works offline and never sends data anywhere |
 
 ## Post-processor packaging
@@ -195,8 +204,8 @@ from the add-on they were released with.
 ## Security and supply chain
 
 - Workflow permissions default to `contents: read`; jobs request more only where
-  needed (`contents: write` and `id-token: write` for the release job, `pages: write`
-  for Pages).
+  needed (`contents: write`, `id-token: write` and `attestations: write` for the publish job,
+  `pages: write` for Pages).
 - Third-party actions are pinned to full commit SHAs. `uv.lock` is committed and CI
   uses `--locked`.
 - Vulnerability scanning. In the repository settings (turned on 2026-12-13): Dependabot
@@ -207,11 +216,11 @@ from the add-on they were released with.
   there is an open Dependabot, CodeQL or secret scanning alert, or unless CI and CodeQL passed
   on the tagged commit. Dependency review runs only on pull requests, so for a release the
   Dependabot alerts stand in for it. A dismissed alert does not block; dismiss with a reason.
-  The workflow token may not be able to read all three kinds of alert, which would need a
-  separate token *(verify when building `ci/release-artifacts`)*.
+  The alerts are read with a separate read-only token, `RELEASE_SCAN_TOKEN` ("Release scan
+  token" below), since the workflow token is not relied on to read all three.
 - **Documentation gates a release** (decided 2026-12-13): the user guide in the M8 milestone of
   [PROJECT_PLAN.md](PROJECT_PLAN.md) is written and matches the version being released. A job
-  cannot judge that, so the maintainer confirms it when approving the release. The guide also
+  cannot judge that, so the maintainer confirms it by merging the release PR. The guide also
   carries its screenshots (decided 2026-12-20; the list is in the plan), with no personal data in
   them.
 - The release job builds from the tagged commit in a clean runner. Attestations and
@@ -263,6 +272,27 @@ Without the script, the same by hand: `gh secret set RELEASE_PLEASE_TOKEN --repo
 choatej/ESOExporter` and paste the token, or Settings > Secrets and variables > Actions > New
 repository secret. Rotate it by creating a new token and storing it the same way.
 
+## Release scan token
+
+A second fine-grained token, stored as `RELEASE_SCAN_TOKEN`, that can only read alerts. Without it
+`release-gate` fails and nothing is published. Create it as above, with these differences:
+
+| Field | Value |
+|---|---|
+| Token name | `ESOExporter release scan` |
+| Repository access | **Only select repositories**, then `choatej/ESOExporter` |
+| Repository permissions: Dependabot alerts | Read-only |
+| Repository permissions: Code scanning alerts | Read-only |
+| Repository permissions: Secret scanning alerts | Read-only |
+| Everything else | No access (GitHub adds Metadata read-only itself) |
+
+```sh
+tools/set-release-token.sh --scan           # checks it can read all three, then stores it
+tools/set-release-token.sh --scan --check   # only check
+```
+
+It expires like the other token; put the date in your calendar.
+
 ## Decisions
 
 1. **Changelog.** Generated by release-please from commit messages (decided 2026-12-19). It
@@ -287,7 +317,8 @@ is where their numbers and links go once they are opened.
 | `ci/workflow` | CI workflow, PR title check, Dependabot, README badge ([#10](https://github.com/choatej/ESOExporter/pull/10)); the checks are required by the ruleset | housekeeping | merged |
 | `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests | M8 | done |
 | `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch | M8 | done |
-| `ci/release-artifacts` | Release job: build, checksums, attestations, upload; PyPI trusted publishing | M8 | planned |
+| `ci/release-artifacts` | Release workflow: gate, build, checksums, attestations, upload, publish | M8 | done |
+| `ci/pypi` | PyPI trusted publishing from a `pypi` environment (deferred 2026-12-24) | M8 | planned |
 | `ci/pages` | Publish the viewer to GitHub Pages from the release | M8 | planned |
 | `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | merged |
 

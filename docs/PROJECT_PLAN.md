@@ -434,12 +434,13 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#94](https://github.com/choatej/ESOExporter/pull/94) | Version reporting in both post-processors (`feat/version-reporting`) | M8 | merged |
 | [#95](https://github.com/choatej/ESOExporter/pull/95) | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | merged |
 | [#103](https://github.com/choatej/ESOExporter/pull/103) | release-please versioning and release PRs (`ci/release-please`) | M8 | merged |
-| planned | Release artifacts and PyPI publishing (`ci/release-artifacts`) | M8 | planned |
+| [#107](https://github.com/choatej/ESOExporter/pull/107) | Release workflow: gate, build, attest and publish the release files (`ci/release-artifacts`) | M8 | open |
+| planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
-| [#106](https://github.com/choatej/ESOExporter/pull/106) | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | open |
+| [#106](https://github.com/choatej/ESOExporter/pull/106) | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | merged |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -509,27 +510,25 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release, continued.** `ci/release-please` is #103 (the
-config, markers, `AddOnVersion` sync and the `release-please` workflow). Ask:
+**Next: M8, the first release, continued.** release-please (#103) and the release workflow
+(`release.yml`, `ci/release-artifacts`) are in place; nothing has been released yet. **Merging the
+release PR (#105) publishes 0.1.0 with no further question.** Ask:
 
-1. Did the first `release-please` run on `main` open a release PR? Check the Actions tab. Things that
-   were not verified offline: the `package-lock.json` JSON path, how it updated `CHANGELOG.md`, and
-   the token's Pull requests write grant. Fix what it shows before the next row.
-2. The 0.1.0 notes. The `[Unreleased]` draft in `CHANGELOG.md` is carried into the release PR's
-   changelog section and body by `carry_notes.py`. Read both in the release PR; the carry step is
-   also untested against real release-please output.
-3. Which M8 row next? Recommendation: `ci/release-artifacts` (build, checksums, attestations, upload,
-   PyPI trusted publishing, and publishing the draft release), then `ci/pages`.
-4. Did you read the user guide against the add-on? Its release gate is your confirmation when you
-   approve the release; the macOS and Steam paths in it are still unchecked.
-5. The guide has its must-have screenshots. Three should-haves are missing: `SavedVariables` with
+1. Is `RELEASE_SCAN_TOKEN` stored (`gh secret list`)? Without it the release stops at the gate. See
+   "Release scan token" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md).
+2. Which M8 row next? Recommendation: `ci/pages`, then `feat/download-link`, then the platform
+   checks and Safari, then merge #105. `ci/pypi` can follow 0.1.0.
+3. Did you read the user guide against the add-on? Merging the release PR is your confirmation; the
+   macOS and Steam paths in it are still unchecked.
+4. The guide has its must-have screenshots. Three should-haves are missing: `SavedVariables` with
    both files, the ESO-Hub Build Editor with an imported link, and redaction before and after. Add
    them before the release? Recommendation: add the `SavedVariables` and Build Editor shots, and
-   skip the redaction pair, since the loaded viewer already shows Redact in use.
+   skip the redaction pair.
 
-Notes for `ci/release-artifacts`: releases are created as drafts with the tag already made, so it
-must publish them after attaching the files. README wording that says nothing is released changes
-when 0.1.0 is out. `RELEASE_PLEASE_TOKEN` expires; put its date in your calendar.
+The release workflow has not run for real: `actionlint`, the gate's unit tests and a read of the
+real runs and alerts passed, but attestation, upload and publish are first exercised by 0.1.0. If it
+stops, the release stays a draft. README wording that says nothing is released changes when 0.1.0 is
+out. Both release tokens expire; put their dates in your calendar.
 
 Decided 2026-12-19: the changelog is generated by release-please, release pull requests use a
 fine-grained personal access token, the Python matrix stays as CI has it, and 0.1.0 has no release

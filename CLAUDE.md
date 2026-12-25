@@ -43,7 +43,7 @@ device (or another handheld as a stand-in) is available. M5 is done: the Python 
 Markdown and ESO-Hub links (some link values are guesses; see "Confirm before release" in the plan).
 M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
 tree topic has an extractor, checked in game. M7.5 (close-out before release) is done: the open
-in-game checks were run on 2026-12-19. M8 (first release) is under way (release-please is set up, PR #103; artifacts and Pages remain); then M9 (ease of use) and
+in-game checks were run on 2026-12-19. M8 (first release) is under way (release-please and the release workflow are set up; Pages, PyPI and the platform checks remain; merging the release PR publishes); then M9 (ease of use) and
 M10 (i18n and l10n). `task package` builds the add-on zip, wheel and sdist. The release-facing docs are up to date and
 the user guide is written (`docs/USER_GUIDE.md`). Merged work is in `git log` and the plan.
 Keep this section short: status and decisions the code cannot explain, not a history.
