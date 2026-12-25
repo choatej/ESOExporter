@@ -436,7 +436,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#103](https://github.com/choatej/ESOExporter/pull/103) | release-please versioning and release PRs (`ci/release-please`) | M8 | merged |
 | [#107](https://github.com/choatej/ESOExporter/pull/107) | Release workflow: gate, build, attest and publish the release files (`ci/release-artifacts`) | M8 | merged |
 | [#108](https://github.com/choatej/ESOExporter/pull/108) | Gear as a table, skill slots numbered 1 to 5 and named front and back bars in the post-processors (`feat/gear-table-slot-numbers`) | M8 | merged |
-| [#111](https://github.com/choatej/ESOExporter/pull/111) | Both post-processors write JSON keys in the same order (`fix/name-key-order`) | M8 | open |
+| [#111](https://github.com/choatej/ESOExporter/pull/111) | Both post-processors write JSON keys in the same order (`fix/name-key-order`) | M8 | merged |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
@@ -504,6 +504,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | merged |
 | [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | merged |
 | [#109](https://github.com/choatej/ESOExporter/pull/109) | Fix release links, local-file linting and stale docs after a review of the finished milestones (`chore/review-cleanup`) | merged |
+| [#115](https://github.com/choatej/ESOExporter/pull/115) | Plan support for API 101052 (`docs/plan-101052`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
