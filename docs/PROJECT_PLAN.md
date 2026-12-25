@@ -210,8 +210,8 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
   - Screenshots also gate the release (decided 2026-12-20): no release until the guide carries them.
-    They live in `docs/images/` as PNG, each under about 200 KB, one window size, with alt text and a
-    caption. Must have:
+    They live in `docs/images/` as PNG, each under about 200 KB, cropped to the
+    relevant part and readable at page width, with alt text and a caption. Must have:
     1. the settings screen (preset, topic groups, **Save and reload**), with the large topics visible;
     2. the viewer with a loaded, redacted export (file picker, Markdown view, downloads, ESO-Hub
        link and language box, Redact);
@@ -362,7 +362,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95), [#103](https://github.com/choatej/ESOExporter/pull/103), [#111](https://github.com/choatej/ESOExporter/pull/111) |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95), [#103](https://github.com/choatej/ESOExporter/pull/103), [#111](https://github.com/choatej/ESOExporter/pull/111), [#110](https://github.com/choatej/ESOExporter/pull/110) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -443,6 +443,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
 | [#106](https://github.com/choatej/ESOExporter/pull/106) | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | merged |
+| [#110](https://github.com/choatej/ESOExporter/pull/110) | User guide: asking an AI assistant about an export (`docs/guide-ai-agents`) | M8 | open |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -504,7 +505,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | merged |
 | [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | merged |
 | [#109](https://github.com/choatej/ESOExporter/pull/109) | Fix release links, local-file linting and stale docs after a review of the finished milestones (`chore/review-cleanup`) | merged |
-| [#112](https://github.com/choatej/ESOExporter/pull/112) | Require Node 26 for the TypeScript tools (`chore/node-26`) | open |
+| [#112](https://github.com/choatej/ESOExporter/pull/112) | Require Node 26 for the TypeScript tools (`chore/node-26`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -532,7 +533,7 @@ release PR (#105) publishes 0.1.0 with no further question.** Ask:
 
 A review on 2026-12-25 found M8 work that the rows did not show:
 
-- The user guide lacked the AI agent tips that M8 lists (its own pull request), and still lacks how
+- The user guide lacked the AI agent tips that M8 lists ([#110](https://github.com/choatej/ESOExporter/pull/110)), and still lacks how
   to use the hosted viewer, which goes in with `ci/pages`.
 - M4's exit condition names the Steam Deck, which is still unchecked. LibAddonMenu panels may not
   be reachable in gamepad mode *(verify)*, so do that check early.
