@@ -31,7 +31,7 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | `dependency-review` | On pull requests, fails one that adds or updates to a dependency with a known vulnerability, development dependencies included | |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
-| `typescript` | In `exporters/typescript`: generate the models, Prettier check, ESLint, `tsc`, Vitest, build the page, and test it in headless Chromium | Node 22. Also `task ts:check` |
+| `typescript` | In `exporters/typescript`: generate the models, Prettier check, ESLint, `tsc`, Vitest, build the page, and test it in headless Chromium | Node 26. Also `task ts:check` |
 | `package` | `tools/scripts/build_packages.py --check`: build the add-on zip, the wheel and the sdist, then install the wheel and convert a fixture with it | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Also `task package` |
 | `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check` |
 | `repo-hygiene` | `tools/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
