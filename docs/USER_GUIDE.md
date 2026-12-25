@@ -232,14 +232,32 @@ With the JSON, add how it is laid out, so it can find things:
 > Each topic's data is under `characters.<id>.topics.<topic>.data`, or `account.topics.<topic>.data`
 > for account data. Ids are the game's ids; look their names up in `names.kinds.<kind>.<id>`.
 
-Other questions to try:
+### Questions to try
 
-- "Which slots on my gear have no enchant, or an enchant that does not suit my role?"
-- "Which champion point stars have I spent points on?" (JSON)
-- "Which crafting traits do I still have to research?" (JSON)
+Ask about a goal, not only about what is in the file. Say which content you play and what you want
+to get better at.
 
-Check the answer before you act on it. An assistant can get set bonuses, patch changes and ids
-wrong. The export is also only as new as your last save.
+| Question | File to give it |
+|---|---|
+| "How should I change my gear for veteran dungeons?" | Markdown |
+| "With my current setup, what is my best rotation for high-end content?" | Markdown, or JSON to include your passives |
+| "My goal is X. Where should I spend my next skill point or champion points?" | JSON |
+| "Which champion point stars have I spent points on?" | JSON |
+| "Which crafting traits do I still have to research?" | JSON |
+
+### When the answer may be wrong
+
+**The assistant may not know about recent game changes.** It was trained at some point in the past,
+so after an update it may give outdated advice, or not recognize what you mean. For example, it may
+know nothing about the werewolf refresh if you ask:
+
+> Given the recent werewolf refresh, how should I adjust my build?
+
+Give it the details of the change: link to the patch notes, or paste the relevant part if it cannot
+open links. Then ask it to base its answer on them.
+
+It can also get set bonuses and ids wrong, so check the answer before you act on it. And the export
+is only as new as your last save.
 
 ## Cleaning up
 
