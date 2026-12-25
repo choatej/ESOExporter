@@ -165,8 +165,8 @@ Open the link and compare the build with the character.
 | D10 | Mundus | | |
 | D11 | Gear: sets, traits, enchants, weapon and armor types | | |
 | D12 | The shield | | |
-| D13 | The backup bar poison | | |
-| D14 | Food: the right one, and no experience scroll or other bonus sent as food | | |
+| D13 | No poison is sent | | |
+| D14 | No food or drink is sent | | |
 | D15 | Curse: vampire shows as vampire | | |
 | D16 | Curse: werewolf shows as werewolf (link from your werewolf) | | |
 

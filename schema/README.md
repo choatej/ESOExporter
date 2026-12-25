@@ -8,7 +8,10 @@ The versioned contract between the add-on and every post-processor.
 | `v1/tree.json` | The topic tree: every group and topic a user can switch on or off |
 | `v1/tree.schema.json` | The shape of `tree.json` |
 | `fixtures/hand-built/ESOExporterData.lua` | A fixture written by hand to the schema; no real data |
-| `fixtures/expected/*.json` | The normalized model every post-processor must produce from each fixture (ARCHITECTURE.md 3.4) |
+| `v1/topics/*.schema.json` | The shape of each topic's data |
+| `fixtures/real/*.lua` | Scrubbed output from the game |
+| `fixtures/expected/` | What every post-processor must produce from each fixture: the normalized model (`*.json`), the Markdown view (`*.md`) and ESO-Hub links (`esohub*.txt`) (ARCHITECTURE.md 3.4) |
+| `fixtures/allowed-names.txt` | The invented names a fixture may hold |
 
 Topic shapes are not part of the envelope. Each topic adds its own schema in the pull
 request that adds the topic, as `v1/topics/<topic id>.schema.json`, and the envelope's
@@ -69,5 +72,5 @@ which never executes the file), validate it, and confirm that deliberately broke
 ## Fixtures
 
 Fixtures are scrubbed or invented. Real SavedVariables files and personal data never enter
-the repository. The hand-built fixture is replaced by scrubbed real output once the add-on
-produces some.
+the repository. The hand-built fixture holds every topic with invented values; the files in
+`fixtures/real/` are scrubbed output from the game.

@@ -26,6 +26,7 @@ settings or secrets.
    - always: `task hygiene`
    - Lua changed: `task check` **and** `lua5.1 tests/lua/run.lua` (they differ)
    - Python changed: `task python:check`
+   - TypeScript changed: `task ts:check`
    - Markdown changed: `task markdown:check`
    - code that touches the game: describe the in-game check and the game version in the PR body
 4. **Update the docs in the same PR** (skip a file only if it truly does not apply):

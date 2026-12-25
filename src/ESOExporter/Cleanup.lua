@@ -43,7 +43,9 @@ function Cleanup.Reminder(summary)
         .. " stored ("
         .. Cleanup.Size(summary)
         .. "). "
-        .. ESOExporter.Commands.Command("/eox clear")
+        .. ESOExporter.Commands.Command("/eox clear character")
+        .. " or "
+        .. ESOExporter.Commands.Command("/eox clear all")
         .. " to remove."
 end
 

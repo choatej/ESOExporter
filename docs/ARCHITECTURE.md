@@ -59,8 +59,10 @@ Data flows one way: game, SavedVariables file, post-processor, output file.
 | Extractors | One per topic. Read the game, return a plain table of raw values |
 | Runner | Run extractors under `pcall`, sanitize, store at the schema path, report (`Runner.lua`; `Run` is synchronous, `RunAsync` does one topic per step under a scheduler the game glue backs with LibAsync) |
 | Settings | Saved defaults and the in-game settings panel |
-| Commands | `/esoexport` (alias `/eox`); subcommands are added as needed, so far `save` (`Commands.lua` parses, selects topics and words replies) |
-| Reminder | Login message about stored exports |
+| Commands | `/esoexport` (alias `/eox`) with `help`, `save`, `status`, `names` and `clear`; subcommands are added as needed (`Commands.lua` parses, selects topics and words replies) |
+| Presets | Built-in named starting points for the topic choices (`Presets.lua`) |
+| Cleanup | Size and age of stored exports, the login reminder, auto-clear and clearing (`Cleanup.lua`) |
+| Names | Which ids in the stored data need a name, and asking the game for it (`Names.lua`, `NameResolvers.lua`; 4.4) |
 
 An extractor must not format. It returns what the game said: IDs, enums,
 numbers, raw item links, and strings as given. See "Raw data" below.
@@ -133,9 +135,9 @@ formats (JSON, lean Markdown, build summaries) are added per tool.
 #### The normalized model
 
 The normalized model keeps the storage envelope's layout (section 4.1) and the game's raw
-ids, so the generated `Export` type describes it and no second schema is needed. Names are
-not resolved; that and its reference data come later. It undoes what SavedVariables does to
-the data:
+ids, so the generated `Export` type describes it and no second schema is needed. It keeps the
+`names` table (4.4) as it is and resolves nothing; the output formats do the lookups. It undoes
+what SavedVariables does to the data:
 
 - Validate the stored form against the schema first; a file with another `meta.schema` is
   refused with a message that says so.
@@ -154,7 +156,8 @@ the data:
 `esoexport FILE` writes the normalized model as JSON to standard output; `-o` writes a file and
 never the input file. `--format markdown` writes a lean view instead (`esoexporter.markdown`):
 a few lines of counts for the account topics, then per character identity, attributes and stats,
-worn gear and skill bars as ids and item links, and one line of counts for each other topic. Strings from the file are escaped, since it may be
+worn gear (a table, with item links) and skill bars (slots 1 to 5 and the ultimate, on the front and back
+bar), with the export's names where it has them and ids otherwise, and one line of counts for each other topic. Strings from the file are escaped, since it may be
 another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
 character names become "Character N", character ids "N" (digits, so the result still validates),
 guild names and ids are numbered the same way, and `meta.server` and the nicknames given to
@@ -343,8 +346,8 @@ ESOExporterData.names = {
 ## 5. Extraction pipeline
 
 1. Read the effective topic selection from settings (or from a command argument).
-2. Expand dependencies and order topics. Light topics run together; heavy topics
-   (inventory, achievements) are opt-in.
+2. Take the selected topics in tree order. Topics have no dependencies on each other. Heavy
+   topics (inventory, achievements and the like) are off by default.
 3. Run each extractor under `pcall`. A failing extractor is recorded in the run
    report and never aborts the others.
    An extractor that cannot be answered right now (house storage outside an owned house, a
@@ -366,8 +369,10 @@ ESOExporterData.names = {
    Checked in game with LibAsync 3.1.6 (API 101051): start line, background run and summary.
    A save of every topic took under a second with no hitch once the names were stored (2026-12-19).
 5. Sanitize each result into an entry and `Put` it into the container.
-6. Print a one-line summary (counts, size, dropped values) and remind the user
-   that the file is written on `/reloadui`, logout or quit.
+6. Look up the names of any new ids (4.4).
+7. Print a one-line summary (topics saved, removed, kept, failed and missing an extractor, and
+   dropped values) and remind the user that the file is written on `/reloadui`, logout or quit.
+   `/esoexport status` gives the size.
 
 ## 6. Settings and the topic tree
 
@@ -435,7 +440,8 @@ ESOExporterData.names = {
 Once per UI load, at the first `EVENT_PLAYER_ACTIVATED` (so also after a reload), `Cleanup.lua`
 (pure) first removes entries older than the auto-clear setting (never, 7 or 30 days; never by
 default), then, unless the reminder is switched off, prints one line if exports are stored: how
-many topics and an estimated size, and the command that removes them. `/esoexport status` adds who
+many topics and an estimated size, and the two commands that remove them (`/eox clear character` and
+`/eox clear all`). `/esoexport status` adds who
 they belong to and when the last was saved. The add-on cannot know
 whether a post-processor ran, so it goes by age and size. `/esoexport clear all`, or a confirmed button
 in the panel, removes every character's and the account's exports. `/esoexport clear character`
@@ -465,8 +471,8 @@ stay and load again (found in game).
 | LibAsync | Optional (`## OptionalDependsOn`): spread extraction across frames; a save runs in one go without it |
 | LibAddonMenu-2.0 | Optional (`## OptionalDependsOn`): the settings screen; without it, the slash commands only |
 | LibCharacterKnowledge | Not used: crafting knowledge comes from the game API, for the logged-in character (decided 2026-12-13) |
-| LibItemSets | Optional, only if set data is needed in game |
-| LibDebugLogger, LibChatMessage | Optional |
+| LibItemSets | Not used: set names come from the game API (4.4) |
+| LibDebugLogger, LibChatMessage | Not used |
 
 Policy: depend on a library only when it removes real work, check its license
 and recent update history first, and prefer optional dependencies with a clear
@@ -504,11 +510,12 @@ src/LibExportStore/    the export library (own manifest, IsLibrary)
 schema/                v1/ envelope schema, tree.json and its schema, topic schemas; fixtures/
 exporters/python/      Python post-processor, a uv project (the SavedVariables reader, the normalized model, the `esoexport` command and schema tests)
 exporters/typescript/  default post-processor
-tools/                 development scripts, not shipped: hygiene checks, fixture scrubbing, topic tree and setup, deploy
+tools/                 development scripts, not shipped: hygiene checks, fixture scrubbing, topic tree, packaging,
+                       release helpers, setup and deploy, and the tracked Claude Code skill
 pyproject.toml         the uv workspace of the two Python projects, with one lock file (uv.lock)
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
-.github/               CI workflow (ci.yml), Dependabot, issue and PR templates
+.github/               CI, release and API version workflows, Dependabot, issue and PR templates
 docs/                  this file, the project plan, development, release and research notes
 ```
 

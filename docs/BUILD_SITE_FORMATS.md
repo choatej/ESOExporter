@@ -37,8 +37,8 @@ the player titles and saves it (an account is needed to keep it).
 
 **Written by** `esoexporter.esohub` (`esoexport --format esohub`). Rechecked against Combat Metrics
 on 2026-12-12, with [Solinur/LibCombat](https://github.com/Solinur/LibCombat), which fills most of
-its values. The encodings below are what we send; those marked *(guess)* or *(verify)* are listed
-under "Confirm before release" in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+its values. The encodings below are what we send. They were compared with a character on ESO-Hub
+on 2026-12-19; see "Confirm before release" in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
 **Format.** One URL:
 
@@ -129,8 +129,8 @@ and only with UESP's agreement.
 ## Presets
 
 A site preset is a topic selection that exports exactly what one format needs, so a player can
-pick it and save without choosing topics by hand. With the tree as it is (presets are overrides
-tables; see "Presets" in [PROJECT_PLAN.md](PROJECT_PLAN.md) open decisions), the ESO-Hub preset is:
+pick it and save without choosing topics by hand (see "Presets" in
+[ARCHITECTURE.md](ARCHITECTURE.md) section 6). The ESO-Hub preset is:
 
 - `character.identity`
 - `character.stats.resources` (attribute points are part of it)
