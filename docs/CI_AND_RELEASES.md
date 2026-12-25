@@ -31,6 +31,7 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | `dependency-review` | On pull requests, fails one that adds or updates to a dependency with a known vulnerability, development dependencies included | |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
 | `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
+| `typescript` | In `exporters/typescript`: generate the models, Prettier check, ESLint, `tsc`, Vitest, build the page, and test it in headless Chromium | Node 26. Also `task ts:check` |
 | `package` | `tools/scripts/build_packages.py --check`: build the add-on zip, the wheel and the sdist, then install the wheel and convert a fixture with it | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Also `task package` |
 | `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check` |
 | `repo-hygiene` | `tools/scripts/check_hygiene.py`: manifest checks, personal-data guard | Standard library only; also `task hygiene`. See below |
@@ -68,8 +69,8 @@ one file can break another. So do the link check and `repo-hygiene`, which compa
 What CI cannot do: run the game. In-game behaviour stays a manual check, recorded in
 the PR template with the game version.
 
-Also configured with CI: Dependabot for GitHub Actions and for the uv project
-(weekly, grouped), and a CI badge in the README, which `CLAUDE.md` allows once a
+Also configured with CI: Dependabot for GitHub Actions, the uv project and
+the npm project (weekly, grouped), and a CI badge in the README, which `CLAUDE.md` allows once a
 workflow exists.
 
 A second workflow, `api-version.yml`, runs daily and on `workflow_dispatch`. It reads the API
@@ -82,8 +83,7 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
 ## Versioning
 
 - **Semantic Versioning, driven by Conventional Commits** through
-  [release-please](https://github.com/googleapis/release-please) *(its current
-  behaviour to be confirmed when it is set up)*. It reads the squash commits on
+  [release-please](https://github.com/googleapis/release-please). It reads the squash commits on
   `main`, keeps a standing **release pull request** up to date with the next version
   and changelog, and on merge creates the tag and the GitHub release.
 - Bump rules: `feat` is a minor bump, `fix`, `perf` and `revert` are patch bumps, a
@@ -165,8 +165,8 @@ Hotfixes are the same flow: a `fix:` commit, then the release PR.
 GitHub also attaches the source archives automatically.
 
 Libraries the add-on depends on (LibAsync, LibAddonMenu-2.0, and so on) are **not
-bundled**; they are declared in `## DependsOn` and installed from ESOUI like any other
-add-on dependency. `LibExportStore` is bundled as a sibling folder until it has its own
+bundled**; they are optional (declared in `## OptionalDependsOn`) and installed from ESOUI
+like any other add-on. `LibExportStore` is bundled as a sibling folder until it has its own
 listing.
 
 ## Distribution channels
@@ -176,15 +176,15 @@ listing.
 | GitHub Releases | Everything above | Automatic, from the release workflow |
 | ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
 | PyPI (not yet; deferred 2026-12-24) | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
-| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players, and the user guide describes it. The file still works offline and never sends data anywhere |
+| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Not published yet; the user guide will describe it when it is. The file still works offline and never sends data anywhere |
 
 ## Post-processor packaging
 
-**Python tool.** A standard wheel and sdist, published to PyPI and attached to the release.
+**Python tool.** A standard wheel and sdist, attached to the release; PyPI comes later (deferred).
 `tools/scripts/build_packages.py` builds them from a temporary copy of the project that also
-holds the schema and the generated models; a plain `uv build` leaves out the schema. It installs as a command with `uv tool install esoexporter`
-or `pipx install esoexporter`, and runs without installing through `uvx esoexporter`.
-The command-line entry point (`[project.scripts]`) arrives with milestone M5. It
+holds the schema and the generated models; a plain `uv build` leaves out the schema. It installs the
+`esoexport` command with `uv tool install` or `pipx install` and the wheel's path; once it is on PyPI,
+the name `esoexporter` will do, as will `uvx`. It
 declares `requires-python >=3.11` and depends only on `jsonschema`. A standalone
 executable (PyInstaller or similar) is not planned: the audience can run Python, and
 frozen binaries add platform builds and antivirus noise. Revisit if users ask.
@@ -296,8 +296,9 @@ It expires like the other token; put the date in your calendar.
 ## Decisions
 
 1. **Changelog.** Generated by release-please from commit messages (decided 2026-12-19). It
-   replaces the hand-kept `[Unreleased]` section and the PR-template checkbox when
-   `ci/release-please` lands; PR titles then carry the user-facing wording, so write them for users.
+   replaced the hand-kept changelog when `ci/release-please` landed, so PR titles carry the
+   user-facing wording: write them for users. Only the 0.1.0 notes are still hand-written
+   (see "How it is wired").
 2. **One version** for the repository, as above.
 3. **Release PR token.** A fine-grained personal access token (decided 2026-12-19); a GitHub App
    if the repository is ever shared with other maintainers.
@@ -315,9 +316,9 @@ is where their numbers and links go once they are opened.
 | Branch | Title | Milestone | State |
 |---|---|---|---|
 | `ci/workflow` | CI workflow, PR title check, Dependabot, README badge ([#10](https://github.com/choatej/ESOExporter/pull/10)); the checks are required by the ruleset | housekeeping | merged |
-| `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests | M8 | done |
-| `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch | M8 | done |
-| `ci/release-artifacts` | Release workflow: gate, build, checksums, attestations, upload, publish | M8 | done |
+| `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests ([#93](https://github.com/choatej/ESOExporter/pull/93)) | M8 | merged |
+| `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch ([#103](https://github.com/choatej/ESOExporter/pull/103)) | M8 | merged |
+| `ci/release-artifacts` | Release workflow: gate, build, checksums, attestations, upload, publish ([#107](https://github.com/choatej/ESOExporter/pull/107)) | M8 | merged |
 | `ci/pypi` | PyPI trusted publishing from a `pypi` environment (deferred 2026-12-24) | M8 | planned |
 | `ci/pages` | Publish the viewer to GitHub Pages from the release | M8 | planned |
 | `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | merged |

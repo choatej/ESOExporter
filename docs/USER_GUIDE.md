@@ -62,8 +62,8 @@ Open **Settings > Add-Ons > ESOExporter**.
 2. Tick or untick groups and topics. Your choices apply to all your characters.
 3. Press **Save and reload**. The UI reloads and the game writes the file.
 
-Saving also **removes what you have switched off** from this character's stored data, so the file
-matches your choices.
+Saving also **removes what you have switched off** from the stored data of this character and of
+the account, so the file matches your choices. Other characters' data is left alone.
 
 Some topics can be large (the bank, backpack, craft bag, house storage, furnishing vault, achievements, collectibles,
 antiquities, recipes, motifs and completed quests). They are off by default. Every topic that is on makes the file

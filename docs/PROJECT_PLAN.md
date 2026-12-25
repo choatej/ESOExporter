@@ -318,7 +318,6 @@ Accounted for, with no milestone. Move one into a milestone when it is wanted.
   its final name (open decision 1).
 - ESOUI upload automation and release candidates, if wanted
   ([CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
-- A scheduled job that opens an issue when the live API version moves past the manifests' (same).
 - A launcher for macOS and Linux (M9 does Windows first).
 - Asking ESOUI for an exception to ship the viewer in the add-on's download (open decision 3).
 
@@ -339,7 +338,7 @@ there, which are non-goals, and running the SavedVariables file as Lua (ours is 
   M3 is done. M5 only needs real output from M2 or M3.
 - M6 (default post-processor) follows M5, because it reuses its fixtures and model.
 - M7.5 (close-out) follows M7.
-- M8 (release) needs M4, M6, M7 and M7.5.
+- M8 (release) needs M4, M6 and M7.5 (which follows M7).
 - M9 (ease of use) needs M6, and its rich output needs the names from M7.5. Its parts are
   independent and do not hold up M8.
 - M10 (i18n and l10n) follows M8.
@@ -362,7 +361,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95), [#103](https://github.com/choatej/ESOExporter/pull/103), [#111](https://github.com/choatej/ESOExporter/pull/111), [#110](https://github.com/choatej/ESOExporter/pull/110) |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95), [#97](https://github.com/choatej/ESOExporter/pull/97), [#98](https://github.com/choatej/ESOExporter/pull/98), [#103](https://github.com/choatej/ESOExporter/pull/103), [#106](https://github.com/choatej/ESOExporter/pull/106), [#107](https://github.com/choatej/ESOExporter/pull/107), [#108](https://github.com/choatej/ESOExporter/pull/108), [#111](https://github.com/choatej/ESOExporter/pull/111), [#110](https://github.com/choatej/ESOExporter/pull/110) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -443,7 +442,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
 | [#106](https://github.com/choatej/ESOExporter/pull/106) | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | merged |
-| [#110](https://github.com/choatej/ESOExporter/pull/110) | User guide: asking an AI assistant about an export (`docs/guide-ai-agents`) | M8 | open |
+| [#110](https://github.com/choatej/ESOExporter/pull/110) | User guide: asking an AI assistant about an export (`docs/guide-ai-agents`) | M8 | merged |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -506,6 +505,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | merged |
 | [#109](https://github.com/choatej/ESOExporter/pull/109) | Fix release links, local-file linting and stale docs after a review of the finished milestones (`chore/review-cleanup`) | merged |
 | [#112](https://github.com/choatej/ESOExporter/pull/112) | Require Node 26 for the TypeScript tools (`chore/node-26`) | merged |
+| [#113](https://github.com/choatej/ESOExporter/pull/113) | Bring the documentation up to date with the code (`docs/drift`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -564,11 +564,6 @@ relying on any game function. They download from
 <https://wiki.esoui.com/APIVersion#live_API_version> (a free ESOUI account is required). (The personal deploy skill is now tracked in `tools/claude-skills/` and offered by
 `tools/dev-setup.sh --install`.)
 
-**Ready any time, outside the milestone order.** The M8 rows `ci/release-please` and
-`ci/release-artifacts` do not depend on the product work
-([CI_AND_RELEASES.md](CI_AND_RELEASES.md)) and can be done earlier if the maintainer
-wants; ask before starting one.
-
 #### Prompt for the next session
 
 The standing instructions are in "Starting a session" in `CLAUDE.md`, so the prompt is:
@@ -579,8 +574,9 @@ Read CLAUDE.md, ask the kickoff questions, then do the next step.
 
 ### Confirm before release
 
-The ESO-Hub link sends guesses. Before M8, save with the ESO-Hub build preset, open the link and
-compare the build with the character:
+ESO-Hub does not document its link format, so the link was compared with the character before M8:
+save with the ESO-Hub build preset, open the link and compare the build. Repeat after a change to
+the encoder.
 
 - [x] Role: tank, healer and damage show the same role on ESO-Hub (2026-12-19).
 - [x] Curse: a vampire and a werewolf show as such (2026-12-19). The link carries no vampire stage.
@@ -795,7 +791,7 @@ tree if the save is felt.
 | Game updates change API results | Raw storage, `meta` records versions, per-extractor error isolation |
 | Two post-processors drift apart | Shared schema, shared golden fixtures, identical-output test, and data models generated from the schema on every CI run |
 | Generated models do not capture schema semantics (enums, nil, `$parts`) | Annotate the schema instead of editing models; keep behavior in hand-written code |
-| LibAddonMenu cannot express the topic tree | Fall back to a small custom panel; decide in M4 |
+| LibAddonMenu panel not reachable in gamepad mode (Steam Deck, unchecked) | Fall back to a small custom panel; it expresses the topic tree on desktop |
 | Dependency libraries break or go stale | Optional dependencies with fallbacks; check update history before adopting |
 | Personal data leaks through fixtures or reports | Scrubbed fixtures only; `.gitignore` rules; redaction option |
 | Scope creep across topics | One topic per pull request, each with schema, fixture and tests |
@@ -850,7 +846,8 @@ tree if the save is felt.
 ## Appendix: library survey (2026-11-21)
 
 Read from the ESOUI Libraries category (newest four pages of eight) and the file
-pages of the libraries below. Versions and dates are as shown on ESOUI.
+pages of the libraries below. Versions and dates are as shown on ESOUI. The verdicts are those of
+that day; what the add-on uses now is in [ARCHITECTURE.md](ARCHITECTURE.md) section 10.
 
 | Library | Version, updated | Verdict |
 |---|---|---|
