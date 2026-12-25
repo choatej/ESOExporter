@@ -225,6 +225,20 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     come from a scrubbed fixture or a throwaway character. The viewer ones can come from a fixture
     through the headless Chromium setup the browser tests use. Check that `task package` and the
     Markdown lint accept the images and that the links survive in the release files.
+- A topic list, which also gates the release (added 2026-12-25). The user guide shows how to name
+  a topic (`/eox save character.stats`) but not which names exist. The list is its own document
+  (proposed: `docs/TOPICS.md`), linked from the guide, since it will change at a different pace and
+  would make the guide very long. List every group and
+  topic in [`tree.json`](../schema/v1/tree.json) with its id as typed, its settings label, its scope
+  and whether it is on by default or large. Say that a group id covers everything under it. Generate
+  the list or test it against `tree.json`, so that it cannot drift.
+- Topic selection in the Python command line (added 2026-12-25; wanted, but does not gate the
+  release). The guide tells a user to give an AI assistant only what the question needs, so
+  `esoexport` should take a list of topics and write only those. Proposed: the same ids as
+  `/eox save`, a group covering everything under it; an id that does not exist is an error; a topic
+  that the file does not hold is warned about and the rest are written, and it is an error when
+  none are left. To decide when the work starts: the option's syntax, how it applies to the ESO-Hub
+  link, and whether the viewer gets the same choice.
 - Clearer clearing. Done (`feat/clear-scope`): `/eox clear all` removes everything in the export
   file (every character and the account data), `/eox clear character` only this character's export,
   and a bare `/eox clear` removes nothing and names both (decided 2026-12-20: a bare `save` covers
@@ -443,6 +457,8 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
 | [#106](https://github.com/choatej/ESOExporter/pull/106) | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | merged |
 | [#110](https://github.com/choatej/ESOExporter/pull/110) | User guide: asking an AI assistant about an export (`docs/guide-ai-agents`) | M8 | merged |
+| planned | List the topic ids in their own document, linked from the user guide; gates the release (`docs/topic-list`) | M8 | planned |
+| planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
 | planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
@@ -505,7 +521,8 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | merged |
 | [#109](https://github.com/choatej/ESOExporter/pull/109) | Fix release links, local-file linting and stale docs after a review of the finished milestones (`chore/review-cleanup`) | merged |
 | [#112](https://github.com/choatej/ESOExporter/pull/112) | Require Node 26 for the TypeScript tools (`chore/node-26`) | merged |
-| [#113](https://github.com/choatej/ESOExporter/pull/113) | Bring the documentation up to date with the code (`docs/drift`) | open |
+| [#113](https://github.com/choatej/ESOExporter/pull/113) | Bring the documentation up to date with the code (`docs/drift`) | merged |
+| [#114](https://github.com/choatej/ESOExporter/pull/114) | Plan a topic list and command line topic selection for M8 (`docs/plan-topic-list`) | merged |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
@@ -530,6 +547,9 @@ release PR (#105) publishes 0.1.0 with no further question.** Ask:
    both files, the ESO-Hub Build Editor with an imported link, and redaction before and after. Add
    them before the release? Recommendation: add the `SavedVariables` and Build Editor shots, and
    skip the redaction pair.
+
+Added 2026-12-25: `docs/topic-list` must merge before #105, so do it before the release whatever
+question 2 decides. `feat/cli-topics` can follow 0.1.0; its open choices are listed under M8.
 
 A review on 2026-12-25 found M8 work that the rows did not show:
 
