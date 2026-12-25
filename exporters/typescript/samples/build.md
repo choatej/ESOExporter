@@ -180,7 +180,7 @@ Unspent points: 0
 
 ### Skill bars
 
-#### Bar category 0
+#### Front bar
 
 - Slot 1: ability 26797
 - Slot 2: ability 215731, crafted ability 2, scripts 5 24 64
@@ -189,7 +189,7 @@ Unspent points: 0
 - Slot 5: ability 22262
 - Ultimate: ability 22139
 
-#### Bar category 1
+#### Back bar
 
 - Slot 1: ability 39052
 - Slot 2: ability 22006

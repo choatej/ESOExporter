@@ -198,13 +198,18 @@ _SLOT_LABELS = (("abilityId", "ability"), ("craftedAbilityId", "crafted ability"
 _SLOT_KINDS = {"abilityId": "abilities", "craftedAbilityId": "crafted_abilities"}
 
 
+# HotBarCategory: primary and backup. Any other bar is shown by its number.
+_BAR_NAMES = {0: "Front bar", 1: "Back bar"}
+
+
 def _bars(topics: _Topics, name: Name) -> list[str]:
     data = topics.get("character.skills.bars")
     if data is None:
         return []
     lines = ["### Skill bars"]
     for bar in data["bars"]:
-        lines += ["", f"#### Bar category {_text(bar['category'])}", ""]
+        title = _BAR_NAMES.get(bar["category"]) or f"Bar category {_text(bar['category'])}"
+        lines += ["", f"#### {title}", ""]
         for slot in bar["slots"]:
             details = _fields(slot, _SLOT_LABELS, name, _SLOT_KINDS) or _fields(
                 slot, (("id", "id"), ("type", "type"))

@@ -224,13 +224,16 @@ function slotLabel(index: number): string {
 
 const SLOT_KINDS = { abilityId: "abilities", craftedAbilityId: "crafted_abilities" };
 
+// HotBarCategory: primary and backup. Any other bar is shown by its number.
+const BAR_NAMES: Partial<Record<number, string>> = { 0: "Front bar", 1: "Back bar" };
+
 function bars(topics: Topics, name: Name): string[] {
   const data = topics["character.skills.bars"]?.data;
   if (!data) return [];
   const lines = ["### Skill bars"];
   const found = list(data.bars);
   for (const bar of found) {
-    lines.push("", `#### Bar category ${text(bar.category)}`, "");
+    lines.push("", `#### ${BAR_NAMES[bar.category] ?? `Bar category ${text(bar.category)}`}`, "");
     for (const slot of list(bar.slots)) {
       let details =
         fields(

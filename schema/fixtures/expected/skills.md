@@ -6,7 +6,7 @@ add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver
 
 ### Skill bars
 
-#### Bar category 0
+#### Front bar
 
 - Slot 1: ability 26797
 - Slot 2: ability 215731, crafted ability 2, scripts 5 24 64
@@ -15,7 +15,7 @@ add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver
 - Slot 5: ability 22262
 - Ultimate: ability 22139
 
-#### Bar category 1
+#### Back bar
 
 - Slot 1: ability 39052
 - Slot 2: ability 22006

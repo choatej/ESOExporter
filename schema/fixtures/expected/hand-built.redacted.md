@@ -95,7 +95,7 @@ Unspent points: 0
 
 ### Skill bars
 
-#### Bar category 0
+#### Front bar
 
 - Slot 1: ability Test Ability, crafted ability 5, scripts 11 12 13
 - Ultimate: ability 700001
