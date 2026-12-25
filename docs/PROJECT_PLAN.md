@@ -210,8 +210,8 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     - tips on sharing an export with an AI agent, and how to ask the agent about it;
     - what an export says about you, and redacting it before sharing.
   - Screenshots also gate the release (decided 2026-12-20): no release until the guide carries them.
-    They live in `docs/images/` as PNG, each under about 200 KB, one window size, with alt text and a
-    caption. Must have:
+    They live in `docs/images/` as PNG, each under about 200 KB, cropped to the
+    relevant part and readable at page width, with alt text and a caption. Must have:
     1. the settings screen (preset, topic groups, **Save and reload**), with the large topics visible;
     2. the viewer with a loaded, redacted export (file picker, Markdown view, downloads, ESO-Hub
        link and language box, Redact);
