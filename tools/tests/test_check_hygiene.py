@@ -157,3 +157,11 @@ def test_manifest_api_floor_and_dependencies(tmp_path: Path, lines: str, problem
     write(tmp_path, "src/Lib/Lib.txt", f"## Title: Lib\n## AddOnVersion: 1\n{lines}Lib.lua\n")
     write(tmp_path, "src/Lib/Lib.lua", "")
     assert any(problem in p for p in hygiene.check_manifests(tmp_path))
+
+
+def test_release_pull_requests_need_no_row() -> None:
+    items = [
+        {"number": 7, "state": "OPEN", "headRefName": "release-please--branches--main"},
+        {"number": 8, "state": "OPEN", "headRefName": "chore/release-notes"},
+    ]
+    assert hygiene.pull_request_states(items) == {8: "open"}

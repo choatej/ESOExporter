@@ -5,4 +5,4 @@ include_fragments = "anchor-only"
 # .github/ and .claude/ hold Markdown too.
 hidden = true
 # Git-ignored folders that a developer's checkout can have.
-exclude_path = ["\\.venv/", "\\.pytest_cache/", "node_modules/"]
+exclude_path = ["\\.venv/", "\\.pytest_cache/", "node_modules/", "\\.local/"]

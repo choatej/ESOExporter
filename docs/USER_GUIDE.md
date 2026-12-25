@@ -206,8 +206,11 @@ closed.
 | The file is very large or logins are slow | Switch off large topics (bank, backpack, craft bag, house storage, achievements, collectibles), save again to remove them, and reload. |
 | A topic is missing from the viewer | It was switched off, or the save said "not readable now", which keeps earlier data. Check the chat line printed after the save. |
 | House storage is missing | Save while inside a house you own, with the topic switched on. |
-| A name shows as an id | Run `/eox names`, then reload. |
+| A name shows as an id | Run `/eox names`, then reload. Some ids never get a name: see below. |
 | The viewer says it cannot read the file | Use the file from `SavedVariables/ESOExporterData.lua`, not `ESOExporterSettings.lua`, and make sure it is not empty. |
+
+Two things stay as ids, because the game gives the add-on no name for them: the advanced stats
+that the game's own stats panel does not show, and a few recipes you have not learned.
 
 To report a problem, use the [issue tracker](https://github.com/choatej/ESOExporter/issues) and
 attach a **redacted** export, not the original file.

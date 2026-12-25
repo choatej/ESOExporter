@@ -10,7 +10,8 @@ Standard library only, so CI can run it without installing anything. Four checks
   no number twice, a known state).
 
 With `--prs` it also compares those rows with GitHub through the `gh` CLI: each row's state must
-match the pull request's, and every open or merged pull request must have a row. That needs
+match the pull request's, and every open or merged pull request must have a row, except
+release-please's release pull requests, which are not roadmap work. That needs
 network access and a logged-in `gh`, so it is not part of the default run or CI; the `open-pr`
 skill runs it (`task hygiene:prs`).
 
@@ -36,6 +37,8 @@ BLOCKED_PATTERNS = ("SavedVariables/*", "exports/*", "*_export_*.json")
 PLAN_FILE = "docs/PROJECT_PLAN.md"
 PLAN_STATES = {"open", "merged", "closed"}
 GITHUB_STATES = {"OPEN": "open", "MERGED": "merged", "CLOSED": "closed"}
+# The branches release-please opens its release pull requests from.
+RELEASE_BRANCH_PREFIX = "release-please--"
 # A pull request row: `| [#12](.../pull/12) | title | ... | state |`; state is the last cell.
 PLAN_PR_ROW = re.compile(r"^\|\s*\[#(\d+)\]\([^)]*?/pull/(\d+)\)\s*\|.*\|\s*([^|]*?)\s*\|\s*$")
 
@@ -233,13 +236,32 @@ def check_plan_rows(root: Path) -> list[str]:
 
 def github_pull_requests(root: Path) -> dict[int, str]:
     result = subprocess.run(
-        ["gh", "pr", "list", "--state", "all", "--limit", "500", "--json", "number,state"],
+        [
+            "gh",
+            "pr",
+            "list",
+            "--state",
+            "all",
+            "--limit",
+            "500",
+            "--json",
+            "number,state,headRefName",
+        ],
         check=True,
         capture_output=True,
         text=True,
         cwd=root,
     )
-    return {item["number"]: GITHUB_STATES[item["state"]] for item in json.loads(result.stdout)}
+    return pull_request_states(json.loads(result.stdout))
+
+
+def pull_request_states(items: list[dict]) -> dict[int, str]:
+    """{number: state} from `gh pr list` items, without the release pull requests."""
+    return {
+        item["number"]: GITHUB_STATES[item["state"]]
+        for item in items
+        if not item["headRefName"].startswith(RELEASE_BRANCH_PREFIX)
+    }
 
 
 def compare_plan_with_github(rows: dict[int, str], actual: dict[int, str]) -> list[str]:
