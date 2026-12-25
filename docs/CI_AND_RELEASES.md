@@ -225,9 +225,9 @@ from the add-on they were released with.
   them.
 - The release job builds from the tagged commit in a clean runner. Attestations and
   `SHA256SUMS` let anyone check a download.
-- Release-please opens its pull requests with the default token, and pull requests
-  created that way do not trigger CI, so required checks would never run on them. Use
-  a fine-grained personal access token or a small GitHub App for that one step.
+- Pull requests opened with the default token do not trigger CI, so required checks would
+  never run on them. release-please therefore uses a fine-grained personal access token
+  ("Release PR token" below).
 
 ## Release PR token
 

@@ -4,7 +4,7 @@ max_line_length = 120
 
 -- Local tooling directories are not part of the project.
 -- Fixtures are data files, not code.
-exclude_files = { ".claude/", "schema/fixtures/" }
+exclude_files = { ".claude/", ".local/", "schema/fixtures/" }
 
 -- The export library publishes one global, as ESO libraries do.
 files["src/LibExportStore/"] = {

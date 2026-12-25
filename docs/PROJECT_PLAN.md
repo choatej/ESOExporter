@@ -435,7 +435,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#95](https://github.com/choatej/ESOExporter/pull/95) | Bring the existing docs up to date for release (`docs/release-cleanup`) | M8 | merged |
 | [#103](https://github.com/choatej/ESOExporter/pull/103) | release-please versioning and release PRs (`ci/release-please`) | M8 | merged |
 | [#107](https://github.com/choatej/ESOExporter/pull/107) | Release workflow: gate, build, attest and publish the release files (`ci/release-artifacts`) | M8 | merged |
-| [#108](https://github.com/choatej/ESOExporter/pull/108) | Gear as a table, skill slots numbered 1 to 5 and named front and back bars in the post-processors (`feat/gear-table-slot-numbers`) | M8 | open |
+| [#108](https://github.com/choatej/ESOExporter/pull/108) | Gear as a table, skill slots numbered 1 to 5 and named front and back bars in the post-processors (`feat/gear-table-slot-numbers`) | M8 | merged |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
@@ -515,8 +515,9 @@ the maintainer the questions below in one batch, each with a recommendation.
 (`release.yml`, `ci/release-artifacts`) are in place; nothing has been released yet. **Merging the
 release PR (#105) publishes 0.1.0 with no further question.** Ask:
 
-1. Is `RELEASE_SCAN_TOKEN` stored (`gh secret list`)? Without it the release stops at the gate. See
-   "Release scan token" in [CI_AND_RELEASES.md](CI_AND_RELEASES.md).
+1. API 101052 is on PTS ([issue #96](https://github.com/choatej/ESOExporter/issues/96)); the
+   manifests list 101051 only. Release 0.1.0 before the game update goes live, or check 101052
+   first? Recommendation: release on 101051 if M8 is met first, else bump after an in-game check.
 2. Which M8 row next? Recommendation: `ci/pages`, then `feat/download-link`, then the platform
    checks and Safari, then merge #105. `ci/pypi` can follow 0.1.0.
 3. Did you read the user guide against the add-on? Merging the release PR is your confirmation; the
@@ -525,6 +526,15 @@ release PR (#105) publishes 0.1.0 with no further question.** Ask:
    both files, the ESO-Hub Build Editor with an imported link, and redaction before and after. Add
    them before the release? Recommendation: add the `SavedVariables` and Build Editor shots, and
    skip the redaction pair.
+
+A review on 2026-12-25 found M8 work that the rows did not show:
+
+- The user guide lacked the AI agent tips that M8 lists (its own pull request), and still lacks how
+  to use the hosted viewer, which goes in with `ci/pages`.
+- M4's exit condition names the Steam Deck, which is still unchecked. LibAddonMenu panels may not
+  be reachable in gamepad mode *(verify)*, so do that check early.
+
+`RELEASE_SCAN_TOKEN` was stored on 2026-12-24.
 
 The release workflow has not run for real: `actionlint`, the gate's unit tests and a read of the
 real runs and alerts passed, but attestation, upload and publish are first exercised by 0.1.0. If it
