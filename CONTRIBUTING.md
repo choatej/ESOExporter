@@ -96,7 +96,7 @@ docs/                  design, plan and development notes
 ## Tests
 
 You need [Task](https://taskfile.dev), LuaJIT, StyLua, Luacheck,
-[uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org) 22.13 or later on your path.
+[uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org) 26 or later on your path.
 
 ```sh
 task check    # formatting, lint, and the Lua, Python and TypeScript tests
