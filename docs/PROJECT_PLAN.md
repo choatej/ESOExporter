@@ -502,6 +502,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#101](https://github.com/choatej/ESOExporter/pull/101) | Update the `uv-build` requirement to 0.14 | merged |
 | [#102](https://github.com/choatej/ESOExporter/pull/102) | Record that screenshots in the user guide gate the release (`docs/screenshots-gate`) | merged |
 | [#104](https://github.com/choatej/ESOExporter/pull/104) | Use the `choatej` handle as the author in manifests and package metadata (`docs/author-handle`) | merged |
+| [#109](https://github.com/choatej/ESOExporter/pull/109) | Fix release links, local-file linting and stale docs after a review of the finished milestones (`chore/review-cleanup`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
 M8 come from it.
