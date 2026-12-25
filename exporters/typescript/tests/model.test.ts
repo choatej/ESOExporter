@@ -31,10 +31,10 @@ const topics = (data: any): any => data.characters[ONE].topics;
 
 describe("every fixture normalizes to the expected output", () => {
   test.each(Object.entries(SOURCES))("%s", (name, path) => {
-    const output = JSON.parse(toJson(loadExport(readFileSync(path)).export));
-    const expected = JSON.parse(readFileSync(join(EXPECTED, `${name}.json`), "utf8"));
-    expect(output).toStrictEqual(expected);
-    expect(exportValidator()(output)).toBe(true);
+    const output = toJson(loadExport(readFileSync(path)).export);
+    // Byte for byte: key order included, which a comparison of parsed objects would not see.
+    expect(output).toBe(readFileSync(join(EXPECTED, `${name}.json`), "utf8"));
+    expect(exportValidator()(JSON.parse(output))).toBe(true);
   });
 });
 
