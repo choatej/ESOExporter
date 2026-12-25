@@ -185,7 +185,8 @@ languages differ (how a float prints, what counts as whitespace, string order), 
 rule: JavaScript's number text (`esoexporter.text`), and Python's whitespace and code point order.
 
 The page (`page.html` and `page.ts`) takes the file from a file picker or drag and drop and
-uploads nothing. For each character it shows the Markdown view as preformatted text, an "Open in
+uploads nothing. For each character it shows the Markdown view as preformatted text, with the worn
+gear as an HTML table, an "Open in
 ESO-Hub" link, and JSON and Markdown downloads of that character alone, with a redact switch and
 an ESO-Hub language list. `view.ts` decides what is shown and has no DOM code, so the tests cover
 it; `page.ts` puts strings from the file into the page only as text. Redaction applies to the

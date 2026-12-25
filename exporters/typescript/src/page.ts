@@ -8,6 +8,7 @@
 
 import { LANGUAGES, type Language } from "./esohub.ts";
 import { ExportError, loadExport, type Normalized } from "./model.ts";
+import type { GearTable } from "./markdown.ts";
 import { characterViews, type CharacterView } from "./view.ts";
 
 function byId<T extends HTMLElement>(id: string): T {
@@ -52,6 +53,25 @@ function button(label: string, act: () => void): HTMLButtonElement {
   return made;
 }
 
+function table({ headings, rows }: GearTable): HTMLElement {
+  const made = element("table");
+  const row = (cells: string[], tag: "th" | "td") => {
+    const line = element("tr");
+    line.append(...cells.map((cell) => element(tag, cell)));
+    return line;
+  };
+  const head = element("thead");
+  head.append(row(headings, "th"));
+  const body = element("tbody");
+  body.append(...rows.map((cells) => row(cells, "td")));
+  made.append(head, body);
+  // A wide table scrolls by itself, not the whole page.
+  const box = element("div");
+  box.className = "scroll";
+  box.append(made);
+  return box;
+}
+
 function section(view: CharacterView): HTMLElement {
   const made = element("section");
   const actions = element("p");
@@ -78,7 +98,10 @@ function section(view: CharacterView): HTMLElement {
     const missing = view.link.missingTopics.join(", ");
     made.append(element("p", `Parts of the ESO-Hub link are empty. Not exported: ${missing}.`));
   }
-  made.append(element("pre", view.markdown));
+  const { before, gear, after } = view.parts;
+  made.append(element("pre", before.trimEnd()));
+  if (gear) made.append(table(gear));
+  if (after.trim()) made.append(element("pre", after.trim()));
   return made;
 }
 

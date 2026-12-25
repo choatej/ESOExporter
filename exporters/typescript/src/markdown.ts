@@ -147,32 +147,85 @@ function stats(topics: Topics, name: Name): string[] {
   return lines[0] === "" ? lines.slice(1) : lines;
 }
 
-const GEAR_LABELS = [
-  ["setId", "set"],
-  ["trait", "trait"],
-  ["finalEnchantId", "enchant"],
-  ["count", "count"],
-  ["condition", "condition"],
-  ["charges", "charges"],
+// Field, column heading, kind of name. A column shows only when some item has the field.
+const GEAR_COLUMNS = [
+  ["setId", "Set", "sets"],
+  ["trait", "Trait", "traits"],
+  ["finalEnchantId", "Enchant", "enchants"],
+  ["count", "Count", ""],
+  ["condition", "Condition", ""],
+  ["charges", "Charges", ""],
 ] as const;
-const GEAR_KINDS = { setId: "sets", trait: "traits", finalEnchantId: "enchants" };
 const ITEM_ID = /\|H\d:item:(\d+)/;
 
-function gear(topics: Topics, name: Name): string[] {
+export interface GearTable {
+  headings: string[];
+  /** Plain text, not escaped. The last cell of each row is the item link. */
+  rows: string[][];
+}
+
+/** The worn gear of `topics` as a table, or undefined when the topic was not exported. */
+export function gearTable(topics: Topics, name: Name): GearTable | undefined {
   const data = topics["character.equipment.worn"]?.data;
-  if (!data) return [];
-  const items = list(data.items).map((item) => {
-    const slot = name("equip_slots", item.slot);
-    const where = slot === undefined ? `Slot ${text(item.slot)}` : text(slot);
+  if (!data) return undefined;
+  const items = list(data.items);
+  const titles = items.map((item) => {
     const id = ITEM_ID.exec(item.link)?.[1];
-    const title = id === undefined ? undefined : name("items", id);
-    const link = title === undefined ? code(item.link) : `${text(title)} ${code(item.link)}`;
-    return `- ${where}: ${link} (${fields(item, GEAR_LABELS, name, GEAR_KINDS)})`;
+    return id === undefined ? undefined : name("items", id);
   });
-  return ["### Gear", "", ...(items.length ? items : ["None."])];
+  const named = titles.some((title) => title !== undefined);
+  const columns = GEAR_COLUMNS.filter(([key]) => items.some((item) => Object.hasOwn(item, key)));
+  const rows = items.map((item, at) => [
+    String(name("equip_slots", item.slot) ?? item.slot),
+    ...(named ? [String(titles[at] ?? "")] : []),
+    ...columns.map(([key, , kind]) => {
+      if (!Object.hasOwn(item, key)) return "";
+      const found = kind ? name(kind, item[key]) : undefined;
+      return String(found ?? item[key]);
+    }),
+    item.link,
+  ]);
+  const headings = [
+    "Slot",
+    ...(named ? ["Item"] : []),
+    ...columns.map(([, heading]) => heading),
+    "Link",
+  ];
+  return { headings, rows };
+}
+
+function gear(topics: Topics, name: Name): string[] {
+  const found = gearTable(topics, name);
+  if (!found) return [];
+  if (!found.rows.length) return ["### Gear", "", "None."];
+  // A pipe ends a table cell even inside a code span, unless it is escaped.
+  const rows = found.rows.map((row) => [
+    ...row.slice(0, -1).map(text),
+    code(row.at(-1) ?? "").replaceAll("|", "\\|"),
+  ]);
+  return [
+    "### Gear",
+    "",
+    `| ${found.headings.join(" | ")} |`,
+    `|${" --- |".repeat(found.headings.length)}`,
+    ...rows.map((row) => `| ${row.join(" | ")} |`),
+  ];
+}
+
+// The game counts an action bar's slots from 3; players call them 1 to 5, and 8 the ultimate.
+const FIRST_SLOT = 3;
+const ULTIMATE_SLOT = 8;
+
+function slotLabel(index: number): string {
+  if (index === ULTIMATE_SLOT) return "Ultimate";
+  const ability = index >= FIRST_SLOT && index < ULTIMATE_SLOT;
+  return `Slot ${text(ability ? index - FIRST_SLOT + 1 : index)}`;
 }
 
 const SLOT_KINDS = { abilityId: "abilities", craftedAbilityId: "crafted_abilities" };
+
+// HotBarCategory: primary and backup. Any other bar is shown by its number.
+const BAR_NAMES: Partial<Record<number, string>> = { 0: "Front bar", 1: "Back bar" };
 
 function bars(topics: Topics, name: Name): string[] {
   const data = topics["character.skills.bars"]?.data;
@@ -180,7 +233,7 @@ function bars(topics: Topics, name: Name): string[] {
   const lines = ["### Skill bars"];
   const found = list(data.bars);
   for (const bar of found) {
-    lines.push("", `#### Bar category ${text(bar.category)}`, "");
+    lines.push("", `#### ${BAR_NAMES[bar.category] ?? `Bar category ${text(bar.category)}`}`, "");
     for (const slot of list(bar.slots)) {
       let details =
         fields(
@@ -202,7 +255,7 @@ function bars(topics: Topics, name: Name): string[] {
         const separator = named.every((each) => each === undefined) ? " " : ", ";
         details += `, scripts ${ids.map((id, at) => text(named[at] ?? id)).join(separator)}`;
       }
-      lines.push(`- Slot ${text(slot.index)}: ${details}`);
+      lines.push(`- ${slotLabel(slot.index)}: ${details}`);
     }
   }
   return found.length ? lines : [...lines, "", "None."];

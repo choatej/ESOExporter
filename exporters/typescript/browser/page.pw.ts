@@ -101,6 +101,18 @@ test("ESO-Hub links and redaction match the Python tool", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("the gear is shown as a table with the item link last", async ({ page }) => {
+  await show(page, HAND_BUILT);
+  const section = page.locator("section").first();
+  await expect(section.locator("th").first()).toHaveText("Slot");
+  await expect(section.locator("th").last()).toHaveText("Link");
+  await expect(section.locator("tbody tr")).toHaveCount(2);
+  await expect(section.locator("tbody tr").first().locator("td").last()).toHaveText(
+    "|H0:item:100001:364:50:0:0:0|h|h",
+  );
+  expect(problems).toEqual([]);
+});
+
 test("the page shows its version", async ({ page }) => {
   const project = join(import.meta.dirname, "../package.json");
   const { version } = JSON.parse(readFileSync(project, "utf8")) as { version: string };
