@@ -440,8 +440,8 @@ ESOExporterData.names = {
 Once per UI load, at the first `EVENT_PLAYER_ACTIVATED` (so also after a reload), `Cleanup.lua`
 (pure) first removes entries older than the auto-clear setting (never, 7 or 30 days; never by
 default), then, unless the reminder is switched off, prints one line if exports are stored: how
-many topics and an estimated size, and `/eox clear`, which removes nothing by itself but names the
-two commands that do. `/esoexport status` adds who
+many topics and an estimated size, and the two commands that remove them (`/eox clear character` and
+`/eox clear all`). `/esoexport status` adds who
 they belong to and when the last was saved. The add-on cannot know
 whether a post-processor ran, so it goes by age and size. `/esoexport clear all`, or a confirmed button
 in the panel, removes every character's and the account's exports. `/esoexport clear character`

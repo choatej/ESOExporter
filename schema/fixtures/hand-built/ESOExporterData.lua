@@ -1468,6 +1468,9 @@ ESOExporterData =
 		["kinds"] = {
 			["abilities"] = {
 				["700003"] = "Test Ability",
+				["13975"] = "Test Short Id",
+				["103478"] = "Test Long Id",
+				["9"] = "Test One Digit Id",
 			},
 			["classes"] = {
 				["2"] = "Test Class",
