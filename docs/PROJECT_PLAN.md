@@ -132,6 +132,7 @@ exists. Planned work has no number until its pull request is opened.
 
 | PR | Title | State |
 |---|---|---|
+| [#121](https://github.com/choatej/ESOExporter/pull/121) | Move finished 0.1.0 planning into a history document (`docs/post-0.1.0-cleanup`) | open |
 
 ## Kickoff notes for the next step
 
