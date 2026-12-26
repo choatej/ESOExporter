@@ -120,7 +120,8 @@ can read, but not write, the primary checkout's `.local/`.
 ## Platforms and CI
 
 CI runs the Lua job (LuaJIT, Lua 5.1, Luacheck, StyLua) and the hygiene job on Ubuntu, and the
-Python job on Ubuntu (two Python versions), Windows and macOS. The TypeScript and Markdown jobs run on Ubuntu. Linux players need no extra CI
+Python job on Ubuntu (two Python versions). The TypeScript and Markdown jobs run on Ubuntu. The Python
+tests run on Windows and macOS once a day (`.github/workflows/nightly.yml`). Linux players need no extra CI
 job:
 
 - **The add-on** runs inside the game's own Lua 5.1, which is the same on every platform. On

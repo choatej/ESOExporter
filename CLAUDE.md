@@ -102,7 +102,7 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
   protection): PR required, 0 approvals, review threads resolved, squash merge only,
   no force-push or deletion, no bypass actors (admins included), and the required status
   checks `pr-title`, `lua`, `typescript`, `markdown`, `dependency-review`, `repo-hygiene`, `package` and
-  the four `python (...)` jobs. Merge
+  the two `python (ubuntu-latest, ...)` jobs. Merge
   commits and rebase merges are disabled. **Do not rebase.** Ruleset and branch settings
   are the maintainer's: do not change them unasked. If a CI job is renamed, the ruleset's
   required check names must change with it.

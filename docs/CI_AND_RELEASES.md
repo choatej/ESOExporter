@@ -30,7 +30,7 @@ versions, so changing the matrix means updating the ruleset's required checks to
 | `pr-title` | Conventional Commits check on the PR title | Allowed types: `feat fix perf revert docs chore test refactor build ci style`. Scopes: `addon lib schema python web tools ci docs release plan deps deps-dev` |
 | `dependency-review` | On pull requests, fails one that adds or updates to a dependency with a known vulnerability, development dependencies included | |
 | `lua` | StyLua check, Luacheck, offline specs under **LuaJIT and stock Lua 5.1** | Both, because they differ (see `CLAUDE.md`). Same commands as `task check` |
-| `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux; 3.12 on Windows and macOS because the tool is a desktop utility |
+| `python` | `uv sync --locked --all-packages`; then Black check, Ruff, Pyrefly and pytest (with coverage for the exporter) in `exporters/python` and `tools` | Matrix: Python 3.11 and 3.13 (lowest and newest supported) on Linux. Windows and macOS are tested nightly (below) |
 | `typescript` | In `exporters/typescript`: generate the models, Prettier check, ESLint, `tsc`, Vitest, build the page, and test it in headless Chromium | Node 26. Also `task ts:check` |
 | `package` | `tools/scripts/build_packages.py --check`: build the add-on zip, the wheel and the sdist, then install the wheel and convert a fixture with it | Catches packaging breakage before a release. Uploads them as workflow artifacts (7 days). Also `task package` |
 | `markdown` | `markdownlint-cli2` (config `.markdownlint-cli2.jsonc`) and an offline `lychee` check of links and anchors between files (`lychee.toml`) | Also `task markdown:check` |
@@ -65,6 +65,11 @@ one file can break another. So do the link check and `repo-hygiene`, which compa
 - A skipped job still passes under its own name, because its *steps* are skipped. The ruleset
   requires each name, and a matrix job skipped as a whole never reports them.
 - If change detection fails, everything runs.
+
+**Nightly.** `nightly.yml` runs Pyrefly and pytest with Python 3.12 on Windows and macOS once a
+day, and on demand (`workflow_dispatch`), because the tool is a desktop utility but those runners
+are too slow for every pull request. Its jobs are not required checks and the release gate does not
+wait for them, so look at the last nightly run before merging a release pull request.
 
 What CI cannot do: run the game. In-game behaviour stays a manual check, recorded in
 the PR template with the game version.
@@ -325,7 +330,8 @@ It expires like the other token; put the date in your calendar.
 2. **One version** for the repository, as above.
 3. **Release PR token.** A fine-grained personal access token (decided 2026-12-19); a GitHub App
    if the repository is ever shared with other maintainers.
-4. **Python matrix.** As in the table (decided 2026-12-19).
+4. **Python matrix.** As in the table (decided 2026-12-19). Windows and macOS moved from
+   pull requests to a nightly run (decided 2026-12-26).
 5. **ESOUI automation.** Manual uploads first; revisit when the API is checked.
 6. **GitHub Pages copy** of the web tool. Wanted (2026-12-13); published from the release by
    `pages.yml` (`ci/pages`). Still to do: link it from the ESOUI listing *(verify external links are allowed)*.

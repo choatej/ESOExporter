@@ -1,0 +1,47 @@
+name: Nightly
+
+# Tests the Python post-processor and tools on Windows and macOS. These runners are too slow to
+# hold up every pull request; ci.yml covers Linux there. Run it by hand on a branch that could
+# behave differently on those systems (paths, line endings, encodings).
+
+on:
+  schedule:
+    # Daily, off the hour, when scheduled runs are less likely to be delayed.
+    - cron: "47 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: python (${{ matrix.os }}, ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, python: "3.12" }
+          - { os: macos-latest, python: "3.12" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --locked --all-packages
+      # Git-ignored output, needed before the type check.
+      - run: uv run python scripts/gen_models.py
+        working-directory: exporters/python
+      # No Black or Ruff: they give the same answer on every system.
+      - run: uv run pyrefly check
+        working-directory: exporters/python
+      - run: uv run pytest
+        working-directory: exporters/python
+      - run: uv run pyrefly check
+        working-directory: tools
+      - run: uv run pytest
+        working-directory: tools

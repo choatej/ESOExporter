@@ -23,6 +23,8 @@ concurrency:
 # skip is per step, not per job: the ruleset requires each check by name, and a matrix job skipped
 # as a whole never reports its names, which would leave the pull request waiting on them.
 #
+# The Windows and macOS Python tests are in nightly.yml.
+#
 # Third-party actions are pinned to full commit SHAs (the comment names the release);
 # Dependabot keeps them current. The job names below are the required status checks.
 jobs:
@@ -248,8 +250,6 @@ jobs:
         include:
           - { os: ubuntu-latest, python: "3.11" }
           - { os: ubuntu-latest, python: "3.13" }
-          - { os: windows-latest, python: "3.12" }
-          - { os: macos-latest, python: "3.12" }
     steps:
       - if: needs.changes.outputs.python == 'false'
         run: echo "No Python dependencies changed in this pull request; nothing to check."
