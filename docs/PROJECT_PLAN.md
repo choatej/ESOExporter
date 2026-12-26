@@ -75,7 +75,7 @@ exists. Planned work has no number until its pull request is opened.
 | PR | Title | State |
 |---|---|---|
 | [#121](https://github.com/choatej/ESOExporter/pull/121) | Move finished 0.1.0 planning into a history document (`docs/post-0.1.0-cleanup`) | merged |
-| [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | open |
+| [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | merged |
 | [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | open |
 
 ## Kickoff notes for the next step
