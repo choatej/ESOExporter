@@ -1,7 +1,8 @@
 # In-game checks
 
 What to check in game before a release that touches the add-on or the ESO-Hub encoder. Run the
-parts the change affects. Record the game version and the result in the pull request.
+parts the change affects. Record the game version and the result in the pull request. Checks for
+Steam Deck, Linux, macOS and controllers are in [PLATFORM_CHECKS.md](PLATFORM_CHECKS.md).
 
 The results can name your characters, so keep notes and file copies in the git-ignored `.local/`.
 
