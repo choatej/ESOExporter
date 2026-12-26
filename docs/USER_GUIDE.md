@@ -65,6 +65,8 @@ Open **Settings > Add-Ons > ESOExporter**.
    *Custom*.
 2. Tick or untick groups and topics. Your choices apply to all your characters.
 3. Press **Save and reload**. The UI reloads and the game writes the file.
+4. Press **Open the converter** to open [the viewer](#the-viewer) in your browser; the game asks
+   you first. The address is also written under the button.
 
 Saving also **removes what you have switched off** from the stored data of this character and of
 the account, so the file matches your choices. Other characters' data is left alone.

@@ -18,6 +18,11 @@ Settings.NOTE = "Choose what to export; your choices apply to all your character
     .. "the UI, log out or quit. Topics marked large can add megabytes to that file, which the game "
     .. "loads at every login, so switch them on only when you need them."
 
+--- The hosted copy of the web post-processor, which turns the saved file into something readable.
+Settings.VIEWER_URL = "https://choatej.github.io/ESOExporter/"
+
+Settings.VIEWER_NOTE = "To read the saved file or make an ESO-Hub link, open it at " .. Settings.VIEWER_URL
+
 --- Shown when LibAddonMenu-2.0 is not installed, so there is no settings screen.
 Settings.MISSING_LIBRARY_HINT = "ESOExporter: no settings screen without LibAddonMenu-2.0 (optional, from "
     .. "ESOUI). "
@@ -29,7 +34,7 @@ Settings.HEAVY_TOOLTIP = "Large: can add megabytes to the saved file. Off by def
 --- The LibAddonMenu control list for the tree.
 -- `overrides` is read and written in place by the checkboxes. `isAvailable(id)` says whether a
 -- topic can be exported. `actions`, if given, has the functions behind the buttons:
--- `saveAndReload` and `clear`. `saved`, if given, is the saved settings table with the `reminder` and
+-- `saveAndReload`, `openURL` and `clear`. `saved`, if given, is the saved settings table with the `reminder` and
 -- `autoClearDays` settings.
 function Settings.Controls(index, overrides, isAvailable, actions, saved)
     local TopicTree = ESOExporter.TopicTree
@@ -102,6 +107,17 @@ function Settings.Controls(index, overrides, isAvailable, actions, saved)
             tooltip = "Saves what is switched on, then reloads the UI so the export file is written.",
             func = actions.saveAndReload,
         }
+    end
+    if actions and actions.openURL then
+        controls[#controls + 1] = {
+            type = "button",
+            name = "Open the converter",
+            tooltip = "Opens " .. Settings.VIEWER_URL .. " in your web browser.",
+            func = function()
+                actions.openURL(Settings.VIEWER_URL)
+            end,
+        }
+        controls[#controls + 1] = { type = "description", text = Settings.VIEWER_NOTE }
     end
     controls[#controls + 1] = {
         type = "dropdown",

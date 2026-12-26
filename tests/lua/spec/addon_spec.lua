@@ -210,6 +210,12 @@ describe("ESOExporter add-on", function()
                 end
             end
         end
+        for _, control in ipairs(options.ESOExporterOptionsPanel) do
+            if control.name == "Open the converter" then
+                control.func()
+            end
+        end
+        eq(game.urls, { ESOExporter.Settings.VIEWER_URL })
         local identity = find(options.ESOExporterOptionsPanel, "Identity")
         falsy(identity.disabled(), "a registered extractor makes the topic available")
         identity.setFunc(false)

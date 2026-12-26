@@ -183,3 +183,24 @@ describe("Settings.Controls", function()
         eq(count, #real.order)
     end)
 end)
+
+describe("Settings.Controls viewer link", function()
+    it("has a button that opens the converter, with the address written out too", function()
+        local opened = {}
+        local controls = Settings.Controls(index, {}, function()
+            return true
+        end, {
+            openURL = function(url)
+                opened[#opened + 1] = url
+            end,
+        })
+        eq(controls[2].name, "Open the converter")
+        controls[2].func()
+        eq(opened, { "https://choatej.github.io/ESOExporter/" })
+        truthy(controls[3].text:find(Settings.VIEWER_URL, 1, true), controls[3].text)
+    end)
+
+    it("has no button without something to open it with", function()
+        eq(build({})[2].name, "Preset")
+    end)
+end)

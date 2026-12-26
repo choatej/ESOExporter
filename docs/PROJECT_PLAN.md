@@ -21,8 +21,8 @@ next milestone in from the roadmap.
 
 *Exit:* the add-on is installable from ESOUI.
 
-- **Download link** (`feat/download-link`). Point to the post-processor from the settings screen
-  and the listing, so a user can find it without knowing about GitHub.
+- **Download link** (`feat/download-link`). The settings screen opens the hosted viewer. The
+  listing must point to it too.
 - **Platform support**, before the listing (`feat/platform-support`), tracked in the
   [platform checklist](PLATFORM_CHECKS.md):
   - In-game checks on Steam Deck (including the settings screen in gamepad mode), Linux and macOS,
@@ -66,7 +66,7 @@ exists. Planned work has no number until its pull request is opened.
 
 | PR | Title | Milestone | State |
 |---|---|---|---|
-| planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
+| planned | Link to the download from the settings screen (`feat/download-link`) | M8 | open |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
@@ -78,24 +78,24 @@ exists. Planned work has no number until its pull request is opened.
 | [#121](https://github.com/choatej/ESOExporter/pull/121) | Move finished 0.1.0 planning into a history document (`docs/post-0.1.0-cleanup`) | merged |
 | [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | merged |
 | [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | merged |
-| [#124](https://github.com/choatej/ESOExporter/pull/124) | Add a platform support checklist (`docs/platform-checklist`) | open |
+| [#124](https://github.com/choatej/ESOExporter/pull/124) | Add a platform support checklist (`docs/platform-checklist`) | merged |
 
 ## Kickoff notes for the next step
 
 Replace this section when the next step's pull request merges. Before writing anything, ask the
 maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8.** 0.1.0 was released on 2026-12-26, and the maintainer confirmed that the hosted viewer
-loads a real export and saves output from it. **Merging a release pull request publishes with no
-further question.**
+**Next: M8, platform support** (`feat/platform-support`), after the download link merges and
+0.1.1 is released. 0.1.0 was released on 2026-12-26, and the maintainer confirmed that the hosted
+viewer loads a real export and saves output from it. **Merging a release pull request publishes
+with no further question.**
 
 Ask:
 
-1. Which M8 item next? Recommendation: `feat/download-link` (released as 0.1.1, which also tests a
-   normal version bump), then the platform checks, then the listing.
-2. What should the settings screen's download link open? Recommendation: the hosted viewer,
-   <https://choatej.github.io/ESOExporter/>, which needs no download. The game may only be able to
-   show or open a web address *(verify)*.
+1. Which systems can you check now? Recommendation: run the Windows and controller columns of the
+   [platform checklist](PLATFORM_CHECKS.md) first, gamepad settings screen before the rest.
+2. Fix `tools/deploy.sh` ignoring an `ESO_LIVE_DIR` with no `AddOns`, or port the setup and deploy
+   scripts to Python now? Recommendation: port, after trying the Lua tools on native Windows.
 
 The nightly run passes with a warning when GitHub has no macOS runner, so before merging a release
 pull request, check that a recent run tested macOS.

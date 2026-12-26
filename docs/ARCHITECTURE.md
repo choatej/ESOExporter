@@ -417,6 +417,8 @@ ESOExporterData.names = {
   without typing. It reloads only when the
   save has finished (a LibAsync save spans frames), not at all if the save stops with an error, and
   keeps the summary in the settings to print after the reload, which empties the chat.
+  An "Open the converter" button passes the hosted viewer's address to `RequestOpenUnsafeURL`, and
+  the address is written under it, for when it cannot be opened from the game.
   The panel was checked in game on Windows. *(Verify: that it is reachable in gamepad mode on Steam
   Deck.)*
 - **Commands** accept the same ids for one-off exports; a group id means every topic

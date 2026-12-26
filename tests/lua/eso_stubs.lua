@@ -219,6 +219,10 @@ function Stubs.Game(values)
     _G.ReloadUI = function()
         game.reloads = game.reloads + 1
     end
+    game.urls = {}
+    _G.RequestOpenUnsafeURL = function(url)
+        game.urls[#game.urls + 1] = url
+    end
     _G.CHAT_ROUTER = {
         AddSystemMessage = function(_, line)
             game.printed[#game.printed + 1] = line
