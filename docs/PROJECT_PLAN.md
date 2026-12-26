@@ -23,7 +23,8 @@ next milestone in from the roadmap.
 
 - **Download link** (`feat/download-link`). Point to the post-processor from the settings screen
   and the listing, so a user can find it without knowing about GitHub.
-- **Platform support**, before the listing (`feat/platform-support`):
+- **Platform support**, before the listing (`feat/platform-support`), tracked in the
+  [platform checklist](PLATFORM_CHECKS.md):
   - In-game checks on Steam Deck (including the settings screen in gamepad mode), Linux and macOS,
     and the macOS and Steam paths marked *(verify)* in [DEVELOPMENT.md](DEVELOPMENT.md).
     LibAddonMenu panels may not be reachable in gamepad mode *(verify)*, so check that early;
@@ -76,7 +77,7 @@ exists. Planned work has no number until its pull request is opened.
 |---|---|---|
 | [#121](https://github.com/choatej/ESOExporter/pull/121) | Move finished 0.1.0 planning into a history document (`docs/post-0.1.0-cleanup`) | merged |
 | [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | merged |
-| [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | open |
+| [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | merged |
 
 ## Kickoff notes for the next step
 
