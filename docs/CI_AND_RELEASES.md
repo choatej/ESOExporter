@@ -337,7 +337,7 @@ is where their numbers and links go once they are opened.
 | `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch ([#103](https://github.com/choatej/ESOExporter/pull/103)) | M8 | merged |
 | `ci/release-artifacts` | Release workflow: gate, build, checksums, attestations, upload, publish ([#107](https://github.com/choatej/ESOExporter/pull/107)) | M8 | merged |
 | `ci/pypi` | PyPI trusted publishing from a `pypi` environment (deferred 2026-12-24) | M8 | planned |
-| `ci/pages` | Publish the viewer to GitHub Pages from the release | M8 | planned |
+| `ci/pages` | Publish the viewer to GitHub Pages from the release ([#117](https://github.com/choatej/ESOExporter/pull/117)) | M8 | open |
 | `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | merged |
 
 The CI workflow is independent of the product work and worth doing before more code
