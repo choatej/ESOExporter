@@ -12,6 +12,12 @@ pull requests rows there. The numbering continues from the 0.1.0 milestones.
 | M9 | Ease of use | none |
 | M10 | Internationalization and localization | the ESOUI listing (M8) |
 
+## API 101052
+
+Expected to release in Update 52 on 19 January 2027. It is not tied to a milestone; the plan for
+supporting it is in [PLAN_101052.md](PLAN_101052.md)
+([issue #96](https://github.com/choatej/ESOExporter/issues/96)).
+
 ## M9: Ease of use
 
 Fewer steps between playing and reading the export. Not a release gate.
