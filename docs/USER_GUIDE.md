@@ -202,9 +202,9 @@ you add equipment by hand. A character with no identity data gets no link.
 
 *An imported link in the ESO-Hub Build Editor: both skill bars, with the scribed skill's scripts.*
 
-![The ESO-Hub Build Editor's Equipment page after an import, listing armor pieces with their sets, traits and enchants](images/esohub-equipment.png)
+![The ESO-Hub Build Editor's Equipment page after an import, listing armor and jewelry with their sets, traits and enchants](images/esohub-equipment.png)
 
-*The same build's armor, with sets, traits and enchants. Jewelry and weapons follow further down the page.*
+*The same build's gear, with sets, traits and enchants.*
 
 ## Sharing an export safely
 
