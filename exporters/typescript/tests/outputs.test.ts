@@ -46,7 +46,7 @@ describe("Markdown", () => {
     (worn.items as { link: string }[])[0]!.link = "|H`x`\n# heading\n";
     const view = toMarkdown(data);
     expect(view).toContain(String.raw`## \<img src=x\> \# \*bold\*`);
-    expect(view).toContain("``\\|H`x` # heading``");
+    expect(view).toContain("```\n|H`x` # heading\n```");
   });
 
   test("characters are ordered by name, by code point", () => {

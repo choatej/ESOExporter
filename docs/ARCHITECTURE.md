@@ -154,10 +154,15 @@ what SavedVariables does to the data:
 #### The Python command line
 
 `esoexport FILE` writes the normalized model as JSON to standard output; `-o` writes a file and
-never the input file. `--format markdown` writes a lean view instead (`esoexporter.markdown`):
-a few lines of counts for the account topics, then per character identity, attributes and stats,
-worn gear (a table, with item links) and skill bars (slots 1 to 5 and the ultimate, on the front and back
-bar), with the export's names where it has them and ids otherwise, and one line of counts for each other topic. Strings from the file are escaped, since it may be
+never the input file. `--format markdown` writes a readable view instead (`esoexporter.markdown`):
+a title and contents, then per character an at-a-glance table (level, CP, resources, damage,
+critical, penetration, resistances), worn gear in tables by group (with level and quality), skill
+bars side by side (slots 1 to 5 and the ultimate), attributes, offense, defense, costs and
+progress, then the account, then an appendix with item links and the advanced and defense stats as
+exported. A file of one character is titled with the character; with more, each has a section.
+Every other topic gets one row of counts. Names from the export are used where it has them and ids
+otherwise. The stats in the summary tables are picked by the game's enum ids, so their fixed
+English labels do not depend on the export's names. Strings from the file are escaped, since it may be
 another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
 character names become "Character N", character ids "N" (digits, so the result still validates),
 guild names and ids are numbered the same way, and `meta.server` and the nicknames given to
@@ -189,7 +194,7 @@ rule: JavaScript's number text (`esoexporter.text`), and Python's whitespace and
 
 The page (`page.html` and `page.ts`) takes the file from a file picker or drag and drop and
 uploads nothing. For each character it shows the Markdown view as preformatted text, with the worn
-gear as an HTML table, an "Open in
+gear as one HTML table with the item links, an "Open in
 ESO-Hub" link, and JSON and Markdown downloads of that character alone, with a redact switch and
 an ESO-Hub language list. `view.ts` decides what is shown and has no DOM code, so the tests cover
 it; `page.ts` puts strings from the file into the page only as text. Redaction applies to the

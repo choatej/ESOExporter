@@ -21,6 +21,12 @@ next milestone in from the roadmap.
 
 *Exit:* the add-on is installable from ESOUI.
 
+- **HTML view** (`feat/html-view`), suggested next. Many Windows users have nothing that renders
+  Markdown. The viewer shows the view as real headings, tables and collapsible sections, and
+  **Download HTML** saves one self-contained file that opens in any browser. TypeScript only; the
+  Python command line keeps Markdown. Proposed: write Markdown and HTML from one list of sections
+  and tables, so they cannot differ and no dependency is added; strings from the file are never
+  live HTML. Color on the quality words is an option, with the word always written.
 - **Download link** (`feat/download-link`). The settings screen opens the hosted viewer. The
   listing must point to it too.
 - **Platform support**, before the listing (`feat/platform-support`), tracked in the
@@ -65,7 +71,9 @@ exists. Planned work has no number until its pull request is opened.
 | PR | Title | Milestone | State |
 |---|---|---|---|
 | [#125](https://github.com/choatej/ESOExporter/pull/125) | Link to the download from the settings screen (`feat/download-link`) | M8 | merged |
+| [#127](https://github.com/choatej/ESOExporter/pull/127) | Readable Markdown view, with item level and quality (`feat/markdown-format`) | M8 | merged |
 | [#128](https://github.com/choatej/ESOExporter/pull/128) | Add the logo to the viewer, settings screen and README (`feat/scroll-logo`) | M8 | open |
+| planned | HTML view in the viewer, with a download (`feat/html-view`) | M8 | planned |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
@@ -84,12 +92,22 @@ exists. Planned work has no number until its pull request is opened.
 Replace this section when the next step's pull request merges. Before writing anything, ask the
 maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, platform support** (`feat/platform-support`), after the download link merges and
-0.1.1 is released. 0.1.0 was released on 2026-12-26, and the maintainer confirmed that the hosted
-viewer loads a real export and saves output from it. **Merging a release pull request publishes
-with no further question.**
+**Next: M8, HTML view** (`feat/html-view`). The Markdown layout it renders merged in #127; 0.1.1
+(release pull request #126) is the maintainer's to merge. Platform support
+(`feat/platform-support`) follows the HTML view. 0.1.0 was released on 2026-12-26, and the
+maintainer confirmed that the hosted viewer loads a real export and saves output from it.
+**Merging a release pull request publishes with no further question.**
 
 Ask:
+
+1. One list of sections and tables written out as both Markdown and HTML, or a bundled Markdown
+   library? Recommendation: the one list, with no new dependency.
+2. Color the quality words in the HTML? Recommendation: yes, keeping the word, with colors that are
+   readable in light and dark.
+3. Should the page show the rendered view only, or keep a way to see and copy the Markdown?
+   Recommendation: rendered, with **Download Markdown** kept and a copy button for it.
+
+Then, for platform support, ask:
 
 1. Which systems can you check now? Recommendation: run the Windows and controller columns of the
    [platform checklist](PLATFORM_CHECKS.md) first, gamepad settings screen before the rest.
