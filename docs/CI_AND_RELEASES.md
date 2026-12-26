@@ -103,8 +103,8 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
   confusing for users. If `LibExportStore` is published on its own, it moves to a
   second release-please package with its own tags.
 - The first release is **0.1.0** (set with `initial-version`, since release-please
-  would otherwise start at 1.0.0), cut when milestone M8 is met. Until then the release
-  pull request simply stays open and accumulates.
+  would otherwise start at 1.0.0), released on 2026-12-26. Later release pull requests stay
+  open and accumulate until merged.
 - **Where the version lives.** The release pull request edits these, using
   `x-release-please-version` markers where the format allows:
   - each add-on manifest's `## Version: X.Y.Z`;
@@ -190,7 +190,7 @@ listing.
 | GitHub Releases | Everything above | Automatic, from the release workflow |
 | ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
 | PyPI (not yet; deferred 2026-12-24) | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
-| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Deployed by `pages.yml` to <https://choatej.github.io/ESOExporter/>; empty until the first release. The file still works offline and never sends data anywhere |
+| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Deployed by `pages.yml` to <https://choatej.github.io/ESOExporter/>. The file still works offline and never sends data anywhere |
 
 ## GitHub Pages
 
