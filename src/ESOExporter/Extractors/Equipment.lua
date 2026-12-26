@@ -13,7 +13,8 @@
 --   { index, type, id, link, count, categoryType }, plus `current`, GetCurrentQuickslot() as the game answers it.
 --
 -- requiredLevel, requiredChampionPoints and displayQuality (with the `qualities` names) are from the
--- API 101051 documentation and not yet checked in game.
+-- API 101051 documentation. Checked in game on API 101051 (12.1.7): 13 worn items answered 160
+-- champion points and qualities 4 and 5, named "Epic" and "Legendary". Not seen: an item below CP.
 --
 -- The functions and constants are from the API 101050 documentation. Checked in game on API 101051
 -- (12.1.7): 13 worn items came out (slot ids 0 to 20, both weapon bars), nothing dropped. One
