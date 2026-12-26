@@ -47,6 +47,7 @@ next milestone in from the roadmap.
     that no manifest lists. Describe any other non-code file (changelog,
     `LibExportStore/README.md`), and check that the listing may link to the web tool.
   - Say that the add-on is English only for now, and that LibAddonMenu and LibAsync are optional.
+  - Use `assets/icon.png` as the listing's image.
   - Then add the ESOUI topic and badges to the repository.
 - **User guide.** Read it and [TOPICS.md](TOPICS.md) against the add-on.
 - **Command line topic selection** (`feat/cli-topics`; wanted, does not gate the listing).
@@ -71,6 +72,7 @@ exists. Planned work has no number until its pull request is opened.
 |---|---|---|---|
 | [#125](https://github.com/choatej/ESOExporter/pull/125) | Link to the download from the settings screen (`feat/download-link`) | M8 | merged |
 | [#127](https://github.com/choatej/ESOExporter/pull/127) | Readable Markdown view, with item level and quality (`feat/markdown-format`) | M8 | merged |
+| [#128](https://github.com/choatej/ESOExporter/pull/128) | Add the logo to the viewer, settings screen and README (`feat/scroll-logo`) | M8 | open |
 | planned | HTML view in the viewer, with a download (`feat/html-view`) | M8 | planned |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |

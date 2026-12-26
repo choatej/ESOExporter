@@ -1,5 +1,7 @@
 # ESOExporter
 
+![ESOExporter logo: a scroll with an arrow rising out of it](assets/logo.svg)
+
 [![CI](https://github.com/choatej/ESOExporter/actions/workflows/ci.yml/badge.svg)](https://github.com/choatej/ESOExporter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/choatej/ESOExporter)](LICENSE)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)

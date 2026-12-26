@@ -18,6 +18,9 @@ Settings.NOTE = "Choose what to export; your choices apply to all your character
     .. "the UI, log out or quit. Topics marked large can add megabytes to that file, which the game "
     .. "loads at every login, so switch them on only when you need them."
 
+--- The icon at the top of the screen, as the game addresses a file under AddOns.
+Settings.LOGO = "ESOExporter/Textures/icon.dds"
+
 --- The hosted copy of the web post-processor, which turns the saved file into something readable.
 Settings.VIEWER_URL = "https://choatej.github.io/ESOExporter/"
 
@@ -99,7 +102,10 @@ function Settings.Controls(index, overrides, isAvailable, actions, saved)
     names[#names + 1] = "Custom"
     values[#values + 1] = Presets.CUSTOM
 
-    local controls = { { type = "description", text = Settings.NOTE } }
+    local controls = {
+        { type = "texture", image = Settings.LOGO, imageWidth = 64, imageHeight = 64 },
+        { type = "description", text = Settings.NOTE },
+    }
     if actions and actions.saveAndReload then
         controls[#controls + 1] = {
             type = "button",

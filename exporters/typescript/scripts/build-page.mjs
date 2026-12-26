@@ -3,7 +3,8 @@
 /**
  * Build the default post-processor as one self-contained file, dist/esoexporter.html: the
  * bundled script and the style are inline, and a Content-Security-Policy allows exactly those
- * two by hash and nothing from anywhere else. The page shows the version in package.json.
+ * two by hash and nothing from anywhere else (images only as data: URLs,
+ * for the tab icon). The icon is assets/icon.svg, inlined. The page shows the version in package.json.
  *
  *     node scripts/build-page.mjs
  */
@@ -52,11 +53,17 @@ if (/<\/script|<!--/i.test(script)) throw new Error("the bundle cannot be inline
 
 const { version } = JSON.parse(readFileSync(join(PROJECT, "package.json"), "utf8"));
 
+// One source for the header image and the tab icon. The header copy is decoration beside the name.
+const icon = readFileSync(join(PROJECT, "..", "..", "assets", "icon.svg"), "utf8").trim();
+const favicon = `data:image/svg+xml;base64,${Buffer.from(icon).toString("base64")}`;
+
 // Nothing is allowed unless listed, so the page cannot fetch, post or load anything.
 const policy = [
   "default-src 'none'",
   `script-src ${hash(script)}`,
   `style-src ${hash(style)}`,
+  // A data: URL carries its own bytes, so this loads nothing from anywhere.
+  "img-src data:",
   "base-uri 'none'",
   "form-action 'none'",
 ].join("; ");
@@ -66,6 +73,8 @@ let page = replaceOnce(
   "<!-- content-security-policy -->",
   `<meta http-equiv="Content-Security-Policy" content="${policy}" />`,
 );
+page = replaceOnce(page, "<!-- favicon -->", `<link rel="icon" href="${favicon}" />`);
+page = replaceOnce(page, "<!-- logo -->", icon.replace("<svg ", '<svg aria-hidden="true" '));
 page = replaceOnce(page, "<!-- version -->", `ESOExporter viewer ${version}`);
 page = replaceOnce(page, "<script></script>", `<script>${script}</script>`);
 

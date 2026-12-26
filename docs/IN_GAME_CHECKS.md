@@ -40,6 +40,10 @@ With the **Everything** preset, on the character with the most data:
 On the settings screen, **Open the converter** asks for confirmation and then opens the hosted
 viewer in the browser. The address under the button is readable and not cut off.
 
+## Settings screen icon
+
+The scroll icon shows at the top of the settings screen, sharp, with no black box around it.
+
 ## ESO-Hub link
 
 ESO-Hub does not document its link format, so repeat this after any change to the encoder. Use a
