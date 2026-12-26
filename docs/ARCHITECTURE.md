@@ -123,8 +123,8 @@ Both read a SavedVariables file, validate it against the schema, rejoin
 
 - **Default:** written in TypeScript and built into one self-contained HTML file that runs
   locally in a browser, nothing to install. It parses the Lua table text in the page; the file
-  never leaves the machine. It is distributed on the GitHub release, not in the add-on's
-  download: the ESOUI wiki says not to "include any external files in the addons that are not lua,
+  never leaves the machine. It is distributed on the GitHub release, with the latest release's
+  copy also hosted on GitHub Pages, and not in the add-on's download: the ESOUI wiki says not to "include any external files in the addons that are not lua,
   xml or dds (texture files)". ESOUI staff can allow other files on request (see the
   [release rules](https://www.esoui.com/forums/showthread.php?t=10790)).
 - **Python:** a command-line tool for scripting, `esoexport`.

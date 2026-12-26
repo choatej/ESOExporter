@@ -134,7 +134,14 @@ somewhere if you like; the add-on never reads it back from there.
 
 ### The viewer
 
-Open the viewer (`esoexporter-viewer-X.Y.Z.html` on the release) in a browser, then choose the file or drop it on the page.
+Open <https://choatej.github.io/ESOExporter/> in a browser, then choose your file or drop it on the
+page. The page reads the file on your computer and cannot send it anywhere. It is hosted on GitHub
+Pages, so GitHub sees that you visited, as for any web page.
+
+To use the viewer without a connection, download `esoexporter-viewer-X.Y.Z.html` from the
+[latest release](https://github.com/choatej/ESOExporter/releases/latest) and open that file in a
+browser. It is the same page. The hosted copy is always the latest release, so update the add-on if
+the two no longer match.
 
 ![The viewer before a file is loaded, with a file chooser, a Redact checkbox and the ESO-Hub language box](images/viewer-empty.png)
 
