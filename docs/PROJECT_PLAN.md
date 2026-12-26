@@ -42,10 +42,7 @@ next milestone in from the roadmap.
     `LibExportStore/README.md`), and check that the listing may link to the web tool.
   - Say that the add-on is English only for now, and that LibAddonMenu and LibAsync are optional.
   - Then add the ESOUI topic and badges to the repository.
-- **User guide.** Read it and [TOPICS.md](TOPICS.md) against the add-on, and add a screenshot
-  of the ESO-Hub Build Editor with an imported link. It goes
-  in `docs/images/` as PNG under about 200 KB, cropped, with alt text and a caption, and shows no
-  real names.
+- **User guide.** Read it and [TOPICS.md](TOPICS.md) against the add-on.
 - **Command line topic selection** (`feat/cli-topics`; wanted, does not gate the listing).
   `esoexport` takes a list of topics and writes only those, so a user can give an AI assistant only
   what a question needs. Proposed: the same ids as `/eox save`, a group covering everything under

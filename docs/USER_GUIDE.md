@@ -198,6 +198,14 @@ skills, passives, champion points and mundus. It carries **no** food, drink, pot
 character name and no vampire stage. ESO-Hub drops a shield that has no set, and asks for a set when
 you add equipment by hand. A character with no identity data gets no link.
 
+![The ESO-Hub Build Editor's Skills page after an import, with both skill bars filled and a scribed skill listing its three scripts](images/esohub-skills.png)
+
+*An imported link in the ESO-Hub Build Editor: both skill bars, with the scribed skill's scripts.*
+
+![The ESO-Hub Build Editor's Equipment page after an import, listing armor pieces with their sets, traits and enchants](images/esohub-equipment.png)
+
+*The same build's armor, with sets, traits and enchants. Jewelry and weapons follow further down the page.*
+
 ## Sharing an export safely
 
 An export holds your character names, guild names, server, account-linked data and item links.
