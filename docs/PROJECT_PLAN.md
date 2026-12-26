@@ -67,7 +67,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#125](https://github.com/choatej/ESOExporter/pull/125) | Link to the download from the settings screen (`feat/download-link`) | M8 | merged |
 | [#127](https://github.com/choatej/ESOExporter/pull/127) | Readable Markdown view, with item level and quality (`feat/markdown-format`) | M8 | merged |
 | [#128](https://github.com/choatej/ESOExporter/pull/128) | Add the logo to the viewer, settings screen and README (`feat/scroll-logo`) | M8 | merged |
-| planned | HTML view in the viewer, with a download (`feat/html-view`) | M8 | planned |
+| [#129](https://github.com/choatej/ESOExporter/pull/129) | HTML view in the viewer, with a download (`feat/html-view`) | M8 | open |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
