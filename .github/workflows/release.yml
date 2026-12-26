@@ -1,7 +1,8 @@
 name: Release
 
 # Builds the files of a release from its tag, attaches them to the draft GitHub release that
-# release-please made, and publishes it. release-please.yml calls it when a release pull request
+# release-please made, publishes it, and then puts its viewer on GitHub Pages (pages.yml).
+# release-please.yml calls it when a release pull request
 # is merged. Run it by hand with a tag to finish a release that stopped half way; it only touches
 # a release that is still a draft. See docs/CI_AND_RELEASES.md, "Release process".
 #
@@ -124,3 +125,16 @@ jobs:
           fi
           gh release upload "$TAG" release/* --repo "$GITHUB_REPOSITORY" --clobber
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+
+  # After publishing: a failure here leaves the release public. Re-run this job, or run pages.yml.
+  pages:
+    name: release-pages
+    needs: publish
+    permissions:
+      contents: read
+      attestations: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ inputs.tag }}

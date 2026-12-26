@@ -1,0 +1,57 @@
+name: Pages
+
+# Publishes the viewer of a published release to GitHub Pages, as the site's index.html. It builds
+# nothing: it downloads the release's own file and checks where it came from. release.yml calls it
+# after publishing. Run it by hand with a tag to repeat a deployment that failed, or to put an
+# earlier release's viewer back. The repository's Pages source must be "GitHub Actions" (the
+# maintainer's setting). See docs/CI_AND_RELEASES.md, "GitHub Pages".
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of a published release, such as v0.1.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: pages-deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      attestations: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Download the release's viewer and check its provenance
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          viewer="esoexporter-viewer-${TAG#v}.html"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$viewer"
+          gh attestation verify "$viewer" --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          mkdir site
+          mv "$viewer" site/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,8 +1,8 @@
 # CI and release plan
 
 Status: **draft, for the maintainer's review.** The CI workflow is implemented (
-<https://github.com/choatej/ESOExporter/pull/10>), with its `package` job, and so are release-please and the release workflow (except PyPI and
-Pages, and nothing has been released through it yet). It is
+<https://github.com/choatej/ESOExporter/pull/10>), with its `package` job, and so are release-please, the release workflow and the Pages deployment
+(except PyPI, and nothing has been released through them yet). It is
 delivered as the pull requests in the table at the end, and the decisions it needs are in
 "Decisions". Anything marked *(verify)* is an assumption to check before relying on it.
 
@@ -144,8 +144,11 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
    - `release-build`: builds every file from the tag, with no secrets and no write permission, and
      writes `SHA256SUMS`;
    - `release-publish`: attests the files, attaches them to the draft and publishes it.
+
+   Then `release-pages` calls `pages.yml` ("GitHub Pages" below).
 5. If a job fails, the release stays a draft. Fix the cause and re-run the failed jobs, or run the
-   `Release` workflow by hand with the tag. It refuses a release that is already published.
+   `Release` workflow by hand with the tag. It refuses a release that is already published. If only
+   the Pages deployment failed, the release is already public: run the `Pages` workflow by hand.
 
 PyPI publishing is not part of this yet (deferred 2026-12-24). Release candidates are not built.
 
@@ -176,7 +179,21 @@ listing.
 | GitHub Releases | Everything above | Automatic, from the release workflow |
 | ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
 | PyPI (not yet; deferred 2026-12-24) | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
-| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Not published yet; the user guide will describe it when it is. The file still works offline and never sends data anywhere |
+| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Deployed by `pages.yml` to <https://choatej.github.io/ESOExporter/>; empty until the first release. The file still works offline and never sends data anywhere |
+
+## GitHub Pages
+
+The site is one file: the viewer of a published release, as `index.html`. `pages.yml` builds
+nothing. It downloads `esoexporter-viewer-X.Y.Z.html` from the release, checks that `release.yml`
+attested it, and deploys it. `release.yml` calls it after publishing, so Pages changes only with a
+release.
+
+- **One-time setup, before the first release:** Settings > Pages > Build and deployment > Source:
+  **GitHub Actions**. Without it the deployment fails; the release itself is still published.
+- GitHub makes the `github-pages` environment, which by default accepts deployments only from
+  `main`. A release runs on `main`; when running the workflow by hand, leave the branch as `main`.
+- To repeat a deployment, or to go back to an earlier release's viewer, run the `Pages` workflow
+  with that release's tag.
 
 ## Post-processor packaging
 
@@ -205,7 +222,7 @@ from the add-on they were released with.
 
 - Workflow permissions default to `contents: read`; jobs request more only where
   needed (`contents: write`, `id-token: write` and `attestations: write` for the publish job,
-  `pages: write` for Pages).
+  `pages: write` and `id-token: write` for the Pages deployment).
 - Third-party actions are pinned to full commit SHAs. `uv.lock` is committed and CI
   uses `--locked`.
 - Vulnerability scanning. In the repository settings (turned on 2026-12-13): Dependabot
@@ -304,8 +321,8 @@ It expires like the other token; put the date in your calendar.
    if the repository is ever shared with other maintainers.
 4. **Python matrix.** As in the table (decided 2026-12-19).
 5. **ESOUI automation.** Manual uploads first; revisit when the API is checked.
-6. **GitHub Pages copy** of the web tool. Wanted (2026-12-13). Still to do: publish it from the
-   release, and link it from the ESOUI listing *(verify external links are allowed)*.
+6. **GitHub Pages copy** of the web tool. Wanted (2026-12-13); published from the release by
+   `pages.yml` (`ci/pages`). Still to do: link it from the ESOUI listing *(verify external links are allowed)*.
 7. **Release candidates.** None for 0.1.0 (decided 2026-12-19).
 
 ## Pull requests

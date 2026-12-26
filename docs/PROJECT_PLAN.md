@@ -264,7 +264,8 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
   is done (`ci/release-please`).
 - Both post-processors report their version (`esoexport --version`, a line at the foot of the page),
   which the bug template already asks for. Done (`feat/version-reporting`).
-- Publish the viewer to GitHub Pages from the release.
+- Publish the viewer to GitHub Pages from the release. Done (`ci/pages`): `pages.yml` deploys the
+  release's own viewer, and the guide describes the hosted copy.
 - Bring the existing docs up to date for release. Done (`docs/release-cleanup`): `CHANGELOG.md` (statements that are no longer
   true, and what the 0.1.0 notes say), `README.md`, `CONTRIBUTING.md` ("planned" layout,
   "pre-alpha"), `SECURITY.md` (supported versions), `ARCHITECTURE.md` (status, answered open
@@ -447,7 +448,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#107](https://github.com/choatej/ESOExporter/pull/107) | Release workflow: gate, build, attest and publish the release files (`ci/release-artifacts`) | M8 | merged |
 | [#108](https://github.com/choatej/ESOExporter/pull/108) | Gear as a table, skill slots numbered 1 to 5 and named front and back bars in the post-processors (`feat/gear-table-slot-numbers`) | M8 | merged |
 | [#111](https://github.com/choatej/ESOExporter/pull/111) | Both post-processors write JSON keys in the same order (`fix/name-key-order`) | M8 | merged |
-| [#116](https://github.com/choatej/ESOExporter/pull/116) | List the topic ids in their own document, linked from the user guide (`docs/topic-list`) | M8 | open |
+| [#116](https://github.com/choatej/ESOExporter/pull/116) | List the topic ids in their own document, linked from the user guide (`docs/topic-list`) | M8 | merged |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
@@ -530,16 +531,26 @@ M8 come from it.
 Replace this section when the next step's PR merges. Before writing anything, ask
 the maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, the first release, continued.** release-please (#103) and the release workflow
-(`release.yml`, `ci/release-artifacts`) are in place; nothing has been released yet. **Merging the
-release PR (#105) publishes 0.1.0 with no further question.** The topic list is done. Ask:
+**Next: M8, the first release, continued.** release-please (#103), the release workflow
+(`release.yml`) and the Pages deployment (`pages.yml`) are in place; nothing has been released yet.
+**Merging the release PR (#105) publishes 0.1.0 with no further question.**
 
-1. Which M8 row next? Recommendation: `ci/pages`, then `feat/download-link`, then the platform
-   checks and Safari, then merge #105. `ci/pypi` can follow 0.1.0.
-2. Have you read the user guide and [TOPICS.md](TOPICS.md) against the add-on? Merging the release
-   PR is your confirmation; the macOS and Steam paths in the guide are still unchecked.
-3. Two screenshots are still to add before the release: `SavedVariables` with both files, and the
-   ESO-Hub Build Editor with an imported link. Can you take them?
+**Before merging #105** (the maintainer's):
+
+- Set Settings > Pages > Source to **GitHub Actions**. Without it the Pages deployment fails after
+  the release is published ([CI_AND_RELEASES.md](CI_AND_RELEASES.md), "GitHub Pages").
+- Read the user guide and [TOPICS.md](TOPICS.md) against the add-on (not done as of 2026-12-26).
+- Add the two screenshots: `SavedVariables` with both files, and the ESO-Hub Build Editor with an
+  imported link (to be taken before #105, decided 2026-12-26).
+
+Ask:
+
+1. Which M8 row next? Recommendation: `feat/download-link`, then the platform checks and Safari, then
+   merge #105. `ci/pypi` can follow 0.1.0.
+2. What should the settings screen's download link open? Recommendation: the hosted viewer,
+   <https://choatej.github.io/ESOExporter/>, which needs no download. The game may only be able to
+   show or open a web address *(verify)*.
+3. Has Pages been enabled, and what is left of the guide review and screenshots?
 
 Decided 2026-12-25:
 
@@ -551,8 +562,8 @@ Decided 2026-12-25:
 
 A review on 2026-12-25 found M8 work that the rows did not show:
 
-- The user guide lacked the AI agent tips that M8 lists ([#110](https://github.com/choatej/ESOExporter/pull/110)), and still lacks how
-  to use the hosted viewer, which goes in with `ci/pages`.
+- The user guide lacked the AI agent tips that M8 lists ([#110](https://github.com/choatej/ESOExporter/pull/110)) and how to use the
+  hosted viewer (added with `ci/pages`).
 - M4's exit condition names the Steam Deck, which is still unchecked. LibAddonMenu panels may not
   be reachable in gamepad mode *(verify)*, so do that check early.
 
@@ -560,7 +571,8 @@ A review on 2026-12-25 found M8 work that the rows did not show:
 
 The release workflow has not run for real: `actionlint`, the gate's unit tests and a read of the
 real runs and alerts passed, but attestation, upload and publish are first exercised by 0.1.0. If it
-stops, the release stays a draft. README wording that says nothing is released changes when 0.1.0 is
+stops, the release stays a draft. The Pages deployment comes after publishing and can be repeated by
+hand. README wording that says nothing is released changes when 0.1.0 is
 out. Both release tokens expire; put their dates in your calendar.
 
 Decided 2026-12-19: the changelog is generated by release-please, release pull requests use a
