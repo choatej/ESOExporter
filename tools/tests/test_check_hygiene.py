@@ -133,15 +133,22 @@ def test_plan_without_a_plan_file_is_fine(tmp_path: Path) -> None:
 
 
 def test_plan_against_github() -> None:
-    rows = {1: "merged", 2: "open", 9: "open"}
-    actual = {1: "merged", 2: "merged", 3: "open", 4: "closed", 5: "merged"}
+    first = hygiene.PLAN_BASELINE + 1
+    rows = {first: "merged", first + 1: "open", first + 8: "open"}
+    actual = {
+        hygiene.PLAN_BASELINE: "merged",
+        first: "merged",
+        first + 1: "merged",
+        first + 2: "open",
+        first + 3: "closed",
+        first + 4: "merged",
+    }
     problems = hygiene.compare_plan_with_github(rows, actual)
     assert len(problems) == 4
-    assert any("#2 is listed as open but is merged" in p for p in problems)
-    assert any("#9 is listed but is not" in p for p in problems)
-    assert any("#3 (open) has no row" in p for p in problems)
-    assert any("#5 (merged) has no row" in p for p in problems)
-    assert not any("#4" in p for p in problems)
+    assert any(f"#{first + 1} is listed as open but is merged" in p for p in problems)
+    assert any(f"#{first + 8} is listed but is not" in p for p in problems)
+    assert any(f"#{first + 2} (open) has no row" in p for p in problems)
+    assert any(f"#{first + 4} (merged) has no row" in p for p in problems)
 
 
 @pytest.mark.parametrize(

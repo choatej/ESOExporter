@@ -74,7 +74,7 @@ exporters/python/      Python post-processor
 exporters/typescript/  default post-processor (the viewer)
 tools/                 development scripts, not shipped
 tests/lua/             offline Lua tests
-docs/                  design, plan and development notes
+docs/                  design, plan, roadmap, history, user guide and development notes
 ```
 
 ## Code style

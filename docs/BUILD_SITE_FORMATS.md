@@ -1,8 +1,8 @@
 # Build-site formats
 
 Which ESO build and character sites accept a build from a player, what format they take, and what
-the add-on must export to produce it. This informs the post-processor output formats (M5, M6) and
-the presets (M4). Surveyed 2026-11-29.
+the add-on must export to produce it. This informs the post-processor output formats and
+the presets. Surveyed 2026-11-29.
 
 ## How this was surveyed
 
@@ -17,8 +17,8 @@ neither site documents it as a stable interface.
 
 | Site | Accepts | Format | Produced today by | Fit | Recommendation |
 |---|---|---|---|---|---|
-| [ESO-Hub](https://eso-hub.com/en/build-editor) Build Editor | one build | URL query string of raw ids | Combat Metrics "ExportBuild" | close: raw ids only | support first |
-| [UESP](https://esochars.uesp.net) character and build viewer | whole characters and builds | uploaded Lua file holding `uespCharData = {...}` | uespLog add-on | partial: mixes raw ids with display text | later, after asking UESP |
+| [ESO-Hub](https://eso-hub.com/en/build-editor) Build Editor | one build | URL query string of raw ids | Combat Metrics "ExportBuild" | close: raw ids only | supported |
+| [UESP](https://esochars.uesp.net) character and build viewer | whole characters and builds | uploaded Lua file holding `uespCharData = {...}` | uespLog add-on | partial: mixes raw ids with display text | only after asking UESP |
 | ESO-Skillfactory | none found | no import path found | | | no |
 
 Not build sites, so out of scope: Caro's Skill Point Saver (an in-game add-on that imports ESO-Hub
@@ -38,7 +38,7 @@ the player titles and saves it (an account is needed to keep it).
 **Written by** `esoexporter.esohub` (`esoexport --format esohub`). Rechecked against Combat Metrics
 on 2026-12-12, with [Solinur/LibCombat](https://github.com/Solinur/LibCombat), which fills most of
 its values. The encodings below are what we send. They were compared with a character on ESO-Hub
-on 2026-12-19; see "Confirm before release" in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+on 2026-12-19; to repeat that, see [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md).
 
 **Format.** One URL:
 
@@ -71,7 +71,7 @@ the source comment gives them
 | 15 | potions | `itemId[:craftEffects]`, comma-separated | not sent (see below) |
 | 16 | (empty) | trailing field | |
 
-**Consumables are not sent** (decided 2026-12-19). ESO-Hub reads food by item id, while the active
+**Consumables are not sent.** ESO-Hub reads food by item id, while the active
 effect only gives a buff id (seen: item id 68253 imports, buff id 61218 does not), and it has no
 Crown food, drink or poison to choose.
 
@@ -123,8 +123,7 @@ only. Its shape is uespLog's internal one, undocumented and changed whenever ues
 **Etiquette.** It is a third-party upload endpoint built for UESP's own add-on. Ask UESP before
 producing files for it, and make clear to users that an upload is public.
 
-**Recommendation.** Do not plan it for the first release. Revisit after the ESO-Hub format works,
-and only with UESP's agreement.
+**Recommendation.** Not planned. Revisit only with UESP's agreement.
 
 ## Presets
 

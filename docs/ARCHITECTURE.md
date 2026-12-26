@@ -1,9 +1,9 @@
 # Architecture
 
-Status: **describes the code as built for 0.1.0.** Update this document in the same
+This describes the code as built. Update this document in the same
 pull request as any change that affects it. Anything marked *(verify)* is an
 assumption about the game that must be checked in game before relying on it.
-The delivery order is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+The next release is planned in [PROJECT_PLAN.md](PROJECT_PLAN.md), later ones in [ROADMAP.md](ROADMAP.md).
 
 ## 1. Purpose and scope
 
@@ -75,7 +75,7 @@ a tree topic with no extractor is counted in the summary. `/esoexport save` with
 effective topics (the tree's defaults plus the settings screen's choices); with ids, it runs every
 topic at or below each one whatever its setting. A save with no ids also removes the stored entry
 of every switched-off topic (the current character's and the account's), so the file matches the
-choices (maintainer's decision); a save that names ids removes nothing. The choices are stored account-wide in the main add-on's
+choices; a save that names ids removes nothing. The choices are stored account-wide in the main add-on's
 own SavedVariables (`ESOExporterSettings`), as are the reminder and auto-clear settings.
 
 ### 3.2 Export library (`LibExportStore`, name provisional)
@@ -168,7 +168,7 @@ name. Titles and the collection, quest and achievement records are kept.
 Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
 of raw ids, so its encoder only rearranges exported data and needs no name resolution; the
 format, the topics it needs and the sites not supported (UESP for now) are in
-[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). A site format is fed by a preset (M4) that
+[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). A site format is fed by a preset that
 selects exactly its topics. `esoexport --format esohub` (`esoexporter.esohub`) writes one link per
 character; its expected output for the hand-built fixture is `schema/fixtures/expected/esohub.txt`,
 which the default post-processor must match too.
@@ -204,7 +204,7 @@ posting or loading anything, and from running any other script. It does not stop
 following the ESO-Hub link, which sends the build's ids to ESO-Hub. The policy also forbids `eval`,
 so the schema validator is compiled by the model generator and not in the browser.
 
-The page has an empty `<script type="text/plain" id="preloaded"></script>` for a launcher (M9): a
+The page has an empty `<script type="text/plain" id="preloaded"></script>` for a planned launcher: a
 SavedVariables file written there as base64 is read when the page opens.
 
 `browser/page.pw.ts` (Playwright, Chromium) opens the built file from disk and compares its
@@ -282,8 +282,7 @@ holds only `meta`, `account`, `characters` and `names` (4.4); no string reaches 
 key `$parts` appears only in a long-string table (`{ ["$parts"] = { ... } }`, joined
 with no separator). Empty tables arrive as `{}` whether they were lists or objects,
 because Lua cannot tell them apart; readers must allow for that. Adding optional
-fields inside `meta` is not a breaking change. Adding a top-level key is (`names` was added
-without a new schema number, because nothing had been released).
+fields inside `meta` is not a breaking change. Adding a top-level key is.
 
 A file holds one server's data. `meta` and `account.topics` exist once each, so a save onto an
 export whose `meta.server` differs (NA, EU or the test server `PTS`) starts an empty one and says
@@ -321,7 +320,7 @@ account saves.
 ### 4.4 Names
 
 A post-processor has no game data, so the add-on also stores what the client calls each id in
-the export (decided 2026-12-14). Records keep raw ids; the post-processors do every lookup.
+the export. Records keep raw ids; the post-processors do every lookup.
 
 ```lua
 ESOExporterData.names = {
@@ -367,7 +366,7 @@ ESOExporterData.names = {
    without it), for the heavy topics that need to yield inside their own work. A step that
    raises outside an extractor's `pcall` ends the save through the task's `OnError` handler.
    Checked in game with LibAsync 3.1.6 (API 101051): start line, background run and summary.
-   A save of every topic took under a second with no hitch once the names were stored (2026-12-19).
+   A save of every topic took under a second with no hitch once the names were stored.
 5. Sanitize each result into an entry and `Put` it into the container.
 6. Look up the names of any new ids (4.4).
 7. Print a one-line summary (topics saved, removed, kept, failed and missing an extractor, and
@@ -429,7 +428,7 @@ ESOExporterData.names = {
   data is owned by a separate small add-on. Splitting keeps the data file easy
   to find, parse and delete. **Decided: separate.** A small data add-on
   `ESOExporterData` (`src/ESOExporterData/`, which lists the `ESOExporterData` global and has
-  no code, and marked `IsLibrary` so the add-on list shows it with the libraries; its file is still written and loaded, checked in game 2026-12-20) owns the export file; the main add-on depends on it and on `LibExportStore`.
+  no code, and marked `IsLibrary` so the add-on list shows it with the libraries; its file is still written and loaded, checked in game) owns the export file; the main add-on depends on it and on `LibExportStore`.
 - SavedVariables are loaded into memory at login, so stored exports cost memory
   and load time until cleared. Exports are therefore meant to be short-lived.
 - The file is written only on `/reloadui`, logout or quit, so a clear reaches
@@ -447,11 +446,11 @@ whether a post-processor ran, so it goes by age and size. `/esoexport clear all`
 in the panel, removes every character's and the account's exports. `/esoexport clear character`
 removes only the current character's, and leaves `meta`, which says whose server the rest is from;
 there is no per-server scope, since a file holds one server's data. A bare `/esoexport clear`
-removes nothing and names both commands, so the wider one has to be typed on purpose (decided
-2026-12-20: a bare `save` covers only the current character and the account). Auto-clear and both commands
+removes nothing and names both commands, so the wider one has to be typed on purpose (a bare
+`save` covers only the current character and the account). Auto-clear and both commands
 keep the settings and cannot reach downloaded files; the bare `clear` reply and the button's warning say so.
 Chat lines are kept short, with no setting for longer ones, and commands in them are colored rather
-than quoted (decided 2026-12-20). The file on disk follows at the next reload, logout or quit. A clear leaves an export holding only `meta`,
+than quoted. The file on disk follows at the next reload, logout or quit. A clear leaves an export holding only `meta`,
 never nil: the game does not write a SavedVariables file whose global is nil, so the old file would
 stay and load again (found in game).
 
@@ -470,14 +469,14 @@ stay and load again (found in game).
 |---|---|
 | LibAsync | Optional (`## OptionalDependsOn`): spread extraction across frames; a save runs in one go without it |
 | LibAddonMenu-2.0 | Optional (`## OptionalDependsOn`): the settings screen; without it, the slash commands only |
-| LibCharacterKnowledge | Not used: crafting knowledge comes from the game API, for the logged-in character (decided 2026-12-13) |
+| LibCharacterKnowledge | Not used: crafting knowledge comes from the game API, for the logged-in character |
 | LibItemSets | Not used: set names come from the game API (4.4) |
 | LibDebugLogger, LibChatMessage | Not used |
 
 Policy: depend on a library only when it removes real work, check its license
 and recent update history first, and prefer optional dependencies with a clear
 fallback. No console-only libraries. The last survey of the ESOUI Libraries
-category is summarized in the project plan.
+category is in [HISTORY.md](HISTORY.md).
 
 ## 11. Testing
 
@@ -516,10 +515,10 @@ pyproject.toml         the uv workspace of the two Python projects, with one loc
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
 .github/               CI, release and API version workflows, Dependabot, issue and PR templates
-docs/                  this file, the project plan, development, release and research notes
+docs/                  this file, the plan, roadmap, history, user guide, development, release and research notes
 ```
 
-## 14. Decisions
+## 14. Design rules
 
 1. The add-on decides what is exported; settings are in game.
 2. Formatting lives in post-processors only.

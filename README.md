@@ -13,7 +13,7 @@ need (Markdown, JSON, and more).
 > pre-releases. It has been checked in game on Windows; checks on Steam Deck, Linux and macOS, and
 > of the viewer in Safari, are still to come. The design is in
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the plan in
-> [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+> [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Why
 
