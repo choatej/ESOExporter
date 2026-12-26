@@ -1,20 +1,30 @@
 /**
- * A Markdown view of a normalized export, to read on GitHub or paste into a note or chat. It follows
- * exporters/python's `markdown.py`, and both must write the same text for the same export.
+ * The view of a normalized export, as the document that document.ts writes as Markdown and html.ts
+ * as HTML. The Markdown follows exporters/python's `markdown.py`, and both must write the same text
+ * for the same export.
  *
  * A file of one character is titled with the character; with more, each character gets a section.
  * A character is shown as an at-a-glance table, gear, skill bars, stats and progress, then the
  * account, then an appendix of raw data (item links and stats as exported). Every topic that is not
  * written out gets one row of counts. An id is shown by the name in the export's `names` tables, and
- * as the id when there is none. Strings come from a file that may be another person's, so each is
- * escaped or put in a code block.
+ * as the id when there is none. Strings come from a file that may be another person's: they are
+ * only ever plain text here, and each writer escapes them.
  */
 
-import type { Export, Stat, Topics } from "./generated/models.ts";
+import {
+  join,
+  paragraph,
+  table,
+  writeMarkdown,
+  type Block,
+  type Span,
+  type Text,
+  type ViewDocument,
+} from "./document.ts";
+import type { Export, Stat } from "./generated/models.ts";
 import { compareText, list } from "./lists.ts";
 import { namer, type Name } from "./names.ts";
 
-const SPECIAL = /[\\`*_[\]<>#|~&]/g;
 // What Python's str.split() and str.splitlines() break on; JavaScript's \s differs.
 /* eslint-disable no-control-regex -- the control characters are the point */
 const SPACES = /[\t-\r\x1c- \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/;
@@ -22,15 +32,14 @@ const LINE_BREAK = /\r\n|[\n-\r\x1c-\x1e\x85\u2028\u2029]/;
 /* eslint-enable no-control-regex */
 const NONE = "—";
 const DOT = " · ";
-const BACK = "[↑ Contents](#contents)";
 
 type Each = Record<string, unknown>;
 type Records = unknown[] | Record<string, unknown>;
 type Data = Partial<Record<string, Each>>;
 
-/** `value` as inline Markdown text that cannot add formatting of its own. */
+/** `value` on one line, its runs of space as one. */
 function text(value: unknown): string {
-  return String(value).split(SPACES).filter(Boolean).join(" ").replace(SPECIAL, "\\$&");
+  return String(value).split(SPACES).filter(Boolean).join(" ");
 }
 
 /** `value` with thousands separated, when it is a whole number. */
@@ -50,38 +59,24 @@ function named(name: Name, kind: string, key: unknown, noun: string): string {
   return found === undefined ? `${noun} ${text(key)}` : text(found);
 }
 
-/** A table of cells that are Markdown already; the columns in `right` align right. */
-function table(headings: string[], rows: string[][], right: readonly number[] = []): string[] {
-  return [
-    `| ${headings.join(" | ")} |`,
-    `|${headings.map((_, at) => (right.includes(at) ? " ---: |" : " --- |")).join("")}`,
-    ...rows.map((row) => `| ${row.join(" | ")} |`),
-  ];
-}
-
-/** The blocks that hold something, a blank line between each. */
-function join(blocks: string[][]): string[] {
-  const lines: string[] = [];
-  for (const block of blocks) {
-    if (block.length) lines.push(...(lines.length ? ["", ...block] : block));
-  }
-  return lines;
-}
+/** The parts with a dot between each. */
+const dotted = (parts: Text[]): Span[] =>
+  parts.flatMap((part, at) => [...(at ? [DOT] : []), ...[part].flat()]);
 
 const records = (value: unknown) => list(value as Records) as Each[];
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
 // --- Identity and at a glance ----------------------------------------------------------------
 
-function header(topics: Data, name: Name): string {
+function header(topics: Data, name: Name): Block[] {
   const data = topics["character.identity"];
-  if (!data) return "";
+  if (!data) return [];
   const has = (key: string) => Object.hasOwn(data, key);
   const who: string[] = [];
   if (has("level")) who.push(`Level ${num(data.level)}`);
   if (has("raceId")) who.push(named(name, "races", data.raceId, "race"));
   if (has("classId")) who.push(named(name, "classes", data.classId, "class"));
-  const parts = who.length ? [`**${who.join(" ")}**`] : [];
+  const parts: Text[] = who.length ? [{ strong: who.join(" ") }] : [];
   if (has("championPoints")) parts.push(`CP ${num(data.championPoints)}`);
   for (const [key, kind, noun] of [
     ["alliance", "alliances", "alliance"],
@@ -90,7 +85,7 @@ function header(topics: Data, name: Name): string {
   ] as const) {
     if (has(key)) parts.push(named(name, kind, data[key], noun));
   }
-  return parts.join(DOT);
+  return parts.length ? [paragraph(dotted(parts))] : [];
 }
 
 /** The values of a stat topic by stat id. */
@@ -114,7 +109,7 @@ const RESOURCE_STATS: Partial<Record<number, number[]>> = {
   3: [29, 30, 31],
 };
 
-function glance(topics: Data): string[] {
+function glance(topics: Data): Block[] {
   const identity = new Map(Object.entries(topics["character.identity"] ?? {}));
   const resources = new Map(
     records(topics["character.stats.resources"]?.resources ?? [])
@@ -147,11 +142,13 @@ function glance(topics: Data): string[] {
     "Penetration",
     "Physical / Spell Resist",
   ];
-  return table(
-    headings,
-    [cells],
-    headings.map((_, at) => at),
-  );
+  return [
+    table(
+      headings,
+      [cells],
+      headings.map((_, at) => at),
+    ),
+  ];
 }
 
 // --- Gear -------------------------------------------------------------------------------------
@@ -171,7 +168,7 @@ const GROUPS = [
 // WeaponType values that take both hands and count as two pieces of a set.
 const TWO_HANDED = [4, 5, 6, 8, 9, 12, 13, 15];
 
-type Column = readonly [string, (item: Each) => string];
+type Column = readonly [string, (item: Each) => Text];
 
 const slotOf = (item: Each) => item.slot as number;
 
@@ -207,7 +204,13 @@ function gearColumns(items: Each[], name: Name): Column[] {
     [
       has("displayQuality"),
       "Quality",
-      own("displayQuality", (quality) => named(name, "qualities", quality, "quality")),
+      (item) =>
+        Object.hasOwn(item, "displayQuality")
+          ? {
+              quality: Number(item.displayQuality),
+              text: named(name, "qualities", item.displayQuality, "quality"),
+            }
+          : NONE,
     ],
     [
       has("finalEnchantId"),
@@ -238,7 +241,7 @@ function gearGroups(items: Each[]): (readonly [string, Each[]])[] {
 const slotName = (item: Each, name: Name) =>
   without(named(name, "equip_slots", item.slot, "slot"), " Backup");
 
-function setLine(label: string, items: Each[], name: Name): string {
+function setLine(label: string, items: Each[], name: Name): Text | undefined {
   const pieces = new Map<unknown, number>();
   for (const item of items) {
     if (!item.setId) continue;
@@ -249,14 +252,14 @@ function setLine(label: string, items: Each[], name: Name): string {
     ([key, count]) =>
       `${named(name, "sets", key, "set")} (${count} piece${count === 1 ? "" : "s"})`,
   );
-  return shown.length ? `**${label} sets:** ${shown.join(DOT)}` : "";
+  return shown.length ? [{ strong: `${label} sets:` }, " ", shown.join(DOT)] : undefined;
 }
 
-function gear(topics: Data, name: Name, sub: string): string[] {
+function gear(topics: Data, name: Name, sub: number): Block[] {
   const data = topics["character.equipment.worn"];
   if (!data) return [];
   const items = records(data.items);
-  if (!items.length) return ["None."];
+  if (!items.length) return [paragraph("None.")];
   const columns = gearColumns(items, name);
   const bar = (label: string, other: number[]) =>
     setLine(
@@ -266,8 +269,8 @@ function gear(topics: Data, name: Name, sub: string): string[] {
     );
   const lines = [bar("Front bar", BACK_BAR)];
   if (items.some((item) => BACK_BAR.includes(slotOf(item)))) lines.push(bar("Back bar", FRONT));
-  const shown = lines.filter(Boolean);
-  const blocks = [shown.length ? [shown.join("  \n")] : []];
+  const shown = lines.filter((line) => line !== undefined);
+  const blocks: Block[] = shown.length ? [paragraph(...shown)] : [];
   for (const [title, group] of gearGroups(items)) {
     if (!group.length) continue;
     const rows = group.map((item) => [
@@ -275,38 +278,9 @@ function gear(topics: Data, name: Name, sub: string): string[] {
       ...columns.map(([, cell]) => cell(item)),
     ]);
     const headings = ["Slot", ...columns.map(([heading]) => heading)];
-    blocks.push([`${sub} ${title}`, "", ...table(headings, rows)]);
+    blocks.push({ kind: "heading", level: sub, text: title }, table(headings, rows));
   }
-  return join(blocks);
-}
-
-export interface GearTable {
-  headings: string[];
-  /** Plain text, not escaped. The last cell of each row is the item link. */
-  rows: string[][];
-}
-
-// The cells above are Markdown; a page wants the text.
-const plain = (cell: string) => cell.replace(/\\(.)/g, "$1");
-
-/**
- * The worn gear of `topics` as one table with each item's link, for a page to draw; undefined when
- * the topic was not exported.
- */
-export function gearTable(topics: Topics, name: Name): GearTable | undefined {
-  const data = (topics as Partial<Record<string, { data: Each }>>)["character.equipment.worn"]
-    ?.data;
-  if (!data) return undefined;
-  const items = records(data.items);
-  const columns = gearColumns(items, name);
-  const rows = gearGroups(items)
-    .flatMap(([, group]) => group)
-    .map((item) => [
-      plain(named(name, "equip_slots", item.slot, "slot")),
-      ...columns.map(([, cell]) => plain(cell(item))),
-      item.link as string,
-    ]);
-  return { headings: ["Slot", ...columns.map(([heading]) => heading), "Link"], rows };
+  return blocks;
 }
 
 // --- Skill bars -------------------------------------------------------------------------------
@@ -323,7 +297,7 @@ function slotLabel(index: number): string {
   return text(ability ? index - FIRST_SLOT + 1 : index);
 }
 
-function skill(slot: Each, name: Name): string {
+function skill(slot: Each, name: Name): Text {
   const has = (key: string) => Object.hasOwn(slot, key);
   const crafted = () => named(name, "crafted_abilities", slot.craftedAbilityId, "crafted ability");
   let shown: string;
@@ -338,14 +312,14 @@ function skill(slot: Each, name: Name): string {
   const scripts = records(slot.scriptIds ?? []).map((id) => named(name, "scripts", id, "script"));
   if (!scripts.length) return shown;
   const prefix = has("craftedAbilityId") ? `${crafted()}: ` : "";
-  return `${shown}<br><sub>${prefix}${scripts.join(", ")}</sub>`;
+  return [shown, { br: true }, { sub: `${prefix}${scripts.join(", ")}` }];
 }
 
-function bars(topics: Data, name: Name): string[] {
+function bars(topics: Data, name: Name): Block[] {
   const data = topics["character.skills.bars"];
   if (!data) return [];
   const found = records(data.bars);
-  if (!found.length) return ["None."];
+  if (!found.length) return [paragraph("None.")];
   const headings = found.map(
     (bar) => BAR_NAMES[bar.category as number] ?? `Bar category ${text(bar.category)}`,
   );
@@ -357,15 +331,15 @@ function bars(topics: Data, name: Name): string[] {
     slotLabel(index),
     ...slots.map((bar) => bar.get(index) ?? NONE),
   ]);
-  return table(["Slot", ...headings], rows);
+  return [table(["Slot", ...headings], rows)];
 }
 
 // --- Stats ------------------------------------------------------------------------------------
 
 const MOUNT = [48, 49, 50];
 
-function statTable(stats: Each[], name: Name): string[] {
-  if (!stats.length) return ["None."];
+function statTable(stats: Each[], name: Name): Block {
+  if (!stats.length) return paragraph("None.");
   const rows = stats.map((stat) => [
     named(name, "stats", stat.stat, "id"),
     num(stat.value),
@@ -374,7 +348,7 @@ function statTable(stats: Each[], name: Name): string[] {
   return table(["Stat", "Value", "Base"], rows, [1, 2]);
 }
 
-function attributes(topics: Data, name: Name): string[] {
+function attributes(topics: Data, name: Name): Block[] {
   const data = topics["character.stats.resources"];
   if (!data) return [];
   const rows: string[][] = [];
@@ -394,18 +368,19 @@ function attributes(topics: Data, name: Name): string[] {
   const headings = ["Resource", "Points", "Maximum", "Recovery", "Idle recovery"];
   let other = records(data.otherStats);
   const mount = new Map(other.map((stat) => [stat.stat, stat.value]));
-  const line: string[] = [];
+  const line: Block[] = [];
   if (MOUNT.every((id) => mount.has(id))) {
     const [most, combat, moving] = MOUNT.map((id) => num(mount.get(id)));
-    line.push(`**Mount:** ${most} stamina${DOT}regen ${combat} in combat, ${moving} moving`);
+    const rates = `regen ${combat} in combat, ${moving} moving`;
+    line.push(paragraph([{ strong: "Mount:" }, ` ${most} stamina${DOT}${rates}`]));
     other = other.filter((stat) => !MOUNT.includes(stat.stat as number));
   }
   rest.push(...other);
   return join([
-    [`Unspent points: ${num(data.unspentPoints)}`],
-    rows.length ? table(headings, rows, [1, 2, 3, 4]) : [],
-    line,
-    rest.length ? statTable(rest, name) : [],
+    paragraph(`Unspent points: ${num(data.unspentPoints)}`),
+    rows.length ? table(headings, rows, [1, 2, 3, 4]) : undefined,
+    ...line,
+    rest.length ? statTable(rest, name) : undefined,
   ]);
 }
 
@@ -418,7 +393,7 @@ function percent(stat: Each | undefined): string {
   return stat && Object.hasOwn(stat, "percent") ? `${num(stat.percent)}%` : "";
 }
 
-function offense(topics: Data, name: Name): string[] {
+function offense(topics: Data, name: Name): Block[] {
   const data = topics["character.stats.offense"];
   const advanced = advancedStats(topics);
   const critical = (
@@ -428,10 +403,10 @@ function offense(topics: Data, name: Name): string[] {
     ] as const
   )
     .filter(([key]) => percent(advanced.get(key)))
-    .map(([key, label]) => `**${label}:** ${percent(advanced.get(key))}`);
+    .map(([key, label]): Span[] => [{ strong: `${label}:` }, ` ${percent(advanced.get(key))}`]);
   return join([
-    data ? statTable(records(data.stats), name) : [],
-    critical.length ? [critical.join(DOT)] : [],
+    data ? statTable(records(data.stats), name) : undefined,
+    critical.length ? paragraph(dotted(critical)) : undefined,
   ]);
 }
 
@@ -456,7 +431,7 @@ const PHYSICAL_AGAIN = 38;
 const SPELL_AGAIN = 26;
 const BLOCK_MITIGATION = 7;
 
-function defense(topics: Data, name: Name, sub: string): string[] {
+function defense(topics: Data, name: Name, sub: number): Block[] {
   const data = topics["character.stats.defense"];
   const stats = records(data?.stats ?? []);
   const found = new Map(stats.map((stat) => [stat.stat as number, stat.value]));
@@ -486,16 +461,19 @@ function defense(topics: Data, name: Name, sub: string): string[] {
     const at = other.findIndex(([label]) => label === "Critical Resistance") + 1;
     other.splice(at, 0, ["Block mitigation", block]);
   }
-  const blocks: string[][] = [];
+  const blocks: Block[] = [];
   if (resistances.length) {
     const made = table(["Type", "Rating", "Mitigation"], resistances, [1, 2]);
-    blocks.push([`${sub} Resistances`, "", ...made]);
+    blocks.push({ kind: "heading", level: sub, text: "Resistances" }, made);
   }
   if (other.length) {
-    blocks.push([`${sub} Other defensive stats`, "", ...table(["Stat", "Value"], other, [1])]);
+    blocks.push(
+      { kind: "heading", level: sub, text: "Other defensive stats" },
+      table(["Stat", "Value"], other, [1]),
+    );
   }
-  if (data && !stats.length) blocks.push(["None."]);
-  return join(blocks);
+  if (data && !stats.length) blocks.push(paragraph("None."));
+  return blocks;
 }
 
 // AdvancedStatDisplayType ids, in the order listed, and the label when the export has no name.
@@ -521,7 +499,7 @@ const REWARDS = [
   [60, "Tel Var"],
 ] as const;
 
-function utility(topics: Data, name: Name, sub: string): string[] {
+function utility(topics: Data, name: Name, sub: number): Block[] {
   const advanced = advancedStats(topics);
   const label = (key: number, fallback: string) => {
     const found = name("advanced_stats", key);
@@ -543,16 +521,16 @@ function utility(topics: Data, name: Name, sub: string): string[] {
     label(key, fallback),
     `+${percent(advanced.get(key))}`,
   ]);
-  return join(
-    (
-      [
-        ["Action costs", ["Action", "Cost"], costs],
-        ["Movement and combat", ["Stat", "Value"], movement],
-        ["Reward bonuses", ["Reward", "Bonus"], rewards],
-      ] as const
-    ).map(([title, headings, rows]) =>
-      rows.length ? [`${sub} ${title}`, "", ...table([...headings], rows, [1])] : [],
-    ),
+  return (
+    [
+      ["Action costs", ["Action", "Cost"], costs],
+      ["Movement and combat", ["Stat", "Value"], movement],
+      ["Reward bonuses", ["Reward", "Bonus"], rewards],
+    ] as const
+  ).flatMap(([title, headings, rows]): Block[] =>
+    rows.length
+      ? [{ kind: "heading", level: sub, text: title }, table([...headings], rows, [1])]
+      : [],
   );
 }
 
@@ -680,7 +658,7 @@ const COUNTED: readonly (readonly [string, string, (data: Each, name: Name) => s
 ];
 
 /** The collections as done-of-total rows, then one row for each other counted topic. */
-function progress(topics: Data, name: Name, heading: string): string[] {
+function progress(topics: Data, name: Name, heading: string): Block[] {
   const tallies = TALLIED.flatMap(([id, label, found, done, note]) => {
     const data = topics[id];
     if (!data) return [];
@@ -694,39 +672,36 @@ function progress(topics: Data, name: Name, heading: string): string[] {
     return data ? [[label, describe(data, name)]] : [];
   });
   return join([
-    tallies.length ? table(["Collection", "Done", "Total", "Complete"], tallies, [1, 2, 3]) : [],
-    details.length ? table([heading, "Detail"], details) : [],
+    tallies.length
+      ? table(["Collection", "Done", "Total", "Complete"], tallies, [1, 2, 3])
+      : undefined,
+    details.length ? table([heading, "Detail"], details) : undefined,
   ]);
 }
 
 // --- Appendix ---------------------------------------------------------------------------------
 
-/** `value` on one line in a code block, fenced with more backticks than it contains. */
-function fenced(value: string): string[] {
+/** `value` on one line, as the content of a code block. */
+function code(value: string): Block {
   const lines = value.split(LINE_BREAK);
   if (lines.at(-1) === "") lines.pop();
-  const joined = lines.join(" ");
-  const longest = Math.max(0, ...(joined.match(/`+/g) ?? []).map((run) => run.length));
-  const fence = "`".repeat(Math.max(3, longest + 1));
-  return [fence, joined, fence];
+  return { kind: "code", value: lines.join(" ") };
 }
 
-function details(summary: string, body: string[]): string[] {
-  return ["<details>", `<summary>${summary}</summary>`, "", ...body, "", "</details>"];
-}
-
-function appendix(topics: Data, name: Name): string[] {
-  const blocks: string[][] = [];
+function appendix(topics: Data, name: Name): Block[] {
+  const blocks: Block[] = [];
+  const details = (summary: string, body: Block[]) =>
+    blocks.push({ kind: "details", summary, blocks: body });
   const worn = records(topics["character.equipment.worn"]?.items ?? []);
   if (worn.length) {
-    const links = join(
-      worn.map((item) => [
-        `**${named(name, "equip_slots", item.slot, "slot")}**: ${itemTitle(item, name)}`,
-        "",
-        ...fenced(item.link as string),
+    const links = worn.flatMap((item) => [
+      paragraph([
+        { strong: named(name, "equip_slots", item.slot, "slot") },
+        `: ${itemTitle(item, name)}`,
       ]),
-    );
-    blocks.push(details("Item links (for pasting in game)", links));
+      code(item.link as string),
+    ]);
+    details("Item links (for pasting in game)", links);
   }
   const advanced = topics["character.stats.advanced"];
   if (advanced) {
@@ -736,8 +711,10 @@ function appendix(topics: Data, name: Name): string[] {
       text(stat.flat ?? ""),
       text(stat.percent ?? ""),
     ]);
-    const made = rows.length ? table(["Type", "Format id", "Flat", "Percent"], rows) : ["None."];
-    blocks.push(details("Advanced stats, as exported", made));
+    const made = rows.length
+      ? table(["Type", "Format id", "Flat", "Percent"], rows)
+      : paragraph("None.");
+    details("Advanced stats, as exported", [made]);
   }
   const defending = topics["character.stats.defense"];
   if (defending) {
@@ -745,17 +722,17 @@ function appendix(topics: Data, name: Name): string[] {
       const { value, base } = stat as unknown as Stat;
       return [named(name, "stats", stat.stat, "id"), text(value), text(base)];
     });
-    const made = rows.length ? table(["Stat", "Value", "Base"], rows) : ["None."];
-    blocks.push(details("Defense stats, as exported", made));
+    const made = rows.length ? table(["Stat", "Value", "Base"], rows) : paragraph("None.");
+    details("Defense stats, as exported", [made]);
   }
-  return join(blocks);
+  return blocks;
 }
 
 // --- The document -----------------------------------------------------------------------------
 
-/** A character's sections that have something to show, `sub` marking their subheadings. */
-function sections(topics: Data, name: Name, sub: string): [string, string[]][] {
-  const all: [string, string[]][] = [
+/** A character's sections that have something to show, `sub` the level of their subheadings. */
+function sections(topics: Data, name: Name, sub: number): [string, Block[]][] {
+  const all: [string, Block[]][] = [
     ["At a glance", glance(topics)],
     ["Gear", gear(topics, name, sub)],
     ["Skill bars", bars(topics, name)],
@@ -768,34 +745,14 @@ function sections(topics: Data, name: Name, sub: string): [string, string[]][] {
   return all.filter(([, body]) => body.length);
 }
 
-/** The anchor GitHub gives each heading. */
-function anchors(headings: string[]): string[] {
-  const seen = new Map([["contents", 1]]);
-  return headings.map((heading) => {
-    const slug = heading
-      .toLowerCase()
-      .replace(/[^\p{L}\p{M}\p{N} _-]+/gu, "")
-      .replaceAll(" ", "-");
-    const times = seen.get(slug) ?? 0;
-    seen.set(slug, times + 1);
-    return times ? `${slug}-${times}` : slug;
-  });
-}
-
-/** `headings` are [text as written in Markdown, text as GitHub reads it]. */
-function contents(headings: [string, string][]): string[] {
-  const links = anchors(headings.map(([, read]) => read));
-  return ["## Contents", "", ...headings.map(([shown], at) => `- [${shown}](#${links[at]})`)];
-}
-
 function dataOf(topics: object): Data {
   return Object.fromEntries(
     Object.entries(topics as Record<string, { data: Each }>).map(([id, entry]) => [id, entry.data]),
   );
 }
 
-/** The Markdown view of `data`, ending with a newline. Characters are ordered by name. */
-export function toMarkdown(data: Export): string {
+/** The view of `data`. Characters are ordered by name. */
+export function toDocument(data: Export): ViewDocument {
   const meta = data.meta as unknown as Each;
   const built = [
     ["addonVersion", "add-on"],
@@ -814,53 +771,43 @@ export function toMarkdown(data: Export): string {
   );
   const single = characters.length === 1;
   let title = "ESO export";
-  let top = "";
-  const headings: [string, string][] = [];
-  const body: string[][] = [];
-  const section = (heading: string, lines: string[]) => body.push([`## ${heading}`, "", ...lines]);
+  let top: Block[] = [];
+  const body: Block[] = [];
+  const section = (heading: string, blocks: Block[]) =>
+    body.push({ kind: "heading", level: 2, text: heading }, ...blocks, { kind: "back" });
 
   for (const [, character] of characters) {
     const topics = dataOf(character.topics);
     const shown = text(character.name);
-    const found = sections(topics, name, single ? "###" : "####");
+    const found = sections(topics, name, single ? 3 : 4);
     if (single) {
       title = shown;
       top = header(topics, name);
-      for (const [heading, lines] of found) {
-        headings.push([heading, heading]);
-        section(heading, [...lines, "", BACK]);
-      }
+      for (const [heading, blocks] of found) section(heading, blocks);
     } else {
-      const line = header(topics, name);
       const extra = appendix(topics, name);
-      const blocks = [
-        line ? [line] : [],
-        ...found.map(([heading, lines]) => [`### ${heading}`, "", ...lines]),
-        extra.length ? ["### Appendix: raw data", "", ...extra] : [],
+      const third = (heading: string, blocks: Block[]): Block[] => [
+        { kind: "heading", level: 3, text: heading },
+        ...blocks,
       ];
-      headings.push([shown, character.name.split(SPACES).filter(Boolean).join(" ")]);
-      section(shown, [...join(blocks), "", BACK]);
+      section(shown, [
+        ...header(topics, name),
+        ...found.flatMap(([heading, blocks]) => third(heading, blocks)),
+        ...(extra.length ? third("Appendix: raw data", extra) : []),
+      ]);
     }
   }
-  if (!characters.length) body.push(["No characters in this export."]);
-  if (account.length) {
-    headings.push(["Account", "Account"]);
-    section("Account", [...account, "", BACK]);
-  }
+  if (!characters.length) body.push(paragraph("No characters in this export."));
+  if (account.length) section("Account", account);
   if (single) {
     const extra = appendix(dataOf(characters[0]![1].topics), name);
-    if (extra.length) {
-      headings.push(["Appendix: raw data", "Appendix: raw data"]);
-      section("Appendix: raw data", [...extra, "", BACK]);
-    }
+    if (extra.length) section("Appendix: raw data", extra);
   }
 
-  const lines = join([
-    [`# ${title}`],
-    top ? [top] : [],
-    [`<sub>ESO export: ${built}</sub>`],
-    headings.length ? contents(headings) : [],
-    ...body,
-  ]);
-  return `${lines.join("\n")}\n`;
+  return { title, intro: [...top, paragraph({ sub: `ESO export: ${built}` })], body };
+}
+
+/** The Markdown view of `data`, ending with a newline. */
+export function toMarkdown(data: Export): string {
+  return writeMarkdown(toDocument(data));
 }

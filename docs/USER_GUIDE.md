@@ -157,10 +157,14 @@ the two no longer match.
 
 *The viewer before a file is loaded.*
 
-- Each character gets a Markdown view: an at-a-glance table, gear with level and quality, skill
-  bars, stats, progress, the account, and the item links at the end.
-- **Download JSON** is that character and the account data in structured form. **Download
-  Markdown** is the text view of the same. Use the JSON for your own scripts.
+- Each character gets a view with an at-a-glance table, gear with level and quality, skill bars,
+  stats, progress, the account, and the item links at the end. Click a section's heading to close or
+  open it.
+- **Download HTML** saves that view as one file that opens in any browser, with nothing else needed.
+- **Download Markdown** is the same view as Markdown text, and **Copy Markdown** puts it on the
+  clipboard, to paste into a note or a chat.
+- **Download JSON** is that character and the account data in structured form. Use it for your own
+  scripts.
 - **ESO-Hub:** a link per character that opens the build in the
   [ESO-Hub Build Editor](https://eso-hub.com/en/build-editor). The language box sets the language
   of that page.
@@ -169,7 +173,7 @@ the two no longer match.
 
 It has been tried in Firefox and Brave on Windows. Safari has not been checked yet.
 
-![The viewer with a redacted export loaded: an ESO-Hub link, two download buttons and the Markdown view of Character 1](images/viewer-loaded.png)
+![The viewer with a redacted export loaded: an ESO-Hub link, download and copy buttons and the view of Character 1](images/viewer-loaded.png)
 
 *A loaded export with **Redact** ticked.*
 

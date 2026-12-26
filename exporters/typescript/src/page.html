@@ -50,6 +50,15 @@
         white-space: pre-wrap;
         overflow-wrap: anywhere;
       }
+      summary > h2,
+      summary > h3,
+      summary > h4 {
+        display: inline;
+      }
+      summary {
+        cursor: pointer;
+        margin-block: 1rem;
+      }
       .scroll {
         overflow-x: auto;
       }
@@ -63,6 +72,28 @@
         padding: 0.25rem 0.5rem;
         text-align: left;
         white-space: nowrap;
+      }
+      .right {
+        text-align: right;
+      }
+      /* Item quality, in the game's colors made readable on light and dark. */
+      .quality-0 {
+        color: light-dark(#595959, #a8a8a8);
+      }
+      .quality-2 {
+        color: light-dark(#1b6e20, #6fdc75);
+      }
+      .quality-3 {
+        color: light-dark(#0b57d0, #8ab4f8);
+      }
+      .quality-4 {
+        color: light-dark(#7b1fa2, #d6a2f5);
+      }
+      .quality-5 {
+        color: light-dark(#7a5b00, #f2cc4d);
+      }
+      .quality-6 {
+        color: light-dark(#a84300, #ff9e57);
       }
     </style>
   </head>

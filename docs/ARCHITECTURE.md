@@ -192,12 +192,18 @@ The output formats follow the Python modules of the same names (`markdown.ts`, `
 languages differ (how a float prints, what counts as whitespace, string order), both follow one
 rule: JavaScript's number text (`esoexporter.text`), and Python's whitespace and code point order.
 
+A view is built once, as a list of headings, paragraphs, tables, code and collapsible blocks
+holding plain text (`markdown.ts` builds it). `document.ts` writes it as Markdown and `html.ts` as
+HTML, so the two cannot differ, and each escapes the text for its own format. `html.ts` makes a
+tree of nodes, not markup: the page builds elements from the tree, and the HTML download escapes it
+into one file with the page's style and a policy that runs no script and loads nothing. The HTML view
+is TypeScript only; the Python tool writes Markdown.
+
 The page (`page.html` and `page.ts`) takes the file from a file picker or drag and drop and
-uploads nothing. For each character it shows the Markdown view as preformatted text, with the worn
-gear as one HTML table with the item links, an "Open in
-ESO-Hub" link, and JSON and Markdown downloads of that character alone, with a redact switch and
-an ESO-Hub language list. `view.ts` decides what is shown and has no DOM code, so the tests cover
-it; `page.ts` puts strings from the file into the page only as text. Redaction applies to the
+uploads nothing. For each character it shows the HTML view, with an "Open in ESO-Hub" link, JSON,
+Markdown and HTML downloads of that character alone and a button that copies the Markdown, under a
+redact switch and an ESO-Hub language list. `view.ts` decides what is shown and has no DOM code, so
+the tests cover it; `page.ts` puts strings from the file into the page only as text. Redaction applies to the
 whole file before it is split by character, so two characters never both become "Character 1"
 (`esoexport --character NAME --redact`, which filters first, does number its one character 1).
 

@@ -101,15 +101,44 @@ test("ESO-Hub links and redaction match the Python tool", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-test("the gear is shown as a table with the item link last", async ({ page }) => {
+test("the view is shown as headings, tables and sections that close", async ({ page }) => {
   await show(page, HAND_BUILT);
   const section = page.locator("section").first();
-  await expect(section.locator("th").first()).toHaveText("Slot");
-  await expect(section.locator("th").last()).toHaveText("Link");
-  await expect(section.locator("tbody tr")).toHaveCount(2);
-  await expect(section.locator("tbody tr").first().locator("td").last()).toHaveText(
-    "|H0:item:100001:364:50:0:0:0|h|h",
-  );
+  await expect(section.getByRole("heading", { level: 3, name: "Gear" })).toBeVisible();
+  await expect(section.locator("th").first()).toHaveText("Level");
+  const slot = section.getByRole("cell", { name: "Head", exact: true });
+  await expect(slot).toBeVisible();
+  await section.getByRole("heading", { name: "Gear" }).click();
+  await expect(slot).toBeHidden();
+  await section.getByRole("link", { name: "Gear" }).click();
+  expect(page.url()).toMatch(/#c1-gear$/);
+  expect(problems).toEqual([]);
+});
+
+test("Copy Markdown puts the download's text on the clipboard", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await show(page, HAND_BUILT);
+  const [markdown] = await downloads(page, "Download Markdown");
+  await page.getByRole("button", { name: "Copy Markdown" }).first().click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(markdown);
+  expect(problems).toEqual([]);
+});
+
+test("the HTML download opens by itself, styled and loading nothing", async ({
+  page,
+}, testInfo) => {
+  await show(page, HAND_BUILT);
+  const [html] = await downloads(page, "Download HTML");
+  const file = testInfo.outputPath("view.html");
+  writeFileSync(file, html!);
+
+  await page.goto(pathToFileURL(file).href);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Gear" })).toBeVisible();
+  await expect(page.locator("script")).toHaveCount(0);
+  // The style applies, so the policy of the file allows it.
+  await expect(page.locator("th").first()).toHaveCSS("border-top-style", "solid");
   expect(problems).toEqual([]);
 });
 
