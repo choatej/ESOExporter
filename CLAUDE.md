@@ -65,8 +65,8 @@ Decisions made with the maintainer:
   post-processors do the lookups (ARCHITECTURE.md 4.4).
 - The ESO-Hub curse comes from `GetPlayerCurseType`. The ESO-Hub link sends no food, drink, potions
   or poisons (docs/BUILD_SITE_FORMATS.md).
-- The default post-processor is TypeScript in one HTML file. It ships on the GitHub release, not in
-  the add-on's download: ESOUI's rules name only lua, xml and dds files there, and we are not asking
+- The default post-processor is TypeScript in one HTML file. It ships on the GitHub release (also
+  hosted on GitHub Pages), not in the add-on's download: ESOUI's rules name only lua, xml and dds files there, and we are not asking
   for an exception for now. Generated data models are never committed; each language generates its own.
 - Build-site formats: ESO-Hub link first (M5, M6) with a matching preset (M4); no UESP format
   until UESP is asked.

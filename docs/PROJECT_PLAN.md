@@ -450,7 +450,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#111](https://github.com/choatej/ESOExporter/pull/111) | Both post-processors write JSON keys in the same order (`fix/name-key-order`) | M8 | merged |
 | [#116](https://github.com/choatej/ESOExporter/pull/116) | List the topic ids in their own document, linked from the user guide (`docs/topic-list`) | M8 | merged |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
-| [#117](https://github.com/choatej/ESOExporter/pull/117) | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | open |
+| [#117](https://github.com/choatej/ESOExporter/pull/117) | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | merged |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
 | [#97](https://github.com/choatej/ESOExporter/pull/97) | User guide, and how to create and store the release PR token (`docs/user-guide`) | M8 | merged |
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
