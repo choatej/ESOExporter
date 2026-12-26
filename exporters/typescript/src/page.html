@@ -5,6 +5,7 @@
     <!-- content-security-policy -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ESOExporter</title>
+    <!-- favicon -->
     <style>
       :root {
         color-scheme: light dark;
@@ -15,6 +16,15 @@
         max-width: 60rem;
         margin: 0 auto;
         padding: 1rem;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      h1 svg {
+        width: 1.6em;
+        height: 1.6em;
       }
       .drop {
         border: 2px dashed;
@@ -57,7 +67,7 @@
     </style>
   </head>
   <body>
-    <h1>ESOExporter</h1>
+    <h1><!-- logo -->ESOExporter</h1>
     <p>
       Choose or drop your <code>ESOExporterData.lua</code> SavedVariables file. It is read on this
       computer and is not uploaded.

@@ -121,6 +121,20 @@ test("the page shows its version", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("the page shows the icon, in the heading and as the tab icon", async ({ page }) => {
+  await page.goto(pathToFileURL(BUILT).href);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ESOExporter");
+  await expect(page.locator("h1 svg")).toBeVisible();
+  const loads = await page.locator('link[rel="icon"]').evaluate(async (link: HTMLLinkElement) => {
+    const image = new Image();
+    image.src = link.href;
+    await image.decode();
+    return image.naturalWidth > 0;
+  });
+  expect(loads).toBe(true);
+  expect(problems).toEqual([]);
+});
+
 test("a file dropped on the page is read", async ({ page }) => {
   await page.goto(pathToFileURL(BUILT).href);
   await page.evaluate(

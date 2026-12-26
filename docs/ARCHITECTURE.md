@@ -199,7 +199,8 @@ whole file before it is split by character, so two characters never both become 
 `npm run build` (`scripts/build-page.mjs`) writes one self-contained file, `dist/esoexporter.html`:
 the bundled script and the style are inline. The script is a classic one, not a module, because
 browsers do not load modules for a page opened from disk. A Content-Security-Policy
-(`default-src 'none'`, with the hashes of that script and style) stops the page from fetching,
+(`default-src 'none'`, with the hashes of that script and style, and `img-src data:` for the tab icon,
+which is `assets/icon.svg` inlined at build time) stops the page from fetching,
 posting or loading anything, and from running any other script. It does not stop navigation, such as
 following the ESO-Hub link, which sends the build's ids to ESO-Hub. The policy also forbids `eval`,
 so the schema validator is compiled by the model generator and not in the browser.
