@@ -7,6 +7,9 @@ name: Release
 # a release that is still a draft. See docs/CI_AND_RELEASES.md, "Release process".
 #
 # Merging the release pull request is the maintainer's confirmation: nothing asks again.
+#
+# ESOExporter is in alpha, so every release is published as a GitHub pre-release. Remove
+# --prerelease below, and the alpha wording in the docs, to leave alpha.
 
 on:
   workflow_call:
@@ -124,7 +127,7 @@ jobs:
             exit 1
           fi
           gh release upload "$TAG" release/* --repo "$GITHUB_REPOSITORY" --clobber
-          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease
 
   # After publishing: a failure here leaves the release public. Re-run this job, or run pages.yml.
   pages:
