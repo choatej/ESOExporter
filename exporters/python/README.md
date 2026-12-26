@@ -24,7 +24,7 @@ esoexport ESOExporterData.lua --format esohub --character "My Character"
 
 | Option | Meaning |
 |---|---|
-| `--format json\|markdown\|esohub` | `json` (default) is the whole normalized model. `markdown` is a summary per character: identity, stats, worn gear, skill bars, and a count for each other topic. `esohub` is one [Build Editor](https://eso-hub.com/en/build-editor) link per character, one per line. |
+| `--format json\|markdown\|esohub` | `json` (default) is the whole normalized model. `markdown` is a readable summary: at a glance, gear, skill bars, stats, progress, account and an appendix of raw data, with a row of counts for each other topic. `esohub` is one [Build Editor](https://eso-hub.com/en/build-editor) link per character, one per line. |
 | `--character NAME` | Only the character with this name, ignoring case. |
 | `--lang en\|de\|fr\|ru\|es` | The language of the ESO-Hub page (default `en`), with `--format esohub` only. |
 | `-o FILE`, `--output FILE` | Write to a file instead of standard output. It refuses to overwrite the input. |
@@ -40,7 +40,7 @@ ESO-Hub does not document the format, so compare the build with your character. 
 that has no set, and the link sends no food, drink, potions or poisons.
 
 The Markdown view shows the game's names where the export holds them, and ids and item links
-otherwise. Errors and skipped topics go to standard error.
+otherwise. Item level and quality appear only in exports saved by an add-on that records them. Errors and skipped topics go to standard error.
 
 ## From Python
 

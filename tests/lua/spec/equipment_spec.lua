@@ -29,7 +29,16 @@ describe("equipment extractors", function()
         local data = save("worn", {
             worn = {
                 [4] = { link = "|H0:item:2|h|h", weaponType = 12, applied = 7, final = 7, charges = { 3, 9 } },
-                [0] = { link = "|H0:item:1|h|h", set = 500, armorType = 3, trait = 18, condition = 96 },
+                [0] = {
+                    link = "|H0:item:1|h|h",
+                    set = 500,
+                    armorType = 3,
+                    trait = 18,
+                    condition = 96,
+                    level = 50,
+                    championPoints = 160,
+                    quality = 5,
+                },
             },
         })
         eq(data.items[1], {
@@ -43,6 +52,9 @@ describe("equipment extractors", function()
             finalEnchantId = 0,
             count = 1,
             condition = 96,
+            requiredLevel = 50,
+            requiredChampionPoints = 160,
+            displayQuality = 5,
         })
         eq(data.items[2], {
             slot = 4,
@@ -55,6 +67,9 @@ describe("equipment extractors", function()
             count = 1,
             charges = 3,
             maxCharges = 9,
+            requiredLevel = 0,
+            requiredChampionPoints = 0,
+            displayQuality = 0,
         })
         eq(#data.items, 2)
     end)

@@ -106,14 +106,13 @@ def test_markdown_holds_the_build_summary() -> None:
     view = markdown.to_markdown(export)
     topics = export["characters"][ONE]["topics"]
     for item in topics["character.equipment.worn"]["data"]["items"]:
-        escaped = item["link"].replace("|", "\\|")
-        assert f"| `{escaped}` |\n" in view
-    for heading in ("Identity", "Attributes", "Offense", "Defense", "Gear", "Skill bars"):
+        assert f"```\n{item['link']}\n```\n" in view
+    for heading in ("At a glance", "Gear", "Skill bars", "Attributes", "Offense", "Defense"):
         assert f"\n### {heading}\n" in view
     assert "\n## Test Character One\n" in view
     assert "\n## Test Character Two\n" in view
-    assert "\n- Skill lines: " in view
-    assert "\n- Tool wheel: 0 filled slots\n" in view
+    assert "\n| Skill lines | " in view
+    assert "\n| Tool wheel | 0 filled slots |\n" in view
     assert "\n\n\n" not in view
 
 
@@ -128,12 +127,14 @@ def test_every_topic_with_a_schema_is_shown() -> None:
         "character.stats.defense",
         "character.stats.advanced",
     }
-    assert written_out | set(markdown._COUNTED) == set(envelope["$defs"]["topics"]["properties"])
+    assert written_out | set(markdown._COUNTED) | set(markdown._TALLIED) == set(
+        envelope["$defs"]["topics"]["properties"]
+    )
 
 
 @pytest.mark.parametrize("path", sorted((FIXTURES / "real").glob("*.lua")), ids=lambda p: p.stem)
 def test_markdown_renders_every_real_fixture(path: Path) -> None:
-    assert markdown.to_markdown(load_export(path).export).startswith("# ESO export\n")
+    assert "\n<sub>ESO export: " in markdown.to_markdown(load_export(path).export)
 
 
 def test_markdown_escapes_strings_from_the_file() -> None:
@@ -143,7 +144,7 @@ def test_markdown_escapes_strings_from_the_file() -> None:
     worn["items"][0]["link"] = "|H`x`\n# heading"
     view = markdown.to_markdown(export)
     assert r"## \<img src=x\> \# \*bold\*" in view
-    assert "``\\|H`x` # heading``" in view
+    assert "```\n|H`x` # heading\n```" in view
 
 
 def test_markdown_of_an_export_with_no_characters() -> None:

@@ -1,10 +1,16 @@
-# ESO export
+# Test Character One
 
-add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver
+<sub>ESO export: add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver</sub>
 
-## Test Character One
+## Contents
 
-### Other topics
+- [Character progress](#character-progress)
 
-- Champion points: 1090 earned, 1083 spent on 33 stars in 3 disciplines
-- Champion bar: 12 filled slots
+## Character progress
+
+| Item | Detail |
+| --- | --- |
+| Champion points | 1,090 earned, 1,083 spent on 33 stars in 3 disciplines |
+| Champion bar | 12 filled slots |
+
+[↑ Contents](#contents)

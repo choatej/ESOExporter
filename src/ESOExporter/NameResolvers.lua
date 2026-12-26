@@ -113,6 +113,7 @@ local resolvers = {
             return (GetLoreCollectionInfo(category, collection))
         end
     end,
+    qualities = fromString("SI_ITEMDISPLAYQUALITY"),
     quest_types = fromString("SI_QUESTTYPE"),
     quests = function(id)
         local name = GetQuestName(id)

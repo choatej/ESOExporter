@@ -42,8 +42,9 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 ## Where we are
 
 0.1.0 was released on 2026-12-26 as an alpha GitHub pre-release, and merging a release PR
-publishes. Next is M8, the ESOUI listing: the settings screen links to the hosted viewer, and the
-platform checks come before the listing. Later releases are in `docs/ROADMAP.md`.
+publishes. Next is M8, the ESOUI listing, starting with an HTML view in the viewer. The settings
+screen links to the hosted viewer, and the platform checks come before the listing. Later releases
+are in `docs/ROADMAP.md`.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:

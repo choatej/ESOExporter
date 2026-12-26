@@ -420,6 +420,9 @@ function Stubs.Game(values)
     _G.GetItemLinkTraitType = field("trait")
     _G.GetItemLinkAppliedEnchantId = field("applied")
     _G.GetItemLinkFinalEnchantId = field("final")
+    _G.GetItemLinkRequiredLevel = field("level")
+    _G.GetItemLinkRequiredChampionPoints = field("championPoints")
+    _G.GetItemLinkDisplayQuality = field("quality")
     _G.GetSlotStackSize = function(_, slot)
         return worn[slot].count or 1, 200
     end

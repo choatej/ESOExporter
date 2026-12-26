@@ -46,6 +46,7 @@ Names.KINDS = {
     "lore_categories",
     "lore_collections",
     "quest_types",
+    "qualities",
     "quests",
     "races",
     "recipe_lists",
@@ -188,6 +189,7 @@ local COLLECT = {
     ["character.equipment.worn"] = function(add, data)
         each(data.items, function(record)
             add("equip_slots", record.slot)
+            add("qualities", record.displayQuality)
             item(add, record)
         end)
     end,
