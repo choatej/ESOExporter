@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project follows [Semantic Versioning](https://semver.org/) once it is released.
 
+## [0.1.1](https://github.com/choatej/ESOExporter/compare/v0.1.0...v0.1.1) (2026-12-26)
+
+
+### Features
+
+* add the ESOExporter logo to the viewer, settings screen and README ([#128](https://github.com/choatej/ESOExporter/issues/128)) ([607327a](https://github.com/choatej/ESOExporter/commit/607327a9f86e9ded2e92282ddf603d82975da9e3))
+* **addon:** open the converter from the settings screen ([#125](https://github.com/choatej/ESOExporter/issues/125)) ([8db32f2](https://github.com/choatej/ESOExporter/commit/8db32f255771f4275bf193a71a799d844d7b0d07))
+* lay out the Markdown view for reading, with item level and quality ([#127](https://github.com/choatej/ESOExporter/issues/127)) ([9daa6e8](https://github.com/choatej/ESOExporter/commit/9daa6e8c310ce455223018beefb51014925a631c))
+
 ## 0.1.0 (2026-12-26)
 
 The first release, 0.1.0, is an **alpha**. Checked in game on Windows, on API 101051 (game 12.1.7).

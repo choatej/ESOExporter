@@ -252,7 +252,7 @@ wheels = [
 
 [[package]]
 name = "esoexporter"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "exporters/python" }
 dependencies = [
     { name = "jsonschema" },

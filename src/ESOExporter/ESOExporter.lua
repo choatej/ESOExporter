@@ -13,7 +13,7 @@ local Exporter = ESOExporter
 
 -- Keep in step with ## Version in ESOExporter.txt (a test checks it).
 Exporter.NAME = ADDON_NAME
-Exporter.VERSION = "0.1.0" -- x-release-please-version
+Exporter.VERSION = "0.1.1" -- x-release-please-version
 Exporter.SCHEMA = 1
 
 Exporter.index = Exporter.TopicTree.Index(Exporter.TopicTreeData)
