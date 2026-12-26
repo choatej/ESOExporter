@@ -33,20 +33,15 @@ function fileName(name: string): string {
 }
 
 /**
- * `markdown` without the table's lines, which belong between `before` and `after`. No string from
- * the file can start a line with `#` or `|`, so the headings and rows found are our own.
+ * `markdown` without the gear tables, in whose place the page draws one. No string from the file can
+ * start a line with `#` or `[`, so the headings and links found are our own.
  */
 function split(markdown: string, gear: GearTable | undefined): CharacterView["parts"] {
-  const heading = "\n### Gear\n";
-  const at = markdown.indexOf(heading);
+  const at = markdown.indexOf("\n## Gear\n");
   if (!gear?.rows.length || at < 0) return { before: markdown, gear: undefined, after: "" };
-  const start = at + heading.length;
-  // A blank line, the headings, the rule under them, then one line for each row.
-  const rest = markdown
-    .slice(start)
-    .split("\n")
-    .slice(gear.rows.length + 3);
-  return { before: markdown.slice(0, start), gear, after: rest.join("\n") };
+  const tables = markdown.indexOf("\n### ", at);
+  const end = markdown.indexOf("\n[↑ Contents](#contents)", at);
+  return { before: markdown.slice(0, tables + 1), gear, after: markdown.slice(end) };
 }
 
 /**

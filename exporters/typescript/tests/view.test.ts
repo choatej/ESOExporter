@@ -20,7 +20,7 @@ describe("character views", () => {
       const only = JSON.parse(view.json()) as Export;
       const names = Object.values(only.characters!).map((character) => character.name);
       expect(names).toEqual([view.name]);
-      expect(view.markdown.match(/^## .*$/gm)).toEqual(["## Account", `## ${view.name}`]);
+      expect(view.markdown.startsWith(`# ${view.name}\n`)).toBe(true);
       expect(only.meta).toEqual(data.meta);
     }
   });
@@ -28,11 +28,13 @@ describe("character views", () => {
   test("the gear table is cut out of the Markdown for the page", () => {
     const [view] = characterViews(handBuilt(), PLAIN);
     const { before, gear, after } = view!.parts;
-    expect(before.endsWith("### Gear\n")).toBe(true);
+    expect(before).toContain("\n## Gear\n");
     expect(gear!.headings.at(-1)).toBe("Link");
     expect(gear!.rows.map((row) => row.at(-1)!.slice(0, 4))).toEqual(["|H0:", "|H0:"]);
-    expect(after.startsWith("\n### Skill bars\n")).toBe(true);
-    expect(before + after).not.toContain("|H0:");
+    expect(after).toContain("\n## Skill bars\n");
+    expect(after).toContain("\n## Appendix: raw data\n");
+    expect(before).not.toContain("|H0:");
+    expect(before).not.toContain("| Slot |");
   });
 
   test("characters are ordered by name", () => {

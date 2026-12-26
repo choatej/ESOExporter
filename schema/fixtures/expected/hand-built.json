@@ -682,8 +682,11 @@
                 "armorType": 3,
                 "condition": 96,
                 "count": 1,
+                "displayQuality": 5,
                 "finalEnchantId": 200,
                 "link": "|H0:item:100001:364:50:0:0:0|h|h",
+                "requiredChampionPoints": 160,
+                "requiredLevel": 50,
                 "setId": 500,
                 "slot": 0,
                 "trait": 18,
@@ -709,9 +712,9 @@
             "dropped": 0,
             "droppedList": [],
             "longStrings": 0,
-            "nodes": 24,
-            "numbers": 18,
-            "stringBytes": 234,
+            "nodes": 27,
+            "numbers": 21,
+            "stringBytes": 283,
             "strings": 2,
             "tables": 4,
             "truncated": false
@@ -1390,6 +1393,9 @@
       },
       "items": {
         "100001": "test item^p"
+      },
+      "qualities": {
+        "5": "Test Quality"
       },
       "races": {
         "1": "Test Race^N"

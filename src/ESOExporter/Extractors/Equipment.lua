@@ -2,7 +2,7 @@
 --
 -- worn: one record per occupied equipment slot,
 --   { slot, link, armorType, weaponType, trait, setId, appliedEnchantId, finalEnchantId,
---     count, condition, charges, maxCharges }.
+--     count, condition, charges, maxCharges, requiredLevel, requiredChampionPoints, displayQuality }.
 -- The set, trait, type and enchant ids could be worked out from the link with the game's data;
 -- they are stored so that a post-processor needs no reference data (the ESO-Hub link takes them,
 -- see docs/BUILD_SITE_FORMATS.md). setId is absent for an item of no set, condition for an item
@@ -11,6 +11,9 @@
 --
 -- quickslots: one record per filled slot of the quickslot wheel,
 --   { index, type, id, link, count, categoryType }, plus `current`, GetCurrentQuickslot() as the game answers it.
+--
+-- requiredLevel, requiredChampionPoints and displayQuality (with the `qualities` names) are from the
+-- API 101051 documentation and not yet checked in game.
 --
 -- The functions and constants are from the API 101050 documentation. Checked in game on API 101051
 -- (12.1.7): 13 worn items came out (slot ids 0 to 20, both weapon bars), nothing dropped. One
@@ -55,6 +58,9 @@ local function wornRecord(slot, link)
         appliedEnchantId = GetItemLinkAppliedEnchantId(link),
         finalEnchantId = GetItemLinkFinalEnchantId(link),
         count = GetSlotStackSize(BAG_WORN, slot),
+        requiredLevel = GetItemLinkRequiredLevel(link),
+        requiredChampionPoints = GetItemLinkRequiredChampionPoints(link),
+        displayQuality = GetItemLinkDisplayQuality(link),
     }
     if hasSet then
         record.setId = setId

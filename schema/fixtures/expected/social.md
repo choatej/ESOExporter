@@ -1,16 +1,30 @@
-# ESO export
+# Test Character One
 
-add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver
+<sub>ESO export: add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver</sub>
+
+## Contents
+
+- [Character progress](#character-progress)
+- [Account](#account)
+
+## Character progress
+
+| Item | Detail |
+| --- | --- |
+| Alliance War | rank 6 |
+| Companion | id 8, level 20, 2 items |
+
+[↑ Contents](#contents)
 
 ## Account
 
-- Guilds: 2 guilds
-- Houses: 2 of 4 unlocked
-- Companions: 2 of 2 unlocked
+| Collection | Done | Total | Complete |
+| --- | ---: | ---: | ---: |
+| Houses | 2 | 4 | 50% |
+| Companions | 2 | 2 | 100% |
 
-## Test Character One
+| Storage and membership | Detail |
+| --- | --- |
+| Guilds | 2 guilds |
 
-### Other topics
-
-- Alliance War: rank 6
-- Companion: id 8, level 20, 2 items
+[↑ Contents](#contents)

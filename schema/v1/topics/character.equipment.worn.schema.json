@@ -97,6 +97,21 @@
           "type": "integer",
           "minimum": 0,
           "description": "Absent with charges."
+        },
+        "requiredLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetItemLinkRequiredLevel. Absent in exports made before it was added."
+        },
+        "requiredChampionPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "GetItemLinkRequiredChampionPoints; 0 for an item that needs none. Absent as requiredLevel."
+        },
+        "displayQuality": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "ItemDisplayQuality enum value. Absent as requiredLevel."
         }
       }
     }

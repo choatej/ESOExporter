@@ -1,15 +1,17 @@
-# ESO export
+# Test Character One
 
-add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver
+**Level 50 race 3 class 6** · CP 1,090 · alliance 3 · gender 2 · role 1
 
-## Test Character One
+<sub>ESO export: add-on 0.1.0, API 101051, game eso.live.12.1.7.3318083, server NA Megaserver</sub>
 
-### Identity
+## Contents
 
-- Level: 50
-- Champion points: 1090
-- Race id: 3
-- Class id: 6
-- Alliance id: 3
-- Gender id: 2
-- Group role id: 1
+- [At a glance](#at-a-glance)
+
+## At a glance
+
+| Level | CP | Health | Magicka | Stamina | Weapon / Spell Damage | Critical rating | Penetration | Physical / Spell Resist |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 50 | 1,090 | — | — | — | — | — | — | — |
+
+[↑ Contents](#contents)

@@ -32,7 +32,8 @@ With the **Everything** preset, on the character with the most data:
   ```
 
   Race, class, alliance and role; attribute, offense, defense and advanced stats (spot-check five
-  values); gear slots, items, sets, traits and enchants; skill bar and scribed script names.
+  values); gear slots, items, sets, traits, enchants,
+  required level and CP, and quality (`SI_ITEMDISPLAYQUALITY` names); skill bar and scribed script names.
 
 ## Converter button
 

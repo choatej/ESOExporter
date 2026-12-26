@@ -157,8 +157,8 @@ the two no longer match.
 
 *The viewer before a file is loaded.*
 
-- Each character gets a Markdown view: identity, stats, worn gear, skill bars, and a count for
-  each other topic.
+- Each character gets a Markdown view: an at-a-glance table, gear with level and quality, skill
+  bars, stats, progress, the account, and the item links at the end.
 - **Download JSON** is that character and the account data in structured form. **Download
   Markdown** is the text view of the same. Use the JSON for your own scripts.
 - **ESO-Hub:** a link per character that opens the build in the
@@ -225,7 +225,7 @@ never give it `ESOExporterData.lua`. See "Sharing an export safely" above.
 
 | File | Holds | Use it for |
 |---|---|---|
-| **Markdown** (start here) | Identity, stats, worn gear and skill bars in full. Every other topic is one line of counts. | Questions about your build: gear, bars, stats. |
+| **Markdown** (start here) | Identity, stats, worn gear and skill bars in full. Every other topic is one row of counts. | Questions about your build: gear, bars, stats. |
 | **JSON** | Every saved topic in full. | Questions that need the details: champion point stars, passives, inventory, achievements, recipes, quests. |
 
 The Markdown view is small. The JSON can be several megabytes with large topics on, which is more
