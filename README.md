@@ -9,7 +9,7 @@ An Elder Scrolls Online add-on that extracts character and account data into
 structured Lua tables, plus tools that turn that data into whatever format you
 need (Markdown, JSON, and more).
 
-> **Status: alpha.** The first release, 0.1.0, is being prepared, and releases are marked as
+> **Status: alpha.** Releases, starting with 0.1.0, are marked as
 > pre-releases. It has been checked in game on Windows; checks on Steam Deck, Linux and macOS, and
 > of the viewer in Safari, are still to come. The design is in
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the plan in
@@ -43,8 +43,8 @@ The add-on is for the PC, macOS and Steam Deck game, not consoles, and is in Eng
 
 ## Install
 
-Nothing is released yet. From 0.1.0, each
-[release](https://github.com/choatej/ESOExporter/releases) will hold:
+Each
+[release](https://github.com/choatej/ESOExporter/releases) holds:
 
 - **The add-on zip.** Unzip it into `Documents/Elder Scrolls Online/live/AddOns`; it adds
   `ESOExporter`, `ESOExporterData` and `LibExportStore`. Two libraries from ESOUI are optional:

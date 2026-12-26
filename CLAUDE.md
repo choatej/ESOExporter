@@ -44,8 +44,8 @@ Markdown and ESO-Hub links (compared with the character on ESO-Hub on 2026-12-19
 release" in the plan).
 M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
 tree topic has an extractor, checked in game. M7.5 (close-out before release) is done: the open
-in-game checks were run on 2026-12-19. M8 (first release) is under way: release-please, the release workflow and the viewer's Pages
-deployment are set up, and merging the release PR publishes; the plan lists what remains (the
+in-game checks were run on 2026-12-19. M8 (first release) is under way: 0.1.0 was released on 2026-12-26, and
+merging a release PR publishes; the plan lists what remains (the
 download link, the platform checks and the ESOUI listing; PyPI is deferred). 0.1.0 is an alpha
 GitHub pre-release; the platform checks come after it, before the ESOUI listing. Then M9 (ease of use) and M10 (i18n and l10n). `task package` builds the add-on zip, wheel and sdist. The release-facing docs are up to date and
 the user guide is written (`docs/USER_GUIDE.md`). Merged work is in `git log` and the plan.
