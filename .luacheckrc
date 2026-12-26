@@ -21,6 +21,7 @@ files["src/ESOExporter/"] = {
         "LibAddonMenu2",
         "ZO_SavedVars",
         "ReloadUI",
+        "RequestOpenUnsafeURL",
         "EVENT_MANAGER",
         "EVENT_ADD_ON_LOADED",
         "EVENT_PLAYER_ACTIVATED",

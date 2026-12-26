@@ -302,6 +302,8 @@ local function RegisterSettingsPanel()
     local controls = Exporter.Settings.Controls(Exporter.index, Exporter.overrides, isAvailable, {
         saveAndReload = Exporter.SaveAndReload,
         clear = Exporter.Clear,
+        -- The game asks the player to confirm before it opens the browser.
+        openURL = RequestOpenUnsafeURL,
     }, Exporter.settings)
     LibAddonMenu2:RegisterOptionControls(panelName, controls)
 end

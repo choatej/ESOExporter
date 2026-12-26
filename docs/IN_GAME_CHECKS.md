@@ -34,6 +34,11 @@ With the **Everything** preset, on the character with the most data:
   Race, class, alliance and role; attribute, offense, defense and advanced stats (spot-check five
   values); gear slots, items, sets, traits and enchants; skill bar and scribed script names.
 
+## Converter button
+
+On the settings screen, **Open the converter** asks for confirmation and then opens the hosted
+viewer in the browser. The address under the button is readable and not cut off.
+
 ## ESO-Hub link
 
 ESO-Hub does not document its link format, so repeat this after any change to the encoder. Use a
