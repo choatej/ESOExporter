@@ -225,13 +225,10 @@ and guide say so), every check above is ticked or explained, and TypeScript is l
     come from a scrubbed fixture or a throwaway character. The viewer ones can come from a fixture
     through the headless Chromium setup the browser tests use. Check that `task package` and the
     Markdown lint accept the images and that the links survive in the release files.
-- A topic list, which also gates the release (added 2026-12-25). The user guide shows how to name
-  a topic (`/eox save character.stats`) but not which names exist. The list is its own document
-  (proposed: `docs/TOPICS.md`), linked from the guide, since it will change at a different pace and
-  would make the guide very long. List every group and
-  topic in [`tree.json`](../schema/v1/tree.json) with its id as typed, its settings label, its scope
-  and whether it is on by default or large. Say that a group id covers everything under it. Generate
-  the list or test it against `tree.json`, so that it cannot drift.
+- A topic list, which also gates the release (added 2026-12-25). Done (`docs/topic-list`):
+  [TOPICS.md](TOPICS.md), linked from the guide, is generated from
+  [`tree.json`](../schema/v1/tree.json) by `tools/scripts/gen_topics_doc.py`, and a test fails when
+  it is out of date (decided 2026-12-25).
 - Topic selection in the Python command line (added 2026-12-25; wanted, but does not gate the
   release). The guide tells a user to give an AI assistant only what the question needs, so
   `esoexport` should take a list of topics and write only those. Proposed: the same ids as
@@ -375,7 +372,7 @@ see "Order and dependencies" above.
 | M6 | Default post-processor | M5 | done | [#56](https://github.com/choatej/ESOExporter/pull/56), [#57](https://github.com/choatej/ESOExporter/pull/57), [#58](https://github.com/choatej/ESOExporter/pull/58), [#67](https://github.com/choatej/ESOExporter/pull/67) |
 | M7 | Remaining extractors | M3 | done | [#69](https://github.com/choatej/ESOExporter/pull/69), [#70](https://github.com/choatej/ESOExporter/pull/70), [#71](https://github.com/choatej/ESOExporter/pull/71), [#72](https://github.com/choatej/ESOExporter/pull/72), [#73](https://github.com/choatej/ESOExporter/pull/73), [#74](https://github.com/choatej/ESOExporter/pull/74), [#77](https://github.com/choatej/ESOExporter/pull/77) |
 | M7.5 | Close-out before release | M7 | done | [#79](https://github.com/choatej/ESOExporter/pull/79), [#81](https://github.com/choatej/ESOExporter/pull/81), [#82](https://github.com/choatej/ESOExporter/pull/82), [#84](https://github.com/choatej/ESOExporter/pull/84), [#85](https://github.com/choatej/ESOExporter/pull/85), [#86](https://github.com/choatej/ESOExporter/pull/86), [#88](https://github.com/choatej/ESOExporter/pull/88), [#89](https://github.com/choatej/ESOExporter/pull/89) |
-| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95), [#97](https://github.com/choatej/ESOExporter/pull/97), [#98](https://github.com/choatej/ESOExporter/pull/98), [#103](https://github.com/choatej/ESOExporter/pull/103), [#106](https://github.com/choatej/ESOExporter/pull/106), [#107](https://github.com/choatej/ESOExporter/pull/107), [#108](https://github.com/choatej/ESOExporter/pull/108), [#111](https://github.com/choatej/ESOExporter/pull/111), [#110](https://github.com/choatej/ESOExporter/pull/110) |
+| M8 | First release | M4, M6, M7.5 | in progress | [#90](https://github.com/choatej/ESOExporter/pull/90), [#91](https://github.com/choatej/ESOExporter/pull/91), [#93](https://github.com/choatej/ESOExporter/pull/93), [#94](https://github.com/choatej/ESOExporter/pull/94), [#95](https://github.com/choatej/ESOExporter/pull/95), [#97](https://github.com/choatej/ESOExporter/pull/97), [#98](https://github.com/choatej/ESOExporter/pull/98), [#103](https://github.com/choatej/ESOExporter/pull/103), [#106](https://github.com/choatej/ESOExporter/pull/106), [#107](https://github.com/choatej/ESOExporter/pull/107), [#108](https://github.com/choatej/ESOExporter/pull/108), [#111](https://github.com/choatej/ESOExporter/pull/111), [#110](https://github.com/choatej/ESOExporter/pull/110), [#116](https://github.com/choatej/ESOExporter/pull/116) |
 | M9 | Ease of use | M6, M7.5 for rich output | not started | |
 | M10 | Internationalization and localization | M8 | not started | |
 
@@ -450,6 +447,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#107](https://github.com/choatej/ESOExporter/pull/107) | Release workflow: gate, build, attest and publish the release files (`ci/release-artifacts`) | M8 | merged |
 | [#108](https://github.com/choatej/ESOExporter/pull/108) | Gear as a table, skill slots numbered 1 to 5 and named front and back bars in the post-processors (`feat/gear-table-slot-numbers`) | M8 | merged |
 | [#111](https://github.com/choatej/ESOExporter/pull/111) | Both post-processors write JSON keys in the same order (`fix/name-key-order`) | M8 | merged |
+| [#116](https://github.com/choatej/ESOExporter/pull/116) | List the topic ids in their own document, linked from the user guide (`docs/topic-list`) | M8 | open |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
 | planned | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | planned |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
@@ -457,7 +455,6 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#98](https://github.com/choatej/ESOExporter/pull/98) | Mark the user guide merged and point the next step at its scope (`docs/release-please-handoff`) | M8 | merged |
 | [#106](https://github.com/choatej/ESOExporter/pull/106) | Screenshots in the user guide, which gate the release (`docs/guide-screenshots`) | M8 | merged |
 | [#110](https://github.com/choatej/ESOExporter/pull/110) | User guide: asking an AI assistant about an export (`docs/guide-ai-agents`) | M8 | merged |
-| planned | List the topic ids in their own document, linked from the user guide; gates the release (`docs/topic-list`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | Platform support: developer setup on macOS and Windows, in-game checks on Steam Deck, Linux and macOS (`feat/platform-support`) | M8 | planned |
 | planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
@@ -535,23 +532,22 @@ the maintainer the questions below in one batch, each with a recommendation.
 
 **Next: M8, the first release, continued.** release-please (#103) and the release workflow
 (`release.yml`, `ci/release-artifacts`) are in place; nothing has been released yet. **Merging the
-release PR (#105) publishes 0.1.0 with no further question.** Ask:
+release PR (#105) publishes 0.1.0 with no further question.** The topic list is done. Ask:
 
-1. API 101052 is on PTS ([issue #96](https://github.com/choatej/ESOExporter/issues/96)); the
-   manifests list 101051 only. Release 0.1.0 before the game update goes live, or check 101052
-   first? Recommendation: release on 101051 if M8 is met first, else bump after an in-game check.
-   Support is expected after 0.1.0; its plan is [PLAN_101052.md](PLAN_101052.md).
-2. Which M8 row next? Recommendation: `ci/pages`, then `feat/download-link`, then the platform
+1. Which M8 row next? Recommendation: `ci/pages`, then `feat/download-link`, then the platform
    checks and Safari, then merge #105. `ci/pypi` can follow 0.1.0.
-3. Did you read the user guide against the add-on? Merging the release PR is your confirmation; the
-   macOS and Steam paths in it are still unchecked.
-4. The guide has its must-have screenshots. Three should-haves are missing: `SavedVariables` with
-   both files, the ESO-Hub Build Editor with an imported link, and redaction before and after. Add
-   them before the release? Recommendation: add the `SavedVariables` and Build Editor shots, and
-   skip the redaction pair.
+2. Have you read the user guide and [TOPICS.md](TOPICS.md) against the add-on? Merging the release
+   PR is your confirmation; the macOS and Steam paths in the guide are still unchecked.
+3. Two screenshots are still to add before the release: `SavedVariables` with both files, and the
+   ESO-Hub Build Editor with an imported link. Can you take them?
 
-Added 2026-12-25: `docs/topic-list` must merge before #105, so do it before the release whatever
-question 2 decides. `feat/cli-topics` can follow 0.1.0; its open choices are listed under M8.
+Decided 2026-12-25:
+
+- API 101052 ([issue #96](https://github.com/choatej/ESOExporter/issues/96)): release 0.1.0 on
+  101051 if M8 is met before the game update goes live, else bump after an in-game check. Support is
+  otherwise expected after 0.1.0; its plan is [PLAN_101052.md](PLAN_101052.md).
+- Add the two screenshots above before the release, and skip the redaction before-and-after pair.
+- `feat/cli-topics` can follow 0.1.0; its open choices are listed under M8.
 
 A review on 2026-12-25 found M8 work that the rows did not show:
 
