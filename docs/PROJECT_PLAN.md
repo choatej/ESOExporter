@@ -523,7 +523,7 @@ milestone work. CI is here, not in M0, because M0 was done before it was planned
 | [#113](https://github.com/choatej/ESOExporter/pull/113) | Bring the documentation up to date with the code (`docs/drift`) | merged |
 | [#114](https://github.com/choatej/ESOExporter/pull/114) | Plan a topic list and command line topic selection for M8 (`docs/plan-topic-list`) | merged |
 | [#115](https://github.com/choatej/ESOExporter/pull/115) | Plan support for API 101052 (`docs/plan-101052`) | merged |
-| [#119](https://github.com/choatej/ESOExporter/pull/119) | Run the Windows and macOS Python tests nightly instead of on pull requests (`ci/nightly-os-tests`) | open |
+| [#119](https://github.com/choatej/ESOExporter/pull/119) | Run the Windows and macOS Python tests nightly instead of on pull requests (`ci/nightly-os-tests`) | merged |
 | [#120](https://github.com/choatej/ESOExporter/pull/120) | Record that 0.1.0 is released (`docs/released-0.1.0`) | open |
 
 The CI and release plan is [CI_AND_RELEASES.md](CI_AND_RELEASES.md). The release rows in
