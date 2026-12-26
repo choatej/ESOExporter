@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project follows [Semantic Versioning](https://semver.org/) once it is released.
 
-## [Unreleased]
+## 0.1.0 (2026-12-26)
 
 The first release, 0.1.0, is an **alpha**. Checked in game on Windows, on API 101051 (game 12.1.7).
 Not yet checked on Steam Deck, Linux or macOS, nor the viewer in Safari.
