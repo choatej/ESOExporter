@@ -68,6 +68,11 @@ day, and on demand (`workflow_dispatch`), because the tool is a desktop utility 
 are too slow for every pull request. Its jobs are not required checks and the release gate does not
 wait for them, so look at the last nightly run before merging a release pull request.
 
+GitHub sometimes never gives the macOS job a runner, a capacity problem on its side. That does not
+fail the run: the `macos-verdict` job leaves a warning saying the tests did not run, and fails only
+for a macOS job that ran and did not succeed. A passing night with that warning has not tested
+macOS.
+
 What CI cannot do: run the game. In-game behaviour stays a manual check, recorded in
 the PR template with the game version.
 
