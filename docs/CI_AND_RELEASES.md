@@ -131,6 +131,11 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
 
 ## Release process
 
+**Alpha** (decided 2026-12-26). Releases are published with GitHub's pre-release flag, and the
+README, user guide and 0.1.0 notes say alpha. Version numbers stay plain (`0.1.0`), with no suffix.
+GitHub's `/releases/latest` address skips pre-releases, so link to `/releases`. Leaving alpha means
+removing `--prerelease` from `release.yml` and that wording.
+
 1. Work merges to `main` through squash-merged PRs with conventional titles.
 2. release-please keeps the release PR current. Reviewing it is the changelog review.
 3. The maintainer merges the release PR. That creates tag `vX.Y.Z` and a draft GitHub release.
@@ -143,7 +148,8 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
      them;
    - `release-build`: builds every file from the tag, with no secrets and no write permission, and
      writes `SHA256SUMS`;
-   - `release-publish`: attests the files, attaches them to the draft and publishes it.
+   - `release-publish`: attests the files, attaches them to the draft and publishes it
+     as a pre-release (alpha, see below).
 
    Then `release-pages` calls `pages.yml` ("GitHub Pages" below).
 5. If a job fails, the release stays a draft. Fix the cause and re-run the failed jobs, or run the

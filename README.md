@@ -2,15 +2,16 @@
 
 [![CI](https://github.com/choatej/ESOExporter/actions/workflows/ci.yml/badge.svg)](https://github.com/choatej/ESOExporter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/choatej/ESOExporter)](LICENSE)
-![Status: unreleased](https://img.shields.io/badge/status-unreleased-orange)
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
 ![Lua 5.1](https://img.shields.io/badge/Lua-5.1-2C2D72?logo=lua&logoColor=white)
 
 An Elder Scrolls Online add-on that extracts character and account data into
 structured Lua tables, plus tools that turn that data into whatever format you
 need (Markdown, JSON, and more).
 
-> **Status: not yet released.** Version 0.1.0 is being prepared. It has been checked in game on
-> Windows; checks on Steam Deck, Linux and macOS are still to come. The design is in
+> **Status: alpha.** The first release, 0.1.0, is being prepared, and releases are marked as
+> pre-releases. It has been checked in game on Windows; checks on Steam Deck, Linux and macOS, and
+> of the viewer in Safari, are still to come. The design is in
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the plan in
 > [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 

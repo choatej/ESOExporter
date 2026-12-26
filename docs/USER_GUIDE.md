@@ -21,7 +21,11 @@ The viewer runs in your browser and uploads nothing.
 
 ## Install
 
-Take the files from the [latest release](https://github.com/choatej/ESOExporter/releases).
+ESOExporter is in alpha: expect rough edges. It has been checked in game on Windows, but not yet on
+Steam Deck, Linux or macOS.
+
+Take the files from the newest entry on the
+[releases page](https://github.com/choatej/ESOExporter/releases).
 
 1. Unzip the add-on zip into the game's `AddOns` folder. It adds three folders: `ESOExporter`,
    `ESOExporterData` and `LibExportStore`.
@@ -139,8 +143,8 @@ page. The page reads the file on your computer and cannot send it anywhere. It i
 Pages, so GitHub sees that you visited, as for any web page.
 
 To use the viewer without a connection, download `esoexporter-viewer-X.Y.Z.html` from the
-[latest release](https://github.com/choatej/ESOExporter/releases/latest) and open that file in a
-browser. It is the same page. The hosted copy is always the latest release, so update the add-on if
+[releases page](https://github.com/choatej/ESOExporter/releases) and open that file in a
+browser. It is the same page. The hosted copy is always the newest release, so update the add-on if
 the two no longer match.
 
 ![The viewer before a file is loaded, with a file chooser, a Redact checkbox and the ESO-Hub language box](images/viewer-empty.png)
