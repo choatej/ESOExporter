@@ -2,7 +2,7 @@
 
 The format is described in docs/BUILD_SITE_FORMATS.md. ESO-Hub does not document it; it was
 learned from the add-on that produces it (Combat Metrics) and checked against the
-site by hand (docs/PROJECT_PLAN.md, "Confirm before release").
+site by hand (docs/IN_GAME_CHECKS.md, "ESO-Hub link").
 """
 
 from __future__ import annotations

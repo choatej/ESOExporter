@@ -10,8 +10,9 @@ Standard library only, so CI can run it without installing anything. Four checks
   no number twice, a known state).
 
 With `--prs` it also compares those rows with GitHub through the `gh` CLI: each row's state must
-match the pull request's, and every open or merged pull request must have a row, except
-release-please's release pull requests, which are not roadmap work. That needs
+match the pull request's, and every open or merged pull request must have a row, except those
+up to PLAN_BASELINE (recorded in docs/HISTORY.md) and release-please's release pull requests,
+which are not roadmap work. That needs
 network access and a logged-in `gh`, so it is not part of the default run or CI; the `open-pr`
 skill runs it (`task hygiene:prs`).
 
@@ -35,6 +36,8 @@ FIXTURES_DIR = "schema/fixtures"
 BLOCKED_PATTERNS = ("SavedVariables/*", "exports/*", "*_export_*.json")
 
 PLAN_FILE = "docs/PROJECT_PLAN.md"
+# The last pull request before the plan's rows moved to history; only later ones need a row.
+PLAN_BASELINE = 120
 PLAN_STATES = {"open", "merged", "closed"}
 GITHUB_STATES = {"OPEN": "open", "MERGED": "merged", "CLOSED": "closed"}
 # The branches release-please opens its release pull requests from.
@@ -274,7 +277,7 @@ def compare_plan_with_github(rows: dict[int, str], actual: dict[int, str]) -> li
                 f"{PLAN_FILE}: #{number} is listed as {state} but is {actual[number]} on GitHub"
             )
     for number, state in sorted(actual.items()):
-        if state != "closed" and number not in rows:
+        if number > PLAN_BASELINE and state != "closed" and number not in rows:
             problems.append(
                 f"{PLAN_FILE}: #{number} ({state}) has no row; add it to the pull request tables"
             )

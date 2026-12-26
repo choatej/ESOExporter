@@ -15,7 +15,7 @@ to ZeniMax and are not covered by that license.
 | When | What | Where in that repository |
 |---|---|---|
 | If food or drink is ever identified or sent to ESO-Hub | Food and drink effect ids, instead of guessing from "clickable bonus effect" | `data/buffs/food_drink.json`, `scripts/generate_food_buffs.py` |
-| Before the first release (M8) | Release steps: dry run, beta first, tag, then check what was published | `.claude/skills/release/SKILL.md`, `scripts/release.py` |
+| If the release steps change | Release steps: dry run, beta first, tag, then check what was published | `.claude/skills/release/SKILL.md`, `scripts/release.py` |
 | If the generated changelog is not enough | One changelog fragment per change, gathered at release, with a CI check | `changelog.d/README.md`, `.github/workflows/changelog.yml` |
 | Any change to `open-pr` | A critical review of each PR by a reviewer that did not write it, every finding answered before merge | `AGENTS.md` |
 | Each game update | A report of ids that stopped appearing after a patch, as renumbering candidates | `scripts/check_data_staleness.py` |

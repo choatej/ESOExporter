@@ -2,10 +2,12 @@
 
 Guidance for Claude Code sessions in this repository. Read this first, then
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (the design) and
-[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (milestones, PR roadmap, open decisions);
-[docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) is the draft CI and release plan,
+[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (what is ahead, the PR roadmap, open decisions);
+[docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) says how CI and releasing work,
 [docs/BUILD_SITE_FORMATS.md](docs/BUILD_SITE_FORMATS.md) is the build-site format research, and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) sets up a machine.
+[docs/HISTORY.md](docs/HISTORY.md) records finished work and what the game taught us; read it
+before relying on game behavior. It is not the place to look for what to do next.
 
 ## What this is
 
@@ -38,17 +40,9 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 
 ## Where we are
 
-M0 to M4 are done. The Steam Deck gamepad-mode check of the settings screen is deferred until a
-device (or another handheld as a stand-in) is available. M5 is done: the Python command line writes JSON,
-Markdown and ESO-Hub links (compared with the character on ESO-Hub on 2026-12-19; see "Confirm before
-release" in the plan).
-M6 is done: the browser post-processor is one HTML file, tested in headless Chromium. M7 is done: every
-tree topic has an extractor, checked in game. M7.5 (close-out before release) is done: the open
-in-game checks were run on 2026-12-19. M8 (first release) is under way: 0.1.0 was released on 2026-12-26, and
-merging a release PR publishes; the plan lists what remains (the
-download link, the platform checks and the ESOUI listing; PyPI is deferred). 0.1.0 is an alpha
-GitHub pre-release; the platform checks come after it, before the ESOUI listing. Then M9 (ease of use) and M10 (i18n and l10n). `task package` builds the add-on zip, wheel and sdist. The release-facing docs are up to date and
-the user guide is written (`docs/USER_GUIDE.md`). Merged work is in `git log` and the plan.
+0.1.0 was released on 2026-12-26 as an alpha GitHub pre-release, and merging a release PR
+publishes. Next is M8, the ESOUI listing, with the download link and platform checks before it;
+then M9 (ease of use) and M10 (i18n and l10n).
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -56,7 +50,6 @@ Decisions made with the maintainer:
 - Post-processors are core code, in `exporters/<language>/`; `tools/` is only development support.
 - Keep the name `LibExportStore`. API version 101051 only. One slash command, `/esoexport` (alias
   `/eox`); add subcommands only when needed.
-- The topic tree is a fresh one, nothing ported from CharacterMarkdown's config.
 - Presets are applied once and then freely changed; users make none of their own.
 - Export everything the API answers, not only what the default UI shows, zeros included.
 - Chat messages are short, with no verbosity setting; commands in them are colored, not quoted.
@@ -69,8 +62,7 @@ Decisions made with the maintainer:
 - The default post-processor is TypeScript in one HTML file. It ships on the GitHub release (also
   hosted on GitHub Pages), not in the add-on's download: ESOUI's rules name only lua, xml and dds files there, and we are not asking
   for an exception for now. Generated data models are never committed; each language generates its own.
-- Build-site formats: ESO-Hub link first (M5, M6) with a matching preset (M4); no UESP format
-  until UESP is asked.
+- Build-site formats: the ESO-Hub link; no UESP format until UESP is asked.
 
 The next step's questions and scope, and a ready-to-paste prompt for the next session,
 are in "Kickoff notes" in the plan. Ask those questions first.
@@ -118,8 +110,8 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
 - Commit with the GitHub noreply address, never the maintainer's personal email:
   `git config user.email 401076+choatej@users.noreply.github.com`.
 - Keep docs in the same PR as the change: `ARCHITECTURE.md`, `PROJECT_PLAN.md`
-  (PR table). Do not edit `CHANGELOG.md`: release-please generates it from the PR title (the
-  `[Unreleased]` 0.1.0 draft is carried into the release PR by `tools/scripts/carry_notes.py`).
+  (PR table). When a milestone is finished, move what is worth keeping to `HISTORY.md` and delete
+  the rest from the plan. Do not edit `CHANGELOG.md`: release-please generates it from the PR title.
 - After a merge, sync local `main` (`git pull --ff-only`) and delete the branch.
 - Badges and topics: no ESOUI badge or topic until an ESOUI listing exists; CI
   badge only once a workflow exists.

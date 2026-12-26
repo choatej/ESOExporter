@@ -1,10 +1,7 @@
-# CI and release plan
+# CI and releases
 
-Status: **draft, for the maintainer's review.** The CI workflow is implemented (
-<https://github.com/choatej/ESOExporter/pull/10>), with its `package` job, and so are release-please, the release workflow and the Pages deployment
-(except PyPI, and nothing has been released through them yet). It is
-delivered as the pull requests in the table at the end, and the decisions it needs are in
-"Decisions". Anything marked *(verify)* is an assumption to check before relying on it.
+How CI and releasing work. Anything marked *(verify)* is an assumption to check before relying on
+it. PyPI publishing is the one planned part that is not built.
 
 ## Principles
 
@@ -102,9 +99,7 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
   Python and web tools, tagged `vX.Y.Z`. They ship together, so one number is the least
   confusing for users. If `LibExportStore` is published on its own, it moves to a
   second release-please package with its own tags.
-- The first release is **0.1.0** (set with `initial-version`, since release-please
-  would otherwise start at 1.0.0), released on 2026-12-26. Later release pull requests stay
-  open and accumulate until merged.
+- Release pull requests stay open and accumulate changes until merged.
 - **Where the version lives.** The release pull request edits these, using
   `x-release-please-version` markers where the format allows:
   - each add-on manifest's `## Version: X.Y.Z`;
@@ -113,7 +108,7 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
     the version it shows;
   - `CHANGELOG.md` (generated; see Decisions).
 - **How it is wired** (`ci/release-please`): `release-please-config.json` and
-  `.release-please-manifest.json` (empty, so `initial-version` applies) at the root; the workflow
+  `.release-please-manifest.json` at the root; the workflow
   `release-please.yml` runs on pushes to `main` with `RELEASE_PLEASE_TOKEN`. The release PR is
   titled `chore(release): X.Y.Z` (the `pr-title` check allows that scope) and the GitHub release is
   a draft with the tag created at once (`draft`, `force-tag-creation`), for `ci/release-artifacts`
@@ -124,7 +119,7 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
   `## AddOnVersion` and `uv lock` for `uv.lock`, and commits the result with the same token. It
   also runs `tools/scripts/carry_notes.py`: text under `## [Unreleased]` in `CHANGELOG.md` replaces
   the generated notes for the version, in the file and in the release PR body (which becomes the
-  release notes). This is how the hand-written 0.1.0 notes are carried; with nothing under
+  release notes). This is the way to hand-write a version's notes; with nothing under
   `[Unreleased]` it does nothing, and it is safe to repeat.
 - **`## AddOnVersion`** is an integer the game compares, so it must grow with the
   semver. Derive it as `major * 10000 + minor * 100 + patch` (0.1.0 is 100, 1.2.3 is
@@ -136,7 +131,7 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
 
 ## Release process
 
-**Alpha** (decided 2026-12-26). Releases are published with GitHub's pre-release flag, and the
+**Alpha.** Releases are published with GitHub's pre-release flag, and the
 README, user guide and 0.1.0 notes say alpha. Version numbers stay plain (`0.1.0`), with no suffix.
 GitHub's `/releases/latest` address skips pre-releases, so link to `/releases`. Leaving alpha means
 removing `--prerelease` from `release.yml` and that wording.
@@ -144,7 +139,7 @@ removing `--prerelease` from `release.yml` and that wording.
 1. Work merges to `main` through squash-merged PRs with conventional titles.
 2. release-please keeps the release PR current. Reviewing it is the changelog review.
 3. The maintainer merges the release PR. That creates tag `vX.Y.Z` and a draft GitHub release.
-   **The merge is the only confirmation** (decided 2026-12-24): everything after it is automatic,
+   **The merge is the only confirmation**: everything after it is automatic,
    so merge only when the version is ready to be public.
 4. In the same workflow run (events created with the default token do not start other workflows),
    `release-please.yml` calls `release.yml`, which has three jobs:
@@ -161,7 +156,7 @@ removing `--prerelease` from `release.yml` and that wording.
    `Release` workflow by hand with the tag. It refuses a release that is already published. If only
    the Pages deployment failed, the release is already public: run the `Pages` workflow by hand.
 
-PyPI publishing is not part of this yet (deferred 2026-12-24). Release candidates are not built.
+PyPI publishing is not part of this yet. Release candidates are not built.
 
 Hotfixes are the same flow: a `fix:` commit, then the release PR.
 
@@ -189,7 +184,7 @@ listing.
 |---|---|---|
 | GitHub Releases | Everything above | Automatic, from the release workflow |
 | ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
-| PyPI (not yet; deferred 2026-12-24) | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
+| PyPI (not yet) | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
 | GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Deployed by `pages.yml` to <https://choatej.github.io/ESOExporter/>. The file still works offline and never sends data anywhere |
 
 ## GitHub Pages
@@ -199,7 +194,7 @@ nothing. It downloads `esoexporter-viewer-X.Y.Z.html` from the release, checks t
 attested it, and deploys it. `release.yml` calls it after publishing, so Pages changes only with a
 release.
 
-- **One-time setup, before the first release:** Settings > Pages > Build and deployment > Source:
+- **One-time setup:** Settings > Pages > Build and deployment > Source:
   **GitHub Actions**. Without it the deployment fails; the release itself is still published.
 - GitHub makes the `github-pages` environment, which by default accepts deployments only from
   `main`. A release runs on `main`; when running the workflow by hand, leave the branch as `main`.
@@ -236,21 +231,19 @@ from the add-on they were released with.
   `pages: write` and `id-token: write` for the Pages deployment).
 - Third-party actions are pinned to full commit SHAs. `uv.lock` is committed and CI
   uses `--locked`.
-- Vulnerability scanning. In the repository settings (turned on 2026-12-13): Dependabot
+- Vulnerability scanning. In the repository settings: Dependabot
   alerts and security updates for known vulnerabilities in dependencies, secret scanning with
   push protection, and CodeQL default setup for the TypeScript, Python and workflow code.
   CodeQL does not analyze Lua, so the add-on itself is not scanned.
-- **The scans gate a release** (decided 2026-12-13). The release job publishes nothing while
+- **The scans gate a release.** The release job publishes nothing while
   there is an open Dependabot, CodeQL or secret scanning alert, or unless CI and CodeQL passed
   on the tagged commit. Dependency review runs only on pull requests, so for a release the
   Dependabot alerts stand in for it. A dismissed alert does not block; dismiss with a reason.
   The alerts are read with a separate read-only token, `RELEASE_SCAN_TOKEN` ("Release scan
   token" below), since the workflow token is not relied on to read all three.
-- **Documentation gates a release** (decided 2026-12-13): the user guide in the M8 milestone of
-  [PROJECT_PLAN.md](PROJECT_PLAN.md) is written and matches the version being released. A job
-  cannot judge that, so the maintainer confirms it by merging the release PR. The guide also
-  carries its screenshots (decided 2026-12-20; the list is in the plan), with no personal data in
-  them.
+- **Documentation gates a release**: the [user guide](USER_GUIDE.md) matches the version being
+  released. A job cannot judge that, so the maintainer confirms it by merging the release PR. Its
+  screenshots carry no personal data.
 - The release job builds from the tagged commit in a clean runner. Attestations and
   `SHA256SUMS` let anyone check a download.
 - Pull requests opened with the default token do not trigger CI, so required checks would
@@ -261,8 +254,7 @@ from the add-on they were released with.
 
 release-please opens its pull requests with a token, and pull requests made with the default
 `GITHUB_TOKEN` do not start CI, so the required checks would never run on them. The workflow uses
-a **fine-grained personal access token** stored as the repository secret `RELEASE_PLEASE_TOKEN`
-(decided 2026-12-19). GitHub has no API to create one, so you make it in the browser; the script
+a **fine-grained personal access token** stored as the repository secret `RELEASE_PLEASE_TOKEN`. GitHub has no API to create one, so you make it in the browser; the script
 checks and stores it.
 
 Create it at <https://github.com/settings/personal-access-tokens/new> (signed in as the
@@ -321,37 +313,13 @@ tools/set-release-token.sh --scan --check   # only check
 
 It expires like the other token; put the date in your calendar.
 
-## Decisions
+## Choices
 
-1. **Changelog.** Generated by release-please from commit messages (decided 2026-12-19). It
-   replaced the hand-kept changelog when `ci/release-please` landed, so PR titles carry the
-   user-facing wording: write them for users. Only the 0.1.0 notes are still hand-written
-   (see "How it is wired").
-2. **One version** for the repository, as above.
-3. **Release PR token.** A fine-grained personal access token (decided 2026-12-19); a GitHub App
-   if the repository is ever shared with other maintainers.
-4. **Python matrix.** As in the table (decided 2026-12-19). Windows and macOS moved from
-   pull requests to a nightly run (decided 2026-12-26).
-5. **ESOUI automation.** Manual uploads first; revisit when the API is checked.
-6. **GitHub Pages copy** of the web tool. Wanted (2026-12-13); published from the release by
-   `pages.yml` (`ci/pages`). Still to do: link it from the ESOUI listing *(verify external links are allowed)*.
-7. **Release candidates.** None for 0.1.0 (decided 2026-12-19).
-
-## Pull requests
-
-These are rows of the pull request roadmap in [PROJECT_PLAN.md](PROJECT_PLAN.md), which
-is where their numbers and links go once they are opened.
-
-| Branch | Title | Milestone | State |
-|---|---|---|---|
-| `ci/workflow` | CI workflow, PR title check, Dependabot, README badge ([#10](https://github.com/choatej/ESOExporter/pull/10)); the checks are required by the ruleset | housekeeping | merged |
-| `feat/packaging` | Add-on and Python packaging, an install test of the built wheel, and manifest checks, with tests ([#93](https://github.com/choatej/ESOExporter/pull/93)) | M8 | merged |
-| `ci/release-please` | release-please config, version markers, `AddOnVersion` derivation, changelog switch ([#103](https://github.com/choatej/ESOExporter/pull/103)) | M8 | merged |
-| `ci/release-artifacts` | Release workflow: gate, build, checksums, attestations, upload, publish ([#107](https://github.com/choatej/ESOExporter/pull/107)) | M8 | merged |
-| `ci/pypi` | PyPI trusted publishing from a `pypi` environment (deferred 2026-12-24) | M8 | planned |
-| `ci/pages` | Publish the viewer to GitHub Pages from the release ([#117](https://github.com/choatej/ESOExporter/pull/117)) | M8 | merged |
-| `feat/web-packaging` | Single-file build and headless browser test of the web tool ([#67](https://github.com/choatej/ESOExporter/pull/67)) | M6 | merged |
-
-The CI workflow is independent of the product work and worth doing before more code
-lands, so every later pull request is checked. The packaging and release rows can follow
-any time before M8.
+- **Changelog.** Generated by release-please from commit messages, so PR titles carry the
+  user-facing wording: write them for users.
+- **One version** for the repository, as above.
+- **Release PR token.** A fine-grained personal access token; a GitHub App if the repository is
+  ever shared with other maintainers.
+- **Python matrix.** Linux on pull requests; Windows and macOS nightly.
+- **ESOUI.** Manual uploads first; revisit when its API is checked *(verify)*.
+- **Release candidates.** None.
