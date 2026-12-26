@@ -70,7 +70,7 @@ exists. Planned work has no number until its pull request is opened.
 | PR | Title | Milestone | State |
 |---|---|---|---|
 | [#125](https://github.com/choatej/ESOExporter/pull/125) | Link to the download from the settings screen (`feat/download-link`) | M8 | merged |
-| [#127](https://github.com/choatej/ESOExporter/pull/127) | Readable Markdown view, with item level and quality (`feat/markdown-format`) | M8 | open |
+| [#127](https://github.com/choatej/ESOExporter/pull/127) | Readable Markdown view, with item level and quality (`feat/markdown-format`) | M8 | merged |
 | planned | HTML view in the viewer, with a download (`feat/html-view`) | M8 | planned |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
@@ -90,10 +90,11 @@ exists. Planned work has no number until its pull request is opened.
 Replace this section when the next step's pull request merges. Before writing anything, ask the
 maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, HTML view** (`feat/html-view`), after the Markdown layout (#127) merges. Platform
-support (`feat/platform-support`) follows it. 0.1.0 was released on 2026-12-26, and the maintainer
-confirmed that the hosted viewer loads a real export and saves output from it. **Merging a release
-pull request publishes with no further question.**
+**Next: M8, HTML view** (`feat/html-view`). The Markdown layout it renders merged in #127; 0.1.1
+(release pull request #126) is the maintainer's to merge. Platform support
+(`feat/platform-support`) follows the HTML view. 0.1.0 was released on 2026-12-26, and the
+maintainer confirmed that the hosted viewer loads a real export and saves output from it.
+**Merging a release pull request publishes with no further question.**
 
 Ask:
 
