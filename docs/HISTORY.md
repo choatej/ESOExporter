@@ -1,7 +1,7 @@
 # History
 
 What is worth remembering from finished work. It is a record, not instructions: the design is in
-[ARCHITECTURE.md](ARCHITECTURE.md) and what is ahead is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+[ARCHITECTURE.md](ARCHITECTURE.md) and what is ahead is in [PROJECT_PLAN.md](PROJECT_PLAN.md) and [ROADMAP.md](ROADMAP.md).
 
 The full plan up to 0.1.0, with every milestone, pull request row, decision and in-game check, is
 in git: `git show c1bdf0d:docs/PROJECT_PLAN.md`.

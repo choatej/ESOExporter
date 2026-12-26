@@ -2,7 +2,8 @@
 
 Guidance for Claude Code sessions in this repository. Read this first, then
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (the design) and
-[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (what is ahead, the PR roadmap, open decisions);
+[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (the current release, its PRs and next step);
+[docs/ROADMAP.md](docs/ROADMAP.md) holds later releases,
 [docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) says how CI and releasing work,
 [docs/BUILD_SITE_FORMATS.md](docs/BUILD_SITE_FORMATS.md) is the build-site format research, and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) sets up a machine.
@@ -42,7 +43,7 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 
 0.1.0 was released on 2026-12-26 as an alpha GitHub pre-release, and merging a release PR
 publishes. Next is M8, the ESOUI listing, with the download link and platform checks before it;
-then M9 (ease of use) and M10 (i18n and l10n).
+later releases are in `docs/ROADMAP.md`.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -110,8 +111,9 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
 - Commit with the GitHub noreply address, never the maintainer's personal email:
   `git config user.email 401076+choatej@users.noreply.github.com`.
 - Keep docs in the same PR as the change: `ARCHITECTURE.md`, `PROJECT_PLAN.md`
-  (PR table). When a milestone is finished, move what is worth keeping to `HISTORY.md` and delete
-  the rest from the plan. Do not edit `CHANGELOG.md`: release-please generates it from the PR title.
+  (PR table; the plan holds only the next release, `ROADMAP.md` the later ones). When a release
+  ships, move what is worth keeping to `HISTORY.md`, delete the rest from the plan and bring in the
+  next milestone from the roadmap. Do not edit `CHANGELOG.md`: release-please generates it from the PR title.
 - After a merge, sync local `main` (`git pull --ff-only`) and delete the branch.
 - Badges and topics: no ESOUI badge or topic until an ESOUI listing exists; CI
   badge only once a workflow exists.

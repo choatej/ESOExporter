@@ -3,7 +3,7 @@
 This describes the code as built. Update this document in the same
 pull request as any change that affects it. Anything marked *(verify)* is an
 assumption about the game that must be checked in game before relying on it.
-What is planned is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+The next release is planned in [PROJECT_PLAN.md](PROJECT_PLAN.md), later ones in [ROADMAP.md](ROADMAP.md).
 
 ## 1. Purpose and scope
 
@@ -515,7 +515,7 @@ pyproject.toml         the uv workspace of the two Python projects, with one loc
 tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
 .github/               CI, release and API version workflows, Dependabot, issue and PR templates
-docs/                  this file, the plan, history, user guide, development, release and research notes
+docs/                  this file, the plan, roadmap, history, user guide, development, release and research notes
 ```
 
 ## 14. Design rules

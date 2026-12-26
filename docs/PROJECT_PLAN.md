@@ -1,9 +1,10 @@
 # Project plan
 
-The work still ahead, as an order and not a schedule. How the system fits together is in
-[ARCHITECTURE.md](ARCHITECTURE.md), and what led up to 0.1.0 is in [HISTORY.md](HISTORY.md).
-Update this file in the pull request that completes or changes a row of the roadmap. When a
-milestone is finished, move what is worth keeping to the history and delete the rest.
+The current effort only: the next release. Later releases are in [ROADMAP.md](ROADMAP.md), how
+the system fits together is in [ARCHITECTURE.md](ARCHITECTURE.md), and finished work is in
+[HISTORY.md](HISTORY.md). Update this file in the pull request that completes or changes a row.
+When the release ships, move what is worth keeping to the history, delete the rest and bring the
+next milestone in from the roadmap.
 
 ## Working agreements
 
@@ -14,11 +15,7 @@ milestone is finished, move what is worth keeping to the history and delete the 
 - Real SavedVariables files and personal data never enter the repository.
 - Deploy to the game with `task deploy`, not by ad hoc copying.
 
-## Milestones
-
-The numbering continues from the 0.1.0 milestones.
-
-### M8: ESOUI listing
+## Current release: ESOUI listing (M8)
 
 0.1.0 is out as an alpha GitHub pre-release. This milestone takes it to ESOUI.
 
@@ -59,57 +56,7 @@ The numbering continues from the 0.1.0 milestones.
 Separate from this milestone: [API 101052](PLAN_101052.md)
 ([issue #96](https://github.com/choatej/ESOExporter/issues/96)).
 
-### M9: Ease of use
-
-Fewer steps between playing and reading the export. Not a release gate.
-
-*Exit:* a user goes from the game to the viewer without looking for a file, and can choose the
-rich view.
-
-- An opt-in save of the light topics at logout (`EVENT_PLAYER_DEACTIVATED`). *(Verify that a save
-  made there reaches the file.)* It never drops another server's or account's export.
-- A launcher, shipped with the GitHub release, that finds the SavedVariables file and opens the
-  viewer with it loaded, through the page's `preloaded` slot. Windows first. The page it writes
-  holds the user's data, so it must say so and offer redaction. It must not run at sign-in or in
-  the background. CI tests it on Windows and the user guide covers it.
-- Rich output, as an option: links for items, sets and skills, emojis and a richer layout, in both
-  post-processors, whose output stays identical. The lean view stays. Choose the sites the links go
-  to when the work starts. CharacterMarkdown's link builders are a reference; port only what
-  `git log` shows is the maintainer's own.
-- To consider: compare exports over time or between characters.
-- To consider: make a warning such as "dropped the stored export" harder to miss.
-
-### M10: Internationalization and localization
-
-*Exit:* a user of a chosen language sees the add-on and the viewer in it.
-
-- Move user-facing text in the add-on and the post-processors into string tables.
-- Translate into the languages chosen at the start, including names for ids in the reader's
-  language, and decide whether `meta` should record the game client's language.
-- Decide what of the user guide and the listing is translated, and who reviews translations.
-
-### Not scheduled
-
-- Topics not yet exported: outfit selection, guild nameplate, Alliance War veterancy
-  (`GetUnitVeterancyRank` and the `GetCurrentVeterancySeason...` functions), riding, armory builds,
-  outfit styles, DLC access, world progress, location and item set collections.
-- Build-site formats beyond ESO-Hub.
-- Publishing `LibExportStore` on its own, once a second consumer exists or its API is stable.
-- ESOUI upload automation and release candidates.
-- A launcher for macOS and Linux.
-- Asking ESOUI for an exception to ship the viewer in the add-on's download.
-
-## Pull request roadmap
-
-### Milestone status
-
-| Milestone | Name | Needs | State |
-|---|---|---|---|
-| M8 | ESOUI listing | none | in progress |
-| M9 | Ease of use | none | not started |
-| M10 | Internationalization and localization | M8 | not started |
-
-### Pull requests
+## Pull requests
 
 Every pull request opened after the 0.1.0 history (above #120) is a row, with a link once it
 exists. Planned work has no number until its pull request is opened.
@@ -122,11 +69,6 @@ exists. Planned work has no number until its pull request is opened.
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
-| planned | Opt-in save of the light topics at logout (`feat/logout-save`) | M9 | planned |
-| planned | Launcher that opens the viewer with the saved data (`feat/launcher`) | M9 | planned |
-| planned | Optional rich output: links, emojis and layout (`feat/rich-output`) | M9 | planned |
-| planned | String tables in the add-on and post-processors (`feat/i18n`) | M10 | planned |
-| planned | Translations and translated names (`feat/l10n`) | M10 | planned |
 
 **Housekeeping.** Tooling and docs changes that belong to no milestone.
 
@@ -173,4 +115,3 @@ worktree, and say if they are missing before relying on any game function.
 ## Open decisions
 
 - The name of the export library (`LibExportStore`, kept for now).
-- UESP's build format: only after asking UESP ([BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)).

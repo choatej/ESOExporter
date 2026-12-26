@@ -32,7 +32,7 @@ settings or secrets.
 4. **Update the docs in the same PR** (skip a file only if it truly does not apply):
    - not `CHANGELOG.md`: release-please generates it from the PR title, so write the title for players
    - `docs/ARCHITECTURE.md` if the design changed
-   - `docs/PROJECT_PLAN.md`: milestone status table, and the pull request tables
+   - `docs/PROJECT_PLAN.md` (the next release only; later ones go in `docs/ROADMAP.md`): the pull request tables
    - if this PR finishes a step: `CLAUDE.md` "Where we are" and the plan's "Kickoff notes" for the
      step after it
 
