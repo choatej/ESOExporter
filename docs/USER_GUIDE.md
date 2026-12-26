@@ -56,9 +56,9 @@ The macOS and Steam paths have not been checked on those systems yet. If yours d
 
 Open **Settings > Add-Ons > ESOExporter**.
 
-![The ESOExporter settings screen with the Save and reload button, the Default preset and the account topics](images/settings-screen.png)
+![The ESOExporter settings screen with the Save and reload and Open the converter buttons, the Everything preset and the account topics](images/settings-screen.png)
 
-*The settings screen: the preset, **Save and reload** and the first topics.*
+*The settings screen: **Save and reload**, **Open the converter**, the preset and the first topics.*
 
 1. Pick a **preset**: *Default*, *Everything*, or *ESO-Hub build* (only what the ESO-Hub link
    needs). A preset only sets the checkboxes. Change any of them afterwards and the preset shows as
@@ -137,6 +137,10 @@ switched on, the add-on saves them by itself when you enter one.
 
 The file is `ESOExporterData.lua`, in the `SavedVariables` folder beside `AddOns`. Copy it
 somewhere if you like; the add-on never reads it back from there.
+
+![The SavedVariables folder holding ESOExporter.lua and the much larger ESOExporterData.lua](images/saved-variables.png)
+
+*`ESOExporterData.lua` is your export; `ESOExporter.lua` holds only your settings.*
 
 ### The viewer
 
