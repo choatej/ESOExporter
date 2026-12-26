@@ -17,6 +17,9 @@ jobs:
   python:
     name: python (${{ matrix.os }}, ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
+    # GitHub often has no macOS runner to give. The macos-verdict job decides what a macOS
+    # failure means, so that one that never ran does not fail the night.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -45,3 +48,30 @@ jobs:
         working-directory: tools
       - run: uv run pytest
         working-directory: tools
+
+  # Fails for a macOS job that ran and did not succeed, and only warns for one that never got a
+  # runner (no runner and no steps).
+  macos-verdict:
+    needs: python
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Check how the macOS job ended
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+        run: |
+          verdict=$(gh api "$RUN/jobs" --jq '
+            [.jobs[] | select(.name | startswith("python (macos"))]
+            | if length != 1 then "missing"
+              elif .[0].conclusion == "success" then "passed"
+              elif (.[0].runner_id // 0) == 0 and (.[0].steps | length) == 0 then "no-runner"
+              else "failed"
+              end')
+          case "$verdict" in
+            passed) echo "The macOS tests passed." ;;
+            no-runner) echo "::warning::macOS tests did not run: GitHub never assigned a runner." ;;
+            *) echo "::error::macOS job: $verdict" && exit 1 ;;
+          esac

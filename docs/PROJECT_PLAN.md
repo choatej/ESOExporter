@@ -74,7 +74,8 @@ exists. Planned work has no number until its pull request is opened.
 
 | PR | Title | State |
 |---|---|---|
-| [#121](https://github.com/choatej/ESOExporter/pull/121) | Move finished 0.1.0 planning into a history document (`docs/post-0.1.0-cleanup`) | open |
+| [#121](https://github.com/choatej/ESOExporter/pull/121) | Move finished 0.1.0 planning into a history document (`docs/post-0.1.0-cleanup`) | merged |
+| [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | open |
 
 ## Kickoff notes for the next step
 
@@ -93,8 +94,8 @@ Ask:
    <https://choatej.github.io/ESOExporter/>, which needs no download. The game may only be able to
    show or open a web address *(verify)*.
 
-The nightly run of 2026-12-26 passed on Windows; its macOS job was never given a runner. Check that
-a later run passed there before merging a release pull request.
+The nightly run passes with a warning when GitHub has no macOS runner, so before merging a release
+pull request, check that a recent run tested macOS.
 
 Both release tokens expire ([CI_AND_RELEASES.md](CI_AND_RELEASES.md)).
 
