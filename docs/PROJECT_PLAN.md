@@ -449,6 +449,7 @@ A branch name is shown for planned work so it can be found; merged branches are 
 | [#108](https://github.com/choatej/ESOExporter/pull/108) | Gear as a table, skill slots numbered 1 to 5 and named front and back bars in the post-processors (`feat/gear-table-slot-numbers`) | M8 | merged |
 | [#111](https://github.com/choatej/ESOExporter/pull/111) | Both post-processors write JSON keys in the same order (`fix/name-key-order`) | M8 | merged |
 | [#116](https://github.com/choatej/ESOExporter/pull/116) | List the topic ids in their own document, linked from the user guide (`docs/topic-list`) | M8 | merged |
+| [#118](https://github.com/choatej/ESOExporter/pull/118) | Publish releases as alpha pre-releases, and move the platform checks to before the ESOUI listing (`ci/alpha-prerelease`) | M8 | open |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
 | [#117](https://github.com/choatej/ESOExporter/pull/117) | Publish the viewer to GitHub Pages (`ci/pages`) | M8 | merged |
 | planned | Link to the download from the settings screen (`feat/download-link`) | M8 | planned |
