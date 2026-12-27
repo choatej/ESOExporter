@@ -16,14 +16,21 @@ zip, as a user would, not with `task deploy`.
 | Check | Windows | Steam Deck | Linux | macOS |
 |---|---|---|---|---|
 | The zip unzips into `AddOns` as three folders | | | | |
-| The add-on list shows all three, with no errors at login | | | | |
-| The settings screen opens, and a preset and checkboxes work | | | | |
-| **Save and reload** writes `SavedVariables/ESOExporterData.lua` | | | | |
-| `/eox save`, `/eox status` and `/eox help` work | | | | |
-| The game folder matches the [user guide](USER_GUIDE.md) | | | | |
-| The viewer loads the file, and the downloads and **Copy Markdown** work | | | | |
-| **Open in ESO-Hub** opens the build | | | | |
-| Without LibAddonMenu, the hint appears once and the commands work | | | | |
+| The add-on list shows all three, with no errors at login | | | ✓ | |
+| The settings screen opens, and a preset and checkboxes work | | | ✓ | |
+| **Save and reload** writes `SavedVariables/ESOExporterData.lua` | | | ✓ | |
+| `/eox save`, `/eox status` and `/eox help` work | | | ✓ | |
+| The game folder matches the [user guide](USER_GUIDE.md) | | | ✓ | |
+| The viewer loads the file, and the downloads and **Copy Markdown** work | | | ✓ | |
+| **Open in ESO-Hub** opens the build | | | ✓ | |
+| Without LibAddonMenu, the hint appears once and the commands work | | | ✓ | |
+
+Runs recorded:
+
+- **Linux** (2026-12-27): Steam, game 12.1.7 (API 101051), a build from before 0.2.0 installed with
+  `task deploy`; no problems. The release zip row needs an install from the zip. The build may
+  predate LibAsync becoming required
+  ([#135](https://github.com/choatej/ESOExporter/pull/135)).
 
 ## Controller and gamepad mode
 
