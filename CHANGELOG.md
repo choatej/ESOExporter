@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project follows [Semantic Versioning](https://semver.org/) once it is released.
 
+## [0.2.0](https://github.com/choatej/ESOExporter/compare/v0.1.2...v0.2.0) (2026-12-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* **addon:** require LibAsync ([#135](https://github.com/choatej/ESOExporter/issues/135))
+
+### Features
+
+* **addon:** require LibAsync ([#135](https://github.com/choatej/ESOExporter/issues/135)) ([04bfe95](https://github.com/choatej/ESOExporter/commit/04bfe954537a9e21809aa4238d0255aa54d6d5b3))
+
 ## [0.1.2](https://github.com/choatej/ESOExporter/compare/v0.1.1...v0.1.2) (2026-12-27)
 
 
