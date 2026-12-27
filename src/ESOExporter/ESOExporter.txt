@@ -3,7 +3,7 @@
 # x-release-please-start-version
 ## Version: 0.2.0
 # x-release-please-end
-## AddOnVersion: 102
+## AddOnVersion: 200
 ## APIVersion: 101051
 ## DependsOn: LibExportStore>=1 ESOExporterData>=1 LibAsync>=30106
 ## OptionalDependsOn: LibAddonMenu-2.0
