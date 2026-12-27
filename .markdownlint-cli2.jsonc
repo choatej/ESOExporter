@@ -11,6 +11,7 @@
   // No "globs" here: they would be added to the files CI names on a pull request. The workflow and
   // the Taskfile each say what to lint.
   "gitignore": true,
-  // The expected outputs are generated, and compared byte for byte.
-  "ignores": ["schema/fixtures/expected/**", "exporters/typescript/samples/**", ".claude/worktrees/**", ".local/**", ".venv/**", "node_modules/**"]
+  // The expected outputs are generated, and compared byte for byte. release-please writes the
+  // changelog in its own style.
+  "ignores": ["CHANGELOG.md", "schema/fixtures/expected/**", "exporters/typescript/samples/**", ".claude/worktrees/**", ".local/**", ".venv/**", "node_modules/**"]
 }
