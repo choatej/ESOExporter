@@ -52,10 +52,11 @@ settings or secrets.
 ## 3. After opening: the PR's own row
 
 7. Add this PR's row to `docs/PROJECT_PLAN.md` with its number and link:
-   - milestone work: replace its `planned` row in the milestone table, state `open`
-   - housekeeping: add a row to the housekeeping table, state `open`
+   - milestone work: replace its `planned` row in the milestone table, state `merged`
+   - housekeeping: add a row to the housekeeping table, state `merged`
 
-   Also **fix any row that is stale** (a PR that merged since the last edit still says `open`).
+   The row says `merged` from the start: it is only read on `main` once the PR has merged. Also
+   **fix any row that is stale** (`open` for a merged PR, or `merged` for one closed unmerged).
 8. Run `task hygiene:prs`. It compares the plan's rows with GitHub and lists stale states and PRs
    with no row. Fix what it reports.
 9. Commit (`docs(plan): ...`) and push to the same branch. Do not open a second PR for this.
@@ -63,5 +64,4 @@ settings or secrets.
 
 ## After the maintainer merges
 
-`git switch main && git pull --ff-only`, delete the branch. The merged PR's row says `merged`; the
-next PR's step 7 fixes it if it still says `open`.
+`git switch main && git pull --ff-only`, delete the branch. The PR's row already says `merged`.

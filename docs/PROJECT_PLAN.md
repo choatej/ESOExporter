@@ -86,6 +86,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#137](https://github.com/choatej/ESOExporter/pull/137) | Give API version issues a fixed layout (`feat/api-version-issues`) | merged |
 | [#138](https://github.com/choatej/ESOExporter/pull/138) | Add the LibGamepad investigation to the roadmap (`docs/roadmap-libgamepad`) | merged |
 | [#139](https://github.com/choatej/ESOExporter/pull/139) | Respect `ESO_LIVE_DIR` and offer to create a missing `AddOns` folder (`fix/deploy-addons-folder`) | merged |
+| [#140](https://github.com/choatej/ESOExporter/pull/140) | Let a pull request mark its own plan row as merged (`chore/plan-rows-merged`) | merged |
 
 ## Kickoff notes for the next step
 
