@@ -21,7 +21,7 @@ zip, as a user would, not with `task deploy`.
 | **Save and reload** writes `SavedVariables/ESOExporterData.lua` | | | | |
 | `/eox save`, `/eox status` and `/eox help` work | | | | |
 | The game folder matches the [user guide](USER_GUIDE.md) | | | | |
-| The viewer loads the file, and both downloads work | | | | |
+| The viewer loads the file, and the downloads and **Copy Markdown** work | | | | |
 | **Open in ESO-Hub** opens the build | | | | |
 | Without LibAddonMenu, the hint appears once and the commands work | | | | |
 

@@ -7,8 +7,8 @@
  */
 
 import { LANGUAGES, type Language } from "./esohub.ts";
+import { toNodes, writeHtml, type Node as ViewNode } from "./html.ts";
 import { ExportError, loadExport, type Normalized } from "./model.ts";
-import type { GearTable } from "./markdown.ts";
 import { characterViews, type CharacterView } from "./view.ts";
 
 function byId<T extends HTMLElement>(id: string): T {
@@ -53,26 +53,34 @@ function button(label: string, act: () => void): HTMLButtonElement {
   return made;
 }
 
-function table({ headings, rows }: GearTable): HTMLElement {
-  const made = element("table");
-  const row = (cells: string[], tag: "th" | "td") => {
-    const line = element("tr");
-    line.append(...cells.map((cell) => element(tag, cell)));
-    return line;
-  };
-  const head = element("thead");
-  head.append(row(headings, "th"));
-  const body = element("tbody");
-  body.append(...rows.map((cells) => row(cells, "td")));
-  made.append(head, body);
-  // A wide table scrolls by itself, not the whole page.
-  const box = element("div");
-  box.className = "scroll";
-  box.append(made);
-  return box;
+/** The element or text for a node of a view. */
+function build(node: ViewNode): globalThis.Node {
+  if (typeof node === "string") return document.createTextNode(node);
+  const made = document.createElement(node.tag);
+  for (const [name, value] of Object.entries(node.attributes)) made.setAttribute(name, value);
+  made.append(...node.children.map(build));
+  return made;
 }
 
-function section(view: CharacterView): HTMLElement {
+/** A button that copies `text`, and says for a moment whether it did. */
+function copyButton(label: string, text: string): HTMLButtonElement {
+  const made = button(label, () => {
+    const say = (result: string) => {
+      made.textContent = result;
+      setTimeout(() => (made.textContent = label), 2000);
+    };
+    // A browser may offer no clipboard to a page opened from disk.
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(text))
+      .then(
+        () => say("Copied"),
+        () => say("Could not copy"),
+      );
+  });
+  return made;
+}
+
+function section(view: CharacterView, at: number): HTMLElement {
   const made = element("section");
   const actions = element("p");
   actions.className = "actions";
@@ -83,6 +91,8 @@ function section(view: CharacterView): HTMLElement {
     anchor.rel = "noopener noreferrer";
     actions.append(anchor);
   }
+  // The page's own style, so that a saved view looks as it does here.
+  const style = () => document.querySelector("style")?.textContent ?? "";
   actions.append(
     button("Download JSON", () =>
       download(`${view.fileName}.json`, "application/json", view.json()),
@@ -90,18 +100,21 @@ function section(view: CharacterView): HTMLElement {
     button("Download Markdown", () =>
       download(`${view.fileName}.md`, "text/markdown", view.markdown),
     ),
+    copyButton("Copy Markdown", view.markdown),
+    button("Download HTML", () =>
+      download(`${view.fileName}.html`, "text/html", writeHtml(view.document, style())),
+    ),
   );
-  made.append(element("h2", view.name), actions);
+  // The page's title is level 1, and ids must differ from one character to the next.
+  const [title, ...rest] = toNodes(view.document, { shift: 1, prefix: `c${at + 1}-` }).map(build);
+  made.append(title!, actions);
   if (!view.link) {
     made.append(element("p", "No ESO-Hub link: the export has no character identity."));
   } else if (view.link.missingTopics.length) {
     const missing = view.link.missingTopics.join(", ");
     made.append(element("p", `Parts of the ESO-Hub link are empty. Not exported: ${missing}.`));
   }
-  const { before, gear, after } = view.parts;
-  made.append(element("pre", before.trimEnd()));
-  if (gear) made.append(table(gear));
-  if (after.trim()) made.append(element("pre", after.trim()));
+  made.append(...rest);
   return made;
 }
 

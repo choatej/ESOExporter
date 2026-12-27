@@ -42,9 +42,8 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 ## Where we are
 
 0.1.0 was released on 2026-12-26 as an alpha GitHub pre-release, and merging a release PR
-publishes. Next is M8, the ESOUI listing, starting with an HTML view in the viewer. The settings
-screen links to the hosted viewer, and the platform checks come before the listing. Later releases
-are in `docs/ROADMAP.md`.
+publishes. Next is M8, the ESOUI listing: the platform checks, which come before the listing. The
+settings screen links to the hosted viewer. Later releases are in `docs/ROADMAP.md`.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -57,6 +56,8 @@ Decisions made with the maintainer:
 - Chat messages are short, with no verbosity setting; commands in them are colored, not quoted.
 - A switched-off topic is removed from the saved data by a save with no topic names.
 - Stats are raw `{ stat, value, base }` lists, never maps keyed by enum id.
+- A view is built once and written as both Markdown and HTML, with no Markdown library
+  (ARCHITECTURE.md 3.4). The HTML view is the viewer's only; the command line keeps Markdown.
 - Records keep raw ids; the add-on stores the game's names for them beside the records, and the
   post-processors do the lookups (ARCHITECTURE.md 4.4).
 - The ESO-Hub curse comes from `GetPlayerCurseType`. The ESO-Hub link sends no food, drink, potions
