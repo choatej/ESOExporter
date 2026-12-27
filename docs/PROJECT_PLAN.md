@@ -80,6 +80,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | merged |
 | [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | merged |
 | [#124](https://github.com/choatej/ESOExporter/pull/124) | Add a platform support checklist (`docs/platform-checklist`) | merged |
+| [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | open |
 
 ## Kickoff notes for the next step
 
