@@ -10,7 +10,9 @@ Standard library only, so CI can run it without installing anything. Four checks
   no number twice, a known state).
 
 With `--prs` it also compares those rows with GitHub through the `gh` CLI: each row's state must
-match the pull request's, and every open or merged pull request must have a row, except those
+match the pull request's (an open one may already say
+merged, because a pull request marks its own row for when it lands), and every open or merged
+pull request must have a row, except those
 up to PLAN_BASELINE (recorded in docs/HISTORY.md) and release-please's release pull requests,
 which are not roadmap work. That needs
 network access and a logged-in `gh`, so it is not part of the default run or CI; the `open-pr`
@@ -272,7 +274,7 @@ def compare_plan_with_github(rows: dict[int, str], actual: dict[int, str]) -> li
     for number, state in sorted(rows.items()):
         if number not in actual:
             problems.append(f"{PLAN_FILE}: #{number} is listed but is not a pull request on GitHub")
-        elif actual[number] != state:
+        elif actual[number] != state and (state, actual[number]) != ("merged", "open"):
             problems.append(
                 f"{PLAN_FILE}: #{number} is listed as {state} but is {actual[number]} on GitHub"
             )

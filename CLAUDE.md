@@ -104,7 +104,7 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
 - Do not merge PRs unless the maintainer asks you to.
 - **Use the `open-pr` skill** (`.claude/skills/open-pr/`) to open every PR. It has the order
   of the checks, the docs, and the plan row that needs the PR's own number (open, then add
-  the row, then push again; `task hygiene:prs` verifies it).
+  the row, already marked `merged`, then push again; `task hygiene:prs` verifies it).
 - PR titles are Conventional Commits (`feat(addon): ...`); the title becomes the
   squash commit. Branch prefixes: `feat/ fix/ docs/ chore/ refactor/ test/`.
 - Stacked PRs are fine; follow the procedure in CONTRIBUTING.md exactly (it

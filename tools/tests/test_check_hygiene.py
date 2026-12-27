@@ -151,6 +151,15 @@ def test_plan_against_github() -> None:
     assert any(f"#{first + 4} (merged) has no row" in p for p in problems)
 
 
+def test_plan_row_may_say_merged_before_the_merge_but_not_after_a_close() -> None:
+    first = hygiene.PLAN_BASELINE + 1
+    rows = {first: "merged", first + 1: "merged"}
+    problems = hygiene.compare_plan_with_github(rows, {first: "open", first + 1: "closed"})
+    assert problems == [
+        f"{hygiene.PLAN_FILE}: #{first + 1} is listed as merged but is closed on GitHub"
+    ]
+
+
 @pytest.mark.parametrize(
     ("lines", "problem"),
     [
