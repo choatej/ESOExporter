@@ -1,9 +1,9 @@
 ## Title: ESOExporter Data
 ## Author: choatej
 # x-release-please-start-version
-## Version: 0.1.0
+## Version: 0.1.1
 # x-release-please-end
-## AddOnVersion: 100
+## AddOnVersion: 101
 ## APIVersion: 101051
 ## SavedVariables: ESOExporterData
 ## IsLibrary: true
