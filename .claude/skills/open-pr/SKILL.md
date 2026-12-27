@@ -40,7 +40,9 @@ settings or secrets.
 
 5. Commit with a Conventional Commit message ending with the co-author trailer from the session
    instructions. The **PR title** is a Conventional Commit too (`feat(addon): ...`); it becomes the
-   squash commit and the `pr-title` check enforces it.
+   squash commit and the `pr-title` check enforces it. The scope is optional; if given, it must be
+   one of those the `pr-title` job in `.github/workflows/ci.yml` lists: `addon`, `lib`, `schema`,
+   `python`, `web`, `tools`, `ci`, `docs`, `release`, `plan`, `deps`, `deps-dev`.
 6. Push with `-u` and open the PR with `gh pr create`. The body says what and why, how it was
    checked, any "stacked on #N", and ends with the attribution line from the session instructions.
    To change a PR's body later, use

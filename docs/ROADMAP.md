@@ -35,8 +35,30 @@ rich view.
   post-processors, whose output stays identical. The lean view stays. Choose the sites the links go
   to when the work starts. CharacterMarkdown's link builders are a reference; port only what
   `git log` shows is the maintainer's own.
+- Quickslot wheel entries to save and reload without typing, for Steam Deck, ROG Ally and other
+  controller players ([notes](#quickslot-wheel)).
 - To consider: compare exports over time or between characters.
 - To consider: make a warning such as "dropped the stored export" harder to miss.
+
+### Quickslot wheel
+
+[LibRadialMenu](https://www.esoui.com/downloads/info4297-LibRadialMenu-ConsoleLibrary.html) gives
+add-ons their own radial wheel, apart from the game's quickslots. It offers only what add-ons
+register, not arbitrary slash commands.
+
+- Add `LibRadialMenu` to `## OptionalDependsOn`. Without it nothing changes.
+- On `EVENT_PLAYER_ACTIVATED`, once, if the `LibRadialMenu` global exists, call
+  `RegisterAddon(id, displayName)`, then
+  `RegisterEntry(id, name, entryId, iconPath, callback, tooltip)` for each entry. These signatures
+  come from another add-on's calls; confirm them in the library's source.
+- Entries call the add-on's functions, not slash commands: save (`Exporter.Save({})`), save and
+  reload (`Exporter.SaveAndReload`), and reload (`ReloadUI("ingame")`). Saving one group, such as
+  `character`, can come later.
+- Test the registration offline with a stub library, and add a line to the user guide.
+- Verify in game, in gamepad mode on a handheld: the wheel opens, each entry works, and the chat
+  reply is readable. A user comment on ESOUI reported an error on switching to the library's wheel;
+  check that first.
+- If the settings screen cannot be reached in gamepad mode (M8's check), consider doing this sooner.
 
 ## M10: Internationalization and localization
 
@@ -65,6 +87,7 @@ rich view.
 | M9 | Opt-in save of the light topics at logout (`feat/logout-save`) |
 | M9 | Launcher that opens the viewer with the saved data (`feat/launcher`) |
 | M9 | Optional rich output: links, emojis and layout (`feat/rich-output`) |
+| M9 | Save and reload from a quickslot wheel (`feat/radial-menu`) |
 | M10 | String tables in the add-on and post-processors (`feat/i18n`) |
 | M10 | Translations and translated names (`feat/l10n`) |
 
