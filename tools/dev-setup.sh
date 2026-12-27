@@ -479,8 +479,7 @@ live=""
 candidates=()
 if [ -n "${ESO_LIVE_DIR:-}" ]; then
     candidates+=("$ESO_LIVE_DIR")
-fi
-if [ "$WSL" = 1 ]; then
+elif [ "$WSL" = 1 ]; then
     for dir in /mnt/c/Users/*/Documents/"Elder Scrolls Online"/live \
         /mnt/c/Users/*/OneDrive/Documents/"Elder Scrolls Online"/live; do
         candidates+=("$dir")
@@ -499,10 +498,21 @@ for dir in "${candidates[@]}"; do
         break
     fi
 done
-if [ -n "$live" ]; then
+# Else a game folder that has no AddOns folder yet.
+if [ -z "$live" ]; then
+    for dir in "${candidates[@]}"; do
+        if [ -d "$dir" ]; then
+            live="$dir"
+            break
+        fi
+    done
+fi
+if [ -z "$live" ]; then
+    note "game folder not found; set ESO_LIVE_DIR to it (the folder named live)"
+elif [ -d "$live/AddOns" ]; then
     ok "game folder: $live"
 else
-    note "game folder not found; set ESO_LIVE_DIR to the folder holding AddOns and SavedVariables"
+    ok "game folder: $live (no AddOns folder yet; task deploy asks to create it)"
 fi
 docs_found=0
 for doc in "$ROOT/docs/ESOUIDocumentationP51.txt" "$ROOT/docs/ESOUIDocumentationP50_2.txt"; do

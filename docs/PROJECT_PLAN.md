@@ -29,11 +29,9 @@ next milestone in from the roadmap.
     and the macOS and Steam paths marked *(verify)* in [DEVELOPMENT.md](DEVELOPMENT.md).
     LibAddonMenu panels may not be reachable in gamepad mode *(verify)*, so check that early;
     another handheld may stand in for a Steam Deck.
-  - A repository that is friendly to developers on macOS and Windows, native and WSL 2. Known
-    places to start: the setup and deploy tools are bash scripts, Windows is supported only through
-    WSL 2, the macOS paths are untested, and `tools/deploy.sh` ignores an `ESO_LIVE_DIR` that has
-    no `AddOns` folder. Proposed: port the scripts to Python rather than keep PowerShell copies,
-    and try the Lua tools on native Windows first.
+  - A repository that is friendly to developers on macOS and on Windows through WSL 2, the only
+    supported Windows path: the setup and deploy tools stay bash scripts. The macOS paths are
+    untested.
   - Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there.
   - The viewer in Safari.
 - **The listing itself**, created by hand:
@@ -87,6 +85,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#133](https://github.com/choatej/ESOExporter/pull/133) | Mark the quality color pull request merged (`docs/plan-131-merged`) | merged |
 | [#137](https://github.com/choatej/ESOExporter/pull/137) | Give API version issues a fixed layout (`feat/api-version-issues`) | merged |
 | [#138](https://github.com/choatej/ESOExporter/pull/138) | Add the LibGamepad investigation to the roadmap (`docs/roadmap-libgamepad`) | merged |
+| [#139](https://github.com/choatej/ESOExporter/pull/139) | Respect `ESO_LIVE_DIR` and offer to create a missing `AddOns` folder (`fix/deploy-addons-folder`) | merged |
 
 ## Kickoff notes for the next step
 
@@ -101,8 +100,6 @@ Ask:
 
 1. Which systems can you check now? Recommendation: run the Windows and controller columns of the
    [platform checklist](PLATFORM_CHECKS.md) first, gamepad settings screen before the rest.
-2. Fix `tools/deploy.sh` ignoring an `ESO_LIVE_DIR` with no `AddOns`, or port the setup and deploy
-   scripts to Python now? Recommendation: port, after trying the Lua tools on native Windows.
 
 The nightly run passes with a warning when GitHub has no macOS runner, so before merging a release
 pull request, check that a recent run tested macOS.
