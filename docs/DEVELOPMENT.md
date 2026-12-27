@@ -84,10 +84,12 @@ git must already know how to authenticate.
     `~/.steam/steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live`
     (also under `~/.local/share/Steam` or the Flatpak Steam folder) *(verify)*.
 
-  `tools/dev-setup.sh` looks in these places; set `ESO_LIVE_DIR` if yours is elsewhere.
+  `tools/dev-setup.sh` looks in these places; set `ESO_LIVE_DIR` if yours is elsewhere, and then
+  only that folder is used.
 - **Deploying** the add-ons copies `src/LibExportStore`, `src/ESOExporterData` and
   `src/ESOExporter` into `AddOns/`, then `/reloadui` in game. `task deploy` does it
   (`tools/deploy.sh`, which finds the game folder as above; `task deploy -- --dry-run` previews).
+  If the game folder has no `AddOns` folder yet, it asks before creating it.
 - **API documentation.** ZOS publishes `ESOUIDocumentation.txt` with each API version. Download
   it from the ESOUI wiki's [API version page](https://wiki.esoui.com/APIVersion#live_API_version)
   (the "live API version" section). **The files require a free ESOUI account**; register and log
