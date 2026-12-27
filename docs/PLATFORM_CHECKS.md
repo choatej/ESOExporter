@@ -39,7 +39,8 @@ keyboard, and note where you had to.
 | If there is no settings screen: `/eox save` can be typed with the on-screen or physical keyboard | | |
 | Chat lines from the add-on are readable | | |
 
-Whether a LibAddonMenu panel is reachable in gamepad mode is unchecked, so run the third row first.
+The LibAddonMenu panel could not be reached with a controller (2026-12-27). Whether
+[LibGamepad](ROADMAP.md#libgamepad) helps is not yet tried.
 If it fails, the plan's fallback is a small custom panel.
 
 ### What a controller on Windows covers

@@ -69,7 +69,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#128](https://github.com/choatej/ESOExporter/pull/128) | Add the logo to the viewer, settings screen and README (`feat/scroll-logo`) | M8 | merged |
 | [#129](https://github.com/choatej/ESOExporter/pull/129) | HTML view in the viewer, with a download (`feat/html-view`) | M8 | merged |
 | [#131](https://github.com/choatej/ESOExporter/pull/131) | Fill the gear's item and quality cells with the quality color (`fix/quality-backgrounds`) | M8 | merged |
-| [#135](https://github.com/choatej/ESOExporter/pull/135) | Require LibAsync (`feat/require-libasync`) | M8 | open |
+| [#135](https://github.com/choatej/ESOExporter/pull/135) | Require LibAsync (`feat/require-libasync`) | M8 | merged |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
@@ -118,7 +118,7 @@ worktree, and say if they are missing before relying on any game function.
 | SavedVariables size or load time grows with exports | Report size, opt-in heavy topics, login reminder, clear command |
 | Game updates change API results | Raw storage, `meta` records versions, per-extractor error isolation |
 | Two post-processors drift apart | Shared schema, golden fixtures, identical-output test, generated models |
-| LibAddonMenu panel not reachable in gamepad mode (unchecked) | Fall back to a small custom panel |
+| LibAddonMenu panel not reachable with a controller | `/eox` commands; [LibGamepad](ROADMAP.md#libgamepad) to investigate, else a small custom panel |
 | Personal data leaks through fixtures or reports | Scrubbed fixtures only; `.gitignore` rules; redaction option |
 
 ## Open decisions
