@@ -85,7 +85,8 @@ exists. Planned work has no number until its pull request is opened.
 | [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | merged |
 | [#134](https://github.com/choatej/ESOExporter/pull/134) | Add quickslot wheel saves to M9 (`docs/roadmap-quickslot-wheel`) | merged |
 | [#133](https://github.com/choatej/ESOExporter/pull/133) | Mark the quality color pull request merged (`docs/plan-131-merged`) | merged |
-| [#137](https://github.com/choatej/ESOExporter/pull/137) | Give API version issues a fixed layout (`feat/api-version-issues`) | open |
+| [#137](https://github.com/choatej/ESOExporter/pull/137) | Give API version issues a fixed layout (`feat/api-version-issues`) | merged |
+| [#138](https://github.com/choatej/ESOExporter/pull/138) | Add the LibGamepad investigation to the roadmap (`docs/roadmap-libgamepad`) | merged |
 
 ## Kickoff notes for the next step
 
@@ -119,7 +120,7 @@ worktree, and say if they are missing before relying on any game function.
 | SavedVariables size or load time grows with exports | Report size, opt-in heavy topics, login reminder, clear command |
 | Game updates change API results | Raw storage, `meta` records versions, per-extractor error isolation |
 | Two post-processors drift apart | Shared schema, golden fixtures, identical-output test, generated models |
-| LibAddonMenu panel not reachable in gamepad mode (unchecked) | Fall back to a small custom panel |
+| LibAddonMenu panel not reachable with a controller | `/eox` commands; [LibGamepad](ROADMAP.md#libgamepad) to investigate, else a small custom panel |
 | Personal data leaks through fixtures or reports | Scrubbed fixtures only; `.gitignore` rules; redaction option |
 
 ## Open decisions

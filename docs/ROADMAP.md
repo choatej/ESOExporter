@@ -37,6 +37,7 @@ rich view.
   `git log` shows is the maintainer's own.
 - Quickslot wheel entries to save and reload without typing, for Steam Deck, ROG Ally and other
   controller players ([notes](#quickslot-wheel)).
+- Investigate LibGamepad for the settings screen with a controller ([notes](#libgamepad)).
 - To consider: compare exports over time or between characters.
 - To consider: make a warning such as "dropped the stored export" harder to miss.
 
@@ -58,7 +59,20 @@ register, not arbitrary slash commands.
 - Verify in game, in gamepad mode on a handheld: the wheel opens, each entry works, and the chat
   reply is readable. A user comment on ESOUI reported an error on switching to the library's wheel;
   check that first.
-- If the settings screen cannot be reached in gamepad mode (M8's check), consider doing this sooner.
+- The settings screen could not be reached with a controller (2026-12-27), so consider doing this
+  sooner.
+
+### LibGamepad
+
+[LibGamepad](https://www.esoui.com/downloads/info4441-LibGamepad.html) says it makes LibAddonMenu
+panels usable in gamepad mode, with no change to the add-ons that register them. Untried. As read on
+2026-12-27: version 1.0.8 for game 11.3.0, no license stated, and its author does not expect it to
+last (LibVotan may replace it).
+
+- Verify in game, with both its folders (`LibGamepad`, `LibGamepadLAM`) on: the panel opens, and the
+  preset, checkboxes, submenus and buttons work, including the confirmation before removing exports.
+- If it works, name it in the user guide as something controller players can try. It does not need a
+  manifest entry.
 
 ## M10: Internationalization and localization
 
