@@ -10,13 +10,11 @@ Standard library only, so CI can run it without installing anything. Four checks
   no number twice, a known state).
 
 With `--prs` it also compares those rows with GitHub through the `gh` CLI: each row's state must
-match the pull request's (an open one may already say
-merged, because a pull request marks its own row for when it lands), and every open or merged
-pull request must have a row, except those
-up to PLAN_BASELINE (recorded in docs/HISTORY.md) and release-please's release pull requests,
-which are not roadmap work. That needs
-network access and a logged-in `gh`, so it is not part of the default run or CI; the `open-pr`
-skill runs it (`task hygiene:prs`).
+match the pull request's (an open one may already say merged, because a pull request marks its own
+row for when it lands), and every open or merged pull request must have a row, except those up to
+PLAN_BASELINE (recorded in docs/HISTORY.md) and release-please's release pull requests, which are
+not roadmap work. That needs network access and a logged-in `gh`, so it is not part of the default
+run or CI; the `open-pr` skill runs it (`task hygiene:prs`).
 
 Usage: ``python3 tools/scripts/check_hygiene.py [--prs] [repository root]``
 """
