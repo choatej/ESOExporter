@@ -85,6 +85,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | merged |
 | [#134](https://github.com/choatej/ESOExporter/pull/134) | Add quickslot wheel saves to M9 (`docs/roadmap-quickslot-wheel`) | merged |
 | [#133](https://github.com/choatej/ESOExporter/pull/133) | Mark the quality color pull request merged (`docs/plan-131-merged`) | merged |
+| [#138](https://github.com/choatej/ESOExporter/pull/138) | Add the LibGamepad investigation to the roadmap (`docs/roadmap-libgamepad`) | open |
 
 ## Kickoff notes for the next step
 
