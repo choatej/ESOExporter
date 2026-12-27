@@ -69,6 +69,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#128](https://github.com/choatej/ESOExporter/pull/128) | Add the logo to the viewer, settings screen and README (`feat/scroll-logo`) | M8 | merged |
 | [#129](https://github.com/choatej/ESOExporter/pull/129) | HTML view in the viewer, with a download (`feat/html-view`) | M8 | merged |
 | [#131](https://github.com/choatej/ESOExporter/pull/131) | Fill the gear's item and quality cells with the quality color (`fix/quality-backgrounds`) | M8 | merged |
+| [#135](https://github.com/choatej/ESOExporter/pull/135) | Require LibAsync (`feat/require-libasync`) | M8 | open |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
