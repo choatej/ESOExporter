@@ -84,6 +84,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#134](https://github.com/choatej/ESOExporter/pull/134) | Add quickslot wheel saves to M9 (`docs/roadmap-quickslot-wheel`) | merged |
 | [#133](https://github.com/choatej/ESOExporter/pull/133) | Mark the quality color pull request merged (`docs/plan-131-merged`) | merged |
 | [#138](https://github.com/choatej/ESOExporter/pull/138) | Add the LibGamepad investigation to the roadmap (`docs/roadmap-libgamepad`) | open |
+| [#139](https://github.com/choatej/ESOExporter/pull/139) | Respect `ESO_LIVE_DIR` and offer to create a missing `AddOns` folder (`fix/deploy-addons-folder`) | open |
 
 ## Kickoff notes for the next step
 
