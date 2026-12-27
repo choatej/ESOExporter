@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project follows [Semantic Versioning](https://semver.org/) once it is released.
 
+## [0.1.2](https://github.com/choatej/ESOExporter/compare/v0.1.1...v0.1.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* fill the gear's item and quality cells with the quality color ([#131](https://github.com/choatej/ESOExporter/issues/131)) ([41f2aef](https://github.com/choatej/ESOExporter/commit/41f2aefaf039cf0306602fb0216e46cfbfd167d1))
+
 ## [0.1.1](https://github.com/choatej/ESOExporter/compare/v0.1.0...v0.1.1) (2026-12-27)
 
 
