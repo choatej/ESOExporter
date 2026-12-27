@@ -190,6 +190,13 @@ function itemTitle(item: Each, name: Name): string {
 const without = (value: string, suffix: string) =>
   value.endsWith(suffix) ? value.slice(0, -suffix.length) : value;
 
+/** `shown` marked with the item's quality, when it has one, for a writer that can color it. */
+function ofQuality(item: Each, shown: string): Span {
+  return Object.hasOwn(item, "displayQuality")
+    ? { quality: Number(item.displayQuality), text: shown }
+    : shown;
+}
+
 /** The gear tables' columns after the slot. A column shows only when some item fills it. */
 function gearColumns(items: Each[], name: Name): Column[] {
   const has = (...keys: string[]) =>
@@ -197,7 +204,7 @@ function gearColumns(items: Each[], name: Name): Column[] {
   const own = (key: string, show: (value: unknown) => string) => (item: Each) =>
     Object.hasOwn(item, key) ? show(item[key]) : NONE;
   const columns: [boolean, ...Column][] = [
-    [true, "Item", (item) => itemTitle(item, name)],
+    [true, "Item", (item) => ofQuality(item, itemTitle(item, name))],
     [has("setId"), "Set", (item) => optional(item, "setId", name, "sets", "set")],
     [has("trait"), "Trait", (item) => optional(item, "trait", name, "traits", "trait")],
     [has("requiredLevel", "requiredChampionPoints"), "Level", level],
@@ -206,10 +213,7 @@ function gearColumns(items: Each[], name: Name): Column[] {
       "Quality",
       (item) =>
         Object.hasOwn(item, "displayQuality")
-          ? {
-              quality: Number(item.displayQuality),
-              text: named(name, "qualities", item.displayQuality, "quality"),
-            }
+          ? ofQuality(item, named(name, "qualities", item.displayQuality, "quality"))
           : NONE,
     ],
     [

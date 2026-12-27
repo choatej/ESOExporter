@@ -41,19 +41,27 @@ function span(part: Span): Node {
   if ("strong" in part) return node("strong", [part.strong]);
   if ("sub" in part) return node("small", [part.sub]);
   if ("br" in part) return node("br");
-  // The word is always written; the color only repeats it.
-  return node("span", [part.text], { class: `quality-${String(Math.trunc(part.quality))}` });
+  return node("span", [part.text], { class: qualityClass(part.quality) });
 }
 
 const inline = (value: Text): Node[] => [value].flat().map(span);
+
+const qualityClass = (quality: number) => `quality-${String(Math.trunc(quality))}`;
+
+/** A table cell. One of an item's quality is filled with that color, whole. */
+function cell(tag: "th" | "td", value: Text, right: boolean): Element {
+  if (typeof value === "object" && "quality" in value) {
+    // The quality is written too; the color only repeats it.
+    return node(tag, [value.text], { class: qualityClass(value.quality) });
+  }
+  return node(tag, inline(value), right ? { class: "right" } : {});
+}
 
 function table({ headings, rows, right }: Block & { kind: "table" }): Node {
   const line = (cells: Text[], tag: "th" | "td") =>
     node(
       "tr",
-      cells.map((cell, at) =>
-        node(tag, inline(cell), right.includes(at) ? { class: "right" } : {}),
-      ),
+      cells.map((value, at) => cell(tag, value, right.includes(at))),
     );
   const body = node(
     "tbody",

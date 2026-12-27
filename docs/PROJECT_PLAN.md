@@ -68,6 +68,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#127](https://github.com/choatej/ESOExporter/pull/127) | Readable Markdown view, with item level and quality (`feat/markdown-format`) | M8 | merged |
 | [#128](https://github.com/choatej/ESOExporter/pull/128) | Add the logo to the viewer, settings screen and README (`feat/scroll-logo`) | M8 | merged |
 | [#129](https://github.com/choatej/ESOExporter/pull/129) | HTML view in the viewer, with a download (`feat/html-view`) | M8 | merged |
+| [#131](https://github.com/choatej/ESOExporter/pull/131) | Fill the gear's item and quality cells with the quality color (`fix/quality-backgrounds`) | M8 | open |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
@@ -80,17 +81,16 @@ exists. Planned work has no number until its pull request is opened.
 | [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | merged |
 | [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | merged |
 | [#124](https://github.com/choatej/ESOExporter/pull/124) | Add a platform support checklist (`docs/platform-checklist`) | merged |
-| [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | open |
+| [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | merged |
 
 ## Kickoff notes for the next step
 
 Replace this section when the next step's pull request merges. Before writing anything, ask the
 maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, platform support** (`feat/platform-support`), following the HTML view. 0.1.1 (release
-pull request #126) is the maintainer's to merge. **Merging a release pull request publishes with no
-further question.** The HTML view has been tried only in headless Chromium: ask the maintainer to
-open it, and **Copy Markdown**, in their own browsers.
+**Next: M8, platform support** (`feat/platform-support`), following the HTML view. 0.1.1 is released. **Merging a release pull request publishes with no
+further question.** The maintainer has used the hosted viewer's **Download HTML**; **Copy Markdown**
+has been tried only in headless Chromium.
 
 Ask:
 

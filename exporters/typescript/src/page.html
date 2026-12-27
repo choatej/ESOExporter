@@ -76,24 +76,27 @@
       .right {
         text-align: right;
       }
-      /* Item quality, in the game's colors made readable on light and dark. */
+      /* Item quality, as the game's colors behind the text. */
+      [class^="quality-"] {
+        print-color-adjust: exact;
+      }
       .quality-0 {
-        color: light-dark(#595959, #a8a8a8);
+        background-color: light-dark(#d4d4d4, #454545);
       }
       .quality-2 {
-        color: light-dark(#1b6e20, #6fdc75);
+        background-color: light-dark(#b5e3ae, #1f5c26);
       }
       .quality-3 {
-        color: light-dark(#0b57d0, #8ab4f8);
+        background-color: light-dark(#b4d2ff, #1c4b8c);
       }
       .quality-4 {
-        color: light-dark(#7b1fa2, #d6a2f5);
+        background-color: light-dark(#dfbcf2, #5e2b79);
       }
       .quality-5 {
-        color: light-dark(#7a5b00, #f2cc4d);
+        background-color: light-dark(#ffdc66, #6e5300);
       }
       .quality-6 {
-        color: light-dark(#a84300, #ff9e57);
+        background-color: light-dark(#ffc196, #7d3800);
       }
     </style>
   </head>

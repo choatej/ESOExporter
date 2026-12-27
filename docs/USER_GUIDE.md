@@ -157,7 +157,7 @@ the two no longer match.
 
 *The viewer before a file is loaded.*
 
-- Each character gets a view with an at-a-glance table, gear with level and quality, skill bars,
+- Each character gets a view with an at-a-glance table, gear with level and quality (the item and quality cells filled with the quality's color), skill bars,
   stats, progress, the account, and the item links at the end. Click a section's heading to close or
   open it.
 - **Download HTML** saves that view as one file that opens in any browser, with nothing else needed.
