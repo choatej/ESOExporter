@@ -80,17 +80,16 @@ exists. Planned work has no number until its pull request is opened.
 | [#122](https://github.com/choatej/ESOExporter/pull/122) | Tolerate a nightly macOS job that never gets a runner (`ci/nightly-macos-capacity`) | merged |
 | [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | merged |
 | [#124](https://github.com/choatej/ESOExporter/pull/124) | Add a platform support checklist (`docs/platform-checklist`) | merged |
-| [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | open |
+| [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | merged |
 
 ## Kickoff notes for the next step
 
 Replace this section when the next step's pull request merges. Before writing anything, ask the
 maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, platform support** (`feat/platform-support`), following the HTML view. 0.1.1 (release
-pull request #126) is the maintainer's to merge. **Merging a release pull request publishes with no
-further question.** The HTML view has been tried only in headless Chromium: ask the maintainer to
-open it, and **Copy Markdown**, in their own browsers.
+**Next: M8, platform support** (`feat/platform-support`), following the HTML view. 0.1.1 is released. **Merging a release pull request publishes with no
+further question.** The maintainer has used the hosted viewer's **Download HTML**; **Copy Markdown**
+has been tried only in headless Chromium.
 
 Ask:
 

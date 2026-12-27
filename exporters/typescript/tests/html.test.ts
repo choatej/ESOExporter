@@ -36,13 +36,14 @@ describe("the HTML view", () => {
     for (const link of links) expect(ids).toContain(link.slice(1));
   });
 
-  test("an item's quality is written and classed", () => {
+  test("an item's quality fills its name and quality cells", () => {
     const data = handBuilt();
     const worn = data.characters![ONE]!.topics["character.equipment.worn"]!.data;
     (worn.items as { displayQuality?: number }[])[0]!.displayQuality = 4;
     const all = elements(toNodes(toDocument(data)));
     const quality = all.filter((each) => each.attributes["class"] === "quality-4");
-    expect(quality.map((each) => each.children)).toEqual([["quality 4"]]);
+    expect(quality.map((each) => each.tag)).toEqual(["td", "td"]);
+    expect(quality.map((each) => each.children)).toEqual([["test item"], ["quality 4"]]);
   });
 
   test("the file holds the style given", () => {
