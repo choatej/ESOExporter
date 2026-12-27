@@ -49,8 +49,8 @@ Each
 [release](https://github.com/choatej/ESOExporter/releases) holds:
 
 - **The add-on zip.** Unzip it into `Documents/Elder Scrolls Online/live/AddOns`; it adds
-  `ESOExporter`, `ESOExporterData` and `LibExportStore`. Two libraries from ESOUI are optional:
-  LibAddonMenu-2.0 for the settings screen, and LibAsync to spread a save across frames.
+  `ESOExporter`, `ESOExporterData` and `LibExportStore`. It needs LibAsync from ESOUI;
+  LibAddonMenu-2.0, also from ESOUI, is optional and adds the settings screen.
 - **The viewer**, one HTML file to open in a browser. The latest release's copy is also hosted at
   <https://choatej.github.io/ESOExporter/>.
 - **The Python package**, for the `esoexport` command.

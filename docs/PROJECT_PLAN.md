@@ -40,7 +40,7 @@ next milestone in from the roadmap.
   - The zip ships `LICENSE`; if the upload is rejected for it, use a comment-only `license.lua`
     that no manifest lists. Describe any other non-code file (changelog,
     `LibExportStore/README.md`), and check that the listing may link to the web tool.
-  - Say that the add-on is English only for now, and that LibAddonMenu and LibAsync are optional.
+  - Say that the add-on is English only for now, and that LibAsync is required and LibAddonMenu is optional.
   - Use `assets/icon.png` as the listing's image.
   - Then add the ESOUI topic and badges to the repository.
 - **User guide.** Read it and [TOPICS.md](TOPICS.md) against the add-on.
@@ -69,6 +69,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#128](https://github.com/choatej/ESOExporter/pull/128) | Add the logo to the viewer, settings screen and README (`feat/scroll-logo`) | M8 | merged |
 | [#129](https://github.com/choatej/ESOExporter/pull/129) | HTML view in the viewer, with a download (`feat/html-view`) | M8 | merged |
 | [#131](https://github.com/choatej/ESOExporter/pull/131) | Fill the gear's item and quality cells with the quality color (`fix/quality-backgrounds`) | M8 | merged |
+| [#135](https://github.com/choatej/ESOExporter/pull/135) | Require LibAsync (`feat/require-libasync`) | M8 | open |
 | planned | Platform support on macOS, Windows, Linux and Steam Deck (`feat/platform-support`) | M8 | planned |
 | planned | Write only chosen topics from the Python command line (`feat/cli-topics`) | M8 | planned |
 | planned | PyPI trusted publishing (`ci/pypi`) | M8 | planned |
@@ -82,7 +83,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#123](https://github.com/choatej/ESOExporter/pull/123) | Record the expected release date of API 101052 (`docs/101052-release-date`) | merged |
 | [#124](https://github.com/choatej/ESOExporter/pull/124) | Add a platform support checklist (`docs/platform-checklist`) | merged |
 | [#130](https://github.com/choatej/ESOExporter/pull/130) | Skip the generated changelog in the Markdown lint (`ci/lint-skip-changelog`) | merged |
-| [#134](https://github.com/choatej/ESOExporter/pull/134) | Add quickslot wheel saves to M9 (`docs/roadmap-quickslot-wheel`) | open |
+| [#134](https://github.com/choatej/ESOExporter/pull/134) | Add quickslot wheel saves to M9 (`docs/roadmap-quickslot-wheel`) | merged |
 | [#133](https://github.com/choatej/ESOExporter/pull/133) | Mark the quality color pull request merged (`docs/plan-131-merged`) | merged |
 
 ## Kickoff notes for the next step

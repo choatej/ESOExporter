@@ -21,7 +21,6 @@ describe("ESOExporter add-on", function()
         ESOExporter = nil
         ESOExporterData = nil
         ESOExporterSettings = nil
-        LibAsync = nil
         LibAddonMenu2 = nil
         ESOExporterOptionsPanel = nil
     end)
@@ -48,11 +47,12 @@ describe("ESOExporter add-on", function()
         truthy(depends and depends:find("ESOExporterData", 1, true), "depends on ESOExporterData")
     end)
 
-    it("lists LibAsync and LibAddonMenu as optional, not required", function()
+    it("requires LibAsync, and lists LibAddonMenu as optional", function()
         local _, manifest = loadAll()
-        eq(manifest:match("## OptionalDependsOn: ([^\n]+)"), "LibAsync LibAddonMenu-2.0")
-        falsy(manifest:match("## DependsOn: ([^\n]+)"):find("LibAsync", 1, true))
-        falsy(manifest:match("## DependsOn: ([^\n]+)"):find("LibAddonMenu", 1, true))
+        local depends = manifest:match("## DependsOn: ([^\n]+)")
+        truthy(depends:find("LibAsync>=30106", 1, true), "depends on LibAsync")
+        eq(manifest:match("## OptionalDependsOn: ([^\n]+)"), "LibAddonMenu-2.0")
+        falsy(depends:find("LibAddonMenu", 1, true))
     end)
 
     it("keeps its settings in its own SavedVariables, apart from the export", function()
@@ -84,7 +84,7 @@ describe("ESOExporter add-on", function()
         eq(character.name, "Test Character Seven")
         eq(character.topics["character.identity"].data.level, 50)
         eq(character.topics["character.identity"].timestamp, 1795000000)
-        truthy(game.printed[1]:find("saved 1 topic", 1, true), game.printed[1])
+        truthy(game.printed[2]:find("saved 1 topic", 1, true), game.printed[2])
     end)
 
     it("keeps what is already saved", function()
@@ -123,7 +123,7 @@ describe("ESOExporter add-on", function()
             curseType = 2,
         })
         eq(entry.report.dropped, 0)
-        truthy(game.printed[1]:find("saved 1 topic", 1, true), game.printed[1])
+        truthy(game.printed[2]:find("saved 1 topic", 1, true), game.printed[2])
     end)
 
     it("has an extractor for every topic of the tree", function()
@@ -139,7 +139,7 @@ describe("ESOExporter add-on", function()
         SLASH_COMMANDS["/esoexport"]("save")
         truthy(ESOExporterData.characters["4500000000000001"].topics["character.identity"])
         truthy(ESOExporterData.account.topics["account.currency"])
-        falsy(game.printed[1]:find("failed", 1, true), game.printed[1])
+        falsy(game.printed[2]:find("failed", 1, true), game.printed[2])
     end)
 
     it("drops the stored export of another game account, and remembers this one", function()
@@ -153,11 +153,11 @@ describe("ESOExporter add-on", function()
         SLASH_COMMANDS["/eox"]("save character.identity")
         eq(ESOExporterData.characters.a, nil)
         eq(ESOExporterSettings.exportAccount, "@TestTwo")
-        truthy(game.printed[1]:find("another game account", 1, true), game.printed[1])
-        falsy(game.printed[1]:find("@Test", 1, true), "no account name in chat")
+        truthy(game.printed[2]:find("another game account", 1, true), game.printed[2])
+        falsy(game.printed[2]:find("@Test", 1, true), "no account name in chat")
 
         SLASH_COMMANDS["/eox"]("save character.identity")
-        eq(#game.printed, 3, "said once")
+        eq(#game.printed, 5, "said once")
     end)
 
     it("keeps an export saved before the account was remembered", function()
@@ -237,7 +237,7 @@ describe("ESOExporter add-on", function()
 
         SLASH_COMMANDS["/eox"]("save")
         eq(topics["character.identity"], nil)
-        truthy(game.printed[3]:find("removed 1 switched-off topic", 1, true), game.printed[3])
+        truthy(game.printed[6]:find("removed 1 switched-off topic", 1, true), game.printed[6])
         truthy(ESOExporterData.characters.other.topics["character.identity"], "another character's data stays")
     end)
 
@@ -418,9 +418,9 @@ describe("ESOExporter add-on", function()
         truthy(ESOExporterData.characters["4500000000000002"], "a mistyped scope removes nothing")
     end)
 
-    -- With LibAsync installed. A stand-in for a LibAsync task: calls queue until the test runs them
-    -- with queue.runNext(). Like LibAsync 3.1.6, a step that raises sets task.Error, drops the
-    -- rest of the queue and calls the OnError handler with the task (or raises without one).
+    -- A stand-in for a LibAsync task: calls queue until the test runs them with queue.runNext().
+    -- Like LibAsync 3.1.6, a step that raises sets task.Error, drops the rest of the queue and calls
+    -- the OnError handler with the task (or raises without one).
     local function installLibAsync()
         local queue = {}
         local task = {}
@@ -454,7 +454,7 @@ describe("ESOExporter add-on", function()
         return queue
     end
 
-    it("with LibAsync, saves across steps, with one line at the start and one summary", function()
+    it("saves across steps, with one line at the start and one summary", function()
         local game = loadAll()
         local queue = installLibAsync()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
@@ -472,7 +472,7 @@ describe("ESOExporter add-on", function()
         truthy(game.printed[2]:find("saved 1 topic", 1, true), game.printed[2])
     end)
 
-    it("with LibAsync, reloads only when the save has finished", function()
+    it("reloads only when the save has finished", function()
         local game = loadAll()
         local queue = installLibAsync()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
@@ -488,7 +488,7 @@ describe("ESOExporter add-on", function()
         truthy(ESOExporterSettings.reloadNote)
     end)
 
-    it("with LibAsync, does not reload when the save stops with an error", function()
+    it("does not reload when the save stops with an error", function()
         local game = loadAll()
         local queue = installLibAsync()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
@@ -506,7 +506,7 @@ describe("ESOExporter add-on", function()
         eq(ESOExporterSettings.reloadNote, nil)
     end)
 
-    it("with LibAsync, refuses a second save while one is running, then allows one", function()
+    it("refuses a second save while one is running, then allows one", function()
         local game = loadAll()
         local queue = installLibAsync()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")
@@ -522,7 +522,7 @@ describe("ESOExporter add-on", function()
         eq(#queue, 1, "a new save was scheduled")
     end)
 
-    it("with LibAsync, a step that raises outside an extractor ends the save and allows another", function()
+    it("a step that raises outside an extractor ends the save and allows another", function()
         local game = loadAll()
         local queue = installLibAsync()
         game.fire(EVENT_ADD_ON_LOADED, "ESOExporter")

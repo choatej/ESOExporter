@@ -20,7 +20,6 @@ describe("advanced stats extractor", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
-        LibAsync = nil
     end)
 
     it("walks the panel in order, storing raw values and leaving absent ones out", function()

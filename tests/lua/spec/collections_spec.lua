@@ -100,7 +100,7 @@ local function stub()
 end
 
 local function save(topic)
-    ESOExporter, ESOExporterData, ESOExporterSettings, LibAsync = nil, nil, nil, nil
+    ESOExporter, ESOExporterData, ESOExporterSettings = nil, nil, nil
     local game = ESO.Game({})
     stub()
     ESO.LoadAddOn("src/LibExportStore")

@@ -24,7 +24,7 @@
 -- by another game account (job.previousAccount differs from job.account) is dropped the same way,
 -- and result.otherAccount is true. Run is
 -- synchronous; RunAsync does the same work one topic per scheduled step (see below), which the
--- game glue backs with LibAsync when it is installed.
+-- game glue backs with LibAsync.
 -- An extractor that returns Runner.KEEP stores nothing and is listed in result.kept.
 --
 -- result = { stored = { ids }, removed = { ids }, kept = { ids }, missing = { ids },

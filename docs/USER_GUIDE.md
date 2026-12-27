@@ -29,10 +29,10 @@ Take the files from the newest entry on the
 
 1. Unzip the add-on zip into the game's `AddOns` folder. It adds three folders: `ESOExporter`,
    `ESOExporterData` and `LibExportStore`.
-2. Optional, from [ESOUI](https://www.esoui.com/): **LibAddonMenu-2.0** gives you the settings
-   screen (without it the add-on works through chat commands only), and **LibAsync** spreads a save
-   across several frames so the game does not stutter.
-3. Start the game and make sure add-ons are allowed on the character-select screen.
+2. Install **LibAsync** from [ESOUI](https://www.esoui.com/). The add-on does not load without it.
+3. Optional, also from ESOUI: **LibAddonMenu-2.0** gives you the settings screen. Without it the
+   add-on works through chat commands only.
+4. Start the game and make sure add-ons are allowed on the character-select screen.
 
    ![The add-on list with ESOExporter ticked, showing LibExportStore and ESOExporterData as required add-ons](images/addon-list.png)
 
@@ -301,7 +301,7 @@ closed.
 | Problem | What to try |
 |---|---|
 | No settings screen | LibAddonMenu-2.0 is missing. Install it, or use the chat commands. |
-| `/eox` does nothing | The add-on is not enabled for this character, or add-ons are off at character select. |
+| `/eox` does nothing | LibAsync is missing, the add-on is not enabled for this character, or add-ons are off at character select. |
 | The file is missing or old | The game writes it only on `/reloadui`, logout or quit. Reload, then look again. |
 | The file is very large or logins are slow | Switch off large topics (bank, backpack, craft bag, house storage, achievements, collectibles), save again to remove them, and reload. |
 | A topic is missing from the viewer | It was switched off, or the save said "not readable now", which keeps earlier data. Check the chat line printed after the save. |

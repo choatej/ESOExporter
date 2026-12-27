@@ -40,7 +40,6 @@ describe("champion point extractors", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
-        LibAsync = nil
     end)
 
     it("records every discipline and every star, those without points too", function()

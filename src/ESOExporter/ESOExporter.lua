@@ -47,17 +47,13 @@ local function Meta()
     }
 end
 
---- A scheduler backed by LibAsync, and its task handle, or nil when LibAsync is not installed.
--- LibAsync is an optional dependency; without it a save runs in one go. A task:Call(fn) made from
+--- A scheduler backed by LibAsync, which the manifest requires, and its task handle. A task:Call(fn) made from
 -- inside the task's running call puts fn on the task's stack, and LibAsync's scheduler runs it as
 -- a later step within its per-frame budget (LibAsync 3.1.6; checked in game, see ARCHITECTURE.md).
 -- A step that raises outside an extractor's pcall (the store, or the summary) would otherwise
 -- leave the task suspended and `saving` set until /reloadui; LibAsync calls OnError with the task,
 -- the message in task.Error, and drops the rest of the task's stack.
 local function AsyncScheduler()
-    if not LibAsync then
-        return nil
-    end
     local task = LibAsync:Create(ADDON_NAME)
     task:OnError(function(failed)
         Exporter.saving = false
@@ -146,13 +142,6 @@ function Exporter.Save(ids, onDone)
         end
     end
     local scheduler, task = AsyncScheduler()
-    if not scheduler then
-        local container, result = Exporter.Runner.Run(job)
-        UpdateNames(container, nil, nil, function()
-            finish(container, result)
-        end)
-        return
-    end
     job.task = task
     Exporter.saving = true
     Print(Exporter.Commands.StartLine(#selected))
@@ -237,7 +226,7 @@ function Exporter.RebuildNames(words)
         Print(Exporter.Commands.NamesLine(stored))
     end
     local scheduler = AsyncScheduler()
-    Exporter.saving = scheduler ~= nil
+    Exporter.saving = true
     UpdateNames(ESOExporterData, { rebuild = kinds }, scheduler, done)
 end
 

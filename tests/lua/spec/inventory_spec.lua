@@ -124,7 +124,7 @@ end
 
 describe("currency extractors", function()
     before_each(function()
-        LibAsync, ESOExporterSettings = nil, nil
+        ESOExporterSettings = nil
     end)
 
     it("records what the character carries, zeros included", function()
@@ -145,7 +145,7 @@ describe("house storage saved by itself", function()
     local chest = { BAG_HOUSE_BANK_ONE = { size = 1, [0] = { link = "|H1:item:4|h|h" } } }
 
     local function arrive(values, overrides)
-        ESOExporter, ESOExporterData, LibAsync = nil, nil, nil
+        ESOExporter, ESOExporterData = nil, nil
         ESOExporterSettings = { overrides = overrides or { [TOPIC] = true }, reminder = false, libraryHintShown = true }
         local game = ESO.Game(values)
         stub(values)
@@ -247,7 +247,7 @@ end)
 
 describe("inventory extractors", function()
     before_each(function()
-        LibAsync, ESOExporterSettings = nil, nil
+        ESOExporterSettings = nil
     end)
 
     it("records the backpack's filled slots with what applies to each item", function()

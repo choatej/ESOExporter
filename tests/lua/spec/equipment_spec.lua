@@ -22,7 +22,6 @@ describe("equipment extractors", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
-        LibAsync = nil
     end)
 
     it("records occupied slots in slot order with raw ids, leaving absent values out", function()

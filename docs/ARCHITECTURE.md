@@ -370,12 +370,12 @@ ESOExporterData.names = {
    (`ESOExporter.lua`). That save never drops another server's or account's export. The topics are
    account-wide, so any character's visit updates them. Checked in game (API 101051): the save ran on
    arriving in an owned house and recorded a change made to a chest.
-4. Spread work across frames with LibAsync so the client never stalls. LibAsync is optional:
-   `RunAsync` takes a scheduler function, the game glue passes a LibAsync task's `Call`, and
-   without LibAsync the save runs in one go through `Run`. One chat line says a background save
+4. Spread work across frames with LibAsync, a required dependency. `RunAsync` takes a scheduler
+   function and the game glue passes a LibAsync task's `Call`, so each topic is one step. The
+   automatic house storage save above runs in one go through `Run`. One chat line says a background save
    started, and the usual summary says it ended; a second save is refused while one runs.
    An extractor is called as `extractor(id, task)`, where `task` is the LibAsync task (nil
-   without it), for the heavy topics that need to yield inside their own work. A step that
+   under `Run`), for the heavy topics that need to yield inside their own work. A step that
    raises outside an extractor's `pcall` ends the save through the task's `OnError` handler.
    Checked in game with LibAsync 3.1.6 (API 101051): start line, background run and summary.
    A save of every topic took under a second with no hitch once the names were stored.
@@ -481,7 +481,7 @@ stay and load again (found in game).
 
 | Library | Plan |
 |---|---|
-| LibAsync | Optional (`## OptionalDependsOn`): spread extraction across frames; a save runs in one go without it |
+| LibAsync | Required (`## DependsOn`, 3.1.6 or newer): spreads a save across frames |
 | LibAddonMenu-2.0 | Optional (`## OptionalDependsOn`): the settings screen; without it, the slash commands only |
 | LibCharacterKnowledge | Not used: crafting knowledge comes from the game API, for the logged-in character |
 | LibItemSets | Not used: set names come from the game API (4.4) |
