@@ -90,5 +90,5 @@ For a fresh clone on macOS, native Windows and WSL 2.
 | `task deploy -- --dry-run` finds the game folder | | | |
 | With `ESO_LIVE_DIR` set to a folder with no `AddOns`, deploy says so or creates it | | | |
 
-The last row fails today: `tools/deploy.sh` ignores such a folder. The setup and deploy tools are
-bash scripts, so native Windows is expected to fail until they are ported.
+The setup and deploy tools are bash scripts, so native Windows is expected to fail until they are
+ported.
