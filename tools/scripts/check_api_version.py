@@ -8,6 +8,9 @@ With ``--open-issues`` it opens one issue for each new version and stage through
 assigned to ``$GITHUB_REPOSITORY_OWNER`` so that GitHub notifies them. An issue with the same title,
 open or closed, is never opened again. Without the flag it only prints.
 
+Every issue has the same fields. This script has no source for the release date or ZOS's patch
+notes, so they start as unknown; `.claude/skills/api-version-issue/` says how to fill them in.
+
 Usage: ``python3 tools/scripts/check_api_version.py [--open-issues] [repository root]``
 """
 
@@ -25,6 +28,9 @@ from typing import NamedTuple
 MANIFEST = "src/ESOExporter/ESOExporter.txt"
 README_URL = "https://raw.githubusercontent.com/esoui/esoui/{branch}/README.md"
 BRANCHES = ("live", "pts")
+MIRROR_URL = "https://github.com/esoui/esoui"
+WIKI_URL = "https://wiki.esoui.com/APIVersion"
+UNKNOWN = "not known yet"
 
 MANIFEST_API = re.compile(r"^##\s*APIVersion\s*:\s*([\d \t]+?)\s*$", re.MULTILINE)
 README_API = re.compile(r"Last update:\s*([\d.]+)\s*\(API\s*(\d+)\)")
@@ -62,11 +68,31 @@ def issue_title(release: Release) -> str:
     return f"API {release.api} {where}"
 
 
+def update_number(api: int) -> int:
+    """ESO's update number: API 101052 is Update 52."""
+    return api - 101000
+
+
+def changes_link(release: Release) -> str:
+    """The mirror's changes: live to PTS while testing, the live documentation after release."""
+    if release.branch == "pts":
+        return f"[live to PTS comparison]({MIRROR_URL}/compare/live...pts)"
+    return f"[live ESOUIDocumentation.txt]({MIRROR_URL}/blob/live/ESOUIDocumentation.txt)"
+
+
 def issue_body(release: Release, supported: int) -> str:
-    return (
-        f"The `{release.branch}` branch of [esoui/esoui](https://github.com/esoui/esoui/tree/"
-        f"{release.branch}) reports game {release.game}, API {release.api}. The manifest lists "
-        f"{supported}.\n\nOpened by `.github/workflows/api-version.yml`."
+    return "\n".join(
+        [
+            f"- **Update:** {update_number(release.api)}",
+            f"- **Game version:** {release.game}",
+            f"- **API version:** {release.api} (the manifest lists {supported})",
+            f"- **Release date:** {UNKNOWN}",
+            f"- **API changes:** [ESOUI API version page]({WIKI_URL}), {changes_link(release)}",
+            f"- **ZOS patch notes:** {UNKNOWN}",
+            "",
+            f"Detected on the `{release.branch}` branch of [esoui/esoui]({MIRROR_URL}/tree/"
+            f"{release.branch}) by `.github/workflows/api-version.yml`.",
+        ]
     )
 
 

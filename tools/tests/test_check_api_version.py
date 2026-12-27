@@ -42,6 +42,19 @@ def test_newer_releases(supported: int, releases: list[watch.Release], titles: l
     assert [watch.issue_title(r) for r in newer] == titles
 
 
+@pytest.mark.parametrize(
+    ("release", "link"),
+    [(PTS, "/compare/live...pts"), (PTS._replace(branch="live"), "/blob/live/ESOUIDoc")],
+)
+def test_issue_body(release: watch.Release, link: str) -> None:
+    body = watch.issue_body(release, 101051)
+    assert "**Update:** 52\n" in body
+    assert "**Game version:** 12.2.4\n" in body
+    assert "**Release date:** not known yet\n" in body
+    assert watch.WIKI_URL in body
+    assert link in body
+
+
 @pytest.mark.parametrize(("existing", "created"), [([], 1), (["API 101052 is on PTS"], 0)])
 def test_issue_is_opened_once(
     monkeypatch: pytest.MonkeyPatch, existing: list[str], created: int
