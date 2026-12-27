@@ -84,7 +84,9 @@ A second workflow, `api-version.yml`, runs daily and on `workflow_dispatch`. It 
 version from the README on the `live` and `pts` branches of
 [esoui/esoui](https://github.com/esoui/esoui), a community-run mirror of the game's UI source, and
 opens an issue assigned to the maintainer when either is past the manifest's `## APIVersion`: one
-for PTS and one for live, each only once. It is not a required check. The mirror can trail a patch,
+for PTS and one for live, each only once. Each lists the update number, game and API versions,
+release date and links to the API changes; the date and ZOS's patch notes start as unknown, and the
+`api-version-issue` skill fills them in. It is not a required check. The mirror can trail a patch,
 and GitHub turns scheduled workflows off after 60 days without repository activity.
 
 ## Versioning
