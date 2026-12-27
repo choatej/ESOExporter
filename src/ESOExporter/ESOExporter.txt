@@ -5,8 +5,8 @@
 # x-release-please-end
 ## AddOnVersion: 102
 ## APIVersion: 101051
-## DependsOn: LibExportStore>=1 ESOExporterData>=1
-## OptionalDependsOn: LibAsync LibAddonMenu-2.0
+## DependsOn: LibExportStore>=1 ESOExporterData>=1 LibAsync>=30106
+## OptionalDependsOn: LibAddonMenu-2.0
 ## SavedVariables: ESOExporterSettings
 ## Description: Exports character and account data through SavedVariables. Choose topics in the settings screen, then /esoexport save.
 

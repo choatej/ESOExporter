@@ -19,7 +19,6 @@ describe("effects extractor", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
-        LibAsync = nil
     end)
 
     it("records every active effect as the API answered, with the time of the save", function()

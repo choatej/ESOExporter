@@ -134,7 +134,6 @@ describe("ESOExporter names", function()
         ESOExporter = nil
         ESOExporterData = nil
         ESOExporterSettings = nil
-        LibAsync = nil
         LibAddonMenu2 = nil
     end)
 

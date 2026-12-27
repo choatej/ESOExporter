@@ -44,7 +44,6 @@ describe("stats extractors", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
-        LibAsync = nil
     end)
 
     it("store resources grouped by attribute: points, then each stat with and without bonuses", function()
@@ -99,7 +98,7 @@ describe("stats extractors", function()
         eq(#offense, 10)
         falsy(statIds(offense)[6] == idOf("STAT_CRITICAL_CHANCE"))
         eq(#data("character.stats.resources").resources, 2)
-        truthy(game.printed[1]:find("saved 4 topics", 1, true), game.printed[1])
+        truthy(game.printed[2]:find("saved 4 topics", 1, true), game.printed[2])
     end)
 
     it("keep the mount's stamina stats beside the attribute groups", function()

@@ -22,7 +22,6 @@ describe("skills extractors", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
-        LibAsync = nil
     end)
 
     it("records every line and ability, bought or not", function()

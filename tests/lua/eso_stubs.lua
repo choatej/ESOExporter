@@ -215,6 +215,22 @@ function Stubs.Game(values)
             return saved
         end,
     }
+    -- LibAsync, which the manifest requires. This one runs each step at once; a spec that needs to
+    -- step through a save installs its own.
+    local task = {
+        Call = function(self, fn)
+            fn(self)
+            return self
+        end,
+        OnError = function(self)
+            return self
+        end,
+    }
+    _G.LibAsync = {
+        Create = function()
+            return task
+        end,
+    }
     game.reloads = 0
     _G.ReloadUI = function()
         game.reloads = game.reloads + 1

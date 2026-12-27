@@ -40,7 +40,7 @@ next milestone in from the roadmap.
   - The zip ships `LICENSE`; if the upload is rejected for it, use a comment-only `license.lua`
     that no manifest lists. Describe any other non-code file (changelog,
     `LibExportStore/README.md`), and check that the listing may link to the web tool.
-  - Say that the add-on is English only for now, and that LibAddonMenu and LibAsync are optional.
+  - Say that the add-on is English only for now, and that LibAsync is required and LibAddonMenu is optional.
   - Use `assets/icon.png` as the listing's image.
   - Then add the ESOUI topic and badges to the repository.
 - **User guide.** Read it and [TOPICS.md](TOPICS.md) against the add-on.

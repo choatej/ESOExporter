@@ -179,8 +179,8 @@ Hotfixes are the same flow: a `fix:` commit, then the release PR.
 GitHub also attaches the source archives automatically.
 
 Libraries the add-on depends on (LibAsync, LibAddonMenu-2.0, and so on) are **not
-bundled**; they are optional (declared in `## OptionalDependsOn`) and installed from ESOUI
-like any other add-on. `LibExportStore` is bundled as a sibling folder until it has its own
+bundled**; they are installed from ESOUI like any other add-on. LibAsync is required
+(`## DependsOn`) and the rest are optional (`## OptionalDependsOn`). `LibExportStore` is bundled as a sibling folder until it has its own
 listing.
 
 ## Distribution channels

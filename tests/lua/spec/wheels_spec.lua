@@ -22,7 +22,6 @@ describe("wheel extractors", function()
     before_each(function()
         ESOExporter = nil
         ESOExporterData = nil
-        LibAsync = nil
     end)
 
     it("records the filled slots of a wheel, with the collectible category of a collectible", function()
