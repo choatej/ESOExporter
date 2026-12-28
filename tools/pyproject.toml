@@ -14,7 +14,7 @@ dev = [
     "pyrefly>=0.40",
     "pytest>=8.3",
     "ruff>=0.17.8",
-    "types-jsonschema>=4.26.0.20261006",
+    "types-jsonschema>=4.26.0.20261224",
 ]
 
 [tool.uv]
