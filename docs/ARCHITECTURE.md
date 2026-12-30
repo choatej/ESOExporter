@@ -1,15 +1,13 @@
 # Architecture
 
-This describes the code as built. Update this document in the same
-pull request as any change that affects it. Anything marked *(verify)* is an
-assumption about the game that must be checked in game before relying on it.
-The next release is planned in [PROJECT_PLAN.md](PROJECT_PLAN.md), later ones in [ROADMAP.md](ROADMAP.md).
+*Update this document in the same pull request as any change that affects it.*
 
 ## 1. Purpose and scope
 
 ESOExporter extracts Elder Scrolls Online character and account data as nested
-Lua tables and gets it out of the game through SavedVariables. Everything that
-turns that data into a readable or shareable format happens outside the game.
+Lua tables in SavedVariables in an ESOExpoerterData.lua file.
+
+Extracting and formatting this data is done by extractor tools outside the game.
 
 The name is deliberately not "Character...": some data is account-level, and
 anything the game exposes is in scope over time.
@@ -22,13 +20,7 @@ anything the game exposes is in scope over time.
   topics cost nothing: no extraction time, no SavedVariables size.
 - Formatting never runs in the game.
 - A reusable export library that other add-ons can adopt.
-- Two post-processors against one versioned contract.
-
-### Non-goals
-
-- Writing files from the game (impossible) or any network access from the add-on.
-- Console support. Consoles cannot reach SavedVariables files.
-- Markdown or any display formatting inside the add-on.
+- All post-processors use the same versioned contract.
 
 ## 2. Overview
 
@@ -46,7 +38,7 @@ anything the game exposes is in scope over time.
  └─────────────────────────────────────────┘
 ```
 
-Data flows one way: game, SavedVariables file, post-processor, output file.
+Data flows one way: game -> SavedVariables file -> post-processor -> output files.
 
 ## 3. Components
 
@@ -124,7 +116,9 @@ Both read a SavedVariables file, validate it against the schema, rejoin
 - **Default:** written in TypeScript and built into one self-contained HTML file that runs
   locally in a browser, nothing to install. It parses the Lua table text in the page; the file
   never leaves the machine. It is distributed on the GitHub release, with the latest release's
-  copy also hosted on GitHub Pages, and not in the add-on's download: the ESOUI wiki says not to "include any external files in the addons that are not lua,
+  copy also hosted on GitHub Pages. The hosted page runs entirely in the browser and your data
+  never leaves your machine. It is not included in the add-on's download because the ESOUI wiki
+  says not to "include any external files in the addons that are not lua,
   xml or dds (texture files)". ESOUI staff can allow other files on request (see the
   [release rules](https://www.esoui.com/forums/showthread.php?t=10790)).
 - **Python:** a command-line tool for scripting, `esoexport`.
