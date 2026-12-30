@@ -522,14 +522,6 @@ for doc in "$ROOT/docs/ESOUIDocumentationP51.txt" "$ROOT/docs/ESOUIDocumentation
     fi
 done
 [ "$docs_found" = 1 ] || note "no ESO API documentation file found (download from https://wiki.esoui.com/APIVersion#live_API_version, free ESOUI account needed; see docs/DEVELOPMENT.md)"
-# Reference checkouts sit beside the primary checkout, which from a worktree is not $ROOT.
-common_dir="$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo "$ROOT/.git")"
-reference="$(dirname "$(dirname "$common_dir")")/CharacterMarkdown"
-if [ -d "$reference/.git" ]; then
-    ok "CharacterMarkdown checkout: $reference"
-else
-    note "no CharacterMarkdown checkout at $reference (read-only reference)"
-fi
 
 # ---------------------------------------------------------------- summary
 
