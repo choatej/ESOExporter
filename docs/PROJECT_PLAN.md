@@ -25,15 +25,14 @@ next milestone in from the roadmap.
   listing must point to it too.
 - **Platform support**, before the listing (`feat/platform-support`), tracked in the
   [platform checklist](PLATFORM_CHECKS.md):
-  - In-game checks on Steam Deck (including the settings screen in gamepad mode), Linux and macOS,
-    and the macOS and Steam paths marked *(verify)* in [DEVELOPMENT.md](DEVELOPMENT.md).
+  - In-game checks on Steam Deck (including the settings screen in gamepad mode); Linux and macOS
+    are done apart from an install from the release zip. The Steam paths marked *(verify)* in
+    [DEVELOPMENT.md](DEVELOPMENT.md).
     LibAddonMenu panels may not be reachable in gamepad mode *(verify)*, so check that early;
     another handheld may stand in for a Steam Deck.
   - A repository that is friendly to developers on macOS and on Windows through WSL 2, the only
-    supported Windows path: the setup and deploy tools stay bash scripts. The macOS paths are
-    untested.
+    supported Windows path: the setup and deploy tools stay bash scripts.
   - Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there.
-  - The viewer in Safari.
 - **The listing itself**, created by hand:
   - The zip ships `LICENSE`; if the upload is rejected for it, use a comment-only `license.lua`
     that no manifest lists. Describe any other non-code file (changelog,
@@ -88,6 +87,7 @@ exists. Planned work has no number until its pull request is opened.
 | [#139](https://github.com/choatej/ESOExporter/pull/139) | Respect `ESO_LIVE_DIR` and offer to create a missing `AddOns` folder (`fix/deploy-addons-folder`) | merged |
 | [#140](https://github.com/choatej/ESOExporter/pull/140) | Let a pull request mark its own plan row as merged (`chore/plan-rows-merged`) | merged |
 | [#141](https://github.com/choatej/ESOExporter/pull/141) | Record the Linux platform checks (`docs/linux-platform-results`) | merged |
+| [#145](https://github.com/choatej/ESOExporter/pull/145) | Record the macOS platform checks (`docs/macos-platform-results`) | merged |
 | [#144](https://github.com/choatej/ESOExporter/pull/144) | Drop the CharacterMarkdown check from dev setup (`chore/dev-setup-drop-cm-check`) | merged |
 
 ## Kickoff notes for the next step
@@ -102,7 +102,8 @@ has been tried only in headless Chromium.
 Ask:
 
 1. Which systems can you check now? Recommendation: run the Windows and controller columns of the
-   [platform checklist](PLATFORM_CHECKS.md) first, gamepad settings screen before the rest.
+   [platform checklist](PLATFORM_CHECKS.md) first, gamepad settings screen before the rest. Linux
+   and macOS still need an install from the release zip.
 
 The nightly run passes with a warning when GitHub has no macOS runner, so before merging a release
 pull request, check that a recent run tested macOS.

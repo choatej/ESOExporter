@@ -12,8 +12,8 @@ structured Lua tables, plus tools that turn that data into whatever format you
 need (Markdown, JSON, and more).
 
 > **Status: alpha.** Releases, starting with 0.1.0, are marked as
-> pre-releases. It has been checked in game on Windows and Linux; checks on Steam Deck and macOS,
-> and of the viewer in Safari, are still to come. The design is in
+> pre-releases. It has been checked in game on Windows, Linux and macOS; checks on Steam Deck
+> and with a controller are still to come. The design is in
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the plan in
 > [docs/ROADMAP.md](docs/ROADMAP.md).
 
