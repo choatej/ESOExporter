@@ -32,10 +32,9 @@ Runs recorded:
   predate LibAsync becoming required
   ([#135](https://github.com/choatej/ESOExporter/pull/135)).
 
-- **macOS** (2026-12-30): a build installed with `task deploy`; all rows run passed, with the
-  developer setup and the viewer and command line checks below. The release zip row needs an
-  install from the zip. How the game was installed, its version and the add-on version were not
-  recorded.
+- **macOS** (2026-12-30): Steam, a build installed with `task deploy`; all rows run passed, with
+  the developer setup and the viewer and command line checks below. The release zip row needs an
+  install from the zip. The game and add-on versions were not recorded.
 
 ## Controller and gamepad mode
 
