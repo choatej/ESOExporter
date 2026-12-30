@@ -39,7 +39,7 @@ their SHA-256 checksums. Make sure `~/.local/bin` is on your `PATH`.
 |---|---|
 | Linux | Directly. CI's `lua` and `repo-hygiene` jobs run on Ubuntu. |
 | Windows | WSL 2 with Ubuntu. Clone into the Linux file system (such as your home directory), not under `/mnt/c`, for speed. The game's folder is reachable at `/mnt/c/Users/<you>/Documents/Elder Scrolls Online/live`. |
-| macOS | Homebrew for LuaJIT and Luacheck; Lua 5.1 needs building (below). The script's macOS paths are untested *(verify)*. |
+| macOS | Homebrew for LuaJIT and Luacheck; Lua 5.1 needs building (below). The setup and deploy scripts have been run on macOS. |
 
 ## Tools
 

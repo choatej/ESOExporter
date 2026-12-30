@@ -16,14 +16,14 @@ zip, as a user would, not with `task deploy`.
 | Check | Windows | Steam Deck | Linux | macOS |
 |---|---|---|---|---|
 | The zip unzips into `AddOns` as three folders | | | | |
-| The add-on list shows all three, with no errors at login | | | ✓ | |
-| The settings screen opens, and a preset and checkboxes work | | | ✓ | |
-| **Save and reload** writes `SavedVariables/ESOExporterData.lua` | | | ✓ | |
-| `/eox save`, `/eox status` and `/eox help` work | | | ✓ | |
-| The game folder matches the [user guide](USER_GUIDE.md) | | | ✓ | |
-| The viewer loads the file, and the downloads and **Copy Markdown** work | | | ✓ | |
-| **Open in ESO-Hub** opens the build | | | ✓ | |
-| Without LibAddonMenu, the hint appears once and the commands work | | | ✓ | |
+| The add-on list shows all three, with no errors at login | | | ✓ | ✓ |
+| The settings screen opens, and a preset and checkboxes work | | | ✓ | ✓ |
+| **Save and reload** writes `SavedVariables/ESOExporterData.lua` | | | ✓ | ✓ |
+| `/eox save`, `/eox status` and `/eox help` work | | | ✓ | ✓ |
+| The game folder matches the [user guide](USER_GUIDE.md) | | | ✓ | ✓ |
+| The viewer loads the file, and the downloads and **Copy Markdown** work | | | ✓ | ✓ |
+| **Open in ESO-Hub** opens the build | | | ✓ | ✓ |
+| Without LibAddonMenu, the hint appears once and the commands work | | | ✓ | ✓ |
 
 Runs recorded:
 
@@ -31,6 +31,11 @@ Runs recorded:
   `task deploy`; no problems. The release zip row needs an install from the zip. The build may
   predate LibAsync becoming required
   ([#135](https://github.com/choatej/ESOExporter/pull/135)).
+
+- **macOS** (2026-12-30): a build installed with `task deploy`; all rows run passed, with the
+  developer setup and the viewer and command line checks below. The release zip row needs an
+  install from the zip. How the game was installed, its version and the add-on version were not
+  recorded.
 
 ## Controller and gamepad mode
 
@@ -63,7 +68,7 @@ interface, not about how the controller is connected.
 
 ## Where the answers are unknown
 
-- [ ] macOS: the game folder is `~/Documents/Elder Scrolls Online/live`.
+- [x] macOS: the game folder is `~/Documents/Elder Scrolls Online/live`.
 - [ ] Linux: the Proton prefix path in [DEVELOPMENT.md](DEVELOPMENT.md), for native Steam, and
       Flatpak Steam if available.
 - [ ] Public test server: which SavedVariables folder it uses.
@@ -73,10 +78,10 @@ interface, not about how the controller is connected.
 
 | Check | Windows | Linux | macOS |
 |---|---|---|---|
-| Viewer in Firefox or a Chromium browser, hosted and downloaded copies | | | |
-| Viewer in Safari | n/a | n/a | |
-| The wheel installs with `uv tool install`, and `esoexport` converts a real file | | | |
-| A character name with non-ASCII letters reads correctly | | | |
+| Viewer in Firefox or a Chromium browser, hosted and downloaded copies | | | ✓ |
+| Viewer in Safari | n/a | n/a | ✓ |
+| The wheel installs with `uv tool install`, and `esoexport` converts a real file | | | ✓ |
+| A character name with non-ASCII letters reads correctly | | | ✓ |
 
 ## Developer setup
 
@@ -84,11 +89,11 @@ For a fresh clone on macOS, native Windows and WSL 2.
 
 | Check | macOS | Windows | WSL 2 |
 |---|---|---|---|
-| `tools/dev-setup.sh` reports what is missing, correctly | | | |
-| `task check` passes | | | |
-| `lua5.1 tests/lua/run.lua` passes | | | |
-| `task deploy -- --dry-run` finds the game folder | | | |
-| With `ESO_LIVE_DIR` set to a folder with no `AddOns`, deploy says so or creates it | | | |
+| `tools/dev-setup.sh` reports what is missing, correctly | ✓ | | |
+| `task check` passes | ✓ | | |
+| `lua5.1 tests/lua/run.lua` passes | ✓ | | |
+| `task deploy -- --dry-run` finds the game folder | ✓ | | |
+| With `ESO_LIVE_DIR` set to a folder with no `AddOns`, deploy says so or creates it | ✓ | | |
 
 The setup and deploy tools are bash scripts, so native Windows is expected to fail until they are
 ported.

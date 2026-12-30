@@ -21,8 +21,8 @@ The viewer runs in your browser and uploads nothing.
 
 ## Install
 
-ESOExporter is in alpha: expect rough edges. It has been checked in game on Windows, but not yet on
-Steam Deck, Linux or macOS.
+ESOExporter is in alpha: expect rough edges. It has been checked in game on Windows, Linux and macOS, but
+not yet on Steam Deck.
 
 Take the files from the newest entry on the
 [releases page](https://github.com/choatej/ESOExporter/releases).
@@ -47,7 +47,7 @@ Where the game folder is (it holds `AddOns` and `SavedVariables`):
 | Linux (Steam, Proton) | inside the game's Proton prefix, for example `~/.steam/steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live` |
 | Steam Deck | the Linux path above |
 
-The macOS and Steam paths have not been checked on those systems yet. If yours differs, search for
+The Steam Deck path has not been checked on a Deck yet. If yours differs, search for
 `ESOExporterData.lua` after a first save.
 
 ## Save your data
