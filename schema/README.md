@@ -22,25 +22,12 @@ request that adds the topic, as `v1/topics/<topic id>.schema.json`, and the enve
 Post-processors generate their data models from the envelope and topic schemas, so a topic
 property in the envelope has a `title` (`<topic id> entry`) that names its generated type.
 
-## What the envelope fixes
+## The envelope and the tree
 
-- The export is the `ESOExporterData` global: `meta`, optional `account.topics`, and
-  optional `characters[<characterId>]` with `name` and `topics`. See ARCHITECTURE.md 4.1.
-- Optional `names` holds what the game calls the ids: `meta` (API, game version, language) and
-  `kinds`, one table of id string to name per kind. See ARCHITECTURE.md 4.4.
-- An entry is `{ kind = "data", timestamp, data, report }`, as `LibExportStore.NewEntry`
-  builds it.
-- No string reaches 2000 characters (the game drops those). Longer text is stored as
-  `{ ["$parts"] = { ... } }`; join the parts with no separator.
-- An empty Lua table is `{}` once parsed, whether it was a list or an object. Readers
-  accept both.
+The layout of an export, its rules and the meaning of the tree's nodes are described in
+[ARCHITECTURE.md](../docs/ARCHITECTURE.md), sections 4 and 6.
 
 ## The topic tree
-
-`tree.json` lists groups and topics. Each node has a full dotted snake_case `id`
-(`character.stats.offense`), a label and a `default`; a topic also has a `scope` (`account` or
-`character`) and a `cost` (`light` or `heavy`). A topic's id is its key under `topics` in an
-export, and the envelope schema applies the same id pattern to those keys. See ARCHITECTURE.md 6.
 
 The schema cannot state that ids are unique, that each id is its parent's id plus one segment,
 or that a topic's scope is its root; the Python tests and the Lua loader check those.
@@ -56,8 +43,8 @@ A test (`test_lua_copy_is_current`) fails when the two disagree.
 
 ## Versioning
 
-`meta.schema` is an integer. A breaking change adds `v2/` next to `v1/`; post-processors
-support the current and previous version. Optional additions inside `meta` do not bump it.
+A breaking change adds `v2/` next to `v1/` and increments `meta.schema`
+([ARCHITECTURE.md](../docs/ARCHITECTURE.md), section 9).
 
 ## Checking
 

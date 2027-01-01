@@ -64,11 +64,6 @@ Seen in game with API 101051. Check again after a game update before relying on 
   none either.
 - Alliance War veterancy (in the PvP tab's tooltip) is a system separate from rank.
 
-### ESO-Hub
-
-- It drops a shield that has no set, and reads food by item id, which the active effect does not
-  give.
-
 ## Never checked
 
 - A character with the champion system locked, and a second save refused while one runs. Both are

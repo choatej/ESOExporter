@@ -4,8 +4,8 @@ Helpers for storing structured data in SavedVariables so an outside tool can rea
 Plain Lua 5.1, no dependencies, no SavedVariables of its own: the calling add-on owns the
 container table and passes it in.
 
-**Status:** version 0.1.0, in development inside the ESOExporter repository. The name is
-provisional and the library is not published to ESOUI yet.
+**Status:** in development inside the ESOExporter repository, and not published to ESOUI on its
+own yet.
 
 ## Why
 

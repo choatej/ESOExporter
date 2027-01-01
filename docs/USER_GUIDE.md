@@ -3,10 +3,10 @@
 ESOExporter copies information about your characters and account out of The Elder Scrolls Online
 into a file, so you can read it, share it or turn it into a build link without typing it in. It has
 two parts: an **add-on** that runs in the game, and a **viewer** (or a command line) that reads the
-file outside the game.
+file outside the game. The viewer runs in your browser and uploads nothing.
 
-This guide is for version 0.1.0. It covers the PC, macOS and Steam Deck game, not consoles, and the
-add-on is in English only.
+This guide is for version 0.2.0. It covers the game on PC, macOS, Linux and Steam Deck, not
+consoles, and the add-on is in English only.
 
 ## How it works
 
@@ -16,8 +16,6 @@ only when you reload the UI (`/reloadui`), log out or quit. So the steps are alw
 1. In game, choose what to save and save it.
 2. Reload the UI, log out or quit, so the game writes the file.
 3. Open the file in the viewer, or run `esoexport` on it.
-
-The viewer runs in your browser and uploads nothing.
 
 ## Install
 
@@ -107,8 +105,8 @@ files you have already downloaded are kept in every case.
 
 ### What is saved
 
-Groups of topics, each of which you can switch on or off. The [topic list](TOPICS.md) has every
-one, with the id to type after `/eox save`:
+Data is divided into groups and topics, each of which you can switch on or off. The
+[topic list](TOPICS.md) has every one, with the id to type after `/eox save`. In short:
 
 - **Character:** identity, stats (resources, offense, defense, advanced), worn gear and quickslots,
   active effects, ally, memento, emote and tool wheels, skill lines and skill bars, champion points
@@ -184,8 +182,6 @@ For scripts and automation. It needs Python 3.11 or newer.
 ```sh
 uv tool install ./esoexporter-0.1.0-py3-none-any.whl   # or: pipx install <the same file>
 esoexport ESOExporterData.lua --format markdown -o build.md
-esoexport ESOExporterData.lua --redact -o export.json
-esoexport ESOExporterData.lua --format esohub --character "My Character"
 ```
 
 All the options are in the [Python README](../exporters/python/README.md).
@@ -217,13 +213,13 @@ Before you post or send one:
 
 - Use **Redact** in the viewer or `--redact` on the command line.
 - Never post `ESOExporterData.lua` itself. It holds everything you saved, unredacted.
-- Check the output; redaction covers names, ids and the server, and item links are unchanged.
+- Check the output. Redaction does not change item links.
 
 ## Asking an AI assistant about your export
 
 An AI assistant can read an export and answer questions about your character. What you give it
-leaves your computer and goes to that service, so tick **Redact** (or use `--redact`) first, and
-never give it `ESOExporterData.lua`. See "Sharing an export safely" above.
+leaves your computer and goes to that service, so follow
+[Sharing an export safely](#sharing-an-export-safely) first.
 
 ### Which file to give it
 
@@ -291,10 +287,10 @@ is only as new as your last save.
 
 ## Cleaning up
 
-Stored data stays in SavedVariables until you remove it. `/eox clear character` and
-`/eox clear all` (or the *Clear all exports* button) remove it. To stop the add-on completely,
-delete or disable its three folders; the file `ESOExporterData.lua` can be deleted when the game is
-closed.
+Stored data stays in SavedVariables until you remove it, with the
+[clear commands](#with-chat-commands) or the *Clear all exports* button. To stop the add-on
+completely, delete or disable its three folders; the file `ESOExporterData.lua` can be deleted when
+the game is closed.
 
 ## Troubleshooting
 

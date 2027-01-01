@@ -21,10 +21,6 @@ npm run check    # generate the models, format check, lint, type check, test, bu
 choose or drop your `ESOExporterData.lua`. The file is read in the page and not uploaded: the page's
 Content-Security-Policy stops it from fetching, posting or loading anything.
 
-The page has an empty `<script type="text/plain" id="preloaded"></script>`. A tool that writes the
-base64 of a SavedVariables file into it gets a page that opens with that data shown. Such a page
-holds the user's data.
-
 ## Sample outputs
 
 Made from every scrubbed real fixture combined into one character:

@@ -41,9 +41,8 @@ there); `--install` asks before copying it to `~/.claude/skills`, and a missing 
 
 ## Where we are
 
-0.1.0 was released on 2026-12-26 as an alpha GitHub pre-release, and merging a release PR
-publishes. Next is M8, the ESOUI listing: the platform checks, which come before the listing. The
-settings screen links to the hosted viewer. Later releases are in `docs/ROADMAP.md`.
+0.2.0 is the latest alpha GitHub pre-release, and merging a release PR publishes. Next is M8,
+the ESOUI listing, starting with the platform checks.
 Keep this section short: status and decisions the code cannot explain, not a history.
 
 Decisions made with the maintainer:
@@ -70,17 +69,10 @@ Decisions made with the maintainer:
 The next step's questions and scope, and a ready-to-paste prompt for the next session,
 are in "Kickoff notes" in the plan. Ask those questions first.
 
-**Decisions that belong to the maintainer. Ask, do not decide silently:**
-the export library's final name (`LibExportStore` is provisional, kept for now).
-
 ## Session handoff
 
-- **The handoff is tracked, not a separate file.** Where we are is "Where we are"
-  in this file; what to do next and what to ask the maintainer first is "Kickoff
-  notes" in `docs/PROJECT_PLAN.md`. Update both, and the plan's milestone and pull
-  request tables (with the PR number and link), in the PR that finishes the work, and
-  write the kickoff notes for what comes after it.
-  There is no handoff file to look for.
+- **The handoff is tracked, not a separate file.** Update "Where we are" and the plan in the PR
+  that finishes the work. There is no handoff file to look for.
 - **Private notes are optional.** Anything personal or machine-specific can go in
   `.local/`, which is git-ignored. It may not exist; do not treat that as a problem.
   Ignored files are per checkout, so a session in a git worktree does not have its
@@ -95,12 +87,10 @@ the export library's final name (`LibExportStore` is provisional, kept for now).
 - Never commit or push to `main`. Branch, open a PR, squash-merge. `main` is
   protected by the repository ruleset "main checks" (there is no classic branch
   protection): PR required, 0 approvals, review threads resolved, squash merge only,
-  no force-push or deletion, no bypass actors (admins included), and the required status
-  checks `pr-title`, `lua`, `typescript`, `markdown`, `dependency-review`, `repo-hygiene`, `package` and
-  the two `python (ubuntu-latest, ...)` jobs. Merge
-  commits and rebase merges are disabled. **Do not rebase.** Ruleset and branch settings
-  are the maintainer's: do not change them unasked. If a CI job is renamed, the ruleset's
-  required check names must change with it.
+  no force-push or deletion, no bypass actors (admins included), and the CI jobs as required
+  status checks. **Do not rebase.** Ruleset and branch settings are the maintainer's: do not
+  change them unasked. If a CI job is renamed, the ruleset's required check names must change
+  with it (`docs/CI_AND_RELEASES.md`).
 - Do not merge PRs unless the maintainer asks you to.
 - **Use the `open-pr` skill** (`.claude/skills/open-pr/`) to open every PR. It has the order
   of the checks, the docs, and the plan row that needs the PR's own number (open, then add
@@ -193,6 +183,4 @@ checkouts and folders sit beside it.
 
 ## Verified and assumed
 
-Verified (see ARCHITECTURE.md): the game silently drops saved strings of 2000
-characters or more (ZOS staff, 2020); the live API version above. Everything
-marked *(verify)* in the docs is an assumption to confirm in game before relying on it.
+Everything marked *(verify)* in the docs is an assumption to confirm in game before relying on it.

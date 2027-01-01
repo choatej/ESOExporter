@@ -105,7 +105,8 @@ and GitHub turns scheduled workflows off after 60 days without repository activi
   Python and web tools, tagged `vX.Y.Z`. They ship together, so one number is the least
   confusing for users. If `LibExportStore` is published on its own, it moves to a
   second release-please package with its own tags.
-- Release pull requests stay open and accumulate changes until merged.
+- Release pull requests stay open and accumulate changes until merged. The changelog is generated
+  from PR titles, so write them for users.
 - **Where the version lives.** The release pull request edits these, using
   `x-release-please-version` markers where the format allows:
   - each add-on manifest's `## Version: X.Y.Z`;
@@ -189,13 +190,14 @@ listing.
 | Channel | What goes there | How |
 |---|---|---|
 | GitHub Releases | Everything above | Automatic, from the release workflow |
-| ESOUI | `ESOExporter-X.Y.Z.zip`, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
+| ESOUI | The add-on zip, with the changelog and the supported API version | The first listing is created by hand (it needs the listing id and description). Updates are uploaded by hand at first; automate through ESOUI's author API token if it supports uploads *(verify)*. Minion and other managers read ESOUI, so this is how most players update |
 | PyPI (not yet) | The wheel and sdist as `esoexporter` (the name was unregistered on 2026-11-22) | **Trusted publishing** (OIDC), from a protected `pypi` environment that needs the maintainer's approval. No API tokens stored |
-| GitHub Pages | A hosted copy of the web tool, `index.html` | The add-on's ZIP cannot carry the tool, so this is the shortest route for players. Deployed by `pages.yml` to <https://choatej.github.io/ESOExporter/>. The file still works offline and never sends data anywhere |
+| GitHub Pages | The viewer, as `index.html` | Deployed by `pages.yml` ("GitHub Pages" below) |
 
 ## GitHub Pages
 
-The site is one file: the viewer of a published release, as `index.html`. `pages.yml` builds
+<https://choatej.github.io/ESOExporter/> is one file: the viewer of a published release. The
+add-on's ZIP cannot carry the viewer, so this is the shortest route for players. `pages.yml` builds
 nothing. It downloads `esoexporter-viewer-X.Y.Z.html` from the release, checks that `release.yml`
 attested it, and deploys it. `release.yml` calls it after publishing, so Pages changes only with a
 release.
@@ -209,26 +211,14 @@ release.
 
 ## Post-processor packaging
 
-**Python tool.** A standard wheel and sdist, attached to the release; PyPI comes later (deferred).
-`tools/scripts/build_packages.py` builds them from a temporary copy of the project that also
-holds the schema and the generated models; a plain `uv build` leaves out the schema. It installs the
-`esoexport` command with `uv tool install` or `pipx install` and the wheel's path; once it is on PyPI,
-the name `esoexporter` will do, as will `uvx`. It
-declares `requires-python >=3.11` and depends only on `jsonschema`. A standalone
-executable (PyInstaller or similar) is not planned: the audience can run Python, and
-frozen binaries add platform builds and antivirus noise. Revisit if users ask.
+How each post-processor is built and what it does is in [ARCHITECTURE.md](ARCHITECTURE.md),
+section 3.4. Both are built from the same tag as the add-on, so they cannot drift from it.
 
-**Default (web) tool.** One self-contained HTML file with its script, styles and the
-schema inlined, no external requests, no network access. This matches the
-architecture: the SavedVariables file never leaves the machine, and a single file can
-be saved, emailed or opened from a USB stick, including on a Steam Deck. A build
-step (`exporters/typescript`) inlines the sources into that file; a CI test loads the built file
-in a headless browser against the shared fixtures and compares the normalized output
-with the Python tool's. A Content-Security-Policy in the file forbids network access,
-so the claim is enforced rather than promised.
-
-Both consume `schema/v1/export.schema.json` from the same tag, so they cannot drift
-from the add-on they were released with.
+**Python tool.** `tools/scripts/build_packages.py` builds the wheel and sdist from a temporary copy
+of the project that also holds the schema and the generated models; a plain `uv build` leaves out
+the schema. It declares `requires-python >=3.11` and depends only on `jsonschema`. A standalone
+executable (PyInstaller or similar) is not planned: the audience can run Python, and frozen
+binaries add platform builds and antivirus noise. Revisit if users ask.
 
 ## Security and supply chain
 
@@ -250,18 +240,14 @@ from the add-on they were released with.
 - **Documentation gates a release**: the [user guide](USER_GUIDE.md) matches the version being
   released. A job cannot judge that, so the maintainer confirms it by merging the release PR. Its
   screenshots carry no personal data.
-- The release job builds from the tagged commit in a clean runner. Attestations and
-  `SHA256SUMS` let anyone check a download.
-- Pull requests opened with the default token do not trigger CI, so required checks would
-  never run on them. release-please therefore uses a fine-grained personal access token
-  ("Release PR token" below).
 
 ## Release PR token
 
 release-please opens its pull requests with a token, and pull requests made with the default
 `GITHUB_TOKEN` do not start CI, so the required checks would never run on them. The workflow uses
-a **fine-grained personal access token** stored as the repository secret `RELEASE_PLEASE_TOKEN`. GitHub has no API to create one, so you make it in the browser; the script
-checks and stores it.
+a **fine-grained personal access token** stored as the repository secret `RELEASE_PLEASE_TOKEN`
+(a GitHub App instead, if the repository is ever shared with other maintainers). GitHub has no API
+to create one, so you make it in the browser; the script checks and stores it.
 
 Create it at <https://github.com/settings/personal-access-tokens/new> (signed in as the
 repository owner):
@@ -318,14 +304,3 @@ tools/set-release-token.sh --scan --check   # only check
 ```
 
 It expires like the other token; put the date in your calendar.
-
-## Choices
-
-- **Changelog.** Generated by release-please from commit messages, so PR titles carry the
-  user-facing wording: write them for users.
-- **One version** for the repository, as above.
-- **Release PR token.** A fine-grained personal access token; a GitHub App if the repository is
-  ever shared with other maintainers.
-- **Python matrix.** Linux on pull requests; Windows and macOS nightly.
-- **ESOUI.** Manual uploads first; revisit when its API is checked *(verify)*.
-- **Release candidates.** None.

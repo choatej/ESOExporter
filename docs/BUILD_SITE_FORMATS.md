@@ -20,6 +20,7 @@ neither site documents it as a stable interface.
 | ESO-Skillfactory | none found | no import path found | | no |
 
 Related but out of scope:
+
 - Caro's Skill Point Saver - an in-game add-on that imports ESO-Hub build strings into the game (the reverse direction)
 - ESO Logs (combat logs)
 - In-game sharing add-ons such as SuperStar.
@@ -46,8 +47,9 @@ on 2026-12-19; to repeat that, see [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md).
 https://eso-hub.com/<lang>/build-editor?addondata=<fields joined with ";">
 ```
 
-The trailing semicolons of the empty last fields are URL encoded as `%3B`. Many terminals leave trailing semicolons out of a
-clicked link. IF they are omitted, ESO-Hub imports nothing (seen 2026-12-19; the encoded form imports).
+The trailing semicolons of the empty last fields are URL encoded as `%3B`. Many terminals leave
+trailing semicolons out of a clicked link, and without them ESO-Hub imports nothing (seen
+2026-12-19; the encoded form imports).
 
 `<lang>` is one of `en de fr ru es`. The fields, in order, as
 the source comment gives them
@@ -71,20 +73,14 @@ the source comment gives them
 | 15 | potions | `itemId[:craftEffects]`, comma-separated | not sent (see below) |
 | 16 | (empty) | trailing field | |
 
-**Consumables are not sent.**
-ESOExporter exports active effects. The API sends these as buff/debuff ids and can't be traced back
-to an item. It was also decided that active buffs can't be assumed to be part of the build.
-ESOExporter exports a character at rest, so mundus, food and the curse come from the active
-effects at save time, and potions are left empty.
+**Consumables are not sent.** The API reports food and drink as buff ids, which can't be traced
+back to an item, and ESO-Hub reads food by item id. It was also decided that active buffs can't be
+assumed to be part of the build. A character is exported at rest, so potions are left empty too.
 
 **Fit.** Close. Every field is a raw id or number, which is what the add-on already emits, so the
 post-processor only rearranges data and needs no name resolution. The string is small enough for
 a URL. Both post-processors can produce it: the Python tool prints the link, and the browser tool
 offers an "Open in ESO-Hub" button.
-
-**Topic tree coverage.** Everything the format needs from the add-on is exported: active effects are
-`character.effects`, the group role is `lfgRole` in `character.identity`, and scribed skills' script ids
-are on the bars in `character.skills.bars`.
 
 **Risks.** The format is not documented by ESO-Hub. If ESO-Hub
 changes it, the output breaks without warning. Keep the encoder small, test it against a fixture,
@@ -125,9 +121,8 @@ producing files for it, and make clear to users that an upload is public.
 
 ## Presets
 
-A site preset is a topic selection that exports exactly what one format needs, so a player can
-pick it and save without choosing topics by hand (see "Presets" in
-[ARCHITECTURE.md](ARCHITECTURE.md) section 6). The ESO-Hub preset is:
+The **ESO-Hub build** preset ([ARCHITECTURE.md](ARCHITECTURE.md) section 6) switches on exactly
+what the link needs:
 
 - `character.identity`
 - `character.stats.resources` (attribute points are part of it)
@@ -135,6 +130,3 @@ pick it and save without choosing topics by hand (see "Presets" in
 - `character.champion_points.assigned`, `character.champion_points.slotted`
 - `character.equipment.worn`
 - `character.effects`
-
-and everything else off. A UESP preset, if that format is ever supported, would be close to the
-whole character scope.

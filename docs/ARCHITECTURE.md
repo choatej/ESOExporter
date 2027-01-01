@@ -5,9 +5,9 @@
 ## 1. Purpose and scope
 
 ESOExporter extracts Elder Scrolls Online character and account data as nested
-Lua tables in SavedVariables in an ESOExpoerterData.lua file.
+Lua tables and saves them in the `ESOExporterData.lua` SavedVariables file.
 
-Extracting and formatting this data is done by extractor tools outside the game.
+Reading and formatting this data is done by post-processors outside the game.
 
 The name is deliberately not "Character...": some data is account-level, and
 anything the game exposes is in scope over time.
@@ -51,7 +51,7 @@ Data flows one way: game -> SavedVariables file -> post-processor -> output file
 | Extractors | One per topic. Read the game, return a plain table of raw values |
 | Runner | Run extractors under `pcall`, sanitize, store at the schema path, report (`Runner.lua`; `Run` is synchronous, `RunAsync` does one topic per step under a scheduler the game glue backs with LibAsync) |
 | Settings | Saved defaults and the in-game settings panel |
-| Commands | `/esoexport` (alias `/eox`) with `help`, `save`, `status`, `names` and `clear`; subcommands are added as needed (`Commands.lua` parses, selects topics and words replies) |
+| Commands | `/esoexport` (alias `/eox`) with `help`, `save`, `status`, `names` and `clear` (`Commands.lua` parses, selects topics and words replies) |
 | Presets | Built-in named starting points for the topic choices (`Presets.lua`) |
 | Cleanup | Size and age of stored exports, the login reminder, auto-clear and clearing (`Cleanup.lua`) |
 | Names | Which ids in the stored data need a name, and asking the game for it (`Names.lua`, `NameResolvers.lua`; 4.4) |
@@ -114,14 +114,12 @@ language. They read a SavedVariables file, validate it against the schema, rejoi
 - **Default:** written in TypeScript and built into one self-contained HTML file that runs
   locally in a browser, nothing to install. It parses the Lua table text in the page; the file
   never leaves the machine. It is distributed on the GitHub release, with the latest release's
-  copy also hosted on [GitHub Pages](https://choatej.github.io/ESOExporter/). The hosted page
-  runs entirely in the browser and your data never leaves your machine. It is not included in the
+  copy also hosted on [GitHub Pages](https://choatej.github.io/ESOExporter/). It is not in the
   add-on's download because the ESOUI wiki says not to "include any external files in the addons
-  that are not lua,  xml or dds (texture files)". ESOUI staff can allow other files on request
+  that are not lua, xml or dds (texture files)". ESOUI staff can allow other files on request
   (see the [release rules](https://www.esoui.com/forums/showthread.php?t=10790)).
-  
-- **Python:** a command-line tool for scripting, `esoexport`. It has its own
-[User Guide](../exporters/python/README.md)
+- **Python:** a command-line tool for scripting, `esoexport`. Its options are in its
+  [README](../exporters/python/README.md).
 
 The two must produce the same normalized model from the same fixture. Output
 formats (JSON, lean Markdown, build summaries) are added per tool.
@@ -144,32 +142,27 @@ ids, so the generated `Export` type describes it and no second schema is needed.
 `schema/fixtures/expected/`; it is compared as parsed JSON, so key order, indentation and
 `1` against `1.0` do not matter. The Python code is `esoexporter.model`.
 
-#### The Python command line
+#### Output formats
 
-`esoexport FILE` writes the normalized model as JSON to standard output; `-o` writes a file and
-never the input file. `--format markdown` writes a readable view instead (`esoexporter.markdown`):
-a title and contents, then per character an at-a-glance table (level, CP, resources, damage,
-critical, penetration, resistances), worn gear in tables by group (with level and quality), skill
-bars side by side (slots 1 to 5 and the ultimate), attributes, offense, defense, costs and
-progress, then the account, then an appendix with item links and the advanced and defense stats as
-exported. A file of one character is titled with the character; with more, each has a section.
-Every other topic gets one row of counts. Names from the export are used where it has them and ids
-otherwise. The stats in the summary tables are picked by the game's enum ids, so their fixed
-English labels do not depend on the export's names. Strings from the file are escaped, since it may be
-another person's. `--redact` (`esoexporter.redact`, off by default) applies to either format:
-character names become "Character N", character ids "N" (digits, so the result still validates),
-guild names and ids are numbered the same way, and `meta.server` and the nicknames given to
-collectibles, houses and companions are dropped. The add-on records only nicknames the player
-gave, not the game's default ones. `--character NAME` limits any format to one character. There is no account name in an export, and item links carry no maker's
-name. Titles and the collection, quest and achievement records are kept.
+`--format markdown` and the viewer write a readable view (`markdown`): a title and contents, then
+per character an at-a-glance table, worn gear, skill bars, stats and progress, then the account,
+then an appendix with item links and the advanced and defense stats as exported. Every other topic
+gets one row of counts. Names from the export are used where it has them and ids otherwise. The
+stats in the summary tables are picked by the game's enum ids, so their fixed English labels do
+not depend on the export's names. Strings from the file are escaped, since it may be another
+person's.
 
-Some outputs target build-sharing sites. The ESO-Hub Build Editor imports a build from one URL
-of raw ids, so its encoder only rearranges exported data and needs no name resolution; the
-format, the topics it needs and the sites not supported (UESP for now) are in
-[BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md). A site format is fed by a preset that
-selects exactly its topics. `esoexport --format esohub` (`esoexporter.esohub`) writes one link per
-character; its expected output for the hand-built fixture is `schema/fixtures/expected/esohub.txt`,
-which the default post-processor must match too.
+Redaction (`redact`) applies to every format. Character names become "Character N" and character
+ids "N" (digits, so the result still validates), guild names and ids are numbered the same way,
+and `meta.server` and the nicknames given to collectibles, houses and companions are dropped. The
+add-on records only nicknames the player gave, not the game's default ones. There is no account
+name in an export, and item links carry no maker's name. Titles and the collection, quest and
+achievement records are kept.
+
+Some outputs target build-sharing sites ([BUILD_SITE_FORMATS.md](BUILD_SITE_FORMATS.md)). A site
+format is fed by a preset that selects exactly its topics. The ESO-Hub encoder (`esohub`) writes
+one link per character; its expected output for the hand-built fixture is
+`schema/fixtures/expected/esohub.txt`, which both post-processors must match.
 
 #### The default post-processor
 
@@ -250,8 +243,7 @@ the only annotations are the `title`s that name the generated types.
 
 ### 4.1 Storage layout (schema v1)
 
-The export lives in its own global, `ESOExporterData`, owned by a small separate data
-add-on so it gets its own SavedVariables file (see section 7). The envelope is
+The export lives in its own global, `ESOExporterData` (section 7). The envelope is
 specified in `schema/v1/export.schema.json`.
 
 ```lua
@@ -431,11 +423,11 @@ ESOExporterData.names = {
 
 ## 7. SavedVariables handling
 
-- `SavedVariables/<AddOn>.lua` contains every global the add-on lists. Settings and exports therefore share one file unless the export
-  data is owned by a separate small add-on. Splitting keeps the data file easy
-  to find, parse and delete. A small data add-on marked IsLibrary`, `ESOExporterData` (`src/ESOExporterData/`, lists the
-  `ESOExporterData` global and has no code The add-on list shows it with the libraries. Its file is still written and loaded.
-  It owns the export file and the main add-on depends on it and on `LibExportStore`.
+- `SavedVariables/<AddOn>.lua` contains every global the add-on lists, so a separate small data
+  add-on, `ESOExporterData` (`src/ESOExporterData/`), owns the export file. That keeps it apart
+  from the settings and easy to find, parse and delete. The data add-on has no code, and is marked
+  `IsLibrary` so the add-on list shows it with the libraries; its file is still written and loaded.
+  The main add-on depends on it and on `LibExportStore`.
 - SavedVariables are loaded into memory at login, so stored exports cost memory
   and load time until cleared. Exports are therefore meant to be short-lived.
 - The file is written only on `/reloadui`, logout or quit, so a clear reaches
@@ -489,7 +481,7 @@ category is in [HISTORY.md](HISTORY.md).
 
 - **Offline Lua tests** under LuaJIT (Lua 5.1) for all pure code: the export
   library, the topic tree, extractors against stubbed game functions.
-- **Schema validation** in Python (`jsonschema`, under pytest), run by `task test:python`: the
+- **Schema validation** in Python (`jsonschema`, under pytest): the
   fixture must validate and deliberately broken copies must not. The Lua side checks
   the same fixture loads the way the game loads it and that its reports match the
   library's. Both post-processors validate against the same schema file.
@@ -516,26 +508,10 @@ src/LibExportStore/    the export library (own manifest, IsLibrary)
 schema/                v1/ envelope schema, tree.json and its schema, topic schemas; fixtures/
 exporters/python/      Python post-processor, a uv project (the SavedVariables reader, the normalized model, the `esoexport` command and schema tests)
 exporters/typescript/  default post-processor
-tools/                 development scripts, not shipped: hygiene checks, fixture scrubbing, topic tree, packaging,
-                       release helpers, setup and deploy, and the tracked Claude Code skill
+tools/                 development scripts, not shipped: hygiene checks, fixture scrubbing, topic tree,
+                       packaging, release helpers, setup and deploy, and the tracked Claude Code skill
 pyproject.toml         the uv workspace of the two Python projects, with one lock file (uv.lock)
-tools/dev-setup.sh     checks a development machine and installs user-local tools (docs/DEVELOPMENT.md)
 tests/lua/             offline Lua tests
 .github/               CI, release and API version workflows, Dependabot, issue and PR templates
 docs/                  this file, the plan, roadmap, history, user guide, development, release and research notes
 ```
-
-## 14. Design rules
-
-1. The add-on decides what is exported; settings are in game.
-2. Formatting lives in post-processors only.
-3. Two post-processors, one schema, shared fixtures.
-4. The export library is separate, dependency-free and owns no SavedVariables.
-   Export data lives in a separate small data add-on with its own SavedVariables file.
-5. Data is stored raw; names and links are resolved outside the game.
-6. Account-level and character-level scopes are first-class.
-7. PC, mac, Linux, and Steam Deck support.
-8. The shared data models are generated from the schema by each post-processor's own
-   generator, are not committed, and are rebuilt when a content hash of the inputs changes.
-   Nothing else is generated; the rest of each post-processor is static code.
-9. The default post-processor is TypeScript, built into one self-contained HTML file.

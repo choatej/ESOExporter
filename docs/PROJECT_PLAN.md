@@ -6,33 +6,18 @@ the system fits together is in [ARCHITECTURE.md](ARCHITECTURE.md), and finished 
 When the release ships, move what is worth keeping to the history, delete the rest and bring the
 next milestone in from the roadmap.
 
-## Working agreements
-
-- Everything reaches `main` through a squash-merged pull request; see
-  [CONTRIBUTING.md](../CONTRIBUTING.md), including stacked pull requests.
-- Every code pull request carries its own tests, and in-game behaviour is verified in game and
-  noted in the pull request.
-- Real SavedVariables files and personal data never enter the repository.
-- Deploy to the game with `task deploy`, not by ad hoc copying.
-
 ## Current release: ESOUI listing (M8)
 
-0.1.0 is out as an alpha GitHub pre-release. This milestone takes it to ESOUI.
+0.2.0 is out as an alpha GitHub pre-release. This milestone takes it to ESOUI.
 
 *Exit:* the add-on is installable from ESOUI.
 
 - **Download link** (`feat/download-link`). The settings screen opens the hosted viewer. The
   listing must point to it too.
-- **Platform support**, before the listing (`feat/platform-support`), tracked in the
-  [platform checklist](PLATFORM_CHECKS.md):
-  - In-game checks on Steam Deck (including the settings screen in gamepad mode); Linux and macOS
-    are done apart from an install from the release zip. The Steam paths marked *(verify)* in
-    [DEVELOPMENT.md](DEVELOPMENT.md).
-    LibAddonMenu panels may not be reachable in gamepad mode *(verify)*, so check that early;
-    another handheld may stand in for a Steam Deck.
-  - A repository that is friendly to developers on macOS and on Windows through WSL 2, the only
-    supported Windows path: the setup and deploy tools stay bash scripts.
-  - Which SavedVariables folder the public test server uses, and what `GetWorldName` returns there.
+- **Platform support**, before the listing (`feat/platform-support`): finish the
+  [platform checklist](PLATFORM_CHECKS.md), starting with whether the settings screen works with a
+  controller. The repository should be friendly to developers on macOS and on Windows through
+  WSL 2, the only supported Windows path: the setup and deploy tools stay bash scripts.
 - **The listing itself**, created by hand:
   - The zip ships `LICENSE`; if the upload is rejected for it, use a comment-only `license.lua`
     that no manifest lists. Describe any other non-code file (changelog,
@@ -95,9 +80,8 @@ exists. Planned work has no number until its pull request is opened.
 Replace this section when the next step's pull request merges. Before writing anything, ask the
 maintainer the questions below in one batch, each with a recommendation.
 
-**Next: M8, platform support** (`feat/platform-support`), following the HTML view. 0.1.1 is released. **Merging a release pull request publishes with no
-further question.** The maintainer has used the hosted viewer's **Download HTML**; **Copy Markdown**
-has been tried only in headless Chromium.
+**Next: M8, platform support** (`feat/platform-support`). **Merging a release pull request
+publishes with no further question.**
 
 Ask:
 
@@ -123,7 +107,3 @@ worktree, and say if they are missing before relying on any game function.
 | Two post-processors drift apart | Shared schema, golden fixtures, identical-output test, generated models |
 | LibAddonMenu panel not reachable with a controller | `/eox` commands; [LibGamepad](ROADMAP.md#libgamepad) to investigate, else a small custom panel |
 | Personal data leaks through fixtures or reports | Scrubbed fixtures only; `.gitignore` rules; redaction option |
-
-## Open decisions
-
-- The name of the export library (`LibExportStore`, kept for now).

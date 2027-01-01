@@ -76,16 +76,10 @@ git must already know how to authenticate.
 
 ## The game
 
-- **Game folder** (holds `AddOns/` and `SavedVariables/`):
-  - Windows: `Documents\Elder Scrolls Online\live` (OneDrive may move `Documents`).
-  - WSL: the same folder under `/mnt/c/Users/<you>/`.
-  - macOS: `~/Documents/Elder Scrolls Online/live`.
-  - Linux (Steam, Proton): inside the game's Proton prefix,
-    `~/.steam/steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live`
-    (also under `~/.local/share/Steam` or the Flatpak Steam folder) *(verify)*.
-
-  `tools/dev-setup.sh` looks in these places; set `ESO_LIVE_DIR` if yours is elsewhere, and then
-  only that folder is used.
+- **Game folder.** Where it is on each system is in the [user guide](USER_GUIDE.md#install). Under
+  WSL it is the Windows folder under `/mnt/c/Users/<you>/`. On Linux, `tools/dev-setup.sh` also
+  looks under `~/.local/share/Steam` and the Flatpak Steam folder *(verify)*. Set `ESO_LIVE_DIR` if
+  yours is elsewhere, and then only that folder is used.
 - **Deploying** the add-ons copies `src/LibExportStore`, `src/ESOExporterData` and
   `src/ESOExporter` into `AddOns/`, then `/reloadui` in game. `task deploy` does it
   (`tools/deploy.sh`, which finds the game folder as above; `task deploy -- --dry-run` previews).
@@ -118,19 +112,3 @@ recreate them on a new machine (`<primary>` is wherever you cloned the repositor
 
 Background sessions work in `.claude/worktrees/<name>/` (git-ignored) on their own branch and
 can read, but not write, the primary checkout's `.local/`.
-
-## Platforms and CI
-
-CI runs the Lua job (LuaJIT, Lua 5.1, Luacheck, StyLua) and the hygiene job on Ubuntu, and the
-Python job on Ubuntu (two Python versions). The TypeScript and Markdown jobs run on Ubuntu. The Python
-tests run on Windows and macOS once a day (`.github/workflows/nightly.yml`). Linux players need no extra CI
-job:
-
-- **The add-on** runs inside the game's own Lua 5.1, which is the same on every platform. On
-  Linux the game is the Windows client under Proton, so it behaves as on Windows, including
-  where it writes SavedVariables (inside the Proton prefix) and the file it writes.
-- **The Python post-processor** is already tested on Linux, and Linux is the strictest of the
-  three for file names (case-sensitive), which the Ubuntu hygiene job also checks.
-- **What differs on Linux** is only where the game folder is. When a post-processor learns to
-  find SavedVariables on its own, give that lookup unit tests for every platform's paths (a
-  fake home directory), which run on any CI runner.

@@ -65,17 +65,7 @@ Say "stacked on #N" in the description. Merge in order, parent first:
 
 ## Repository layout
 
-```text
-src/ESOExporter/       the add-on (folder name must match its manifest name)
-src/ESOExporterData/   the data add-on that owns the export file
-src/LibExportStore/    the export library (own manifest, IsLibrary)
-schema/                the versioned data contract, topic tree and golden fixtures
-exporters/python/      Python post-processor
-exporters/typescript/  default post-processor (the viewer)
-tools/                 development scripts, not shipped
-tests/lua/             offline Lua tests
-docs/                  design, plan, roadmap, history, user guide and development notes
-```
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md#13-repository-layout).
 
 ## Code style
 
@@ -94,9 +84,6 @@ docs/                  design, plan, roadmap, history, user guide and developmen
   characters; keep both in mind when touching storage code.
 
 ## Tests
-
-You need [Task](https://taskfile.dev), LuaJIT, StyLua, Luacheck,
-[uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org) 26 or later on your path.
 
 ```sh
 task check    # formatting, lint, and the Lua, Python and TypeScript tests
