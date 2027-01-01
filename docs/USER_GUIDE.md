@@ -180,7 +180,7 @@ It has been tried in Firefox and Brave on Windows. Safari has not been checked y
 For scripts and automation. It needs Python 3.11 or newer.
 
 ```sh
-uv tool install ./esoexporter-0.1.0-py3-none-any.whl   # or: pipx install <the same file>
+uv tool install ./esoexporter-X.Y.Z-py3-none-any.whl   # or: pipx install <the same file>
 esoexport ESOExporterData.lua --format markdown -o build.md
 ```
 
