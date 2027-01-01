@@ -1,8 +1,6 @@
 # Build-site formats
 
-Which ESO build and character sites accept a build from a player, what format they take, and what
-the add-on must export to produce it. This informs the post-processor output formats and
-the presets. Surveyed 2026-11-29.
+Surveyed 2026-11-29.
 
 ## How this was surveyed
 
@@ -15,15 +13,16 @@ neither site documents it as a stable interface.
 
 ## Summary
 
-| Site | Accepts | Format | Produced today by | Fit | Recommendation |
-|---|---|---|---|---|---|
-| [ESO-Hub](https://eso-hub.com/en/build-editor) Build Editor | one build | URL query string of raw ids | Combat Metrics "ExportBuild" | close: raw ids only | supported |
-| [UESP](https://esochars.uesp.net) character and build viewer | whole characters and builds | uploaded Lua file holding `uespCharData = {...}` | uespLog add-on | partial: mixes raw ids with display text | only after asking UESP |
-| ESO-Skillfactory | none found | no import path found | | | no |
+| Site | Accepts | Format | Fit | Recommendation |
+|---|---|---|---|---|
+| [ESO-Hub](https://eso-hub.com/en/build-editor) Build Editor | one build | URL query string of raw ids | close: raw ids only | supported |
+| [UESP](https://esochars.uesp.net) character and build viewer | whole characters and builds | uploaded Lua file holding `uespCharData = {...}` | partial: mixes raw ids with display text | only after asking UESP |
+| ESO-Skillfactory | none found | no import path found | | no |
 
-Not build sites, so out of scope: Caro's Skill Point Saver (an in-game add-on that imports ESO-Hub
-build strings into the game, the reverse direction), ESO Logs (combat logs), and in-game sharing
-add-ons such as SuperStar.
+Related but out of scope:
+- Caro's Skill Point Saver - an in-game add-on that imports ESO-Hub build strings into the game (the reverse direction)
+- ESO Logs (combat logs)
+- In-game sharing add-ons such as SuperStar.
 
 ## ESO-Hub Build Editor
 
@@ -35,8 +34,9 @@ the player titles and saves it (an account is needed to keep it).
 `CombatMetrics/CombatMetricsUI.lua`, function `exportBuild` and its helpers (added 2026-02 to
 2026-06, last changed 2026-08-05). Licence Artistic-2.0.
 
-**Written by** `esoexporter.esohub` (`esoexport --format esohub`). Rechecked against Combat Metrics
-on 2026-12-12, with [Solinur/LibCombat](https://github.com/Solinur/LibCombat), which fills most of
+**Written by** `esoexporter.esohub` (`esoexport --format esohub`). This code used CombatMetrics as a reference
+but did not use any of its code. The results were rechecked against Combat Metrics on 2026-12-12,
+with [Solinur/LibCombat](https://github.com/Solinur/LibCombat), which fills most of
 its values. The encodings below are what we send. They were compared with a character on ESO-Hub
 on 2026-12-19; to repeat that, see [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md).
 
@@ -46,10 +46,10 @@ on 2026-12-19; to repeat that, see [IN_GAME_CHECKS.md](IN_GAME_CHECKS.md).
 https://eso-hub.com/<lang>/build-editor?addondata=<fields joined with ";">
 ```
 
-The trailing semicolons of the empty last fields are written as `%3B`: terminals leave them out of a
-clicked link, and ESO-Hub then imports nothing (seen 2026-12-19; the encoded form imports).
+The trailing semicolons of the empty last fields are URL encoded as `%3B`. Many terminals leave trailing semicolons out of a
+clicked link. IF they are omitted, ESO-Hub imports nothing (seen 2026-12-19; the encoded form imports).
 
-`<lang>` is one of `en de fr ru es` (Combat Metrics falls back to `en`). The fields, in order, as
+`<lang>` is one of `en de fr ru es`. The fields, in order, as
 the source comment gives them
 (`classId;RaceIds;combatRoleId;stamina:magicka:health;curse;mundusId;skillLine1Id,...;bar1skills;bar2skills;passives;slottedCp;passiveCp;gear;FoodIds;Potions;`):
 
@@ -71,11 +71,9 @@ the source comment gives them
 | 15 | potions | `itemId[:craftEffects]`, comma-separated | not sent (see below) |
 | 16 | (empty) | trailing field | |
 
-**Consumables are not sent.** ESO-Hub reads food by item id, while the active
-effect only gives a buff id (seen: item id 68253 imports, buff id 61218 does not), and it has no
-Crown food, drink or poison to choose.
-
-Combat Metrics takes some fields (mundus, food, potions) from what it saw during a recorded fight.
+**Consumables are not sent.**
+ESOExporter exports active effects. The API sends these as buff/debuff ids and can't be traced back
+to an item. It was also decided that active buffs can't be assumed to be part of the build.
 ESOExporter exports a character at rest, so mundus, food and the curse come from the active
 effects at save time, and potions are left empty.
 
@@ -88,9 +86,9 @@ offers an "Open in ESO-Hub" button.
 `character.effects`, the group role is `lfgRole` in `character.identity`, and scribed skills' script ids
 are on the bars in `character.skills.bars`.
 
-**Risks.** The format is not documented by ESO-Hub and is defined by one add-on; if ESO-Hub
+**Risks.** The format is not documented by ESO-Hub. If ESO-Hub
 changes it, the output breaks without warning. Keep the encoder small, test it against a fixture,
-and recheck the Combat Metrics source when it changes.
+and retest against the site when it changes.
 
 ## UESP character and build viewer
 
