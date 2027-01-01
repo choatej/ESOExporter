@@ -1,7 +1,6 @@
 # CI and releases
 
-How CI and releasing work. Anything marked *(verify)* is an assumption to check before relying on
-it. PyPI publishing is the one planned part that is not built.
+How CI and releasing work. PyPI publishing is the one planned part that is not built.
 
 ## Principles
 
