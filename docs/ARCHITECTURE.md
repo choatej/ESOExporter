@@ -95,7 +95,7 @@ settled. Until then it lives in this repository.
 The versioned contract between the add-on and every post-processor, kept in
 `schema/`:
 
-- The storage envelope (`schema/v1/export.schema.json`, JSON Schema draft 2020-12)
+- The storage envelope (`schema/v1/export.schema.json`)
   and, as topics are added, the per-topic shapes. See `schema/README.md`.
 - The topic tree (`schema/v1/tree.json`, shape in `tree.schema.json`): ids, labels,
   nesting, defaults, scope and cost class. It is the single source of truth for the settings
@@ -108,20 +108,20 @@ The versioned contract between the add-on and every post-processor, kept in
 ### 3.4 Post-processors
 
 The post-processors are a core part of the repository and live in `exporters/`, one folder per
-language. `tools/` is only for what supports development.
-
-Both read a SavedVariables file, validate it against the schema, rejoin
+language. They read a SavedVariables file, validate it against the schema, rejoin
 `$parts` strings, show ids by the names in the export (4.4), and write output formats.
 
 - **Default:** written in TypeScript and built into one self-contained HTML file that runs
   locally in a browser, nothing to install. It parses the Lua table text in the page; the file
   never leaves the machine. It is distributed on the GitHub release, with the latest release's
-  copy also hosted on GitHub Pages. The hosted page runs entirely in the browser and your data
-  never leaves your machine. It is not included in the add-on's download because the ESOUI wiki
-  says not to "include any external files in the addons that are not lua,
-  xml or dds (texture files)". ESOUI staff can allow other files on request (see the
-  [release rules](https://www.esoui.com/forums/showthread.php?t=10790)).
-- **Python:** a command-line tool for scripting, `esoexport`.
+  copy also hosted on [GitHub Pages](https://choatej.github.io/ESOExporter/). The hosted page
+  runs entirely in the browser and your data never leaves your machine. It is not included in the
+  add-on's download because the ESOUI wiki says not to "include any external files in the addons
+  that are not lua,  xml or dds (texture files)". ESOUI staff can allow other files on request
+  (see the [release rules](https://www.esoui.com/forums/showthread.php?t=10790)).
+  
+- **Python:** a command-line tool for scripting, `esoexport`. It has its own
+[User Guide](../exporters/python/README.md)
 
 The two must produce the same normalized model from the same fixture. Output
 formats (JSON, lean Markdown, build summaries) are added per tool.
@@ -130,8 +130,7 @@ formats (JSON, lean Markdown, build summaries) are added per tool.
 
 The normalized model keeps the storage envelope's layout (section 4.1) and the game's raw
 ids, so the generated `Export` type describes it and no second schema is needed. It keeps the
-`names` table (4.4) as it is and resolves nothing; the output formats do the lookups. It undoes
-what SavedVariables does to the data:
+`names` table (4.4) as it is and resolves nothing; the output formats do the lookups.
 
 - Validate the stored form against the schema first; a file with another `meta.schema` is
   refused with a message that says so.
@@ -434,9 +433,9 @@ ESOExporterData.names = {
 
 - `SavedVariables/<AddOn>.lua` contains every global the add-on lists. Settings and exports therefore share one file unless the export
   data is owned by a separate small add-on. Splitting keeps the data file easy
-  to find, parse and delete. **Decided: separate.** A small data add-on
-  `ESOExporterData` (`src/ESOExporterData/`, which lists the `ESOExporterData` global and has
-  no code, and marked `IsLibrary` so the add-on list shows it with the libraries; its file is still written and loaded, checked in game) owns the export file; the main add-on depends on it and on `LibExportStore`.
+  to find, parse and delete. A small data add-on marked IsLibrary`, `ESOExporterData` (`src/ESOExporterData/`, lists the
+  `ESOExporterData` global and has no code The add-on list shows it with the libraries. Its file is still written and loaded.
+  It owns the export file and the main add-on depends on it and on `LibExportStore`.
 - SavedVariables are loaded into memory at login, so stored exports cost memory
   and load time until cleared. Exports are therefore meant to be short-lived.
 - The file is written only on `/reloadui`, logout or quit, so a clear reaches
@@ -535,12 +534,8 @@ docs/                  this file, the plan, roadmap, history, user guide, develo
    Export data lives in a separate small data add-on with its own SavedVariables file.
 5. Data is stored raw; names and links are resolved outside the game.
 6. Account-level and character-level scopes are first-class.
-7. PC, macOS and Steam Deck only.
+7. PC, mac, Linux, and Steam Deck support.
 8. The shared data models are generated from the schema by each post-processor's own
    generator, are not committed, and are rebuilt when a content hash of the inputs changes.
    Nothing else is generated; the rest of each post-processor is static code.
 9. The default post-processor is TypeScript, built into one self-contained HTML file.
-
-## 15. Open questions
-
-- The final name of the export library.
