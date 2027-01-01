@@ -70,7 +70,7 @@ of every switched-off topic (the current character's and the account's), so the 
 choices; a save that names ids removes nothing. The choices are stored account-wide in the main add-on's
 own SavedVariables (`ESOExporterSettings`), as are the reminder and auto-clear settings.
 
-### 3.2 Export library (`LibExportStore`, name provisional)
+### 3.2 Export library (`LibExportStore`)
 
 A separate add-on folder with its own manifest (`## IsLibrary: true`,
 `## AddOnVersion`; LibStub is deprecated for new libraries). It has **no
